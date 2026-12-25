@@ -13,6 +13,8 @@ import { isCut } from "./model";
 export interface Outcome extends ReadResult {
   /** The answer stopped in the middle: it could have lost its caution or its place. */
   cut: boolean;
+  /** The provider's own filter stopped it: there is nothing to try again, and maybe somebody to help. */
+  filtered: boolean;
   raw: string;
   picked: string[];
   tokens: Told["tokens"];
@@ -72,17 +74,18 @@ export async function answerQuestion(
     if (gone.aborted) throw error;
     return findChapters();
   });
+  const filtered = (told: Told) => told.finishReason === "content-filter";
+  const nothing = (raw: string) => ({
+    ...readAnswer(raw, k, ask.question),
+    cut: false,
+    filtered: filtered(first),
+    raw,
+    picked: [],
+    tokens: first.tokens,
+  });
+  if (filtered(first)) return nothing("KIND: off");
   const where = readWhere(first.text, k);
-  if (where === "off" || where === "crisis") {
-    const raw = `KIND: ${where}`;
-    return {
-      ...readAnswer(raw, k, ask.question),
-      cut: false,
-      raw,
-      picked: [],
-      tokens: first.tokens,
-    };
-  }
+  if (where === "off" || where === "crisis") return nothing(`KIND: ${where}`);
   const open = ask.spot && chapterAt(k, ask.spot)?.code;
   const extra = [...(open ? [open] : []), ...chaptersWithWords(k, ask.question, where.length > 0)];
 
@@ -105,6 +108,7 @@ export async function answerQuestion(
   return {
     ...readAnswer(told.text, k, ask.question),
     cut: isCut(told.finishReason),
+    filtered: filtered(told),
     raw: told.text,
     picked: [...where, ...extra],
     tokens: { input: add("input"), cached: add("cached"), output: add("output") },

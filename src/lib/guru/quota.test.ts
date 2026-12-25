@@ -1,18 +1,20 @@
 import { describe, expect, it } from "vitest";
 import { GURU_COPY } from "./copy";
-import { countStopped, currentQuota, setQuota } from "./talk";
 import { whenAgain } from "./when";
 
 describe("the answers left today", () => {
   it("are said in good Polish and English", () => {
     const { pl, en } = GURU_COPY;
-    expect([1, 2, 4, 5].map(pl.left)).toEqual([
-      "Zostało 1 pytanie na dziś",
-      "Zostały 2 pytania na dziś",
-      "Zostały 4 pytania na dziś",
-      "Zostało 5 pytań na dziś",
+    expect([1, 2, 4, 5].map((n) => pl.left(n, "jutro o 01:00"))).toEqual([
+      "Zostało 1 pytanie na dziś, nowe jutro o 01:00.",
+      "Zostały 2 pytania na dziś, nowe jutro o 01:00.",
+      "Zostały 4 pytania na dziś, nowe jutro o 01:00.",
+      "Zostało 5 pytań na dziś, nowe jutro o 01:00.",
     ]);
-    expect([1, 2].map(en.left)).toEqual(["1 question left today", "2 questions left today"]);
+    expect([1, 2].map((n) => en.left(n, "tomorrow at 00:00"))).toEqual([
+      "1 question left today, new ones tomorrow at 00:00.",
+      "2 questions left today, new ones tomorrow at 00:00.",
+    ]);
   });
 
   it("start anew at an hour on the reader's own clock", () => {
@@ -24,17 +26,6 @@ describe("the answers left today", () => {
     );
     expect(whenAgain(at, noon, "en", "Atlantic/Reykjavik")).toBe("tomorrow at 00:00");
     expect(whenAgain(at, noon, "en", "America/New_York")).toBe("today at 19:00");
-  });
-
-  it("go down when an answer is stopped, and not below nothing", () => {
-    setQuota(null);
-    countStopped();
-    expect(currentQuota()).toBeNull();
-    setQuota({ left: 1, again: 7, by: "reader" });
-    countStopped();
-    countStopped();
-    expect(currentQuota()).toEqual({ left: 0, again: 7, by: "reader" });
-    setQuota(null);
   });
 
   it("promise nothing for money", () =>

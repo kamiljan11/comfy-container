@@ -9,14 +9,14 @@ import { soundsLikeCrisis } from "../lib/guru/crisis";
 import { GURU } from "../lib/guru/settings";
 import type { GuruAsk, GuruEvent, GuruPage, GuruReply } from "../lib/guru/types";
 import { failure } from "./chatModel";
-import { alarmOnDearDay } from "./guru.alarm";
+import { tellKamil, type News } from "./guru.alarm";
 import { answerQuestion, worstOfAsk } from "./guru.ask";
 import { checkPage, fromOurPage, knownVisitor, newVisitor, pageToken, reserve } from "./guru.guard";
 import { knowledge, type Knowledge } from "./guru.knowledge";
 import { ledgerFromEnv } from "./guru.ledger";
 import { readyAnswer, recall, remember } from "./guru.memory";
 import { Bill } from "./guru.model";
-import { dollars } from "./guru.price";
+import { dollars, millionths } from "./guru.price";
 import { guruIsOn } from "./guruSwitch";
 import { createLimiter } from "./rateLimit";
 
@@ -45,8 +45,8 @@ export async function guruPage(ip: string, now = Date.now()): Promise<GuruPage> 
 /** One line for every question that was turned away: the reason, never who asked or what. */
 const refused = (why: string) => console.warn("[guru] refused", { why });
 
-/** Answers, and only then looks whether the day has become dear: no reader waits for a mail. The promise
- *  ends after that, so the caller keeps the connection, and with it the server, open so long. */
+/** Answers, and only then looks whether Kamil has to know something: no reader waits for a mail. The
+ *  promise ends after that, so the caller keeps the connection, and with it the server, open so long. */
 export async function runGuru(
   ask: GuruAsk,
   caller: Caller,
@@ -54,16 +54,14 @@ export async function runGuru(
   gone: AbortSignal,
 ): Promise<void> {
   const now = Date.now();
-  const { reply, today } = await answer(ask, caller, send, gone, now);
+  const { reply, news } = await answer(ask, caller, send, gone, now);
   send({ type: "done", reply });
-  const ledger = ledgerFromEnv();
-  if (ledger && today !== undefined) await alarmOnDearDay(ledger, today, now);
+  if (news) await tellKamil(ledgerFromEnv(), news, now);
 }
 
 interface Answered {
   reply: GuruReply;
-  /** Millionths of a dollar on the books of the day, once a question was paid for. */
-  today?: number;
+  news?: News;
 }
 
 async function answer(
@@ -73,9 +71,9 @@ async function answer(
   gone: AbortSignal,
   now: number,
 ): Promise<Answered> {
-  const no = (why: string, reply: GuruReply): Answered => {
+  const no = (why: string, reply: GuruReply, news?: News): Answered => {
     refused(why);
-    return { reply };
+    return { reply, news };
   };
   if (!ask.question.trim()) return no("empty", { ok: false, error: "empty" });
   // before everything else, also before the limits
@@ -94,40 +92,61 @@ async function answer(
     const known = readyAnswer(ask, k) ?? (await recall(ask, secret, now));
     if (known) return { reply: { ok: true, answer: known } };
 
-    if (!loop.hit(caller.ip, now)) return no("visitor-loop", { ok: true, pause: "visitor" });
+    if (!loop.hit(caller.ip, now))
+      return no("visitor-loop", {
+        ok: true,
+        pause: "visitor",
+        again: now + GURU_VISITOR_WINDOW_MS,
+      });
     const id = await knownVisitor(ask.visitor, secret, now);
     const fresh = id ? null : await newVisitor(secret, now);
     const who = { ip: caller.ip, page, visitor: id ?? fresh?.id ?? "", secret };
     const held = await reserve(ledger, who, worstOfAsk(ask, k), now);
     if (held.stop === "answers")
       return no(held.limit, { ok: true, pause: "answers", quota: held.quota });
-    if (held.stop) return no(held.limit, { ok: true, pause: held.stop });
-
+    if (held.stop) {
+      const reply: GuruReply = { ok: true, pause: held.stop, again: held.again };
+      const today = held.limit === "money-day" ? { today: millionths(GURU.money.day) } : {};
+      const news = held.limit.startsWith("money") ? { ...today, trouble: "money" as const } : {};
+      return no(held.limit, reply, news);
+    }
     // before anything can go wrong or be stopped: this question counts for that number already
     if (fresh) send({ type: "visitor", token: fresh.token, until: fresh.until });
 
     const bill = new Bill();
     let seen = false; // did the reader see anything of the answer?
     const watched = (event: GuruEvent) => {
-      if (event.type === "text" && !gone.aborted) seen = true;
+      if (event.type === "text" && event.paragraphs.length && !gone.aborted) seen = true;
       send(event);
     };
-    const reply = await paidReply(ask, k, watched, gone, bill, secret, now);
-    const quota = held.settle(bill.total, gone.aborted ? seen : isAnswer(reply));
+    const { reply, broke } = await paidReply(ask, k, watched, gone, bill, secret, now);
+    // what could be read counts, however it ends; somebody in a crisis is never counted
+    const counts = !("crisis" in reply) && (seen || isAnswer(reply));
+    const quota = held.settle(bill.total, counts);
     return {
-      reply: "answer" in reply ? { ...reply, quota } : reply,
-      today: held.today + bill.total,
+      reply: "answer" in reply || (counts && !reply.ok) ? { ...reply, quota } : reply,
+      news: {
+        today: held.today + bill.total,
+        month: held.month + bill.total,
+        ...(broke ? { trouble: "model" as const } : gone.aborted ? {} : { answered: true }),
+      },
     };
   } catch (error) {
     console.error("[guru] no answer", failure(error));
-    return { reply: { ok: false, error: "api-error" } };
+    return { reply: { ok: false, error: "api-error" }, news: { trouble: "store" } };
   }
 }
 
-/** Help lines, a failure and "this is not what I am here for" are no answers and cost the reader none. */
-const isAnswer = (reply: GuruReply): boolean => "answer" in reply && reply.answer.kind !== "off";
+type PaidReply = Extract<
+  GuruReply,
+  { answer: unknown } | { crisis: true } | { error: "api-error" | "filtered" }
+>;
 
-/** The part that costs money. It never throws: whatever happened, the bill has to be settled. */
+/** Help lines, a failure and "this is not what I am here for" are no answers and cost the reader none. */
+const isAnswer = (reply: PaidReply): boolean => "answer" in reply && reply.answer.kind !== "off";
+
+/** The part that costs money. It never throws: whatever happened, the bill has to be settled. `broke`: the
+ *  model or the way to it failed, not the reader. */
 async function paidReply(
   ask: GuruAsk,
   k: Knowledge,
@@ -136,9 +155,9 @@ async function paidReply(
   bill: Bill,
   secret: string,
   now: number,
-): Promise<GuruReply> {
+): Promise<{ reply: PaidReply; broke?: boolean }> {
   try {
-    const { crisis, answer, dropped, cut, tokens } = await answerQuestion(
+    const { crisis, answer, dropped, cut, filtered, tokens } = await answerQuestion(
       ask,
       k,
       {
@@ -153,17 +172,19 @@ async function paidReply(
       ms: Date.now() - now,
       kind: crisis ? "crisis" : answer.kind,
       cut,
+      filtered,
       usd: dollars(bill.total),
       ...tokens,
       ...dropped,
     });
-    if (crisis) return { ok: true, crisis: true };
-    if (cut) return { ok: false, error: "api-error" };
+    if (crisis) return { reply: { ok: true, crisis: true } };
+    if (filtered) return { reply: { ok: false, error: "filtered" } };
+    if (cut) return { reply: { ok: false, error: "api-error" } };
     await remember(ask, answer, secret, now);
-    return { ok: true, answer };
+    return { reply: { ok: true, answer } };
   } catch (error) {
     if (gone.aborted) console.info("[guru] the reader left", { usd: dollars(bill.total) });
     else console.error("[guru] no answer", failure(error), { usd: dollars(bill.total) });
-    return { ok: false, error: "api-error" };
+    return { reply: { ok: false, error: "api-error" }, broke: !gone.aborted };
   }
 }

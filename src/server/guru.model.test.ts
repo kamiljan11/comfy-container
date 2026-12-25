@@ -5,6 +5,9 @@ import { askModel, Bill, worstOf, type Prompt } from "./guru.model";
 import { costOf, worstCost } from "./guru.price";
 import { MODEL } from "./model";
 
+/** 900 tokens of a question that the provider confirmed, and an answer as long as it may be. */
+const HALF = costOf(MODEL, { input: 900, cacheRead: 0, cacheWrite: 0, output: 100 });
+
 const net = vi.fn<typeof fetch>();
 const prompt: Prompt = {
   system: "s".repeat(2_700),
@@ -116,14 +119,15 @@ describe("the bill of a paid call", () => {
     expect(spent).toBe(costOf(MODEL, { input: 1_000, cacheRead: 0, cacheWrite: 0, output: 5 }));
   });
 
-  it("stays the worst one when the answer broke off, because nobody told what it cost", async () => {
+  it("is the known question and the longest answer when the answer broke off", async () => {
     net.mockImplementation(async () => streamed(halfAnswer("breaks")));
     const { told, spent } = await ask();
     expect(told).toBeInstanceOf(Error);
-    expect(spent).toBe(WORST);
+    expect(spent).toBe(HALF);
+    expect(spent).toBeLessThan(WORST);
   });
 
-  it("stays the worst one, once, when the reader leaves, and the model is not asked again", async () => {
+  it("is no more than that, once, when the reader leaves, and the model is not asked again", async () => {
     // a model named in the store must not bring a second call either
     vi.stubEnv("GLOBAL_CONFIG", "https://config.example/x?token=t");
     const gone = new AbortController();
@@ -134,8 +138,15 @@ describe("the bill of a paid call", () => {
     );
     const { told, spent } = await ask(gone.signal, () => gone.abort());
     expect(told).toBeInstanceOf(Error);
-    expect(spent).toBe(WORST);
+    expect(spent).toBe(HALF);
     expect(net.mock.calls.filter(([url]) => String(url).includes("/messages"))).toHaveLength(1);
+  });
+
+  it("stays the worst one when the provider never said a word", async () => {
+    net.mockImplementation(async () => {
+      throw new TypeError("fetch failed");
+    });
+    expect((await ask()).spent).toBe(WORST);
   });
 });
 

@@ -22,7 +22,12 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
 - **Helper sources** (`src/data/guru/sources.json`): from the names and traditions of the book; quotations only from texts in
   the public domain, checked by `scripts/guru/check-sources.mjs`; short facts for the rest.
 - **Crisis first.** `crisis.ts` runs in the browser before anything is sent, again on the server before every limit, and the
-  model is the third net. Then help lines are shown, not an answer.
+  model is the third net. It hears kinds of danger (wish to die, method, act done, self-harm, violence, a child, danger to
+  others, despair) in Polish and English. Plain words bring the help lines and nothing is sent; unclear ones bring a
+  sentence with the help lines and the answer too. Measured on 2026-12-25: 83 of 84 phrases kept apart while the rules were
+  made, but by the same author; of sentences by other people 26 of 47 before the rules knew them, and 7 of 14 new ones
+  after they had learned from those. So hints slip through, and **the help numbers stand in the window in every state**, outside
+  of all that depends on one (`HelpRow` in `GuruWindow.tsx`; `GuruWindow.test.ts` walks through all states).
 - **Money.** One step checks all limits and sets the worst price of the question aside before the model is called; the real
   price replaces it with the next question of that server. All numbers: `src/lib/guru/settings.ts`. No ledger, no guru.
 - **Five answers a day for one person** (Kamil, 2026-12-25), which means one browser. With the first question that is let in
@@ -50,11 +55,16 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
     hour for everybody, 15 and 6 for a network: 31 x 51 = 1 581 writes, a fifth stays free. Change `PLAN` before the plan changes.
 - **Nothing hidden in a question** (`ordinary()` in `words.ts`): invisible and look-alike characters go before the prompt and
   before the key of the shared answers; a question the key would still shorten by more than punctuation is not remembered.
-- **The alarm of a dear day** goes out after the reader has the answer, within 8 seconds, and counts as told only when the
-  mail was taken; otherwise a loud line in the log and another try after ten minutes (`guru.alarm.ts`).
 - **Consent before the first question** (Art. 9(2)(a) GDPR, `consent.ts`): one click, remembered in the browser only, taken
   back with one click. The server answers nothing without it. A question that sounds like a crisis gets the help lines
   without it, because nothing is sent.
+- **The month opens piece by piece** (`monthSoFar()`): the ceiling of one day at once, the rest evenly by days. Burning the money
+  of the month in ten days closed the guru until the next one; now it closes for the rest of a day, so "tomorrow" is always
+  true. A call that breaks off or that the reader leaves is booked at what the provider confirmed for the question and the
+  longest answer, not at the worst guess for both.
+- **What could be read counts**, however it ends, except when somebody is in a crisis; otherwise a script could read answers and
+  end them so that they cost nothing. The page keeps what was read of an answer that broke off.
+- **Mails** (`guru.alarm.ts`): a dear day, half of the month, no answer for 15 minutes. No clock stands behind it, only questions.
 - **Only our page:** signed page token bound to the network, two hours, a small sum the browser works out, same origin.
 - **Off until switched on:** `guru` = `on` in the configuration store; anything else hides it within a minute.
 - **Nothing is stored:** the talk lives in the memory of the open page, logs hold numbers only, the network and the number of
@@ -84,7 +94,7 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
   price, and one call a step means that a reader who leaves is billed once and never counts as a failure of the model.
 - Somebody with many addresses can use up the questions of a day; the bill stays under the ceiling, the book stays open.
 - Attacked from outside with `scripts/guru/attack.mjs` against a stand-in of the store that refuses old versions as the
-  real one does (2026-12-25, a real store was not at hand, and before the limits went down to five answers a day): 600 callers from 600 networks at once got 45 questions
+  real one does (2026-12-25, before the limits went down to five answers a day): 600 callers from 600 networks at once got 45 questions
   through (0.19 USD at the dearest price); without our page nobody got one. The worst day is 1 USD, the worst month
   10 USD, by `settings.ts`.
 - A private window or a cleared browser gets five more, up to the 25 of the network. The phones of one mobile operator can

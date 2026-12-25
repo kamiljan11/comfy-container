@@ -10,7 +10,7 @@
  *
  * Steering while it runs: POST /set {"guru":"off"} or {"model":"slow"} or {"store":"down"}, or {"full":"guru:na:"}
  * to fill the counters that begin like this;
- * model: good, slow, hang, cut, refuse, garbage. GET /seen tells what the model was asked and how many calls were left by the client.
+ * model: good, slow, hang, cut, refuse, garbage, filter. GET /seen tells what the model was asked and how many calls were left by the client.
  */
 import { createServer } from "node:http";
 
@@ -117,7 +117,7 @@ async function model(req, res) {
   }
   event("content_block_stop", { index: 0 });
   event("message_delta", {
-    delta: { stop_reason: "end_turn", stop_sequence: null },
+    delta: { stop_reason: state.model === "filter" ? "refusal" : "end_turn", stop_sequence: null },
     usage: { output_tokens: where ? 12 : 400 },
   });
   event("message_stop", {});

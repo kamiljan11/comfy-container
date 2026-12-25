@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { GURU } from "../lib/guru/settings";
 import { doWork } from "../lib/guru/work";
 import {
@@ -117,6 +117,7 @@ describe("limits", () => {
     expect(await asks(ledger, {}, NOW)).toEqual({
       stop: "answers",
       limit: "visitor-answers",
+      again: midnight,
       quota: { left: 0, again: midnight, by: "reader" },
     });
     expect(await asks(ledger, {}, midnight + 1)).toMatchObject({ left: GURU.visitor.day - 1 });
@@ -146,6 +147,7 @@ describe("limits", () => {
     const full = {
       stop: "answers",
       limit: "network-answers",
+      again: midnight,
       quota: { left: 0, again: midnight, by: "network" },
     };
     expect(last).toEqual(full);
@@ -243,15 +245,50 @@ describe("limits", () => {
     expect(all.some((r) => r.stop === "day")).toBe(true);
   });
 
-  it("keeps the ceiling of the month over many days", async () => {
+  it("never closes the guru for longer than until the next day, whoever burns the money", async () => {
     const { ledger, total } = memoryLedger();
-    const dear = millionths(GURU.money.day) / 10;
-    for (let day = 0; day < 12; day++)
-      for (let i = 0; i < 11; i++)
-        await reserve(ledger, who(`10.${day}.${i}.1`), dear, Date.UTC(2026, 10, 1 + day, 1, i));
-    const month = total("guru:money:2026-11");
-    expect(month).toBe(millionths(GURU.money.month));
-    expect(total("guru:money:2026-11-11")).toBe(0);
+    const dear = millionths(GURU.money.day) / 20;
+    vi.useFakeTimers({ toFake: ["Date"] });
+    for (let day = 1; day <= 30; day++) {
+      vi.setSystemTime(Date.UTC(2026, 10, day, 1));
+      let accepted = 0;
+      for (let i = 0; i < 25; i++) {
+        const from = who(`10.${day}.${i}.1`, `p${day}-${i}`, `v${day}-${i}`);
+        const held = await reserve(ledger, from, dear, Date.UTC(2026, 10, day, 1, i));
+        if (!held.stop) accepted++;
+      }
+      expect(accepted, `day ${day}`).toBeGreaterThan(0);
+    }
+    vi.useRealTimers();
+    expect(total("guru:money:2026-11")).toBeLessThanOrEqual(millionths(GURU.money.month));
+    expect(total("guru:money:2026-11")).toBeGreaterThan(0.9 * millionths(GURU.money.month));
+  });
+
+  it("knows an allowance to be full for a minute only: another server may have given it back", async () => {
+    vi.useFakeTimers({ toFake: ["Date"], now: NOW });
+    const file = memoryFile();
+    const [one, two] = [fileLedger(file), fileLedger(file)];
+    for (let i = 1; i < GURU.visitor.day; i++) await asks(one, {}, NOW);
+    const last = await reserve(one, who("203.0.113.7", "p", "anna"), 1, NOW);
+    expect(await asks(two, {}, NOW)).toMatchObject({ stop: "answers" });
+    if (!last.stop) last.settle(1, false);
+    await asks(one, { visitor: "piotr" }, NOW); // brings the question back into the file
+    vi.setSystemTime(NOW + 61_000);
+    expect(await asks(two, {}, NOW + 61_000)).toMatchObject({ left: 0 });
+    vi.useRealTimers();
+  });
+
+  it("says from when each limit lets in again", async () => {
+    const { ledger } = memoryLedger();
+    let last;
+    for (let i = 0; i <= GURU.network.hour; i++)
+      last = await reserve(ledger, who("203.0.113.7", `p${i}`, `v${i}`), 1, NOW + i);
+    expect(last).toMatchObject({ limit: "network-hour", again: Date.UTC(2026, 11, 24, 11) });
+    const rich = millionths(GURU.money.day) + 1;
+    expect(await reserve(ledger, who("198.51.100.1"), rich, NOW)).toMatchObject({
+      limit: "money-day",
+      again: midnight,
+    });
   });
 
   it("puts the real price in place of the worst one, with the next question", async () => {

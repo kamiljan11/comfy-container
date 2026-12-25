@@ -3,6 +3,7 @@ import { useEffect, useId, useRef } from "react";
 import { shortHelp } from "../../../data/guru/help";
 import type { Lang } from "../../../i18n";
 import { GURU_COPY } from "../../../lib/guru/copy";
+import { crisisLevel } from "../../../lib/guru/crisis";
 
 /** Asked once, before the first question is sent. */
 export function Consent({
@@ -25,6 +26,7 @@ export function Consent({
         <span className="guru-hidden">{t.you} </span>
         {question}
       </p>
+      {crisisLevel(question) && <MaybeCrisis lang={lang} />}
       <h3 id={title}>{t.consent.title}</h3>
       <p>{t.consent.text}</p>
       <Link to="/polityka-prywatnosci">{t.privacyLink}</Link>
@@ -36,8 +38,6 @@ export function Consent({
           {t.consent.no}
         </button>
       </div>
-      {/* a crisis that crisis.ts did not hear must not end at a legal text */}
-      <HelpRow lang={lang} />
     </section>
   );
 }
@@ -72,8 +72,13 @@ export function Sure({
   );
 }
 
-/** The first numbers to call: after a question that sounded like a crisis, next to the consent and to every
- *  limit. */
+/** Above an answer to words that may be a cry for help and may be a question about the book. */
+export const MaybeCrisis = ({ lang }: { lang: Lang }) => (
+  <p className="guru-maybe">{GURU_COPY[lang].maybe}</p>
+);
+
+/** The first numbers to call. It stands in GuruWindow outside of everything that depends on a state, because
+ *  crisis.ts will always miss somebody (GuruWindow.test.ts walks through all states). */
 export function HelpRow({ lang }: { lang: Lang }) {
   const t = GURU_COPY[lang];
   return (

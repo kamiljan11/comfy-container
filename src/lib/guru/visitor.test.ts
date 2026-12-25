@@ -1,6 +1,13 @@
 // The number of the browser: kept until midnight UTC, thrown away after it, and never needed to go on.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { keepVisitor, visitorToken, VISITOR_KEY } from "./visitor";
+import {
+  countStopped,
+  currentQuota,
+  keepVisitor,
+  setQuota,
+  visitorToken,
+  VISITOR_KEY,
+} from "./visitor";
 
 const store = new Map<string, string>();
 beforeEach(() => {
@@ -34,5 +41,23 @@ describe("the number of the browser", () => {
     // for the open page at least
     expect(visitorToken(1)).toBe("a.b");
     expect(visitorToken(100)).toBe("");
+  });
+
+  it("carries what is left of the day into another tab and over a reload", () => {
+    const until = Date.now() + 60_000;
+    const quota = { left: 3, again: until, by: "reader" as const };
+    setQuota(quota); // without a number there is nothing to count
+    expect(currentQuota()).toBeNull();
+    keepVisitor({ token: "a.b", until });
+    setQuota(quota);
+    expect(JSON.parse(store.get(VISITOR_KEY) ?? "")).toEqual({ token: "a.b", until, quota });
+    // another tab has asked
+    store.set(VISITOR_KEY, JSON.stringify({ token: "a.b", until, quota: { ...quota, left: 1 } }));
+    expect(currentQuota()?.left).toBe(1);
+    expect(currentQuota()).toBe(currentQuota()); // React asks in every render
+    countStopped();
+    countStopped();
+    expect(currentQuota()?.left).toBe(0);
+    expect(currentQuota(until)).toBeNull();
   });
 });

@@ -35,9 +35,12 @@ export interface GuruCopy {
   chapter: (p: Pick<Place, "number" | "title">) => string;
   edition: Record<Place["book"], string>;
   caution: string;
-  pause: Record<"talk" | "answers" | "visitor" | "day", string>;
-  /** How many answers are left today. */
-  left: (n: number) => string;
+  /** `when` comes from whenAgain(). */
+  pause: Record<"talk" | "answers" | "visitor" | "day", (when: string) => string>;
+  /** The rule, before the first question. */
+  daily: (n: number) => string;
+  /** How many answers are left today, and when new ones come. */
+  left: (n: number, when: string) => string;
   /** None is left; `when` comes from whenAgain(). The questions with ready answers stand below it. */
   noneLeft: Record<Quota["by"], (when: string) => string>;
   stopped: string;
@@ -45,6 +48,11 @@ export interface GuruCopy {
   sure: Record<"clear" | "takeBack", { text: string; yes: string }>;
   keep: string;
   failed: string;
+  /** The same after some of the answer could be read. */
+  brokeOff: string;
+  filtered: string;
+  /** Above the answer to words that may be a cry for help. */
+  maybe: string;
   again: string;
   clear: string;
   help: string;
@@ -108,7 +116,9 @@ export const GURU_COPY: Record<Lang, GuruCopy> = {
     chapter: (p) => (p.number === null ? p.title : `${p.number}. ${p.title}`),
     edition: { short: "wersja skrócona", full: "pełny przewodnik" },
     caution: "Ostrożnie.",
-    left: (n) => `${POLISH_LEFT[PL.select(n)] ?? POLISH_LEFT.many} na dziś`.replace("#", String(n)),
+    daily: (n) => `Możesz zadać ${n} pytań dziennie.`,
+    left: (n, when) =>
+      `${(POLISH_LEFT[PL.select(n)] ?? POLISH_LEFT.many).replace("#", String(n))} na dziś, nowe ${when}.`,
     noneLeft: {
       reader: (when) =>
         `Na dziś to już wszystkie Twoje pytania. Następne możesz zadać ${when}. Książka jest otwarta przez cały czas, a na te pytania odpowiadam zawsze:`,
@@ -125,16 +135,21 @@ export const GURU_COPY: Record<Lang, GuruCopy> = {
     },
     keep: "Zostaw",
     pause: {
-      answers: "To pytanie musi jeszcze poczekać.",
-      talk: "Ta rozmowa jest już długa. Odśwież stronę, a zaczniemy od nowa.",
-      visitor:
-        "To już sporo pytań. Zrób przerwę na lekturę i wróć za jakiś czas. Książka jest otwarta cały czas.",
-      day: "Na dziś skończyły mi się odpowiedzi. Zapytaj jutro, a obie książki są do czytania przez cały czas.",
+      answers: (when) => `To pytanie musi poczekać. Zadać je możesz ${when}.`,
+      talk: () => "Ta rozmowa jest już długa. Wyślij to pytanie jeszcze raz, a zaczniemy od nowa.",
+      visitor: (when) =>
+        `Dużo pytań naraz przyszło od Ciebie albo z Twojej sieci. Następne możesz zadać ${when}. Książka jest otwarta cały czas.`,
+      day: (when) =>
+        `Zabrakło mi odpowiedzi dla wszystkich czytelników. Następne pytanie możesz zadać ${when}, a obie książki są do czytania przez cały czas.`,
     },
     failed: "Nie udało mi się odpowiedzieć. Spróbuj za chwilę; książka działa dalej.",
+    brokeOff: "Tu odpowiedź się urwała. Spróbuj jeszcze raz za chwilę; książka działa dalej.",
+    filtered: "Na to pytanie nie odpowiem.",
+    maybe:
+      "Jeśli piszesz o sobie i jest Ci teraz ciężko, nie zostawaj z tym w samotności: zadzwoń pod jeden z numerów pod tą rozmową. Odbierze człowiek.",
     again: "Spróbuj jeszcze raz",
     clear: "Wyczyść rozmowę",
-    help: "Telefony pomocy",
+    help: "Pomoc",
     callUp: (n) => `Zadzwoń pod ${n}`,
   },
   en: {
@@ -186,7 +201,8 @@ export const GURU_COPY: Record<Lang, GuruCopy> = {
     chapter: (p) => (p.number === null ? p.title : `${p.number}. ${p.title}`),
     edition: { short: "short version", full: "complete guidebook" },
     caution: "Take care.",
-    left: (n) => `${n} ${n === 1 ? "question" : "questions"} left today`,
+    daily: (n) => `You can ask ${n} questions a day.`,
+    left: (n, when) => `${n} ${n === 1 ? "question" : "questions"} left today, new ones ${when}.`,
     noneLeft: {
       reader: (when) =>
         `Those were all your questions for today. You can ask the next ones ${when}. The book stays open all the time, and these questions I always answer:`,
@@ -203,16 +219,21 @@ export const GURU_COPY: Record<Lang, GuruCopy> = {
     },
     keep: "Keep it",
     pause: {
-      answers: "This question has to wait a little.",
-      talk: "This talk has grown long. Reload the page and we start afresh.",
-      visitor:
-        "That is a good number of questions. Take a break with the book and come back later. It is open all the time.",
-      day: "I have run out of answers for today. Ask me tomorrow; both books stay open for reading.",
+      answers: (when) => `This question has to wait. You can ask it ${when}.`,
+      talk: () => "This talk has grown long. Send this question again and we start afresh.",
+      visitor: (when) =>
+        `Many questions came at once from you or from your network. You can ask the next one ${when}. The book is open all the time.`,
+      day: (when) =>
+        `I have run out of answers for all readers. You can ask the next question ${when}; both books stay open for reading.`,
     },
     failed: "I could not answer. Try again in a moment; the book works as before.",
+    brokeOff: "Here the answer broke off. Try again in a moment; the book works as before.",
+    filtered: "I will not answer this question.",
+    maybe:
+      "If this is about you and it is hard right now, do not stay alone with it: call one of the numbers below this talk. A person will answer.",
     again: "Try again",
     clear: "Clear the talk",
-    help: "Help lines",
+    help: "Help",
     callUp: (n) => `Call ${n}`,
   },
 };

@@ -4,7 +4,7 @@
  */
 import { createAnthropic } from "@ai-sdk/anthropic";
 import { APICallError, streamText } from "ai";
-import { costOf, worstCost } from "./guru.price";
+import { costOf, worstCost, type Usage } from "./guru.price";
 import { MODEL } from "./model";
 
 /**
@@ -57,7 +57,13 @@ export async function askModel(
   const anthropic = createAnthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
   const worst = worstOne(prompt);
   // dear until proven cheaper: a cut or timed-out call is billed by the provider, but tells no usage
-  bill.total += worst;
+  let booked = worst;
+  bill.total += booked;
+  const correct = (usage: Usage) => {
+    const now = costOf(MODEL, usage);
+    bill.total += now - booked;
+    booked = now;
+  };
   on.start();
   let text = "";
   try {
@@ -78,11 +84,15 @@ export async function askModel(
       maxRetries: 1,
       timeout: prompt.timeLimitMs,
       abortSignal: gone,
+      includeRawChunks: true, // for the first one, see `confirmed`
       onError: () => {}, // thrown below; the default prints the whole error, question included
     });
     for await (const part of result.fullStream) {
       if (part.type === "error") throw part.error;
       if (part.type === "abort") throw new Error("aborted");
+      // the question is counted now; of the answer only its longest length is known
+      const asked = part.type === "raw" && confirmed(part.rawValue);
+      if (asked) correct({ ...asked, output: prompt.maxOutput });
       if (part.type === "text-delta") {
         text += part.text;
         on.text(text);
@@ -93,13 +103,27 @@ export async function askModel(
     const cached = usage.inputTokenDetails.cacheReadTokens ?? 0;
     const output = usage.outputTokens ?? 0;
     const cacheWrite = usage.inputTokenDetails.cacheWriteTokens ?? 0;
-    bill.total += costOf(MODEL, { input, cacheRead: cached, cacheWrite, output }) - worst;
+    correct({ input, cacheRead: cached, cacheWrite, output });
     return { text, finishReason: await result.finishReason, tokens: { input, cached, output } };
   } catch (error) {
     // refused before the first word: nothing was generated and nothing is billed
-    if (!text && isRefusedCall(error)) bill.total -= worst;
+    if (!text && isRefusedCall(error)) bill.total -= booked;
     throw error;
   }
+}
+
+/** What the provider says of the question before the first word: only so can a call that breaks off, or that
+ *  the reader leaves, be booked near its real price. Null for every other piece of the stream. */
+function confirmed(chunk: unknown): Omit<Usage, "output"> | null {
+  const { type, message } = (chunk ?? {}) as {
+    type?: string;
+    message?: { usage?: Record<string, unknown> };
+  };
+  const usage = type === "message_start" ? message?.usage : undefined;
+  if (!usage || typeof usage.input_tokens !== "number") return null;
+  const cacheRead = Number(usage.cache_read_input_tokens ?? 0);
+  const cacheWrite = Number(usage.cache_creation_input_tokens ?? 0);
+  return { input: usage.input_tokens + cacheRead + cacheWrite, cacheRead, cacheWrite };
 }
 
 function isRefusedCall(error: unknown): boolean {

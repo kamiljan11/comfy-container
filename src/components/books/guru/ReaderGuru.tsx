@@ -1,6 +1,7 @@
 import { useEffect, useState, type RefObject } from "react";
 import type { Lang } from "../../../i18n";
 import { GURU_COPY } from "../../../lib/guru/copy";
+import { setDraft } from "../../../lib/guru/draft";
 import type { Passage } from "../../../lib/guru/talk";
 import type { BookKey } from "../../../lib/reader/pages";
 import { currentBlock } from "../useReading";
@@ -32,7 +33,6 @@ export function ReaderGuru({
   const on = useGuruIsOn();
   const [open, setOpen] = useState(false);
   const [marked, setMarked] = useState<Passage | null>(null);
-  const [passage, setPassage] = useState<Passage | null>(null);
 
   useEffect(() => {
     if (!on) return;
@@ -90,7 +90,7 @@ export function ReaderGuru({
           type="button"
           className="guru-marked"
           onClick={() => {
-            setPassage(marked);
+            setDraft({ passage: marked });
             setMarked(null);
             setOpen(true);
           }}
@@ -103,8 +103,6 @@ export function ReaderGuru({
         onClose={() => setOpen(false)}
         lang={lang}
         spot={{ book, id: chapter, block: 0 }}
-        passage={passage}
-        onPassage={setPassage}
         nearby={nearby}
       />
     </>

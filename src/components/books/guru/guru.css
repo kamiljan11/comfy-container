@@ -140,7 +140,9 @@
 .rd-sheet-guru {
   width: 100%;
   max-width: none;
+  height: 92vh; /* for browsers without dvh, Chrome before 108 */
   height: 92dvh;
+  max-height: 92vh;
   max-height: 92dvh;
   margin: auto 0 0;
   padding: 0;
@@ -380,7 +382,15 @@
   justify-self: start;
 }
 .guru-left {
+  margin-bottom: 0.4rem !important;
   color: var(--g-fg);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.guru-maybe {
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid var(--g-gold);
+  background: var(--g-tint);
 }
 .guru:focus-visible {
   outline: none; /* it only holds the place of a button that went away */
@@ -506,10 +516,14 @@
 }
 .guru-helpline {
   display: flex;
+  flex: none;
   flex-wrap: wrap;
-  gap: 0 1rem;
+  gap: 0 0.9rem;
   align-items: center;
-  font-size: 0.9375rem;
+  margin: 0;
+  padding: 0 1.25rem;
+  border-top: 1px solid var(--g-line);
+  font-size: 0.875rem;
 }
 .guru-helpline a {
   display: inline-flex;
@@ -518,7 +532,8 @@
   font-weight: 600;
 }
 .guru-help li a,
-.guru-helpline a {
+.rd-sheet-guru .guru-helpline a {
+  color: var(--g-link);
   min-width: 2.75rem; /* "112" is a narrow target */
 }
 .guru-hidden {
@@ -532,6 +547,7 @@
 @media (min-width: 900px) {
   .rd-sheet-guru {
     width: 27rem;
+    height: calc(100vh - 2rem);
     height: calc(100dvh - 2rem);
     max-height: 46rem;
     margin: auto 1.5rem 1rem auto;

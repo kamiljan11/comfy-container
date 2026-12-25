@@ -1,7 +1,11 @@
 /**
- * One mail to Kamil on a day that has become unusually dear. It carries numbers, no questions. The day counts
- * as told only when a provider took the mail; until then every try leaves a loud line in the log, and the
- * next question tries again after a while. Two servers can both tell him: twice is better than never.
+ * Mails to Kamil, with numbers and no questions: a day has become unusually dear, half of the month's money is
+ * gone, or the guru has not been able to answer for a quarter of an hour. One of each kind a day at most (one a
+ * month for the half). Told is only what a provider took; until then every try leaves a loud line in the
+ * log, and a later question tries again. Two servers can both tell him: twice is better than never.
+ *
+ * There is no clock behind it, only questions: how long the guru has been silent is remembered by one server
+ * and forgotten with it. When nobody asks, or every question wakes a new server, no mail comes (RUNBOOK).
  */
 import { GURU } from "../lib/guru/settings";
 import { failure } from "./chatModel";
@@ -11,60 +15,99 @@ import { dollars, millionths } from "./guru.price";
 
 export const ALARM_LIMIT_MS = 8_000;
 export const ALARM_AGAIN_MS = 10 * 60_000;
+export const SILENT_MS = 15 * 60_000;
 const TWO_DAYS = 2 * 24 * 60 * 60;
+const FORTY_DAYS = 20 * TWO_DAYS;
 
-/** What this server knows of the day: told, or when it tried last. */
-let known = { day: "", told: false, triedAt: 0 };
+/** What kept the guru from answering. */
+export type Trouble = "store" | "model" | "money";
+/** What a question has shown; money in millionths of a dollar on the books, this question included. */
+export interface News {
+  today?: number;
+  month?: number;
+  trouble?: Trouble;
+  answered?: boolean;
+}
+
+interface Letter {
+  /** Its mark in the ledger: one kind and one day (or month). */
+  key: string;
+  ttl: number;
+  subject: string;
+  text: string;
+}
+
+/** By key: told, or when this server tried last. */
+const known = new Map<string, { told: boolean; triedAt: number }>();
+let silentSince: number | undefined;
 export const forgetAlarm = (): void => {
-  known = { day: "", told: false, triedAt: 0 };
+  known.clear();
+  silentSince = undefined;
 };
 
-/** `today`: millionths of a dollar on the books of the day. Never throws. */
-export async function alarmOnDearDay(ledger: Ledger, today: number, now: number): Promise<void> {
-  if (today < millionths(GURU.money.tellKamilAt)) return;
+const OFF =
+  "Jeśli wolisz go wyłączyć: w Vercel, w schowku konfiguracji, zmień wartość „guru” na „off”. Działa po minucie, bez wdrożenia.";
+const NOTHING_TO_DO = `Przy ${GURU.money.day} USD dziennie i ${GURU.money.month} USD miesięcznie sam przestaje odpowiadać do następnego dnia i grzecznie to mówi. Nie musisz nic robić.`;
+const BOOKS =
+  "Licznik bywa wyższy od prawdziwego rachunku, czasem kilka razy: odkłada najwyższą możliwą cenę, a poprawka ginie, gdy serwer zaśnie przed następnym pytaniem. Prawdziwą kwotę pokazuje konsola Anthropic.";
+const WHY: Record<Trouble, string> = {
+  store: "Nie odpowiada magazyn liczników (store): Vercel, Storage, kamiljan-guru.",
+  model: "Nie odpowiada model (model): konsola Anthropic, klucz, środki i limit wydatków.",
+  money: "Skończyły się pieniądze na dziś (money). Jutro ruszy sam.",
+};
+
+/** Looks at the news of one question and writes when there is a reason. Never throws. */
+export async function tellKamil(ledger: Ledger | null, news: News, now: number): Promise<void> {
   const day = new Date(now).toISOString().slice(0, 10);
-  if (known.day !== day) known = { day, told: false, triedAt: 0 };
-  if (known.told || now - known.triedAt < ALARM_AGAIN_MS) return;
-  known.triedAt = now;
-  const key = `guru:told:${day}`;
-  // counters that do not answer are no reason to keep quiet
-  if (await ledger.has(key).catch(() => false)) {
-    known.told = true;
-    return;
-  }
-  const usd = Number(dollars(today).toFixed(2));
-  if (!(await tellKamil(usd).catch(() => false))) {
-    console.error("[guru] ALARM NOT SENT: a dear day, and no mail went out", {
-      usd,
-      ceiling: GURU.money.day,
-      look: "EMAIL_PROVIDER, RESEND_API_KEY (docs/RUNBOOK.md)",
+  const usd = (n: number) => dollars(n).toFixed(2);
+  const { today = 0, month = 0, trouble, answered } = news;
+  if (answered) silentSince = undefined;
+  if (trouble) silentSince ??= now;
+
+  if (today >= millionths(GURU.money.tellKamilAt))
+    await write(ledger, now, {
+      key: `guru:told:${day}`,
+      ttl: TWO_DAYS,
+      subject: `Guru: dziś już ${usd(today)} USD`,
+      text: `Czat Guru przy książkach ma dziś na liczniku ${usd(today)} USD. Zwykły dzień to kilka centów. ${BOOKS}\n\n${NOTHING_TO_DO}\n\n${OFF}`,
     });
+  if (month >= millionths(GURU.money.month / 2))
+    await write(ledger, now, {
+      key: `guru:told:half:${day.slice(0, 7)}`,
+      ttl: FORTY_DAYS,
+      subject: "Guru: połowa pieniędzy na ten miesiąc",
+      text: `Czat Guru przy książkach ma w tym miesiącu na liczniku ${usd(month)} USD z ${GURU.money.month}. ${BOOKS}\n\n${NOTHING_TO_DO}\n\n${OFF}`,
+    });
+  if (trouble && silentSince !== undefined && now - silentSince >= SILENT_MS)
+    await write(ledger, now, {
+      key: `guru:told:silent:${day}`,
+      ttl: TWO_DAYS,
+      subject: "Guru nie odpowiada",
+      text: `Czat Guru przy książkach nie odpowiada czytelnikom od co najmniej ${Math.floor((now - silentSince) / 60_000)} minut. ${WHY[trouble]}\n\nCzytelnik widzi spokojne zdanie i telefony pomocy, a książki działają. Co zrobić krok po kroku: docs/RUNBOOK.md, „Guru przy ksiazkach”.\n\n${OFF}`,
+    });
+}
+
+async function write(ledger: Ledger | null, now: number, letter: Letter): Promise<void> {
+  const { key, ttl, subject, text } = letter;
+  const before = known.get(key);
+  if (before?.told || (before && now - before.triedAt < ALARM_AGAIN_MS)) return;
+  known.set(key, { told: false, triedAt: now });
+  // counters that do not answer are no reason to keep quiet
+  const told = await (ledger?.has(key) ?? Promise.resolve(false)).catch(() => false);
+  const to = process.env.LEAD_TO || "hello@kamiljan.com";
+  if (!told && !(await sendEmail({ to, subject, text }, ALARM_LIMIT_MS).catch(() => false))) {
+    console.error("[guru] ALARM NOT SENT:", subject, "(EMAIL_PROVIDER, RESEND_API_KEY)");
     return;
   }
-  known.told = true;
-  console.warn("[guru] alarm sent: a dear day", { usd });
+  known.set(key, { told: true, triedAt: now });
+  if (told) return;
+  console.warn("[guru] alarm sent:", subject);
   try {
-    await ledger.mark(key, TWO_DAYS);
+    await ledger?.mark(key, ttl);
   } catch (error) {
     console.error(
       "[guru] the alarm is not marked, another server may send it again",
       failure(error),
     );
   }
-}
-
-function tellKamil(usd: number): Promise<boolean> {
-  const spent = usd.toFixed(2);
-  return sendEmail(
-    {
-      to: process.env.LEAD_TO || "hello@kamiljan.com",
-      subject: `Guru: dziś już ${spent} USD`,
-      text: [
-        `Czat Guru przy książkach ma dziś na liczniku ${spent} USD. Zwykły dzień to kilka centów. Prawdziwy rachunek może być trochę niższy: licznik odkłada najwyższą możliwą cenę i poprawia ją przy następnym pytaniu.`,
-        `Przy ${GURU.money.day} USD dziennie i ${GURU.money.month} USD miesięcznie sam przestaje odpowiadać i grzecznie to mówi. Nie musisz nic robić.`,
-        "Jeśli wolisz go wyłączyć od razu: w Vercel, w schowku konfiguracji, zmień wartość „guru” na „off”. Działa po minucie, bez wdrożenia.",
-      ].join("\n\n"),
-    },
-    ALARM_LIMIT_MS,
-  );
 }

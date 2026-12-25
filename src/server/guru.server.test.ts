@@ -210,7 +210,7 @@ describe("runGuru", () => {
     model.mockRejectedValue(new Error("no answer, so none is used up"));
     for (let i = 0; i < GURU.network.hour; i++) await ask({}, { ...from });
     file.broken = "read";
-    expect((await ask({}, { ...from })).reply).toEqual({ ok: true, pause: "visitor" });
+    expect((await ask({}, { ...from })).reply).toMatchObject({ ok: true, pause: "visitor" });
   });
 
   it("asks nobody without the consent of the reader, but still helps in a crisis", async () => {
@@ -279,7 +279,7 @@ describe("runGuru", () => {
       ...(await says(GOOD)(...a)),
       finishReason: "length",
     }));
-    expect((await ask()).reply).toEqual({ ok: false, error: "api-error" });
+    expect((await ask()).reply).toMatchObject({ ok: false, error: "api-error" });
   });
 
   describe("when the real price cannot be written down after a paid answer", () => {
@@ -435,17 +435,42 @@ describe("runGuru", () => {
     const fails: Call = async () => {
       throw new Error("down");
     };
+    const unread: Call = async (prompt, on, gone, bill) =>
+      prompt.think ? fails(prompt, on, gone, bill) : says(GOOD)(prompt, on, gone, bill);
     it.each<[string, Call]>([
       ["a failure", fails],
+      ["a failure before the first sentence", unread],
       ["a crisis the model heard", says("KIND: crisis")],
+      ["a crisis it heard only in the middle", says("KIND: crisis\nSome words were on their way.")],
       ["a question that is not for the guru", says("KIND: off")],
-      ["half an answer", async (...a) => ({ ...(await says(GOOD)(...a)), finishReason: "length" })],
     ])("are not used up by %s", async (_, call) => {
       const from = caller();
       model.mockImplementation(call);
       await ask({}, from);
       model.mockImplementation(says(GOOD));
       expect(quotaOf((await ask({}, from)).reply)).toBe(GURU.visitor.day - 1);
+    });
+
+    it.each<[string, Call]>([
+      ["is cut", async (...a) => ({ ...(await says(GOOD)(...a)), finishReason: "length" })],
+      ["turns out to be none", says(`${GOOD} This is Kamil.`)],
+      [
+        "breaks off",
+        async (...a) => {
+          const told = await says(GOOD)(...a);
+          if (a[0].think) throw new Error("connection lost");
+          return told;
+        },
+      ],
+    ])("are used up by an answer that could be read and then %s", async (_, call) => {
+      const from = caller();
+      model.mockImplementation(async (prompt, on, gone, bill) => {
+        if (prompt.think) on.text(`${GOOD} `);
+        return call(prompt, on, gone, bill);
+      });
+      expect(quotaOf((await ask({}, from)).reply)).toBe(GURU.visitor.day - 1);
+      model.mockImplementation(says(GOOD));
+      expect(quotaOf((await ask({}, from)).reply)).toBe(GURU.visitor.day - 2);
     });
 
     it("are used up by an answer that was stopped only after some of it could be read", async () => {
@@ -464,6 +489,107 @@ describe("runGuru", () => {
       };
       expect(await stopped("nothing")).toBe(GURU.visitor.day - 1);
       expect(await stopped("text")).toBe(GURU.visitor.day - 2);
+    });
+  });
+
+  it("tells when the model's own filter refused, in either step", async () => {
+    const filtered = { ok: false, error: "filtered" };
+    for (const step of [true, false]) {
+      model.mockImplementation(async (...a) => {
+        const told = await says(GOOD)(...a);
+        return a[0].think === step ? { ...told, text: "", finishReason: "content-filter" } : told;
+      });
+      expect((await ask()).reply).toMatchObject(filtered);
+    }
+  });
+
+  it("has no guru on a preview, which has a key but no store and no switch", async () => {
+    vi.stubEnv("VERCEL_ENV", "preview");
+    for (const name of ["BLOB_STORE_ID", "BLOB_READ_WRITE_TOKEN", "GLOBAL_CONFIG", "EDGE_CONFIG"])
+      vi.stubEnv(name, "");
+    forgetSwitch();
+    expect(await guruPage("203.0.113.1")).toEqual({ token: null });
+    expect((await ask()).reply).toEqual({ ok: false, error: "off" });
+    // and not either when somebody gives it only the switch
+    vi.stubEnv("GLOBAL_CONFIG", "https://config.example/x?token=t");
+    forgetSwitch();
+    expect(await guruPage("203.0.113.1")).toEqual({ token: null });
+    expect(model).not.toHaveBeenCalled();
+  });
+
+  describe("mails to Kamil", () => {
+    const at = (ms: number) => vi.spyOn(Date, "now").mockImplementation(() => ms);
+    const subjects = () => mail.mock.calls.map(([m]) => m.subject);
+    const MINUTES = 60_000;
+    const month = `guru:money:${new Date().toISOString().slice(0, 7)}`;
+
+    it("one when half of the month's money is gone", async () => {
+      const half = millionths(GURU.money.month / 2);
+      file.text = JSON.stringify({ [month]: [half - 500, 9e15] });
+      vi.setSystemTime(new Date(`${month.slice(-7)}-28T12:00:00Z`));
+      await ask();
+      expect(subjects()).toEqual([expect.stringContaining("połowa")]);
+      forgetAlarm();
+      forgetLedger();
+      await ask();
+      expect(mail).toHaveBeenCalledTimes(1);
+      vi.useRealTimers();
+    });
+
+    it.each([
+      ["the store", "store", () => void (file.broken = "read")],
+      ["the model", "model", () => void model.mockRejectedValue(new Error("down"))],
+      [
+        "the money",
+        "money",
+        () => {
+          const day = `guru:money:${new Date().toISOString().slice(0, 10)}`;
+          file.text = JSON.stringify({
+            [day]: [millionths(GURU.money.day), 9e15],
+            [`guru:told:${new Date().toISOString().slice(0, 10)}`]: [1, 9e15],
+          });
+        },
+      ],
+    ])("one a day when %s has failed for a quarter of an hour", async (_, why, breaks) => {
+      const start = Date.now();
+      breaks();
+      await ask();
+      at(start + 14 * MINUTES);
+      await ask();
+      expect(mail).not.toHaveBeenCalled();
+      at(start + 16 * MINUTES);
+      await ask();
+      at(start + 40 * MINUTES);
+      await ask();
+      expect(subjects()).toEqual([expect.stringContaining("nie odpowiada")]);
+      expect((mail.mock.calls[0][0] as unknown as { text: string }).text).toContain(why);
+    });
+
+    it("none when an answer came in between", async () => {
+      const start = Date.now();
+      model.mockRejectedValue(new Error("down"));
+      await ask();
+      model.mockReset().mockImplementation(says(GOOD));
+      at(start + 10 * MINUTES);
+      await ask();
+      model.mockRejectedValue(new Error("down"));
+      at(start + 20 * MINUTES);
+      await ask();
+      expect(mail).not.toHaveBeenCalled();
+    });
+
+    it("the one of a dear day is tried again also when the money is gone", async () => {
+      const start = Date.now();
+      const day = `guru:money:${new Date().toISOString().slice(0, 10)}`;
+      file.text = JSON.stringify({ [day]: [millionths(GURU.money.day), 9e15] });
+      mail.mockResolvedValueOnce(false);
+      await ask();
+      at(start + ALARM_AGAIN_MS + MINUTES);
+      await ask();
+      expect(subjects()).toEqual([
+        expect.stringContaining("dziś już 1.00 USD"),
+        expect.stringContaining("dziś już 1.00 USD"),
+      ]);
     });
   });
 

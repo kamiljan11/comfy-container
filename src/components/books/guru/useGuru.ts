@@ -1,22 +1,21 @@
 import { useEffect, useState } from "react";
 import type { Lang } from "../../../i18n";
 import { soundsLikeCrisis } from "../../../lib/guru/crisis";
+import { putBack } from "../../../lib/guru/draft";
 import { hasConsent } from "../../../lib/guru/consent";
 import { askGuru, openGuru } from "../../../lib/guru/guru.functions";
 import { GURU } from "../../../lib/guru/settings";
 import {
   addQuestion,
-  countStopped,
   currentTalk,
   dropQuestion,
   earlierTurns,
   outcomeOf,
-  setQuota,
   settle,
   type Asked,
 } from "../../../lib/guru/talk";
 import type { GuruReply } from "../../../lib/guru/types";
-import { keepVisitor, visitorToken } from "../../../lib/guru/visitor";
+import { countStopped, keepVisitor, setQuota, visitorToken } from "../../../lib/guru/visitor";
 import { doWork } from "../../../lib/guru/work";
 
 interface Page {
@@ -129,6 +128,7 @@ export async function askTheGuru(ask: Ask, signal: AbortSignal): Promise<void> {
   const { question, passage, spot, alone } = ask;
   const id = addQuestion({ question, passage, spot, alone });
   if (soundsLikeCrisis(ask.question)) return settle(id, { state: "crisis" });
+  const before = () => currentTalk().find((e) => e.id === id)?.outcome;
   try {
     const stopped = stoppedBy(signal);
     let reply = await Promise.race([send(ask, id, signal), stopped]);
@@ -138,14 +138,19 @@ export async function askTheGuru(ask: Ask, signal: AbortSignal): Promise<void> {
       await wait(GURU.page.minAgeMs + 200);
       reply = await Promise.race([send(ask, id, signal), stopped]);
     }
-    if (reply?.ok && "quota" in reply && reply.quota) setQuota(reply.quota);
-    settle(id, outcomeOf(reply));
+    if (reply && "quota" in reply && reply.quota) setQuota(reply.quota);
+    const outcome = outcomeOf(reply, before());
+    settle(id, outcome);
+    if (outcome.state !== "pause") return;
+    putBack(ask); // nobody types five hundred characters twice
+    if (outcome.who === "talk") page = undefined; // the next question begins a new talk
   } catch (err) {
     if (signal.aborted) {
-      if (currentTalk().find((e) => e.id === id)?.outcome.state === "answering") countStopped();
-      return signal.reason === KEEP ? settle(id, { state: "stopped" }) : dropQuestion(id);
+      if (before()?.state === "answering") countStopped();
+      if (signal.reason === KEEP || !putBack(ask)) return settle(id, { state: "stopped" });
+      return dropQuestion(id);
     }
     console.warn("[guru] no answer", err instanceof Error ? err.name : "unknown");
-    settle(id, { state: "failed" });
+    settle(id, outcomeOf(null, before()));
   }
 }

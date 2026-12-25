@@ -125,7 +125,16 @@ describe("the talk", () => {
 
   it("takes a connection cut before the last word for a failure", () => {
     expect(outcomeOf(null)).toEqual({ state: "failed" });
-    expect(outcomeOf({ ok: true, pause: "day" })).toEqual({ state: "pause", who: "day" });
+    // what could be read stays: it counts
+    const before = { state: "answering" as const, paragraphs: ["Yes."] };
+    expect(outcomeOf(null, before)).toEqual({ state: "failed", soFar: ["Yes."] });
+    const filtered = { ok: false as const, error: "filtered" as const };
+    expect(outcomeOf(filtered, before)).toEqual({ state: "failed", filtered: true });
+    expect(outcomeOf({ ok: true, pause: "day", again: 7 })).toEqual({
+      state: "pause",
+      who: "day",
+      again: 7,
+    });
   });
 });
 

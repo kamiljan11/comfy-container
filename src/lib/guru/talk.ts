@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import type { GuruAnswer, GuruReply, GuruTurn, Quota, Spot } from "./types";
+import type { GuruAnswer, GuruReply, GuruTurn, Spot } from "./types";
 
 /**
  * The talk with the guru. It lives in the memory of the open page: it survives a click to another
@@ -12,10 +12,13 @@ export type Outcome =
   | { state: "answering"; paragraphs: string[] }
   | { state: "answered"; answer: GuruAnswer }
   | { state: "crisis" }
-  | { state: "pause"; who: "talk" | "answers" | "visitor" | "day" }
+  /** `again`: from when (ms) this limit lets in. */
+  | { state: "pause"; who: "talk" | "answers" | "visitor" | "day"; again: number }
   /** Stopped by the reader, who was already writing something else. */
   | { state: "stopped" }
-  | { state: "failed" };
+  /** `soFar`: what could be read before it broke off; it counts, so it stays. `filtered`: the provider's own
+   *  filter refused, and asking again would not help. */
+  | { state: "failed"; soFar?: string[]; filtered?: boolean };
 
 export interface Passage extends Spot {
   /** What the page shows of it. */
@@ -41,11 +44,17 @@ export interface Exchange extends Asked {
 
 export const isOpen = (o: Outcome): boolean => o.state === "waiting" || o.state === "answering";
 
-export const outcomeOf = (reply: GuruReply | null): Outcome => {
-  if (!reply?.ok) return { state: "failed" };
+/** `before`: what stood there until now. */
+export const outcomeOf = (reply: GuruReply | null, before?: Outcome): Outcome => {
+  if (!reply?.ok) {
+    if (reply?.error === "filtered") return { state: "failed", filtered: true };
+    const soFar = before?.state === "answering" ? before.paragraphs : [];
+    return { state: "failed", ...(soFar.length ? { soFar } : {}) };
+  }
   if ("crisis" in reply) return { state: "crisis" };
-  if ("pause" in reply) return { state: "pause", who: reply.pause };
-  return { state: "answered", answer: reply.answer };
+  if (!("pause" in reply)) return { state: "answered", answer: reply.answer };
+  const again = reply.pause === "answers" ? reply.quota.again : reply.again;
+  return { state: "pause", who: reply.pause, again };
 };
 
 /** What the server gets of the talk before question `id`: real answers only. A question that sounded
@@ -100,25 +109,4 @@ export const useTalk = (): Exchange[] =>
     },
     currentTalk,
     () => NOTHING,
-  );
-
-/** What is left of today's answers, as the server said last; null until it said anything. */
-let quota: Quota | null = null;
-export const currentQuota = (): Quota | null => quota;
-export function setQuota(next: Quota | null): void {
-  quota = next;
-  listeners.forEach((tell) => tell());
-}
-/** A stopped answer of which something could be read counts too, but its last word never arrives. */
-export const countStopped = (): void =>
-  setQuota(quota && { ...quota, left: Math.max(0, quota.left - 1) });
-
-export const useQuota = (): Quota | null =>
-  useSyncExternalStore(
-    (tell) => {
-      listeners.add(tell);
-      return () => listeners.delete(tell);
-    },
-    currentQuota,
-    () => null,
   );

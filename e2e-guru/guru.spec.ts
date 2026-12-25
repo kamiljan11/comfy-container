@@ -61,6 +61,11 @@ async function bigEnough(box: Locator) {
   expect(sizes.length).toBeGreaterThan(0);
   expect(sizes.filter((s) => s.small)).toEqual([]);
 }
+/** The numbers can be seen and touched, whatever the window is doing. */
+async function helpInSight(page: Page) {
+  await expect(page.locator('.guru-helpline a[href="tel:112"]')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator(".guru-helpline a")).toHaveCount(3);
+}
 const passageChip = (page: Page) => page.locator(".guru-passage q");
 /** Marks a paragraph of the book and takes it along into the window. */
 async function takePassage(page: Page) {
@@ -154,6 +159,13 @@ test("asks for the consent once, sends nothing before it, and takes it back", as
   await expect(consent).toContainText("Zanim zapytasz");
   await expect(consent).toContainText("Skąd bierze się cierpienie?");
   await expect(consent).toBeFocused();
+  // the privacy policy can be read first: the question waits
+  await consent.getByRole("link", { name: "Prywatność" }).click();
+  await expect(page).toHaveURL(/polityka-prywatnosci/);
+  await page.goBack();
+  await page.getByRole("button", { name: "Zapytaj Guru" }).click();
+  await expect(consent).toContainText("Skąd bierze się cierpienie?");
+  await expect(consent).toBeFocused();
   // a second Enter is no yes
   await page.keyboard.press("Enter");
   await expect(consent).toBeVisible();
@@ -220,10 +232,10 @@ test("a question that sounds like a crisis never leaves the browser", async ({ p
   // the numbers stay in sight whatever comes next, also while the consent is asked for
   await ask(page);
   await expect(page.locator(".guru-consent")).toBeVisible();
-  await expect(page.locator(".guru-helpline")).toContainText("112");
+  await helpInSight(page);
   await page.getByRole("button", { name: "Zgadzam się, zapytaj" }).click();
   await expect(page.locator(".guru-label")).toBeVisible();
-  await expect(page.locator(".guru-helpline")).toContainText("112");
+  await helpInSight(page);
 });
 
 test("counts the answers of the day down, then says when to come back, and helps in a crisis", async ({
@@ -231,7 +243,7 @@ test("counts the answers of the day down, then says when to come back, and helps
 }) => {
   await openGuru(page);
   const left = page.locator(".guru-left");
-  await expect(left).toHaveCount(0);
+  await expect(left).toHaveText("Możesz zadać 5 pytań dziennie.");
   const words = ["Zostały 4 pytania na dziś", "Zostały 3", "Zostały 2", "Zostało 1 pytanie"];
   for (const said of words) {
     await ask(page);
@@ -240,11 +252,17 @@ test("counts the answers of the day down, then says when to come back, and helps
   await ask(page);
   const none = page.locator(".guru-none-left");
   await expect(none).toContainText(/Następne możesz zadać (dziś|jutro) o \d\d:\d\d/);
-  await expect(left).toHaveCount(0);
+  await expect(left).toBeEmpty();
+  // a new tab and a reload know it too, before anything is typed
+  const tab = await page.context().newPage();
+  await openGuru(tab);
+  await expect(tab.locator(".guru-none-left")).toContainText("Na dziś to już wszystkie");
+  await tab.close();
   const { calls } = await seen();
   await ask(page);
-  await expect(page.locator(".guru-a-pause")).toContainText("To pytanie musi jeszcze poczekać");
-  await expect(page.locator(".guru-a-pause .guru-helpline")).toContainText("112");
+  await expect(page.locator(".guru-a-pause")).toContainText("To pytanie musi poczekać");
+  await expect(field(page)).toHaveValue(/^Skąd bierze się cierpienie/); // nothing to type twice
+  await helpInSight(page);
   // the ready answers stay open, and so does the help
   await none.getByRole("button", { name: "Czym jest mikrouważność?" }).click();
   await expect(page.locator(".guru-a-answered")).toHaveCount(GURU.visitor.day + 1);
@@ -271,15 +289,20 @@ test("two people behind one address have five each, and the network has its own 
   );
   for (const page of people) {
     await ask(page);
-    await expect(page.locator(".guru-left")).toContainText("Zostały 4 pytania na dziś");
+    await expect(page.locator(".guru-left")).toContainText("Zostały 4 pytania na dziś, nowe");
   }
   const [anna, piotr] = people;
-  const number = () => anna.evaluate((key) => localStorage.getItem(key), VISITOR_KEY);
+  const number = () =>
+    anna.evaluate(
+      (key) => JSON.parse(localStorage.getItem(key) ?? "{}").token as string,
+      VISITOR_KEY,
+    );
   const first = await number();
-  expect(first).toContain("token");
+  expect(first).toBeTruthy();
   // the same number after a reload, and it goes on counting
   await anna.reload();
   await anna.getByRole("button", { name: "Zapytaj Guru" }).click();
+  await expect(anna.locator(".guru-left")).toContainText("Zostały 4 pytania");
   await anna.waitForTimeout(GURU.page.minAgeMs);
   await ask(anna);
   await expect(anna.locator(".guru-left")).toContainText("Zostały 3");
@@ -379,6 +402,22 @@ test("an English reader sees Iceland first and 1717 in the short row", async ({ 
   await box.press("Enter");
   await expect(page.locator(".guru-help h4").first()).toHaveText("Iceland");
   await expect(page.locator(".guru-helpline")).toContainText("1717 (Iceland)");
+});
+
+test("the numbers stand there offline and after the filter of the model", async ({ page }) => {
+  await openGuru(page);
+  await helpInSight(page);
+  const failed = page.locator(".guru-a-failed");
+  await set({ model: "filter" });
+  await ask(page);
+  await expect(failed).toContainText("Na to pytanie nie odpowiem");
+  await expect(failed).toContainText("nie zostawaj z tym w samotności");
+  await helpInSight(page);
+  await page.context().setOffline(true);
+  await ask(page);
+  await expect(failed).toHaveCount(2);
+  await helpInSight(page);
+  await page.context().setOffline(false);
 });
 
 for (const model of ["refuse", "cut"])

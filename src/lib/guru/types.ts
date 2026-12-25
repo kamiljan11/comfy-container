@@ -70,11 +70,15 @@ export type GuruReply =
   | { ok: true; crisis: true }
   /** The reader has had all answers of the day. */
   | { ok: true; pause: "answers"; quota: Quota }
-  /** Another limit is used up: of this talk, of this visitor, of the day. */
-  | { ok: true; pause: "talk" | "visitor" | "day" }
+  /** Another limit is used up: of this talk, of this visitor or network, of everybody. `again`: from when (ms)
+   *  it lets in; that is always true, also for the money (guru.guard.ts). */
+  | { ok: true; pause: "talk" | "visitor" | "day"; again: number }
   /** old-page: the token of the page is missing, too old or not worked out. no-consent: the page did not
    *  ask for it, which our own page always does. */
-  | { ok: false; error: "off" | "empty" | "no-consent" | "old-page" | "api-error" };
+  | { ok: false; error: "off" | "empty" | "no-consent" | "old-page" }
+  /** api-error: store, model or connection. filtered: the provider's own filter refused. The quota comes when
+   *  some of the answer could be read, because then it counts. */
+  | { ok: false; error: "api-error" | "filtered"; quota?: Quota };
 
 /** An answer on its way: a number for a browser that had none, checked paragraphs so far, then the whole reply. Without the last one the
  *  connection was cut. "start" also comes again when a second model had to take over. */

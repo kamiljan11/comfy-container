@@ -121,11 +121,13 @@ export type Stop = "talk" | "answers" | "visitor" | "day";
 
 export type Reservation =
   /** `limit` names the full counter, for the log. */
-  | { stop: Stop; limit: string; quota: Quota }
+  | { stop: Stop; limit: string; again: number; quota: Quota }
   | {
       stop?: undefined;
       /** Millionths of a dollar booked on this day before this question. */
       today: number;
+      /** The same for the month. */
+      month: number;
       /** Corrects the money once the real price is known, and gives the question back when it brought no
        *  answer. Tells what the reader has left. */
       settle(real: number, answered: boolean): Quota;
@@ -133,6 +135,20 @@ export type Reservation =
 
 /** Money comes back when questions turn out cheaper; so long a full day is believed to stay full. */
 const MONEY_FULL_FOR = 5 * MINUTE;
+/** An allowance too: a question that brought no answer is given back, maybe by another server. */
+const ALLOWANCE_FULL_FOR = MINUTE;
+
+/**
+ * What the month may have cost by the end of this day, in dollars: the ceiling of one day at once, and the
+ * rest day by day. Without it a few networks could burn the money of the month in ten days and close the
+ * guru until the next one; so whoever burns it closes it for the rest of a day at most.
+ */
+export function monthSoFar(now: number): number {
+  const at = new Date(now);
+  const days = new Date(Date.UTC(at.getUTCFullYear(), at.getUTCMonth() + 1, 0)).getUTCDate();
+  const { day, month } = GURU.money;
+  return day + ((month - day) * at.getUTCDate()) / days;
+}
 
 /** Counts the question and sets its worst price aside, or says which limit stops it. */
 export async function reserve(
@@ -152,21 +168,32 @@ export async function reserve(
   const hour = Math.floor(now / 3_600_000);
   const dayMoney = { key: `guru:money:${day}`, ttl: 2 * DAY };
   const monthMoney = { key: `guru:money:${month}`, ttl: 40 * DAY };
+  const midnight = nextMidnight(now);
   const answers = { key: `guru:a:${visitor}:${day}`, ttl: DAY };
   const nearby = { key: `guru:na:${network}:${day}`, ttl: DAY };
   const allowed = answersToday();
   const quota = (used: number, usedNearby: number): Quota => {
     const own = Math.max(0, allowed - used);
     const left = Math.min(own, Math.max(0, around.answers - usedNearby));
-    return { left, again: nextMidnight(now), by: left < own ? "network" : "reader" };
+    return { left, again: midnight, by: left < own ? "network" : "reader" };
   };
-  const count = (stop: Stop, limit: string, key: string, max: number, ttl: number) => ({
+  const nextHour = (hour + 1) * HOUR * 1000;
+  const count = (
+    stop: Stop,
+    limit: string,
+    key: string,
+    max: number,
+    ttl: number,
+    again = midnight,
+  ) => ({
     stop,
     limit,
     key,
     add: 1,
     max,
     ttl,
+    again,
+    ...(stop === "answers" ? { fullFor: ALLOWANCE_FULL_FOR } : {}),
   });
   const coins = (limit: string, entry: { key: string; ttl: number }, usd: number) => ({
     stop: "day" as const,
@@ -175,30 +202,46 @@ export async function reserve(
     add: worst,
     max: millionths(usd),
     fullFor: MONEY_FULL_FOR,
+    again: midnight,
   });
-  // the first three are read by their place below
-  const limits: (Limited & { stop: Stop; limit: string })[] = [
+  // the first four are read by their place below
+  const limits: (Limited & { stop: Stop; limit: string; again: number })[] = [
     coins("money-day", dayMoney, money.day),
     count("answers", "visitor-answers", answers.key, allowed, answers.ttl),
     count("answers", "network-answers", nearby.key, around.answers, nearby.ttl),
-    coins("money-month", monthMoney, money.month),
+    coins("money-month", monthMoney, monthSoFar(now)),
     count("answers", "visitor-tries", `guru:t:${visitor}:${day}`, one.tries, DAY),
-    count("visitor", "visitor-minute", `guru:v:${visitor}:${minute}`, one.minute, 2 * MINUTE),
-    count("visitor", "network-hour", `guru:n:${network}:${hour}`, around.hour, 2 * HOUR),
+    count(
+      "visitor",
+      "visitor-minute",
+      `guru:v:${visitor}:${minute}`,
+      one.minute,
+      2 * MINUTE,
+      (minute + 1) * 60_000,
+    ),
+    count("visitor", "network-hour", `guru:n:${network}:${hour}`, around.hour, 2 * HOUR, nextHour),
     count("visitor", "network-day", `guru:n:${network}:${day}`, around.day, DAY),
-    count("talk", "talk", `guru:page:${who.page}`, talk.maxQuestions, page.tokenMinutes * MINUTE),
-    count("day", "everybody-hour", `guru:all:${hour}`, everybody.hour, 2 * HOUR),
+    count(
+      "talk",
+      "talk",
+      `guru:page:${who.page}`,
+      talk.maxQuestions,
+      page.tokenMinutes * MINUTE,
+      now,
+    ),
+    count("day", "everybody-hour", `guru:all:${hour}`, everybody.hour, 2 * HOUR, nextHour),
     count("day", "everybody-day", `guru:all:${day}`, everybody.day, 2 * DAY),
   ];
   const { full, totals } = await ledger.take(limits);
   if (full !== null) {
-    const { stop, limit } = limits[full];
+    const { stop, limit, again } = limits[full];
     const none = limit === "network-answers" ? quota(0, around.answers) : quota(allowed, 0);
-    return { stop, limit, quota: none };
+    return { stop, limit, again, quota: none };
   }
-  const [bookedToday, used, usedNearby] = totals;
+  const [bookedToday, used, usedNearby, bookedThisMonth] = totals;
   return {
     today: bookedToday - worst,
+    month: bookedThisMonth - worst,
     settle: (real, answered) => {
       ledger.owe([
         { ...dayMoney, add: real - worst },
