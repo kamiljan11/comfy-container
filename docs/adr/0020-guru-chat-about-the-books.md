@@ -78,7 +78,7 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
   price, and one call a step means that a reader who leaves is billed once and never counts as a failure of the model.
 - Somebody with many addresses can use up the questions of a day; the bill stays under the ceiling, the book stays open.
 - Attacked from outside with `scripts/guru/attack.mjs` against a stand-in of the store that refuses old versions as the
-  real one does (2026-12-25; a real store was not at hand): 600 callers from 600 networks at once got 45 questions
+  real one does (2026-12-25, a real store was not at hand, and before the limits went down to five answers a day): 600 callers from 600 networks at once got 45 questions
   through (0.19 USD at the dearest price); without our page nobody got one. The worst day is 1 USD, the worst month
   10 USD, by `settings.ts`.
 - One address is not always one person: a household, an office or the phones of one mobile operator can share the five
