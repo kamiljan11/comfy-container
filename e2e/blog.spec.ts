@@ -57,14 +57,13 @@ test("a post published elsewhere is labelled on the list and opens out in a new 
   expect(ld).toContain(EXTERNAL);
 });
 
-test("a post renders headings, screenshot, code and the repo link", async ({ page }) => {
+test("a post renders headings, screenshot and the repo link", async ({ page }) => {
   await page.goto("/blog/claude-autoshutdown?lang=pl");
   await page.waitForLoadState("networkidle");
   await expect(page.locator(".post-h2")).not.toHaveCount(0);
   const img = page.locator(".post-fig img");
   await expect(img).toBeVisible();
   expect(await img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
-  await expect(page.locator(".post-code")).toContainText("git clone");
   await expect(page.locator(".post-repo")).toHaveAttribute(
     "href",
     "https://github.com/kamiljan11/claude-autoshutdown",
@@ -77,6 +76,14 @@ test("a post renders headings, screenshot, code and the repo link", async ({ pag
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
   expect(overflow).toBeLessThanOrEqual(1);
+});
+
+test("a post shows a box with text to copy", async ({ page }) => {
+  await page.goto("/blog/claude-od-zera-darmowy-kurs?lang=pl");
+  const boxes = page.locator(".post-code");
+  await expect(boxes).not.toHaveCount(0);
+  await expect(boxes.first()).toBeVisible();
+  await expect(boxes.first()).not.toBeEmpty();
 });
 
 test("an unknown post is a 404, not an empty page", async ({ page }) => {

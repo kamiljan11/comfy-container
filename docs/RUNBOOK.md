@@ -111,7 +111,7 @@
 
 - Czerwony test „Blog post … may not be published”: komunikat wymienia brakujacy krok; procedura w `docs/BLOG.md`.
 - `/sitemap.xml` to trasa serwera (`src/routes/sitemap[.]xml.ts`), nie plik w `public/`. Po deployu:
-  `curl -sI https://kamiljan.com/sitemap.xml` ma dac 200 i `application/xml`. Cofniecie: w Vercel „Promote” poprzedniego deployu. Sam `git revert` nie wystarczy, gdy doszly nowe wpisy: maja pole `related`, a statyczny plik ich nie zna.
+  `curl -sI https://kamiljan.com/sitemap.xml` ma dac 200 i `application/xml`. Cofniecie: w Vercel „Promote” poprzedniego deployu.
 - Nowa strona, ktora nie jest wpisem: dopisz ja w `src/data/sitePages.ts`.
 
 ## Fakty czatu (ADR 0016)
