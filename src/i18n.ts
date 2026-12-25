@@ -167,7 +167,7 @@ export const T: Record<Lang, SiteTranslation> = {
     projects: {
       "mas-group": {
         outcome:
-          "A platform that takes an order from the quote to delivery through a 13-stage pipeline: price calculators, commissions, SMS updates to customers. The sales team works on it in the field, from a phone. Auto parts, print and logistics in one place.",
+          "A platform that takes an order from the quote to delivery through a 13-stage pipeline: price calculators, commissions, SMS updates to customers. The sales team ran on it in the field, from a phone; in 2026 I handed it over with the company. Auto parts, print and logistics in one place.",
       },
       "site-chat": {
         outcome:
@@ -203,11 +203,11 @@ export const T: Record<Lang, SiteTranslation> = {
       },
       reykjawwwik: {
         outcome:
-          "Built a full SaaS platform for a web agency: multi-market pricing engine across 10 countries with geo-detection, lead-to-contract pipeline, admin CRM, PDF contract generation with per-country VAT logic, and push notifications. React + Supabase.",
+          "Built a full SaaS platform for a web agency: multi-market pricing engine for 10 countries (6 of them live) with geo-detection, lead-to-contract pipeline, admin CRM, PDF contract generation with per-country VAT logic, and push notifications. React + Supabase.",
       },
       ekomoc: {
         outcome:
-          "A CRM for teams that sell energy audits in the field: a 9-stage order pipeline and a separate view for the salesperson, the auditor and the admin. The system builds the government funding contract from the order data (DOCX and PDF), so nobody fills it in by hand.",
+          "A CRM for teams that sell energy audits in the field: a 9-stage order pipeline and a separate view for the salesperson, the auditor and the admin. The system builds the documents for the Polish Clean Air grant programme from the order data (DOCX and PDF), so nobody fills them in by hand.",
       },
       workshop: {
         outcome:
@@ -229,7 +229,7 @@ export const T: Record<Lang, SiteTranslation> = {
         title: "AI & Automation",
         desc: "I build AI into work a company already does: reading documents, drafting replies and quotes, moving data between systems. Running today, for example: the chat on this site and the agents that work for me on a schedule. A phone agent got as far as a prototype in May 2026. Building is only half of it: I coach teams to adopt AI, turn complex tools into simple daily habits, and leave behind documentation and people who can run it without me.",
         tags: [
-          "n8n Workflows",
+          "Scheduled agents",
           "Structured JSON Outputs",
           "Error Handling & Retries",
           "Webhooks & REST APIs",
@@ -268,10 +268,10 @@ export const T: Record<Lang, SiteTranslation> = {
       },
       {
         mode: "Hire Me",
-        title: "Full-time or long-term",
-        desc: "Open to both employment and long-term project engagements. Remote-first. Most effective where someone needs to build the AI infrastructure from scratch and get a team to actually use it. I've done both in my own companies. Equally strong owning the product, growth, or operations layer.",
+        title: "A full-time role in a team",
+        desc: "I'm looking for a full-time role in a team. Remote-first. Most effective where someone needs to build the AI infrastructure from scratch and get a team to actually use it. I've done both in my own companies. Equally strong owning the product, growth, or operations layer.",
         detail:
-          "Full-time or contract · Remote-first · AI Automation / Implementation Engineer · AI Solutions Engineer",
+          "Full-time · Remote-first · AI engineer · full-stack developer · AI automation & implementation engineer · AI solutions engineer",
         cta: "Get in touch",
       },
     ],
@@ -371,7 +371,7 @@ export const T: Record<Lang, SiteTranslation> = {
     projects: {
       "mas-group": {
         outcome:
-          "Platforma, która prowadzi zamówienie od wyceny do dostawy przez 13 etapów: kalkulatory cen, prowizje, SMS-y do klientów. Handlowcy pracują na niej w terenie, z telefonu. Części, druk i logistyka w jednym miejscu.",
+          "Platforma, która prowadzi zamówienie od wyceny do dostawy przez 13 etapów: kalkulatory cen, prowizje, SMS-y do klientów. Handlowcy pracowali na niej w terenie, z telefonu; w 2026 przekazałem ją razem z firmą. Części, druk i logistyka w jednym miejscu.",
       },
       "site-chat": {
         outcome:
@@ -407,7 +407,7 @@ export const T: Record<Lang, SiteTranslation> = {
       },
       reykjawwwik: {
         outcome:
-          "Zbudowałem pełną platformę SaaS dla agencji webowej: silnik cenowy na 10 rynkach z geolokalizacją, pipeline od leada do umowy, CRM dla admina, generowanie PDF umów z logiką VAT per kraj i push notyfikacje. React + Supabase.",
+          "Zbudowałem pełną platformę SaaS dla agencji webowej: silnik cenowy na 10 rynków (6 uruchomionych) z geolokalizacją, pipeline od leada do umowy, CRM dla admina, generowanie PDF umów z logiką VAT per kraj i push notyfikacje. React + Supabase.",
       },
       ekomoc: {
         outcome:
@@ -432,7 +432,15 @@ export const T: Record<Lang, SiteTranslation> = {
       {
         title: "AI i Automatyzacja",
         desc: "Wbudowuję AI w pracę, którą firma i tak wykonuje: czytanie dokumentów, przygotowanie odpowiedzi i wycen, przenoszenie danych między systemami. Dziś działają na przykład czat na tej stronie i agenci, którzy pracują dla mnie według harmonogramu. Agent telefoniczny doszedł w maju 2026 do prototypu. Budowanie to połowa roboty: uczę zespoły korzystać z AI, zamieniam złożone narzędzia w proste codzienne nawyki i zostawiam dokumentację oraz ludzi, którzy poprowadzą to beze mnie.",
-        tags: ["Workflowy n8n", "Agenci AI", "Integracje LLM", "Wdrażanie AI"],
+        tags: [
+          "Zadania według harmonogramu",
+          "Dane w stałym formacie",
+          "Obsługa błędów",
+          "Połączenia przez API",
+          "Agenci AI",
+          "Integracje LLM",
+          "Wdrażanie AI",
+        ],
       },
       {
         title: "Strategia, Przywództwo i Consulting",
@@ -464,10 +472,10 @@ export const T: Record<Lang, SiteTranslation> = {
       },
       {
         mode: "Zatrudnij Mnie",
-        title: "Etat lub długoterminowo",
-        desc: "Otwarty zarówno na zatrudnienie, jak i długoterminowe projekty. Remote-first. Najskuteczniejszy tam, gdzie trzeba zbudować infrastrukturę AI od zera i sprawić, żeby zespół naprawdę z niej korzystał. Jedno i drugie robiłem we własnych firmach. Równie mocny w przejęciu warstwy produktowej, wzrostowej lub operacyjnej.",
+        title: "Etat w zespole",
+        desc: "Szukam etatu w zespole, najchętniej zdalnie. Najskuteczniejszy tam, gdzie trzeba zbudować infrastrukturę AI od zera i sprawić, żeby zespół naprawdę z niej korzystał. Jedno i drugie robiłem we własnych firmach. Równie mocny w przejęciu warstwy produktowej, wzrostowej lub operacyjnej.",
         detail:
-          "Etat lub kontrakt · Remote-first · Inżynier automatyzacji i wdrożeń AI · Inżynier rozwiązań AI",
+          "Etat · Najchętniej zdalnie · Inżynier AI · full-stack developer · inżynier automatyzacji i wdrożeń AI · inżynier rozwiązań AI",
         cta: "Skontaktuj się",
       },
     ],

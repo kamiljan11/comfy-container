@@ -112,7 +112,6 @@ const STACK = [
   "Cloudflare Workers",
   "Vercel",
   "Python",
-  "n8n",
   "MCP",
   "RAG",
   "PostgreSQL",

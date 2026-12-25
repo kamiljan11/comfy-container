@@ -157,7 +157,7 @@ describe("sentences written by hand in bot.prompt.ts", () => {
   // The canonical answers describe these projects in the state given here. After a change in
   // projects.json: read the answers that name the project, correct them, then change this list.
   it.each([
-    ["mas-group", "handed-over", "Used live by the team"],
+    ["mas-group", "handed-over", "used it in the field"],
     ["workshop", "active", "In production"],
     ["reykjawwwik", "active", "journeyiceland.is"],
     ["higher-mind", "active", "Open source"],
@@ -244,7 +244,7 @@ describe("addresses", () => {
 
 describe("sentences agreed with the owner", () => {
   it("keeps his wording about MAS Group and the workshop app", () => {
-    expect(projectLines()).toContain("Used live by the team in the field as a mobile app.");
+    expect(projectLines()).toContain("The sales team used it in the field as a mobile app.");
     expect(projectLines()).toContain("In production with paying workshops.");
   });
 

@@ -3,6 +3,7 @@
 // keyword soup in skills, or lines Kamil asked to drop.
 import { describe, expect, it } from "vitest";
 import { CV_CONTENT } from "./cv";
+import { T } from "../i18n";
 import { inlineSegments } from "../lib/inline";
 
 /** What a reader sees: link markup [label](url) counts as its label only. */
@@ -115,6 +116,18 @@ describe("both languages", () => {
       en.experience
         .map((j) => j.org.split(",")[0])
         .map((o) => (o === "Poland & Iceland" ? "Polska i Islandia" : o)),
+    );
+  });
+});
+
+describe("the CV and /o-mnie", () => {
+  it.each(["pl", "en"] as const)("name the same roles and only a full-time job (%s)", (lang) => {
+    // the CV decides which roles he is open to (Kamil, 2026-12-23)
+    const hire = T[lang].engageModes.at(-1);
+    const roles = CV_CONTENT[lang].openTo.replace(/\.$/, "").toLowerCase();
+    expect(hire?.detail.toLowerCase().endsWith(roles), hire?.detail).toBe(true);
+    expect(`${hire?.title} ${hire?.desc} ${hire?.detail}`).not.toMatch(
+      /kontrakt|contract|długotermin|long-term/i,
     );
   });
 });

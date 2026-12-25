@@ -291,7 +291,7 @@ const PL: Service[] = [
       },
       {
         title: "Granice powiedziane, zanim zapytasz",
-        body: "Korzystam z modeli przez API. Nie trenuję ich ani nie dostrajam. Formalnego zestawu testów jakości modelu jeszcze nie mam i mówię to od razu, bo dowiedzenie się o tym później kosztowałoby Cię więcej.",
+        body: "W takich wdrożeniach korzystam z gotowych modeli przez API i ich nie dostrajam. Formalnego zestawu testów jakości modelu jeszcze nie mam i mówię to od razu, bo dowiedzenie się o tym później kosztowałoby Cię więcej.",
       },
     ],
     faqTitle: "Pytania, które padają najczęściej",
@@ -849,7 +849,7 @@ const EN: Service[] = [
       },
       {
         title: "Limits stated before you ask",
-        body: "I use foundation models via API. I don't train or fine-tune them. There is no formal eval harness yet, and I say so immediately, because finding that out later would cost you more.",
+        body: "In this kind of work I use ready-made models via API and don't fine-tune them. There is no formal eval harness yet, and I say so immediately, because finding that out later would cost you more.",
       },
     ],
     faqTitle: "Questions I get asked",

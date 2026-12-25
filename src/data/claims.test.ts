@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { AREA_USES } from "./areaUses";
 
 /** Every spelling: neither a page nor the chat may send visitors there. */
 const UNUSED_DOMAIN = /masgroup\.is/i;
@@ -75,6 +76,31 @@ const FORBIDDEN: { phrase: RegExp; why: string }[] = [
     phrase: /(AI|model|Claude) never sees|(AI|model|Claude) (go )?nigdy nie widzi/i,
     why: "a design aim, not a fact anybody can promise",
   },
+  // Pages that said the opposite of each other until 2026-12-25:
+  {
+    phrase: /Nie obiecuję, że odpiszę szybko|cannot promise a fast reply/i,
+    why: "the form and the chat promise a reply within one working day",
+  },
+  {
+    phrase: /narzędzia, które sam napisałem|Napisałem narzędzie, które|I wrote a tool/i,
+    why: "AI coding agents write the code",
+  },
+  {
+    phrase: /Sam buduję automatyczne telefony/i,
+    why: "one prototype in May 2026, the number was given back in June",
+  },
+  {
+    phrase: /układa zgłoszenia według kryteriów|orders applications by criteria/i,
+    why: "the page about HR says that AI neither scores nor ranks candidates",
+  },
+  {
+    phrase: /(zespół handlowy korzysta|handlowcy pracują)|sales team (runs|works on) it/i,
+    why: "he handed MAS Group over in 2026 and does not know how it works there today",
+  },
+  {
+    phrase: /Nie trenuję modeli|I don't train models/i,
+    why: "he has tuned one model, of his own voice; say which models he does not train",
+  },
 ];
 
 // Every source file the site renders or the bot grounds on — including the
@@ -113,6 +139,13 @@ describe("claims the site must not make", () => {
     );
     expect(files.some((f) => f.includes(join("slowniczek", "hasla")))).toBe(true);
     expect(files.filter((f) => UNUSED_DOMAIN.test(readFileSync(f, "utf8")))).toEqual([]);
+  });
+
+  it.each(["pl", "en"] as const)("offers the voice agent as the prototype it is (%s)", (lang) => {
+    const uses = Object.values(AREA_USES[lang]).flat();
+    const voice = uses.filter((u) => /agent głosowy|voice agent/i.test(u.title));
+    expect(voice.length).toBeGreaterThan(0);
+    for (const u of voice) expect(u.body, u.title).toMatch(/prototyp/i);
   });
 
   it("catches a phrase split across a string concatenation", () => {
