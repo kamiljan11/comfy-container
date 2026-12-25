@@ -490,8 +490,8 @@ export const author = {
     "Sam używam tego, czego uczę: mój Claude o stałych porach zbiera dla mnie nowości o AI.",
   ],
   voice: {
-    title: "Mój głos, sklonowany",
-    text: "Pierwszą lekcję nagrywam sam, przed kamerą. Od drugiej lekcji mówi mój klon głosu, a obraz powstaje z pomocą AI. Posłuchaj darmowej części i oceń, czy słychać różnicę.",
+    title: "Lekcje prowadzi mój klon",
+    text: "Lekcje, od pierwszej, prowadzi mój cyfrowy klon: głos i twarz zrobiła sztuczna inteligencja z moich nagrań. Za to, co mówi, odpowiadam ja. Darmowy film nagrałem sam. Posłuchaj darmowej części i oceń, czy słychać różnicę.",
   },
 };
 
@@ -735,7 +735,7 @@ export const intro = {
     { name: "Zadania", note: "po każdej lekcji", tools: 5 },
     { name: "Zapisy", note: "lista oczekujących", tools: 3 },
   ],
-  verbs: ["Układam program", "Nagrywam lekcje", "Piszę zadania", "Sprawdzam całość"],
+  verbs: ["Układam program", "Składam lekcje", "Piszę zadania", "Sprawdzam całość"],
   done: "Gotowe. Ten terminal zostaje na stronie.",
   agentsDone: "agenty skończyły",
   docking: "Zwijam sesję do strony…",

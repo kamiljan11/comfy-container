@@ -114,6 +114,10 @@ export const CONFIRM_QUESTION = "Z czym najbardziej chcesz, żeby Claude ci pom�
 export const CONFIRM_QUESTION_HINT =
   "Odpisz na tę wiadomość, wystarczy jedno zdanie. Odpowiedź trafi prosto do mnie.";
 
+/** Who leads the lessons, in the words of /kurs (author.voice); waitlist.server.test.ts compares them. */
+export const CLONE_LINE =
+  "Lekcje, od pierwszej, prowadzi mój cyfrowy klon: głos i twarz zrobiła sztuczna inteligencja z moich nagrań. Za to, co mówi, odpowiadam ja.";
+
 /**
  * The one email a signup gets: thanks in Polish plus the confirmation link. Pure. Only the name is
  * user input; it is already restricted by NAME_RX and escaped. Links are fixed, never built from input
@@ -136,6 +140,7 @@ export function buildConfirmEmail(s: Signup, link: string, now: number) {
     "",
     "Kurs jest w przygotowaniu. Gdy ruszy, dostaniesz ode mnie wiadomość jako jedna z pierwszych osób, razem z ceną i datą startu.",
     "Kurs jest tylko po polsku.",
+    CLONE_LINE,
     "",
     filmOut
       ? `Zanim ruszy, możesz zacząć od darmowej części na YouTube: ${FREE_FILM_URL}`
@@ -160,7 +165,7 @@ export function buildConfirmEmail(s: Signup, link: string, now: number) {
     p("Bez kliknięcia nie zapiszę Cię na listę i nie napiszę więcej.") +
     p(
       "Kurs jest w przygotowaniu. Gdy ruszy, dostaniesz ode mnie wiadomość jako jedna z pierwszych osób, " +
-        "razem z ceną i datą startu. Kurs jest tylko po polsku.",
+        `razem z ceną i datą startu. Kurs jest tylko po polsku. ${CLONE_LINE}`,
     ) +
     p(
       filmOut

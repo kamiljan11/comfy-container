@@ -203,6 +203,16 @@ describe("/kurs program data", () => {
     );
   });
 
+  // Kamil 2026-12-25: his digital clone leads every lesson; only the free film did he record himself
+  it("says that the clone leads the lessons, and keeps the film he recorded apart from them", () => {
+    for (const out of [true, false]) {
+      const voice = filmTexts(out).voice;
+      expect(voice).toMatch(/^Lekcje, od pierwszej, prowadzi mój cyfrowy klon/);
+      expect(voice).toContain("Darmowy film nagrałem sam.");
+    }
+    expect(JSON.stringify(content)).not.toMatch(/nagrywam|przed kamerą/i);
+  });
+
   // Kamil 2026-12-19: the page names the edition and version it describes
   it("names the edition and version in the hero", () => {
     expect(hero.edition).toMatch(/^Edycja 1 · wersja \d+\.\d+$/);
