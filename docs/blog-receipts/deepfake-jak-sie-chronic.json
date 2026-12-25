@@ -5,12 +5,12 @@
   "intent": "has seen or heard of false films made with AI and wants to know what to do today so as not to be cheated",
   "by": "Claude Opus 5.6, session blog gate",
   "overlap": {
-    "hash": "e264519cd3ef811080019f3c6e0546a4a0727c1ee79e43fc3158a061f6495a88",
-    "date": "2026-12-24",
+    "hash": "0a474c0ce1f88ae86a2bfc9b39b3ae787141cdc8924ce0fcd76915d366e67abc",
+    "date": "2026-12-25",
     "against": [
       {
         "name": "https://torzeszow.pl/news/deepfake-i-z-ministrami-i-falszywy-policjant-na-wideo-jak-chronic-sie-przed-atakami-ai",
-        "words": 3373,
+        "words": 3355,
         "share": 0.073
       }
     ]
@@ -116,8 +116,8 @@
     }
   ],
   "language": {
-    "hash": "e264519cd3ef811080019f3c6e0546a4a0727c1ee79e43fc3158a061f6495a88",
-    "date": "2026-12-24",
+    "hash": "0a474c0ce1f88ae86a2bfc9b39b3ae787141cdc8924ce0fcd76915d366e67abc",
+    "date": "2026-12-25",
     "pl": {
       "tells": {
         "lt_spelling": 5
@@ -313,8 +313,8 @@
     }
   },
   "seal": {
-    "hash": "e264519cd3ef811080019f3c6e0546a4a0727c1ee79e43fc3158a061f6495a88",
-    "by": "Claude Opus 5.6, session blog gate",
-    "date": "2026-12-24"
+    "hash": "0a474c0ce1f88ae86a2bfc9b39b3ae787141cdc8924ce0fcd76915d366e67abc",
+    "by": "Claude Opus 5.6",
+    "date": "2026-12-25"
   }
 }

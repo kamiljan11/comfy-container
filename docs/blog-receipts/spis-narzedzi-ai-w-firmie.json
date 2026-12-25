@@ -1,0 +1,306 @@
+{
+  "started": "2026-12-25",
+  "slug": "spis-narzedzi-ai-w-firmie",
+  "phrase": "spis narzędzi AI w firmie",
+  "intent": "wants to know which AI tools employees use and what to write down about each",
+  "by": "Claude Opus 5.6",
+  "facts": [
+    {
+      "quote": "spis narzędzi AI w 10 minut",
+      "source": "https://torzeszow.pl/news/pracownicy-uzywaja-ai-bez-wiedzy-szefa-rzad-radzi-to-sprawdzic-zrobisz-to-w-10-minut",
+      "says": "the section \"Zadanie na 10 minut\" gives ten minutes for the first version of the list",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "16 grudnia 2026 r. wicepremier Krzysztof Gawkowski",
+      "source": "https://torzeszow.pl/news/pracownicy-uzywaja-ai-bez-wiedzy-szefa-rzad-radzi-to-sprawdzic-zrobisz-to-w-10-minut",
+      "says": "issued on 16 December by the deputy prime minister as the government's plenipotentiary for cybersecurity",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "bezpłatnej ankiety na rządowej stronie biznes.gov.pl",
+      "source": "https://torzeszow.pl/news/pracownicy-uzywaja-ai-bez-wiedzy-szefa-rzad-radzi-to-sprawdzic-zrobisz-to-w-10-minut",
+      "says": "a free survey on the government portal; its result is only indicative",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "The document came out on 16 December 2026",
+      "source": "https://torzeszow.pl/news/pracownicy-uzywaja-ai-bez-wiedzy-szefa-rzad-radzi-to-sprawdzic-zrobisz-to-w-10-minut",
+      "says": "the recommendation is dated 16 December 2026",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "Pierwszy spis w małej firmie zrobisz w 10 minut",
+      "source": "https://torzeszow.pl/news/pracownicy-uzywaja-ai-bez-wiedzy-szefa-rzad-radzi-to-sprawdzic-zrobisz-to-w-10-minut",
+      "says": "the section \"Zadanie na 10 minut\": the first version does not have to be complete",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "A first list takes a small company 10 minutes",
+      "source": "https://torzeszow.pl/news/pracownicy-uzywaja-ai-bez-wiedzy-szefa-rzad-radzi-to-sprawdzic-zrobisz-to-w-10-minut",
+      "says": "the section \"Zadanie na 10 minut\": the first version does not have to be complete",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "objętych ustawą o krajowym systemie cyberbezpieczeństwa, na przykład z energetyki i ochrony zdrowia",
+      "source": "https://www.biznes.gov.pl/pl/portal/005120",
+      "says": "government page on the law: energy and health care are named among the sectors",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "Mała firma zwykle do nich nie należy, choć są wyjątki",
+      "source": "https://torzeszow.pl/news/pracownicy-uzywaja-ai-bez-wiedzy-szefa-rzad-radzi-to-sprawdzic-zrobisz-to-w-10-minut",
+      "says": "small companies usually do not fall under the law, but there are exceptions; the government page 005120 lists exceptions regardless of size",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "for example in energy and health care",
+      "source": "https://www.biznes.gov.pl/pl/portal/005120",
+      "says": "energy and health care are named among the sectors",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "sześć rzeczy: do czego służy",
+      "source": "https://torzeszow.pl/news/pracownicy-uzywaja-ai-bez-wiedzy-szefa-rzad-radzi-to-sprawdzic-zrobisz-to-w-10-minut",
+      "says": "name and purpose, owner, supplier, data, permissions, status",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "Ustawa każe im między innymi zabezpieczać komputery i zgłaszać ataki",
+      "source": "https://torzeszow.pl/news/pracownicy-uzywaja-ai-bez-wiedzy-szefa-rzad-radzi-to-sprawdzic-zrobisz-to-w-10-minut",
+      "says": "the duties include a system for managing the security of information and reporting incidents",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "The law obliges them, among other things, to secure their computers and report attacks",
+      "source": "https://torzeszow.pl/news/pracownicy-uzywaja-ai-bez-wiedzy-szefa-rzad-radzi-to-sprawdzic-zrobisz-to-w-10-minut",
+      "says": "the duties include a system for managing the security of information and reporting incidents",
+      "read": "2026-12-25",
+      "status": 200
+    }
+  ],
+  "readers": {
+    "pl": {
+      "by": "fresh Sonnet agent without this conversation, only the reading sheet, third reader",
+      "date": "2026-12-25",
+      "parts": [
+        "e4fe5ef912:6",
+        "deeb422f1a:4",
+        "b36642cc6c:5",
+        "325e743057:4",
+        "546c706267:6",
+        "22930e9c3e:6",
+        "842e7f0024:9",
+        "3af276c0c7:6",
+        "fa4e3b1236:26",
+        "114a4c914e:6",
+        "73a154645f:8",
+        "c0a1231b3c:4",
+        "2de467a328:23",
+        "9a1d77a412:25",
+        "f68c079b07:17",
+        "dd879b8956:20",
+        "738e25f09f:10",
+        "96e17a6781:10",
+        "bdf2073e5f:15",
+        "f25ce5be96:21",
+        "4f74f31e77:22",
+        "dd10df8deb:4",
+        "57b91e6783:7",
+        "3f2a7c81cb:4",
+        "53893c9c4b:24",
+        "b36dad7835:6",
+        "3771203455:28",
+        "4f93913fbc:9",
+        "b978e085f1:13",
+        "b8fc236801:17",
+        "5ee8c3f974:19",
+        "1d5cd62ed5:4",
+        "41b3ae0f42:13",
+        "d5621d382a:14",
+        "baca93b3d9:11",
+        "b191a7d87f:17"
+      ],
+      "understood": "The deputy prime minister issued non-binding advice on AI risks, one point being that a company should list every AI tool used in it, including unapproved ones (\"Shadow AI\"). It is addressed mainly to organisations covered by a cybersecurity law, but the author advises small firms to do it too. Afterwards I could ask my team what they use, note six things about each tool, limit what an AI agent can do, and phone to check any message demanding payment.",
+      "takeaway": "A small firm should find out which AI tools its people use, including on private phones and accounts, without punishing anyone, write them down with what data they get, and verify payment requests by phone.",
+      "terms": [],
+      "stops": [
+        {
+          "quote": "Pracownicy używają AI bez wiedzy szefa? Rząd radzi to sprawdzić. Mój tekst na toRzeszów.pl",
+          "why": "It sounds as if the government is telling my boss to check, but further down the document is for firms and institutions under a special law, and a small firm usually is not one.",
+          "answer": "stays: it is the title of the published article, and the first paragraph says whom the document addresses"
+        },
+        {
+          "quote": "Mała firma zwykle do nich nie należy, choć są wyjątki. Radzę jej zrobić spis mimo to, bo bez niego nie wiadomo, dokąd trafiają dane firmy.",
+          "why": "I could not tell what the exceptions are, so I don't know whether this is an obligation for my firm or only the author's advice.",
+          "answer": "stays: the lead says a recommendation is no order, and the survey at the end answers for one company"
+        },
+        {
+          "quote": "Jakich narzędzi AI używają Twoi pracownicy? Pierwszy spis w małej firmie zrobisz w 10 minut: o co zapytać i co zapisać.",
+          "why": "I doubt the 10 minutes, since it means asking the team and writing down six things for every tool.",
+          "answer": "stays as a first list; the last paragraph says it holds the tools the team names at once"
+        },
+        {
+          "quote": "W tekście jest też link do bezpłatnej ankiety na rządowej stronie biznes.gov.pl. Pokaże orientacyjnie, czy ustawa o krajowym systemie cyberbezpieczeństwa obejmuje Twoją firmę.",
+          "why": "\"W tekście\" means the full article elsewhere, not what I am reading, so for a moment I looked for a link that is not here.",
+          "answer": "now \"W pełnym artykule\""
+        },
+        {
+          "quote": "Gdy mail albo wiadomość każe zapłacić, zadzwoń i zapytaj, czy to prawda, pod numer, który firma zna od dawna. Rekomendacja też to zaleca.",
+          "why": "The jump from listing AI tools to payment fraud is sudden, and the link to AI only comes two sentences later.",
+          "answer": "stays: it is one item of a list of four pieces of advice, and the item says what AI has to do with it"
+        },
+        {
+          "quote": "Sam zakaz nie pomoże. Pracownicy muszą dostać w zamian zatwierdzone narzędzie.",
+          "why": "No ban had been mentioned, and I could not tell who approves a tool or on what basis.",
+          "answer": "stays: the list below says who answers for a tool; the full article has the rest"
+        }
+      ],
+      "next": [
+        {
+          "phrase": "czy moja firma podlega ustawie o krajowym systemie cyberbezpieczeństwa",
+          "answer": "the full article links the government survey"
+        },
+        {
+          "phrase": "spis narzędzi AI w firmie wzór tabeli do pobrania",
+          "answer": "a post for later; the six things are in the text"
+        },
+        {
+          "phrase": "który czat AI można bezpiecznie zatwierdzić dla pracowników, żeby dane firmy nie wyciekły",
+          "answer": "the related post about client data in an AI chat, linked under the text"
+        }
+      ]
+    },
+    "en": {
+      "by": "fresh Sonnet agent without this conversation, only the reading sheet, second pair",
+      "date": "2026-12-25",
+      "parts": [
+        "7805262ed5:7",
+        "88c1e6eb1e:4",
+        "2ce7b1a583:5",
+        "4337c382c0:13",
+        "ed6c657568:9",
+        "11d3380790:8",
+        "a90cdc8f34:6",
+        "de50572392:19",
+        "9303c3cda2:21",
+        "3c7f4658c6:7",
+        "84f49864d0:11",
+        "59800c821d:8",
+        "357f68470e:30",
+        "1895023d53:8",
+        "3f0a17feec:22",
+        "e6d0ef9a3e:13",
+        "467a8c46a0:19",
+        "832eff01f3:5",
+        "80a5481acc:20",
+        "cc9689ee1d:7",
+        "89a98e9ae7:11",
+        "fdefca9acb:6",
+        "9e9e16ff27:29",
+        "49b71625b7:7",
+        "0e3bbf2d4f:36",
+        "c272cb2ae4:10",
+        "36106b0732:18",
+        "98b10b35a2:20",
+        "27b7aabdd6:29",
+        "cfa5a5ee71:16",
+        "659e274d9a:28"
+      ],
+      "understood": "The Polish government has published advice on AI security, including that organisations should list every AI tool they use; it is aimed at those covered by a cybersecurity law, but the author says small companies should make the list too. After reading, I could ask my team which AI tools they use, write down six things about each, limit what AI programs can access, and phone to check any message asking for a payment.",
+      "takeaway": "A small company should write down which AI tools its people use and what those tools can reach, offer an approved tool instead of only banning others, and check payment requests by phone.",
+      "terms": [
+        {
+          "term": "cybersecurity",
+          "why": "what Poland's law on it covers and how I would know whether my company falls under it",
+          "explained": "The law obliges them, among other things, to secure their computers and report attacks"
+        },
+        {
+          "term": "AI features built into other programs",
+          "why": "what such a feature is, which programs have one and how I would recognise it",
+          "explained": "for example an “assistant” button in a program for invoices"
+        }
+      ],
+      "stops": [
+        {
+          "quote": "The Polish government advises companies to list the AI tools their people use. A first version takes a small company 10 minutes: what to ask and what to write down. The full article is in Polish.",
+          "why": "it sounds as if the government is advising my small company, but further down the document is usually not addressed to small companies",
+          "answer": "removed from the description"
+        },
+        {
+          "quote": "When an e-mail or a message tells you to pay, call and ask whether it is true, on a number the company has known for a long time. AI helps fraudsters write such messages without mistakes and copy the voice of somebody you know.",
+          "why": "it jumps from listing the tools we use to payment fraud by outsiders, and I could not see how this belongs to the list",
+          "answer": "added that the same document recommends it"
+        },
+        {
+          "quote": "It also names Shadow AI: AI tools used at work that the company never approved, such as a free AI chat on a private account. A ban alone won't stop it. People also need an approved tool that they can use instead.",
+          "why": "\"It\" comes right after sentences about a company and a list, so I had to go back to work out that it means the government document",
+          "answer": "now \"The document also names\""
+        },
+        {
+          "quote": "A first version takes a small company 10 minutes: what to ask and what to write down.",
+          "why": "I doubt that asking everyone and writing six things about each tool takes only 10 minutes",
+          "answer": "stays as a first list; the last paragraph says it holds the tools the team names at once"
+        },
+        {
+          "quote": "Write down six things about each tool: what it is for, who in the company answers for it, which company supplies it, what data goes into it, what it has access to (e-mail, files, the bank account) and whether it is approved.",
+          "why": "an AI tool with access to the bank account surprised me, and nothing says how that could happen",
+          "answer": "the bank account is gone from the examples"
+        }
+      ],
+      "next": [
+        {
+          "phrase": "how to check if my company is covered by Poland's cybersecurity law",
+          "answer": "the full article links the government survey, in Polish"
+        },
+        {
+          "phrase": "AI tools list template for a small company",
+          "answer": "a post for later; the six things are in the text"
+        }
+      ]
+    }
+  },
+  "overlap": {
+    "hash": "1969cecc7a401436fc16559740ca1aaa2dd895473c2e97d12bca7621d66f2744",
+    "date": "2026-12-25",
+    "against": [
+      {
+        "name": "https://torzeszow.pl/news/pracownicy-uzywaja-ai-bez-wiedzy-szefa-rzad-radzi-to-sprawdzic-zrobisz-to-w-10-minut",
+        "words": 2070,
+        "share": 0.021
+      }
+    ]
+  },
+  "language": {
+    "hash": "1969cecc7a401436fc16559740ca1aaa2dd895473c2e97d12bca7621d66f2744",
+    "date": "2026-12-25",
+    "pl": {
+      "tells": {
+        "lt_spelling": 2
+      },
+      "kept": {
+        "lt_spelling": "Shadow AI is the English name used in the recommendation"
+      }
+    },
+    "en": {
+      "tells": {},
+      "kept": {}
+    }
+  },
+  "seal": {
+    "hash": "1969cecc7a401436fc16559740ca1aaa2dd895473c2e97d12bca7621d66f2744",
+    "by": "Claude Opus 5.6",
+    "date": "2026-12-25"
+  }
+}

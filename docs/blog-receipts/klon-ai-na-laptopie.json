@@ -661,11 +661,25 @@
       "says": "about 8 GB",
       "read": "2026-12-24",
       "status": 200
+    },
+    {
+      "quote": "od 20 dolarów miesięcznie (cena z 25 grudnia 2026)",
+      "source": "https://claude.com/pricing",
+      "says": "Pro: 20 dollars when billed monthly",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "from 20 dollars a month (price of 25 December 2026)",
+      "source": "https://claude.com/pricing",
+      "says": "Pro: 20 dollars when billed monthly",
+      "read": "2026-12-25",
+      "status": 200
     }
   ],
   "language": {
-    "hash": "d96eacc4ba448db06c1e72606e8a251f1e7b6c08032b7ea0321f2cc66de3b74d",
-    "date": "2026-12-24",
+    "hash": "716daba8d4c9226fc5e9c8ca71af70f1c26c11ee296827b3a7e243272108d5f7",
+    "date": "2026-12-25",
     "pl": {
       "tells": {
         "banned_phrase": 1,
@@ -1079,44 +1093,20 @@
     }
   },
   "overlap": {
-    "hash": "d96eacc4ba448db06c1e72606e8a251f1e7b6c08032b7ea0321f2cc66de3b74d",
-    "date": "2026-12-24",
+    "hash": "716daba8d4c9226fc5e9c8ca71af70f1c26c11ee296827b3a7e243272108d5f7",
+    "date": "2026-12-25",
     "against": [
       {
-        "name": "film:klon-s1",
-        "words": 93,
-        "share": 0,
-        "fromFile": true
-      },
-      {
-        "name": "film:klon-s2",
-        "words": 140,
-        "share": 0,
-        "fromFile": true
-      },
-      {
-        "name": "film:klon-s3",
-        "words": 86,
-        "share": 0,
-        "fromFile": true
-      },
-      {
-        "name": "film:klon-s4",
-        "words": 94,
-        "share": 0,
-        "fromFile": true
-      },
-      {
-        "name": "film:klon-s5",
-        "words": 117,
+        "name": "youtube:FLJ8HI8lKIk",
+        "words": 105,
         "share": 0,
         "fromFile": true
       }
     ]
   },
   "seal": {
-    "hash": "d96eacc4ba448db06c1e72606e8a251f1e7b6c08032b7ea0321f2cc66de3b74d",
-    "by": "Claude Opus 5.6, the session of the clone article",
-    "date": "2026-12-24"
+    "hash": "716daba8d4c9226fc5e9c8ca71af70f1c26c11ee296827b3a7e243272108d5f7",
+    "by": "Claude Opus 5.6",
+    "date": "2026-12-25"
   }
 }

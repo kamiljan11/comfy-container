@@ -49,7 +49,7 @@ export function lengthNotes(post: Post): string[] {
 export const ldJson = (data: unknown): string => JSON.stringify(data).replace(/</g, "\\u003c");
 
 /** The day the text last changed for its readers. */
-export const modified = (post: Post): string => post.updated ?? post.date;
+export const modified = (post: Pick<Post, "date" | "updated">): string => post.updated ?? post.date;
 
 export function blogPostingLd(post: Post, lang: Lang = "pl"): Record<string, unknown> {
   const body = post.body[lang];

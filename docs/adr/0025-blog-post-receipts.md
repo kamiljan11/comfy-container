@@ -14,7 +14,7 @@ be checked: facts and readers quote the text, sources are opened. Sitemap and te
 model in CI: paid, and red at random. A static sitemap compared by a test: one more file to keep.
 
 **Consequences:** A new post costs two short agent runs and about ten minutes. An edit voids the seal; renewing it is
-three commands. 18 older posts are exempt while their text stays, by a list that only shrinks.
+three commands. 17 older posts are exempt while their text stays, by a list that only shrinks.
 
 **Koszt cykliczny:** none in money (no paid service, no new dependency); per post two reader runs on the subscription.
 

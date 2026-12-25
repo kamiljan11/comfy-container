@@ -65,7 +65,11 @@ export function readerText(body: PostBody): string {
   return [...headTexts(body), plain(body.lead), ...blocks].join("\n");
 }
 
-/** Everything of one language that can be edited, addresses included: to tell whether a post is still the old one. */
+/**
+ * Everything of one language that can be edited, addresses included: to tell whether a post is still
+ * the old one. Not the cover: a new picture on the card changes nothing the text says, and in a short
+ * teaser its description alone was a tenth of the words.
+ */
 export function editableText(post: Post, lang: Lang): string {
   const body = post.body[lang];
   return [
@@ -75,7 +79,6 @@ export function editableText(post: Post, lang: Lang): string {
       if (b.t === "img") return [b.src];
       return b.t === "youtube" ? [`film ${b.id}`] : [];
     }),
-    `cover ${post.cover.src} ${post.cover.alt[lang]}`,
     `original ${post.external?.url ?? ""} code ${post.repo ?? ""}`,
   ].join("\n");
 }

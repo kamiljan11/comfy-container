@@ -1,0 +1,518 @@
+{
+  "started": "2026-12-25",
+  "slug": "claude-autoshutdown",
+  "phrase": "wyłącz komputer gdy Claude Code skończy",
+  "intent": "leaves Claude Code working overnight and wants the computer off when the work is done",
+  "by": "Claude Opus 5.6",
+  "readers": {
+    "pl": {
+      "by": "fresh Sonnet agent without this conversation, only the reading sheet, second pair",
+      "date": "2026-12-25",
+      "parts": [
+        "95428bfd43:7",
+        "8fa9772abb:6",
+        "86d4ab9986:13",
+        "546953415a:25",
+        "173f8364e2:5",
+        "c8a1536fbb:17",
+        "c23e323604:7",
+        "4204e14466:1",
+        "7f0914f80a:6",
+        "330dccd321:9",
+        "c8b7d640fc:7",
+        "25c5dffa3a:15",
+        "1d562c7678:14",
+        "77d30540dd:15",
+        "f92d4d7610:9",
+        "169e919b73:17",
+        "2d522c2fc5:9",
+        "b78d9cdb12:18",
+        "bee2592120:12",
+        "1b279607af:2",
+        "2e0155b892:3",
+        "1baf8951ad:24",
+        "f998c714af:7",
+        "662440589b:6",
+        "c9ed31ebe6:8",
+        "0de9db9fcc:7",
+        "d8a1c98d87:8",
+        "d3c9df5580:12",
+        "9270e71ef0:7",
+        "8158bca008:7",
+        "6e5e03f150:12",
+        "90aed9a939:16",
+        "8119bd7022:9",
+        "8ae7764369:9",
+        "922b128908:22",
+        "b9556a31f2:7",
+        "28055f6098:8",
+        "f29ace711e:8",
+        "f7872da1fa:14",
+        "96052c3cd5:16",
+        "95fdf3198e:17",
+        "a6ab64b50f:3",
+        "2c4c7a7dab:6",
+        "da99622235:11",
+        "5762217dc1:12",
+        "ecb9f81af3:7",
+        "060deae695:10",
+        "eea4e88576:12",
+        "547984ef8a:23",
+        "fc63567be6:11",
+        "ecdecef95d:14",
+        "be7ef9bb57:8",
+        "428aba5486:3",
+        "2a8eba99ce:9",
+        "029fcfe25f:1",
+        "fc4efd0af0:3",
+        "a2010c7cef:1",
+        "7c56386004:16",
+        "70c91a695f:1",
+        "83b6fc2f91:10",
+        "2b0dcc3101:1",
+        "31e1ffbd5c:8",
+        "5ff76f64cb:1",
+        "5975a8822c:2",
+        "be95e6684e:13",
+        "7a92aba6d0:6",
+        "a79e58d37a:26",
+        "52df568549:6",
+        "759dac6fea:15",
+        "b6c183b391:5",
+        "f9fe1fa9fc:1",
+        "19b07db4e7:13",
+        "a2478abd88:5",
+        "a30389c920:11",
+        "7a97819cc5:24",
+        "faedc0d283:21",
+        "2259075179:15",
+        "5ff5ae872c:9",
+        "622942e4df:7",
+        "b33fb83b43:16",
+        "78f60b4f13:1",
+        "c462471837:14",
+        "2344e7bc26:6",
+        "5cb9847823:19",
+        "be95103d18:18",
+        "a8625d93da:7",
+        "62bcc45cb6:9",
+        "2a53dca8a2:15",
+        "deda6983e0:3",
+        "c5c1f3839f:20",
+        "13b59c7105:3",
+        "52cb4eefe9:20",
+        "44b91d2f76:16",
+        "7fdcfd7aeb:7",
+        "67e597f412:3",
+        "98333cd7e6:15",
+        "2b0c9871c8:14"
+      ],
+      "understood": "The article presents Claude AutoShutdown, a free tool for Windows and Linux that shuts down, hibernates or sleeps the computer only once Claude Code has finished all its work, which it judges by reading the saved conversation logs rather than by the clock or processor load. It has many safeguards against switching off too early and will not switch off while Claude waits for your approval or after you interrupt it with Esc. After reading I could download it from its GitHub page, turn on real shutdown in the settings, click \"Uzbrój\" and leave a task running overnight.",
+      "takeaway": "A free tool can switch off your computer when the AI program Claude Code has really finished its task, instead of at a fixed hour, and it prefers to leave the computer on when unsure.",
+      "terms": [
+        {
+          "term": "Uzbrój",
+          "why": "what arming does, where this button is, and how it relates to the trial mode in the next line",
+          "explained": "czyli każesz mu pilnować komputera"
+        }
+      ],
+      "stops": [
+        {
+          "quote": "Komputer może więc zgasnąć albo zasnąć w środku zadania.",
+          "why": "the article never says whether the tool stops Windows from putting the computer to sleep by itself during a task, so I doubt this problem is solved",
+          "answer": "the paragraph now separates the timer from automatic sleep; keeping Windows awake is a setting of Windows, a subject for later"
+        },
+        {
+          "quote": "Gdy przerwiesz Claude w połowie zadania klawiszem Esc i odejdziesz, program dalej uważa, że praca trwa, i nie wyłączy komputera.",
+          "why": "I stopped the work myself, yet it counts as still going, which clashes with \"switches off when the work is finished\", and no reason or way out is given",
+          "answer": "stays: it is listed under what the program does not do"
+        },
+        {
+          "quote": "na początku działa na próbę: tylko zapisuje, co by zrobił, a prawdziwe wyłączanie włączasz w ustawieniach,",
+          "why": "the line before says nothing is switched off until I click \"Uzbrój\", so I could not tell whether I need one step or both, or in what order",
+          "answer": "the two lines changed places, and the second one now says that it comes after the first"
+        },
+        {
+          "quote": "Na Windows pobierz go ze strony programu w serwisie GitHub, gdzie programiści udostępniają swoje programy, i otwórz pobrany plik.",
+          "why": "no address or link is given, so I do not know which page is the right one, although I am told to download only from there",
+          "answer": "it is a link on the page; the plain reading sheet does not show links"
+        },
+        {
+          "quote": "Z samym czytaniem zapisów też był kłopot.",
+          "why": "it stands under the heading about why the tool does not watch how busy the computer is, but it is about a different subject",
+          "answer": "reworded as a second trouble met on the way; it stays in this part"
+        }
+      ],
+      "next": [
+        {
+          "phrase": "Claude AutoShutdown GitHub pobierz",
+          "answer": "linked twice in the text"
+        },
+        {
+          "phrase": "Claude Code co to jest i ile kosztuje",
+          "answer": "the first sentence says what it is; prices are in the free guide to Claude on this blog"
+        }
+      ]
+    },
+    "en": {
+      "by": "fresh Sonnet agent without this conversation, only the reading sheet, second pair",
+      "date": "2026-12-25",
+      "parts": [
+        "990589edd5:12",
+        "733ab53187:25",
+        "b4e9ddb1aa:31",
+        "9aea917aaf:7",
+        "9a580afb10:22",
+        "fc49851c61:12",
+        "685db78d2f:2",
+        "df7c8760ea:10",
+        "146b629642:10",
+        "1a6502c10b:6",
+        "7022896bd5:15",
+        "47be1ce23e:20",
+        "c90be218d4:18",
+        "6e5f59f50b:15",
+        "04a3a80481:21",
+        "c37799522f:11",
+        "cc1a97d651:8",
+        "fef17d5c1e:12",
+        "de8e3d5932:16",
+        "1b279607af:2",
+        "ef41d5c32f:3",
+        "383bcadbc6:31",
+        "ce1d58095e:12",
+        "ee7ad0d636:7",
+        "331080bcf6:11",
+        "f7390beeb5:7",
+        "c3a4aab041:8",
+        "1dbd8710dd:17",
+        "5a286a5600:8",
+        "675edd7062:12",
+        "0a07fc0e43:16",
+        "c525ba71b6:17",
+        "c5b47bc7b2:11",
+        "1b01e651f3:11",
+        "580b2d669c:16",
+        "817801801a:11",
+        "35a5f101a0:12",
+        "e6d42e4b78:11",
+        "e40e1d7bee:21",
+        "916a8287a0:22",
+        "71d70e1069:18",
+        "626c0e6ece:10",
+        "93a9ff81dc:12",
+        "38b605e7bb:17",
+        "e4f3b30190:9",
+        "4de0064d05:17",
+        "70f244797c:17",
+        "79a88189f0:22",
+        "6f0a6973f6:16",
+        "25880d8ec5:18",
+        "de93f52ae0:10",
+        "f287a2c006:4",
+        "dd3607dffb:10",
+        "72f84cbe16:2",
+        "ebb9607929:5",
+        "95b44dd937:1",
+        "5c7b14a30e:24",
+        "769b3d081b:1",
+        "dfb79aeab9:13",
+        "f31f5b6b04:1",
+        "c6da8d2a5e:11",
+        "7f07a68ba4:1",
+        "277757d69b:4",
+        "f44c0722ce:17",
+        "fdfdb722cc:6",
+        "6f76a9b0ba:32",
+        "aa9b17b751:8",
+        "9764e53b56:18",
+        "a6980bf5e7:6",
+        "3d53e064a7:3",
+        "cd5b91509c:16",
+        "78eeec61ef:7",
+        "e34e9e9e61:18",
+        "d711d45370:25",
+        "f1a733ecf4:26",
+        "2691859c0f:21",
+        "9be6c289a6:12",
+        "09e7481bea:10",
+        "2788e6f74a:20",
+        "569ca49f4a:1",
+        "387335ee5d:18",
+        "af31084e3b:7",
+        "8825b66af2:23",
+        "d3d033b0f2:22",
+        "1cbf957049:7",
+        "2353e9b882:9",
+        "5ea23a4c01:19",
+        "c80027df69:5",
+        "c659965d4a:29",
+        "f52f464000:4",
+        "8d27f71f9b:30",
+        "e21625dc80:16",
+        "4cb4f8bae8:13",
+        "3b18ed4dec:4",
+        "c6a92a524f:20",
+        "1fc3dbf289:15"
+      ],
+      "understood": "Claude Code is an AI program that does long jobs on a computer by itself, and the author's free tool, Claude AutoShutdown, switches the computer off (or hibernates, sleeps or locks it) only once that work is finished, by reading the records of the conversations. After reading I could download it on Windows from GitHub, try it in rehearsal mode, pick what happens at the end, then turn on real shutdown and click \"Arm\".",
+      "takeaway": "There is a free tool that waits until Claude Code has really finished before it turns the computer off, and it prefers to leave the computer on when it is unsure.",
+      "terms": [],
+      "stops": [
+        {
+          "quote": "That leaves two options, both bad. You can leave the computer on until morning and pay for power while nothing happens.",
+          "why": "\"two options\", but then I read three things (leave it on, shut down at an hour, sleep when unused), and had to work out which belong together",
+          "answer": "the second option now reads \"leave it to a timer or to automatic sleep\", each with its fault"
+        },
+        {
+          "quote": "But Windows judges that by the mouse and the keyboard, and an AI doesn't move the mouse.",
+          "why": "\"that\" seems to mean \"nobody is using it\", but the sentence before also talks about a chosen hour, which has nothing to do with the mouse",
+          "answer": "timer and automatic sleep now have a sentence each"
+        },
+        {
+          "quote": "every condition must be green at 3 checks in a row, and no session may have got a new entry for at least 300 seconds,",
+          "why": "\"no session may have got\" reads like a ban, and I had to reread it to see it means 300 seconds with nothing new",
+          "answer": "reworded: nothing new may have appeared in any session's record"
+        },
+        {
+          "quote": "The program then saw a torn entry and could not tell whether work was going on.",
+          "why": "\"torn\" is a strange word here, and I had to guess it means only part of the entry was read",
+          "answer": "now \"saw only the end of an entry\""
+        },
+        {
+          "quote": "That is why my program compares two things with the record: the number and the time the session was started, to the second.",
+          "why": "the explanation about numbers is hard to follow, and it does not say what happens if they do not match",
+          "answer": "added: then that session is no longer running"
+        },
+        {
+          "quote": "When it shuts down, Windows closes other programs by force, so unsaved work in them is lost.",
+          "why": "the tool is also for Linux, so I did not know whether the same happens there",
+          "answer": "the sentence now names both Windows and Linux: the program's code closes other programs by force on both"
+        },
+        {
+          "quote": "To run it, an ordinary account on the computer is enough, one that cannot change other people's settings.",
+          "why": "I did not see why other people's settings come into it or how I would know what kind of account I have",
+          "answer": "now \"without special permissions\""
+        },
+        {
+          "quote": "When Claude is waiting for your permission, for example to delete a file, the program takes the work as still going on and won't switch the computer off.",
+          "why": "so one question from Claude in the evening would leave the PC on all night, and the article does not say how to avoid that",
+          "answer": "added the reason; it is listed under what the program does not do"
+        }
+      ],
+      "next": [
+        {
+          "phrase": "Claude AutoShutdown GitHub download",
+          "answer": "linked twice in the text"
+        },
+        {
+          "phrase": "is Claude AutoShutdown safe, Windows unknown publisher warning",
+          "answer": "the text says why Windows warns and where to download from"
+        },
+        {
+          "phrase": "what is Claude Code and do I have to pay for it",
+          "answer": "the first sentence says what it is; prices are in the free guide to Claude on this blog"
+        }
+      ]
+    }
+  },
+  "overlap": {
+    "hash": "d325e7af9c52081c0be3e208df449d91b77b1b0025dc12cf941f9081e94c1d51",
+    "date": "2026-12-25",
+    "against": []
+  },
+  "facts": [
+    {
+      "quote": "Mój program czyta te zapisy co 10 sekund",
+      "source": "https://github.com/kamiljan11/claude-autoshutdown",
+      "says": "default scan every 10 seconds",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "co do sekundy",
+      "source": "https://github.com/kamiljan11/claude-autoshutdown",
+      "says": "the registry holds the start time of the process, compared with the running one",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "zajmowała od 0,9 do 2,0% procesora, chwilami do 5,0%",
+      "source": "https://github.com/kamiljan11/claude-autoshutdown",
+      "says": "an idle session measured at 0.9 to 2.0 %, peaks to 5.0 %",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "Sesja, która pracowała: 2,7%, chwilami do 5,3%",
+      "source": "https://github.com/kamiljan11/claude-autoshutdown",
+      "says": "a working session measured at 2.7 %, peaking at 5.3 %",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "Najpierw było to 256 KB (kilobajtów)",
+      "source": "https://github.com/kamiljan11/claude-autoshutdown",
+      "says": "the reader took the last 256 KB of the record at first",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "494 pojedyncze wpisy dłuższe niż to, a największy miał 5,1 MB (megabajta), około 20 razy więcej",
+      "source": "https://github.com/kamiljan11/claude-autoshutdown",
+      "says": "494 records over 256 KB on the development machine, the largest 5.1 MB; 5.1 MB divided by 256 KB is about 20",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "aż do 16 MB",
+      "source": "https://github.com/kamiljan11/claude-autoshutdown",
+      "says": "the window grows up to 16 MB until it holds the whole record",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "niezapisana praca w nich przepada",
+      "source": "https://github.com/kamiljan11/claude-autoshutdown",
+      "says": "the shutdown closes programs by force, unsaved work in other programs is lost; can be switched off in Settings",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "17 osobnych zabezpieczeń",
+      "source": "https://github.com/kamiljan11/claude-autoshutdown",
+      "says": "the README lists seventeen independent gates",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "od co najmniej 300 sekund nie może przybyć żaden wpis",
+      "source": "https://github.com/kamiljan11/claude-autoshutdown",
+      "says": "quiet_seconds is 300 by default",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "gdy od 600 sekund nikt nie ruszał myszką ani klawiaturą",
+      "source": "https://github.com/kamiljan11/claude-autoshutdown",
+      "says": "human_idle_required is 600 by default",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "90 sekund odliczania z przyciskiem Anuluj, a po anulowaniu 60 sekund przerwy",
+      "source": "https://github.com/kamiljan11/claude-autoshutdown",
+      "says": "countdown of 90 s by default, 60 s of cooldown after any cancellation",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "nie ma podpisu cyfrowego",
+      "source": "https://github.com/kamiljan11/claude-autoshutdown",
+      "says": "the file is not code-signed, so SmartScreen warns",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "\"shut down at 3\"",
+      "source": "example",
+      "says": "an hour made up to show how a timer works",
+      "read": "2026-12-25"
+    },
+    {
+      "quote": "My program reads those records every 10 seconds",
+      "source": "https://github.com/kamiljan11/claude-autoshutdown",
+      "says": "default scan every 10 seconds",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "used 0.9 to 2.0% of the processor, at moments 5.0%",
+      "source": "https://github.com/kamiljan11/claude-autoshutdown",
+      "says": "an idle session measured at 0.9 to 2.0 %, peaks to 5.0 %",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "A working session used 2.7%, at moments 5.3%",
+      "source": "https://github.com/kamiljan11/claude-autoshutdown",
+      "says": "a working session measured at 2.7 %, peaking at 5.3 %",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "At first that was 256 KB (kilobytes)",
+      "source": "https://github.com/kamiljan11/claude-autoshutdown",
+      "says": "the reader took the last 256 KB of the record at first",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "494 single entries longer than that, and the largest was 5.1 MB (megabytes), about 20 times more",
+      "source": "https://github.com/kamiljan11/claude-autoshutdown",
+      "says": "494 records over 256 KB, the largest 5.1 MB; 5.1 MB divided by 256 KB is about 20",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "up to 16 MB",
+      "source": "https://github.com/kamiljan11/claude-autoshutdown",
+      "says": "the window grows up to 16 MB until it holds the whole record",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "17 separate safeguards",
+      "source": "https://github.com/kamiljan11/claude-autoshutdown",
+      "says": "the README lists seventeen independent gates",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "in any session's record for at least 300 seconds",
+      "source": "https://github.com/kamiljan11/claude-autoshutdown",
+      "says": "quiet_seconds is 300 by default",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "touched the mouse or the keyboard for 600 seconds",
+      "source": "https://github.com/kamiljan11/claude-autoshutdown",
+      "says": "human_idle_required is 600 by default",
+      "read": "2026-12-25",
+      "status": 200
+    },
+    {
+      "quote": "a 90-second countdown with a Cancel button, and after a cancel a 60-second break",
+      "source": "https://github.com/kamiljan11/claude-autoshutdown",
+      "says": "countdown of 90 s by default, 60 s of cooldown after any cancellation",
+      "read": "2026-12-25",
+      "status": 200
+    }
+  ],
+  "language": {
+    "hash": "d325e7af9c52081c0be3e208df449d91b77b1b0025dc12cf941f9081e94c1d51",
+    "date": "2026-12-25",
+    "pl": {
+      "tells": {
+        "lt_spelling": 7,
+        "lt_prep_casus": 1,
+        "lt_cofanie_przecinka": 1
+      },
+      "kept": {
+        "lt_spelling": "names in the program's window (WORKING, IDLE), a company name and a dictionary entry",
+        "lt_prep_casus": "false alarm: na pusto is a correct phrase",
+        "lt_cofanie_przecinka": "false alarm: Teraz stands apart from the clause with gdy"
+      }
+    },
+    "en": {
+      "tells": {},
+      "kept": {}
+    }
+  },
+  "seal": {
+    "hash": "d325e7af9c52081c0be3e208df449d91b77b1b0025dc12cf941f9081e94c1d51",
+    "by": "Claude Opus 5.6",
+    "date": "2026-12-25"
+  }
+}

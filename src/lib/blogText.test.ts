@@ -129,7 +129,7 @@ describe("placesToExplain", () => {
   });
 });
 
-it("editableText changes with an address, a film, a picture or the original", () => {
+it("editableText changes with an address or the original, not with the picture on the card", () => {
   const make = (text: string, more: Partial<Post> = {}): Post => ({
     slug: "s",
     date: "2026-01-01",
@@ -140,6 +140,8 @@ it("editableText changes with an address, a film, a picture or the original", ()
   });
   const old = editableText(make("[a](https://a.pl)"), "pl");
   expect(editableText(make("[a](https://b.pl)"), "pl")).not.toBe(old);
+  const cover = { src: "/d.webp", width: 1, height: 1, alt: { pl: "c", en: "d" } };
+  expect(editableText(make("[a](https://a.pl)", { cover }), "pl")).toBe(old);
   const external = { url: "https://x.pl", source: "X" };
   expect(editableText(make("[a](https://a.pl)", { external }), "pl")).not.toBe(old);
 });

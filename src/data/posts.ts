@@ -1162,6 +1162,7 @@ export const POSTS: Post[] = [
     // 2026-12-19 (published blocks read through the panel's read-only client on 2026-12-24; not the draft)
     slug: "spis-narzedzi-ai-w-firmie",
     date: "2026-12-19",
+    updated: "2026-12-25",
     related: ["dane-klienta-w-czacie-ai", "czat-ai-a-agent-ai"],
     external: { url: SPIS_NARZEDZI_AI, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by Andrea Piacquadio (Pexels id 3861562,
@@ -1180,31 +1181,32 @@ export const POSTS: Post[] = [
       pl: {
         title:
           "Pracownicy używają AI bez wiedzy szefa? Rząd radzi to sprawdzić. Mój tekst na toRzeszów.pl",
+        seoTitle: "Shadow AI w firmie: spis narzędzi AI w 10 minut",
         description:
-          "16 grudnia Pełnomocnik Rządu do Spraw Cyberbezpieczeństwa wydał rekomendację o zagrożeniach związanych z AI. Napisałem dla toRzeszów.pl, jak w małej firmie zrobić spis narzędzi AI w 10 minut i po co.",
-        lead: "Napisałem dla toRzeszów.pl tekst o tym, co rządowa rekomendacja o bezpieczeństwie AI oznacza dla małej firmy. Tu krótko, co w nim jest.",
+          "Jakich narzędzi AI używają Twoi pracownicy? Pierwszy spis w małej firmie zrobisz w 10 minut: o co zapytać i co zapisać.",
+        lead: "Napisałem dla toRzeszów.pl, portalu o Rzeszowie i okolicy, tekst o tym, co rządowa rekomendacja o bezpieczeństwie sztucznej inteligencji (w skrócie AI) oznacza dla małej firmy. Rekomendacja to zalecenie, a nie nakaz. Niżej jest skrót, a przycisk prowadzi do całości.",
         blocks: [
           {
             t: "p",
-            text: "16 grudnia 2026 r. wicepremier Krzysztof Gawkowski jako Pełnomocnik Rządu do Spraw Cyberbezpieczeństwa wydał **rekomendację o zagrożeniach związanych z AI**. Jedno z zaleceń to **spis wszystkich narzędzi AI** w organizacji, także tych wbudowanych w inne programy. Formalnie dokument jest skierowany do podmiotów krajowego systemu cyberbezpieczeństwa, ale jego autorzy piszą, że ofiarami ataków wspieranych przez AI mogą się stać także „małe przedsiębiorstwa i podmioty działające lokalnie”.",
+            text: "16 grudnia 2026 r. wicepremier Krzysztof Gawkowski, który odpowiada w rządzie za cyberbezpieczeństwo, czyli ochronę komputerów i danych przed atakami, wydał **rekomendację o zagrożeniach związanych z AI**. Jedno z zaleceń to **spis wszystkich narzędzi AI** w firmie, na przykład czatów, które piszą za nas maile, i programów, które robią notatki z rozmów. Liczą się też funkcje AI wbudowane w inne programy, na przykład przycisk „asystent” w programie do faktur. Dokument jest skierowany do firm i instytucji objętych ustawą o krajowym systemie cyberbezpieczeństwa, na przykład z energetyki i ochrony zdrowia. Ustawa każe im między innymi zabezpieczać komputery i zgłaszać ataki. Mała firma zwykle do nich nie należy, choć są wyjątki. Radzę jej zrobić spis mimo to, bo bez niego nie wiadomo, dokąd trafiają dane firmy.",
           },
           {
             t: "p",
-            text: "Rekomendacja opisuje też **Shadow AI**, czyli korzystanie w pracy z usług AI, których firma nie zatwierdziła: darmowy czat na prywatnym koncie, aplikację na własnym telefonie albo nową funkcję AI w programie, który firma ma od lat. Firma nie wie wtedy, gdzie trafiają jej dane. Sam zakaz tego nie rozwiąże, jeśli pracownicy nie dostaną w zamian zatwierdzonego narzędzia.",
+            text: "Rekomendacja opisuje też [**Shadow AI**](/slowniczek/shadow-ai) (po angielsku „AI w cieniu”), czyli korzystanie w pracy z narzędzi AI, których firma nie zatwierdziła: darmowego czatu z AI na prywatnym koncie, aplikacji na własnym telefonie albo nowej funkcji AI w programie, który firma ma od lat. Sam zakaz nie pomoże. Pracownicy muszą dostać w zamian zatwierdzone narzędzie.",
           },
           { t: "h2", id: "co-radze", text: "Co radzę w tekście" },
           {
             t: "list",
             items: [
-              "**Zapytaj zespół** jednym zdaniem, z jakich narzędzi AI korzysta w pracy, także na prywatnym telefonie, i od razu zapowiedz, że nikt nie dostanie za to nagany.",
-              "**Zapisz przy każdym narzędziu sześć rzeczy**: przeznaczenie, właściciela w firmie, dostawcę, dane, uprawnienia i status (zatwierdzone, do sprawdzenia albo wycofane).",
-              "**Traktuj agenta AI jak nowego pracownika na okresie próbnym**: tylko potrzebne uprawnienia, a ryzykowne działania, na przykład przelew, zatwierdza człowiek.",
-              "**Polecenie zapłaty z maila albo komunikatora potwierdzaj telefonem** pod znany numer.",
+              "**Zapytaj zespół**, z jakich narzędzi AI korzysta w pracy, także na prywatnym telefonie, i od razu zapowiedz, że nikt nie dostanie za to nagany.",
+              "**Zapisz przy każdym narzędziu sześć rzeczy**: do czego służy, kto w firmie za nie odpowiada, jaka firma je dostarcza, jakie dane do niego trafiają, do czego ma dostęp (poczta, pliki) i czy jest zatwierdzone.",
+              "**Traktuj agenta AI jak nowego pracownika na okresie próbnym.** [Agent](/slowniczek/agent-ai) to program z AI, który sam wykonuje zadania, na przykład wysyła maile. Daj mu dostęp tylko do tego, czego potrzebuje, a ryzykowne działania, takie jak przelew, niech zatwierdza człowiek.",
+              "**Gdy mail albo wiadomość każe zapłacić, zadzwoń i zapytaj**, czy to prawda, pod numer, który firma zna od dawna. Rekomendacja też to zaleca. AI pomaga oszustom pisać takie wiadomości bez błędów i podrabiać głos znajomej osoby.",
             ],
           },
           {
             t: "p",
-            text: "W tekście jest też link do bezpłatnej ankiety na biznes.gov.pl, która orientacyjnie sprawdzi, czy Twoja firma podlega ustawie o KSC. Pierwszą wersję spisu zrobisz na kartce albo w zwykłym arkuszu, jeszcze dziś.",
+            text: "W pełnym artykule jest link do bezpłatnej ankiety na rządowej stronie biznes.gov.pl. Pokaże orientacyjnie, czy ustawa o krajowym systemie cyberbezpieczeństwa obejmuje Twoją firmę. Pierwszą wersję spisu, z narzędziami, które zespół wymieni od razu, zrobisz na kartce albo w zwykłym arkuszu.",
           },
         ],
       },
@@ -1212,16 +1214,30 @@ export const POSTS: Post[] = [
         title:
           "Employees using AI without the boss knowing? The government advises checking. My article on toRzeszów.pl",
         description:
-          "On 16 December the Polish Government Plenipotentiary for Cybersecurity issued a recommendation on AI threats. I wrote for toRzeszów.pl how a small company can list its AI tools in 10 minutes. The article is in Polish.",
-        lead: "I wrote an article for toRzeszów.pl, a local news site in Rzeszów, on what the Polish government's new recommendation on AI security means for a small company. The article is in Polish, so here is the short version.",
+          "Which AI tools do your people use? A first list takes a small company 10 minutes: what to ask and what to write down. The full article is in Polish.",
+        lead: "I wrote an article for toRzeszów.pl, a local news site in Rzeszów, a city in south-eastern Poland. It says what the Polish government's new recommendation on the security of artificial intelligence (AI) means for a small company. A recommendation is advice, not an order. The article is in Polish, so here is the short version.",
         blocks: [
           {
             t: "p",
-            text: "One of the recommendations is a **register of every AI tool** an organisation uses, including AI built into other programs. It also names **Shadow AI**: AI services used at work that the company never approved, such as a free chat on a private account. Formally the document is addressed to entities in Poland's national cybersecurity system, but its authors warn that small, local businesses can be victims of AI-assisted attacks too.",
+            text: "The document came out on 16 December 2026. One of its recommendations is a **list of every AI tool** a company uses, for example chats that write e-mails for us and programs that take notes from conversations. AI features built into other programs count too, for example an “assistant” button in a program for invoices. The document is addressed to companies and institutions covered by Poland's law on cybersecurity, for example in energy and health care. The law obliges them, among other things, to secure their computers and report attacks. A small company is usually not one of them, though there are exceptions. I advise it to make the list anyway, because without it nobody knows where the company's data goes.",
           },
           {
             t: "p",
-            text: "The article turns this into a ten-minute task: ask the team which AI tools they use, write down six things about each tool (purpose, owner, vendor, data, permissions, status), give AI agents only the permissions they need with a human approving risky actions, and confirm every payment request by phone on a known number.",
+            text: "The document also names [**Shadow AI**](/slowniczek/shadow-ai?lang=en): AI tools used at work that the company never approved, such as a free AI chat on a private account. A ban alone won't stop it. People also need an approved tool that they can use instead.",
+          },
+          { t: "h2", id: "what-i-advise", text: "What I advise in the article" },
+          {
+            t: "list",
+            items: [
+              "**Ask the team** in one sentence which AI tools they use at work, on private phones too, and say at once that nobody will be told off for it.",
+              "**Write down six things about each tool**: what it is for, who in the company answers for it, which company supplies it, what data goes into it, what it has access to (e-mail, files) and whether it is approved.",
+              "**Treat an AI agent like a new employee on probation.** An [agent](/slowniczek/agent-ai?lang=en) is a program with AI that carries out tasks by itself, for example sends e-mails. Give it access only to what it needs, and let a person approve risky actions such as a bank transfer.",
+              "**When an e-mail or a message tells you to pay, call and ask** whether it is true, on a number the company has known for a long time. The document recommends this too. AI helps fraudsters write such messages without mistakes and copy the voice of somebody you know.",
+            ],
+          },
+          {
+            t: "p",
+            text: "You can make the first version of the list today, with the tools the team names at once, on a sheet of paper or in an ordinary spreadsheet.",
           },
         ],
       },
@@ -1233,7 +1249,7 @@ export const POSTS: Post[] = [
     // the panel's read-only client returns HTTP 500 since 2026-12-10; not the draft)
     slug: "deepfake-jak-sie-chronic",
     date: "2026-12-13",
-    updated: "2026-12-24",
+    updated: "2026-12-25",
     related: ["oszusci-moga-podrobic-glos-wnuczka", "aplikacje-rozbierajace-zakazane"],
     external: { url: DEEPFAKE_OCHRONA, source: "toRzeszów.pl" },
     // the article's main picture is a Pexels photo by Yan Krukau (Pexels id 7793676,
@@ -4275,6 +4291,7 @@ export const POSTS: Post[] = [
   {
     slug: "claude-autoshutdown",
     date: "2026-09-21",
+    updated: "2026-12-25",
     related: ["ai-gotowe-bez-dowodu"],
     repo: "https://github.com/kamiljan11/claude-autoshutdown",
     cover: {
@@ -4290,217 +4307,192 @@ export const POSTS: Post[] = [
       pl: {
         title: "Komputer gaśnie, kiedy Claude Code skończy pracę",
         description:
-          "Małe narzędzie na Windows i Linuksa: wyłącza, hibernuje albo usypia komputer, gdy każda sesja Claude Code i każdy subagent skończyły pracę.",
-        lead: "Zostawiam wieczorem agentów z dłuższą robotą. Rano komputer albo chodził całą noc na pusto, albo zgasł w połowie edycji, bo wyłączył go zegar. Zbudowałem narzędzie, które czeka na koniec pracy.",
+          "Małe narzędzie na Windows i Linuksa: wyłącza, hibernuje albo usypia komputer dopiero wtedy, gdy Claude Code skończy całą pracę.",
+        lead: "Claude Code to program, w którym Claude, sztuczna inteligencja (AI) firmy Anthropic, sama wykonuje na komputerze długie zadania, na przykład pisze i poprawia inne programy. Zostawiam mu pracę na wieczór. Rano komputer albo chodził całą noc na pusto, albo zgasł w połowie zadania, bo wyłączył go zegar. Zbudowałem narzędzie, które czeka na koniec pracy.",
         blocks: [
-          { t: "h2", id: "problem", text: "Problem: zegar nie wie, co robi agent" },
+          { t: "h2", id: "problem", text: "Problem: zegar nie wie, co robi AI" },
           {
             t: "p",
-            text: "Claude Code nie ma opcji „wyłącz komputer, jak skończysz”. Zostają dwa wyjścia i oba są złe. Można zostawić komputer włączony do rana i płacić za prąd, gdy nic się nie dzieje. Można też ustawić wyłączenie po czasie albo usypianie po bezczynności. Tylko że Windows liczy bezczynność po ruchach myszki i klawiatury, a agent nie rusza myszką. Timer tnie według zegara.",
+            text: "Claude Code nie ma opcji „wyłącz komputer, jak skończysz”. Zostają dwa wyjścia i oba są złe. Można zostawić komputer włączony do rana i płacić za prąd, gdy nic się nie dzieje. Można też zdać się na zegar albo na automatyczne usypianie. Zegar zna tylko godzinę. Usypianie włącza się, gdy nikt nie rusza myszką ani klawiaturą, a AI ich nie dotyka. Komputer może więc zgasnąć albo zasnąć w środku zadania.",
           },
           {
             t: "p",
-            text: "Claude AutoShutdown zamienia „wyłącz o trzeciej” na „wyłącz, kiedy praca się skończy”. Tak to wygląda w trakcie pracy: dwie sesje jeszcze pracują, więc nic się nie wyłączy.",
+            text: "Moje narzędzie nazywa się Claude AutoShutdown i zamienia „wyłącz o trzeciej” na „wyłącz, kiedy praca się skończy”. Na obrazku niżej widać jego okno w trakcie pracy. Każdy wiersz tabeli to jedna sesja, czyli jedna rozmowa z Claude razem z zadaniem, które w niej dostał. Dwie sesje jeszcze pracują (WORKING), dwie skończyły (IDLE), więc komputer zostaje włączony.",
           },
           {
             ...MONITOR,
             alt: "Okno Claude AutoShutdown: tabela czterech sesji Claude (dwie WORKING, dwie IDLE) i lista warunków wyłączenia, z których pięć jest na czerwono",
             caption:
-              "Monitor na żywo. Na dole warunki: wszystkie muszą być zielone, zanim cokolwiek się stanie.",
+              "Na dole okna jest lista warunków. Wszystkie muszą być zielone, zanim komputer zgaśnie.",
           },
           { t: "h2", id: "jak-rozpoznaje", text: "Jak rozpoznaje, że praca się skończyła" },
           {
             t: "p",
-            text: "Nie zgaduje z obciążenia systemu. Co 10 sekund czyta to, co Claude Code sam zapisuje na dysku: rejestr sesji w `~/.claude/sessions/`, transkrypt każdej sesji i transkrypty wszystkich subagentów, także tych zagnieżdżonych, które powstają przy rozgałęzionych workflowach.",
+            text: "Claude Code zapisuje na dysku przebieg każdej rozmowy: co dostał, co zrobił i co odpisał. Mój program czyta te zapisy co 10 sekund. Sprawdza też zapisy [subagentów](/slowniczek/subagent), czyli pomocników, którym Claude zleca kawałki większego zadania.",
           },
           {
             t: "p",
-            text: "Z ostatnich wpisów transkryptu wynika stan tury. Odpowiedź modelu zakończona normalnie zamyka turę; wywołanie narzędzia, wiadomość użytkownika albo podsumowanie po kompaktowaniu zostawia ją otwartą. Cokolwiek innego jest nieznane i też blokuje wyłączenie. Lista jest zamknięta: nowy typ wpisu, którego program nie zna, nigdy nie zostanie uznany za „skończone”.",
+            text: "Ostatni wpis mówi, na czym stoi praca. Jeśli to dokończona odpowiedź Claude, sesja skończyła. Jeśli to Twoja wiadomość albo czynność, którą Claude właśnie wykonuje, praca trwa. Wpis, którego program nie zna, też zatrzymuje wyłączenie, bo nieznane nigdy nie liczy się jako „skończone”.",
           },
           {
             t: "p",
-            text: "Sesja liczy się jako żywa tylko wtedy, gdy jej proces działa i czas startu procesu zgadza się z zapisanym co do sekundy. Dzięki temu Windows, który nadał ten sam numer PID nowemu programowi, nie oszuka monitora. Działający `claude.exe`, którego nie ma w rejestrze, też blokuje wyłączenie.",
+            text: "Zapis na dysku zostaje także po zamknięciu Claude Code. Dlatego program sprawdza, czy dana sesja naprawdę jeszcze działa. Windows nadaje działającym programom numery i po zamknięciu jednego może dać jego numer innemu, dlatego mój program porównuje z zapisem dwie rzeczy: numer i godzinę uruchomienia, co do sekundy. Gdy któraś się nie zgadza, tamta sesja już nie działa.",
           },
-          { t: "h2", id: "cpu", text: "Dlaczego nie patrzy na CPU" },
+          { t: "h2", id: "cpu", text: "Dlaczego nie patrzy, jak bardzo zajęty jest komputer" },
           {
             t: "p",
-            text: "To było pierwsze, co przyszło mi do głowy, i pierwsze, co odrzuciłem po pomiarze. Sesja czekająca na mnie zużywała od 0,9 do 2,0% procesora, z pikami do 5,0%. Sesja, która pracowała: 2,7%, z pikami do 5,3%. Rozkłady się pokrywają, więc żaden próg ich nie rozdzieli. Większość pracy agenta dzieje się po stronie serwera, a lokalnie proces głównie czeka.",
+            text: "Wyłączać, gdy komputer nie ma nic do roboty: to było pierwsze, co przyszło mi do głowy, i pierwsze, co odrzuciłem po pomiarze. [Procesor](/slowniczek/procesor) to część komputera, która wykonuje obliczenia, a Windows pokazuje w procentach, jak bardzo jest zajęty. Sesja, która czekała na mnie, zajmowała od 0,9 do 2,0% procesora, chwilami do 5,0%. Sesja, która pracowała: 2,7%, chwilami do 5,3%. Różnica jest za mała, żeby po niej poznać, czy praca trwa. Większość obliczeń robią komputery firmy Anthropic, a mój głównie czeka na odpowiedź.",
           },
           {
             t: "p",
-            text: "Druga pułapka była mniej oczywista. Program czyta końcówkę transkryptu, żeby ustalić stan tury. Na początku czytał 256 KB. Na moim komputerze było 494 pojedynczych wpisów większych niż 256 KB, największy miał 5,1 MB. Taki wpis nie mieścił się w oknie odczytu, więc sesja wychodziła jako „nieznana”. Teraz okno zaczyna od 256 KB i rośnie do 16 MB, aż znajdzie cały wpis.",
+            text: "Kłopot był też z czytaniem zapisów. Zapis rozmowy bywa długi, więc program czyta tylko jego koniec. Najpierw było to 256 KB (kilobajtów), czyli najwyżej ćwierć miliona znaków tekstu. Na moim komputerze znalazły się jednak 494 pojedyncze wpisy dłuższe niż to, a największy miał 5,1 MB (megabajta), około 20 razy więcej. Program widział wtedy tylko koniec wpisu i nie wiedział, czy praca trwa. Teraz, gdy wpis się nie mieści, czyta coraz dłuższy kawałek, aż do 16 MB. Jeśli i to nie wystarczy, komputer zostaje włączony.",
           },
           { t: "h2", id: "tryby", text: "Wyłączenie, hibernacja, uśpienie" },
-          {
-            t: "p",
-            text: "W ustawieniach wybierasz, co ma się stać na końcu. W nawiasach są polecenia Windows; na Linuksie robi to systemd (logind):",
-          },
+          { t: "p", text: "W ustawieniach wybierasz, co ma się stać na końcu:" },
           {
             t: "list",
             items: [
-              "`shutdown`: wyłączenie (`shutdown /s /t 0 /f`),",
-              "`hibernate`: hibernacja (`shutdown /h`),",
-              "`sleep`: uśpienie przez `SetSuspendState` z Windows API,",
-              "`lock`: tylko blokada ekranu,",
-              "`nothing`: nic, do testów.",
+              "**wyłączenie**: komputer gaśnie całkowicie,",
+              "**hibernacja**: otwarte programy zapisują się na dysku i komputer gaśnie, a po włączeniu wracają tak, jak były,",
+              "**uśpienie**: ekran gaśnie, a komputer czeka włączony i zużywa mało prądu,",
+              "**blokada**: komputer działa dalej, tylko ekran prosi o hasło,",
+              "**nic**: do prób.",
             ],
           },
           {
             t: "p",
-            text: "Jedna uwaga z README: jeśli hibernacja jest w Windows włączona, uśpienie często i tak kończy się hibernacją. Tak działa Windows.",
+            text: "Przy wyłączaniu, na Windows i na Linuksie, inne programy zamykają się siłą, więc niezapisana praca w nich przepada. Zapisz ją, zanim odejdziesz od komputera. Zamykanie siłą możesz też wyłączyć w ustawieniach mojego programu, ale wtedy system może zatrzymać się na pytaniu o niezapisaną pracę i komputer zostanie włączony do rana.",
           },
-          { t: "h2", id: "bezpieczniki", text: "Bezpieczniki" },
+          { t: "h2", id: "bezpieczniki", text: "Co chroni przed wyłączeniem za wcześnie" },
           {
             t: "p",
-            text: "Program, który sam gasi komputer, musi się bardziej bać wyłączenia za wcześnie niż za późno. Dlatego wyłączenie przechodzi przez 17 niezależnych bramek. Najważniejsze:",
+            text: "Program, który sam gasi komputer, musi się bardziej bać wyłączenia za wcześnie niż za późno. Dlatego ma 17 osobnych zabezpieczeń. Najważniejsze:",
           },
           {
             t: "list",
             items: [
-              "startuje rozbrojony, uzbrojenie wymaga kliknięcia i potwierdzenia,",
-              "każdy warunek musi być zielony 3 razy z rzędu, a każda sesja cicha od co najmniej 300 sekund,",
-              "Ty też musisz być nieaktywny przez 600 sekund, więc nie wyłączy komputera, przy którym siedzisz,",
-              "przed akcją jest 90 sekund odliczania z przyciskiem Anuluj (działa też Esc), a po anulowaniu 60 sekund przerwy,",
-              "plik `STOP` w katalogu programu blokuje wszystko, bez względu na resztę,",
-              "błąd skanera blokuje wyłączenie: „nic nie widzę” nie znaczy „wszystko skończone”,",
-              "procesy z listy `guard_patterns`, na przykład render w ffmpeg, też blokują,",
-              "przykładowy config ma `dry_run: true`, więc na start program tylko zapisuje w logu, co by zrobił.",
+              "na początku działa na próbę: tylko zapisuje, co by zrobił, a prawdziwe wyłączanie włączasz w ustawieniach,",
+              "także potem po każdym uruchomieniu czeka, aż klikniesz „Uzbrój”, czyli każesz mu pilnować komputera, i to potwierdzisz,",
+              "każdy warunek musi być zielony przy 3 sprawdzeniach z rzędu, a w żadnej sesji od co najmniej 300 sekund nie może przybyć żaden wpis,",
+              "komputer zgaśnie dopiero wtedy, gdy od 600 sekund nikt nie ruszał myszką ani klawiaturą, więc nie wyłączy się podczas Twojej pracy,",
+              "przed wyłączeniem jest 90 sekund odliczania z przyciskiem Anuluj, a po anulowaniu 60 sekund przerwy,",
+              "gdy program nie może odczytać zapisów, komputer zostaje włączony: „nic nie widzę” nie znaczy „wszystko skończone”,",
+              "możesz podać nazwy innych programów, na przykład do montażu filmów, i dopóki działają, komputer nie zgaśnie.",
             ],
           },
           { t: "h2", id: "instalacja", text: "Instalacja" },
           {
             t: "p",
-            text: "Windows albo Linux z systemd; macOS nie jest obsługiwany. Na Windowsie najprościej pobrać plik `.exe` z [Releases](https://github.com/kamiljan11/claude-autoshutdown/releases). Nie jest podpisany, więc SmartScreen za pierwszym razem ostrzeże. Ze źródeł potrzebny jest Python 3.14, bez żadnych dodatkowych pakietów:",
-          },
-          {
-            t: "code",
-            code: "git clone https://github.com/kamiljan11/claude-autoshutdown.git\ncd claude-autoshutdown\npython -m pytest -q",
-          },
-          {
-            t: "p",
-            text: "Na Windowsie program uruchamiasz przez `Claude AutoShutdown.vbs` (bez okna konsoli). Na Linuksie `./install-linux.sh` dodaje go do menu programów i na pulpit. Nie potrzebuje uprawnień administratora: do wyłączenia własnego komputera wystarczy zwykłe konto.",
+            text: "Potrzebujesz Claude Code i komputera z Windows albo [Linuksem](/slowniczek/linux), darmowym systemem używanym zamiast Windows. Na komputerach Mac program nie działa. Na Windows pobierz go ze [strony programu w serwisie GitHub](https://github.com/kamiljan11/claude-autoshutdown/releases), gdzie programiści udostępniają swoje programy, i otwórz pobrany plik. Za pierwszym razem Windows ostrzeże, że nie zna autora, bo plik nie ma podpisu cyfrowego, który to potwierdza. Pobieraj go więc tylko z tej strony. Instrukcja dla Linuksa jest [w opisie programu](https://github.com/kamiljan11/claude-autoshutdown#readme), po angielsku. Do działania wystarczy zwykłe konto na komputerze, bez specjalnych zgód.",
           },
           { t: "h2", id: "ograniczenia", text: "Czego nie robi" },
           {
             t: "list",
             items: [
-              "Sesja, która czeka na Twoją zgodę na użycie narzędzia, ma otwartą turę, więc blokuje wyłączenie. Celowo.",
-              "Jeśli przerwiesz agenta klawiszem Esc w trakcie wywołania narzędzia, tura zostaje otwarta i program nie rozpozna, że sesja jest porzucona.",
-              "Nie wie nic o pracy poza Claude Code, na przykład o trwającym `git push`. Na to są `guard_patterns`.",
-              "Na Windowsie nie ma instalatora.",
+              "Gdy Claude czeka na Twoją zgodę, na przykład na usunięcie pliku, program uznaje, że praca trwa, i nie wyłączy komputera. Tak ma być: nie wie, czy zaraz nie wrócisz z odpowiedzią.",
+              "Gdy przerwiesz Claude w połowie zadania klawiszem Esc i odejdziesz, program dalej uważa, że praca trwa, i nie wyłączy komputera.",
+              "Nie wie nic o pracy w innych programach, na przykład o filmie, który właśnie się zapisuje. Nazwę takiego programu trzeba dopisać w ustawieniach.",
             ],
           },
           {
             t: "p",
-            text: "Kod jest na licencji MIT: [github.com/kamiljan11/claude-autoshutdown](https://github.com/kamiljan11/claude-autoshutdown). README opisuje każdą bramkę i każdy pomiar, o którym tu piszę.",
+            text: "Program jest darmowy. Jego [kod](/slowniczek/kod-zrodlowy), czyli tekst, z którego powstał, może przeczytać i zmienić każdy na [stronie programu](https://github.com/kamiljan11/claude-autoshutdown). W opisie na tej stronie są wszystkie zabezpieczenia i pomiary, o których tu piszę.",
           },
         ],
       },
       en: {
         title: "Shut the PC down when Claude Code is done with its work",
         description:
-          "A small tool for Windows and Linux that shuts down, hibernates or sleeps the computer only after every Claude Code session and every subagent has finished. How it tells work is over, and why it ignores CPU.",
-        lead: "I leave agents running longer jobs in the evening. In the morning the PC had either run idle all night, or a timer had killed it halfway through an edit. So I built a tool that waits for the work to end.",
+          "A small tool for Windows and Linux that shuts down, hibernates or sleeps the computer only after Claude Code has finished all of its work.",
+        lead: "Claude Code is a program in which Claude, the artificial intelligence (AI) of the company Anthropic, does long jobs on your computer by itself, for example writing and fixing other programs. I leave it work for the evening. In the morning the PC had either run idle all night, or a timer had switched it off halfway through a job. So I built a tool that waits for the work to end.",
         blocks: [
-          { t: "h2", id: "problem", text: "The problem: a timer can't see the agent" },
+          { t: "h2", id: "problem", text: "The problem: a timer can't see what the AI is doing" },
           {
             t: "p",
-            text: "Claude Code has no \"shut down when you're done\". That leaves two options, both bad. Leave the machine on until morning and pay for power while nothing happens. Or set a shutdown timer or idle sleep. But Windows measures idle time by mouse and keyboard, and an agent doesn't move the mouse. The timer cuts by the clock.",
+            text: "Claude Code has no \"shut down when you're done\". That leaves two options, both bad. You can leave the computer on until morning and pay for power while nothing happens. Or you can leave it to a timer or to automatic sleep. A timer knows only the hour. Automatic sleep starts when nobody touches the mouse or the keyboard, and an AI doesn't touch them. So the computer may shut down or fall asleep in the middle of a job.",
           },
           {
             t: "p",
-            text: 'Claude AutoShutdown turns "shut down at 3" into "shut down when the work is finished". Here it is mid-run: two sessions are still working, so nothing will happen.',
+            text: 'My tool is called Claude AutoShutdown, and it turns "shut down at 3" into "shut down when the work is finished". The picture below shows its window while work is going on. Each row of the table is one session: one conversation with Claude, together with the job it was given there. Two sessions are still working (WORKING) and two have finished (IDLE), so the computer stays on.',
           },
           {
             ...MONITOR,
             alt: "Claude AutoShutdown window: a table of four Claude sessions (two WORKING, two IDLE) and a list of shutdown conditions, five of them red",
-            caption: "The live monitor. The conditions at the bottom all have to be green first.",
+            caption:
+              "At the bottom of the window is the list of conditions. All of them have to be green before the computer goes off.",
           },
           { t: "h2", id: "how", text: "How it knows the work is over" },
           {
             t: "p",
-            text: "It doesn't guess from system load. Every 10 seconds it reads what Claude Code itself writes to disk: the session registry in `~/.claude/sessions/`, each session's transcript, and every subagent transcript, including the nested ones that workflow fan-outs create.",
+            text: "Claude Code keeps a record of every conversation on the disk: the job, the steps and the answers. My program reads those records every 10 seconds. It also checks the records of [subagents](/slowniczek/subagent?lang=en), helpers to which Claude hands pieces of a bigger job.",
           },
           {
             t: "p",
-            text: 'The last records of a transcript give the state of the turn. A model reply that ended normally closes the turn; a tool call, a user message or a post-compaction summary leaves it open. Anything else is unknown, and unknown blocks too. The list is closed: a record type the program has never seen can never count as "done".',
+            text: 'The last entry says where the work stands. If it is a finished answer from Claude, the session is done. If it is your message, or something Claude is doing right now, the work goes on. An entry the program doesn\'t recognise also stops the shutdown, because unknown never counts as "done".',
           },
           {
             t: "p",
-            text: "A session counts as alive only if its process is running and the process start time matches the recorded one to the second, so Windows reusing a PID for another program can't fool it. A running `claude.exe` that isn't in the registry also blocks shutdown.",
+            text: "The record stays on the disk after Claude Code is closed. So the program checks that the session is really still running. Windows gives running programs numbers, and once one is closed its number may go to another. That is why my program compares two things with the record: the number and the time the session was started, to the second. If either differs, that session is no longer running.",
           },
-          { t: "h2", id: "cpu", text: "Why not CPU" },
+          { t: "h2", id: "cpu", text: "Why it doesn't look at how busy the computer is" },
           {
             t: "p",
-            text: "It was my first idea and the first one I dropped after measuring. A session waiting for me used 0.9 to 2.0% CPU, peaking at 5.0%. A working session: 2.7%, peaking at 5.3%. The ranges overlap, so no threshold separates them. Most of an agent's work happens on the server; locally the process mostly waits.",
+            text: "Switching off when the computer has little to do was my first idea, and the first one I dropped after measuring. The [processor](/slowniczek/procesor?lang=en) is the part of a computer that does the calculating, and Windows shows how busy it is as a percentage. A session waiting for me used 0.9 to 2.0% of the processor, at moments 5.0%. A working session used 2.7%, at moments 5.3%. The difference is too small to tell whether work is going on. Most of the calculating is done by Anthropic's computers, while mine mostly waits for the answer.",
           },
           {
             t: "p",
-            text: "The second trap was less obvious. The program reads the end of a transcript to get the turn state, and at first it read 256 KB. My machine had 494 single records bigger than that, the largest 5.1 MB. A record that didn't fit in the window made the session read as unknown. The window now starts at 256 KB and grows up to 16 MB until it holds the whole record.",
+            text: "Reading the records had a trap of its own. The record of a conversation can be long, so the program reads only the end of it. At first that was 256 KB (kilobytes), a quarter of a million characters of text at most. But my computer had 494 single entries longer than that, and the largest was 5.1 MB (megabytes), about 20 times more. The program then saw only the end of an entry and could not tell whether work was going on. Now, when an entry doesn't fit, it reads a longer and longer piece, up to 16 MB. If even that is not enough, the computer stays on.",
           },
           { t: "h2", id: "modes", text: "Shut down, hibernate, sleep" },
-          {
-            t: "p",
-            text: "In Settings you pick what happens at the end. The commands in brackets are the Windows ones; on Linux systemd (logind) does it:",
-          },
+          { t: "p", text: "In the settings you pick what happens at the end:" },
           {
             t: "list",
             items: [
-              "`shutdown`: power off (`shutdown /s /t 0 /f`),",
-              "`hibernate`: hibernate (`shutdown /h`),",
-              "`sleep`: sleep through the Windows `SetSuspendState` API,",
-              "`lock`: just lock the screen,",
-              "`nothing`: nothing, for testing.",
+              "**shut down**: the computer goes off completely,",
+              "**hibernate**: open programs are saved to the disk and the computer goes off, and when you switch it on they come back as they were,",
+              "**sleep**: the screen goes dark, and the computer stays on and uses little power,",
+              "**lock**: the computer keeps running, only the screen asks for a password,",
+              "**nothing**: for trying it out.",
             ],
           },
           {
             t: "p",
-            text: "One note from the README: with hibernation enabled in Windows, sleep often ends up as hibernation anyway. That's how Windows behaves.",
+            text: "When the computer shuts down, on Windows and on Linux, other programs are closed by force, so unsaved work in them is lost. Save it before you walk away. You can also switch the forced closing off in the settings of my program, but then the system may stop at a question about unsaved work and the computer stays on until morning.",
           },
-          { t: "h2", id: "safety", text: "The brakes" },
+          { t: "h2", id: "safety", text: "What keeps it from shutting down too early" },
           {
             t: "p",
-            text: "A program that powers off your machine should fear shutting down too early far more than too late. So a shutdown has to pass 17 independent gates. The main ones:",
+            text: "A program that switches off your computer should fear doing it too early far more than too late. So it has 17 separate safeguards. The main ones:",
           },
           {
             t: "list",
             items: [
-              "it starts disarmed; arming takes a click and a confirmation,",
-              "every condition must be green 3 times in a row, and every session quiet for at least 300 seconds,",
-              "you must be idle for 600 seconds too, so it won't power off a machine you're sitting at,",
-              "a 90-second countdown with Cancel (Esc works too) comes first, then a 60-second cooldown after any cancel,",
-              "a `STOP` file in the program folder blocks everything, no matter what else is true,",
-              'a scanner error blocks shutdown: "I can\'t see anything" is not "everything is done",',
-              "processes listed in `guard_patterns`, say an ffmpeg render, block it as well,",
-              "the example config ships with `dry_run: true`, so at first it only logs what it would have done.",
+              "at first it runs as a rehearsal: it only writes down what it would have done, and you turn on real shutdown in the settings,",
+              'even then it waits after every start until you click "Arm", which tells it to watch the computer, and confirm,',
+              "every condition must be green at 3 checks in a row, and nothing new may have appeared in any session's record for at least 300 seconds,",
+              "the computer goes off only when nobody has touched the mouse or the keyboard for 600 seconds, so it won't go off while you work,",
+              "before a shutdown there is a 90-second countdown with a Cancel button, and after a cancel a 60-second break,",
+              'when the program can\'t read the records, the computer stays on: "I can\'t see anything" is not "everything is done",',
+              "you can name other programs, for example a video editor, and while they run the computer won't go off.",
             ],
           },
           { t: "h2", id: "install", text: "Install" },
           {
             t: "p",
-            text: "Windows, or Linux with systemd; macOS is not supported. On Windows the easy way is the `.exe` from [Releases](https://github.com/kamiljan11/claude-autoshutdown/releases). It isn't code-signed, so SmartScreen warns on first run. From source you need Python 3.14 and no extra packages:",
-          },
-          {
-            t: "code",
-            code: "git clone https://github.com/kamiljan11/claude-autoshutdown.git\ncd claude-autoshutdown\npython -m pytest -q",
-          },
-          {
-            t: "p",
-            text: "On Windows start it with `Claude AutoShutdown.vbs` (no console window). On Linux `./install-linux.sh` adds it to the app menu and the desktop. No admin rights needed: a normal account may shut down its own machine.",
+            text: "You need Claude Code and a computer with Windows or [Linux](/slowniczek/linux?lang=en), a free system used instead of Windows. It doesn't work on a Mac. On Windows, download it from [the program's page on GitHub](https://github.com/kamiljan11/claude-autoshutdown/releases), a site where programmers share their programs, and open the downloaded file. The first time, Windows warns that it doesn't know the author, because the file has no digital signature to confirm it. So download it only from that page. Instructions for Linux are [in the program's description](https://github.com/kamiljan11/claude-autoshutdown#readme). An ordinary account on the computer is enough to run it, without special permissions.",
           },
           { t: "h2", id: "limits", text: "What it doesn't do" },
           {
             t: "list",
             items: [
-              "A session waiting for your answer to a permission prompt has an open turn, so it blocks shutdown. On purpose.",
-              "If you interrupt an agent with Esc in the middle of a tool call, the turn stays open and the app won't see the session as abandoned.",
-              "It knows nothing about work outside Claude Code, like a running `git push`. That's what `guard_patterns` is for.",
-              "There is no installer for Windows.",
+              "When Claude is waiting for your permission, for example to delete a file, the program takes the work as still going on and won't switch the computer off. That is on purpose: you may be about to answer.",
+              "If you stop Claude halfway through a job with the Esc key and walk away, the program still thinks the work goes on and won't switch the computer off.",
+              "It knows nothing about work in other programs, for example a film that is being saved. The name of such a program has to be added in the settings.",
             ],
           },
           {
             t: "p",
-            text: "The code is MIT-licensed: [github.com/kamiljan11/claude-autoshutdown](https://github.com/kamiljan11/claude-autoshutdown). The README documents every gate and every measurement mentioned here.",
+            text: "The program is free. Its [code](/slowniczek/kod-zrodlowy?lang=en), the text it was made from, can be read and changed by anyone on [the program's page](https://github.com/kamiljan11/claude-autoshutdown). The description on that page lists all the safeguards and measurements I write about here.",
           },
         ],
       },

@@ -121,6 +121,6 @@ the other steps.
 ## The posts from before
 
 `docs/blog-receipts/exempt.json` names the posts published before 2026-12-24 with short hashes of their text. They owe
-no receipt and no link inside the text. A correction is fine; when more than a tenth of the words changed, the test
-asks for a receipt. Then take the post through the steps and remove its name from `exempt.json` and from `BEFORE_THE_GATE` in
+no receipt and no link inside the text. A correction is fine, and so is a new cover; when more than a tenth of the words changed, the
+test asks for a receipt. Then take the post through the steps and remove its name from `exempt.json` and from `BEFORE_THE_GATE` in
 `posts.test.ts`. Nothing is ever added to either, and hashes are not refreshed: the test holds the hash of every entry.

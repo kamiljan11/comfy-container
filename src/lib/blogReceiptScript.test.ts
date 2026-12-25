@@ -9,11 +9,12 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { POSTS } from "../data/posts";
+import { searchTitle } from "./blogSeo";
 import { LANGS, claimNumbers, copySources, plain, plainParts, plainText } from "./blogText";
 
 const TIMEOUT = 60_000;
 const post = POSTS.find((p) => p.external) ?? POSTS[0];
-const phrase = plainParts(post.body.pl)[0].split(" ").slice(0, 2).join(" ");
+const phrase = searchTitle(post).split(" ").slice(0, 2).join(" ");
 
 let dir = "";
 let server: Server;
@@ -31,6 +32,9 @@ const run = (args: string[], checker = "clean.py", more: Record<string, string> 
       BLOG_RECEIPTS_DIR: dir,
       HUMANIZER_CHECK: at(checker),
       LANGUAGE_TOOL_CHECK: at("lt.py"),
+      // the day the post last changed: a seal of a later day would ask for a new `updated`
+      NODE_OPTIONS: `--import ${pathToFileURL(join(process.cwd(), "e2e/server-clock.mjs")).href}`,
+      SERVER_TIME: `${post.updated ?? post.date}T12:00:00Z`,
       ...more,
     };
     execFile("node", ["scripts/blog-receipt.mjs", ...args], { env }, (error, stdout, stderr) =>
