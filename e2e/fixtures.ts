@@ -75,7 +75,13 @@ export async function fetchFont(route: Route, dir: string): Promise<void> {
       `[e2e fonts] ${route.request().url()} gave no answer in ${FONT_FETCH_TIMEOUT_MS} ms: ${String(error)}`,
     );
   }
-  if (response?.ok()) keep(file, await response.body());
+  if (response?.ok())
+    try {
+      keep(file, await response.body());
+    } catch (error) {
+      // the test ended meanwhile and took the answer along; the next page asks again
+      console.warn(`[e2e fonts] an answer was not kept: ${String(error)}`);
+    }
   // an aborted stylesheet would log a console error and fail the console checks; an empty one does not
   await answerWith(route, response ? { response } : { status: 200, contentType, body: "" });
 }
