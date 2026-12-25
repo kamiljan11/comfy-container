@@ -13,6 +13,8 @@ const local = `http://127.0.0.1:${LOCAL}`;
 
 export default defineConfig({
   testDir: "e2e-guru",
+  // beside the results of the main suite, which are kept when this one starts
+  outputDir: "test-results/guru",
   forbidOnly: !!process.env.CI,
   workers: 1,
   use: { baseURL: `http://localhost:${PORT}`, trace: "retain-on-failure" },
