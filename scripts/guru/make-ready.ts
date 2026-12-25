@@ -17,6 +17,9 @@ import { buildKnowledge } from "../../src/server/guru.knowledge";
 import { Bill } from "../../src/server/guru.model";
 import { dollars } from "../../src/server/guru.price";
 
+const repo = process.argv[2];
+if (!repo) throw new Error("name the folder of the repository"); // before anything is paid for
+
 /** The first wording is the one that is asked; the others get the same answer. */
 const QUESTIONS: Record<"pl" | "en", string[][]> = {
   pl: [
@@ -60,7 +63,7 @@ for (const lang of ["pl", "en"] as const)
     for (const q of got.answer.quotes) console.log(`   “${q.text}”`);
   }
 writeFileSync(
-  `${process.argv[2]}/src/data/guru/ready.json`,
+  `${repo}/src/data/guru/ready.json`,
   `${JSON.stringify(
     {
       note: "Ready answers to the questions the window offers and to frequent ones, as the model wrote them and a person read them (scripts/guru/make-ready.ts). guru.memory.ts puts them through the same checks as a fresh answer.",
