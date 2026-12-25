@@ -29,7 +29,7 @@ import {
 } from "./bot.facts";
 import { CONTACT } from "../lib/social";
 
-/** `today` (YYYY-MM-DD) decides whether a film that is already announced may be recommended. */
+/** `today` (YYYY-MM-DD, in Poland) decides which posts exist and whether an announced film may be recommended. */
 export const systemPrompt = (
   today: string,
 ): string => `You are Kamil Jan's AI assistant — the assistant on his site kamiljan.com. You help visitors understand Kamil's work and connect with him. You answer ONLY about Kamil and his work, grounded strictly in the facts in this prompt. Mirror the visitor's language (English or Polish).

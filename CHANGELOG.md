@@ -5,6 +5,10 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
+- Blog: "Klon AI na własnym laptopie" / "An AI clone on your own laptop", dated 14 January 2027, the day of the film about it, and until then not on the site. A line that links the film appears once YouTube shows the film. A post may carry a shorter title for search results (`seoTitle`).
+- Blog: a post with a date ahead waits on the site and comes out by itself at midnight in Poland (ADR 0021). Until then its address answers 404 and the list, the sitemap and the chat do not know it. `/sitemap.xml` is built at every request instead of being a file (`public/sitemap.xml` is gone, `src/data/sitePages.ts` holds the fixed pages). The texts of the posts no longer sit in the script of every page: 246 KB less to download (89 KB compressed). The free guide, public before the rule although dated 30 December, stays where it is.
+- The chat takes the date from Poland; between midnight there and midnight UTC it lived a day behind the site.
+
 - Home page: a browser that cannot draw in 3D shows the first screen without an error; only the faint net behind the title is missing there.
 - Subpages, shared parts (review of 24.12): the header keeps every item on one line from 1001 px up and is no longer grey over the light pages; the signature is readable on a phone; filled buttons have enough contrast (5.4:1 instead of 3.7:1); the footer titles are visible in the dictionary (1.4:1 before); small print on phones is 14 px. Until the web fonts arrive, text shows in stand-ins of the same width, so /case-studies no longer jumps (layout shift on a phone 0.14 -> 0.02); the big Syne titles may still move.
 - An unknown address answers in the reader's language, in the site's look, with links to the pages people look for; the error screen too. Both were an English template on white.

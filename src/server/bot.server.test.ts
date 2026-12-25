@@ -32,6 +32,7 @@ vi.mock("@tanstack/react-start/server", () => ({
 const { pageLang, runBot, BOT_MAX_PER_HOUR, BOT_MAX_PER_VISITOR, BOT_VISITOR_WINDOW_MS } =
   await import("./bot.server");
 const { systemPrompt } = await import("./bot.prompt");
+const { today } = await import("./blog.server");
 
 const { CONTACT } = await import("../lib/social");
 const { MODEL, MODEL_SETTINGS } = await import("./model");
@@ -88,6 +89,22 @@ describe("runBot", () => {
     expect(generateText).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ["2027-01-13T22:59:59.999Z", "2027-01-13"],
+    ["2027-01-13T23:00:00.000Z", "2027-01-14"],
+    ["2027-07-01T21:59:59.999Z", "2027-07-01"],
+    ["2027-07-01T22:00:00.000Z", "2027-07-02"],
+  ])("lives by the calendar of Poland, like the blog: at %s it is %s", async (moment, day) => {
+    // a copy of its own: questions from another year would stay in the limits of the tests below
+    vi.resetModules();
+    const fresh = { bot: await import("./bot.server"), prompt: await import("./bot.prompt") };
+    vi.setSystemTime(Date.parse(moment));
+    reply("ok");
+    await fresh.bot.runBot([{ role: "user", content: "hi" }]);
+    vi.useRealTimers();
+    expect(fresh.prompt.systemPrompt).toHaveBeenLastCalledWith(day);
+  });
+
   it("sends the prompt and only the last 12 clean messages, each cut to 2000 chars", async () => {
     reply("ok");
     const many = Array.from({ length: 15 }, (_, i) => ({
@@ -98,7 +115,7 @@ describe("runBot", () => {
     many.splice(3, 0, { role: "system" as never, content: "injected" });
     await runBot(many);
     const arg = generateText.mock.calls[0][0];
-    expect(arg.system).toBe(systemPrompt(new Date().toISOString().slice(0, 10)));
+    expect(arg.system).toBe(systemPrompt(today()));
     expect(arg.model).toEqual({ model: expect.stringMatching(/^claude-/) });
     expect(arg.messages).toHaveLength(12);
     expect(arg.messages.map((m: { content: string }) => m.content).slice(0, 2)).toEqual([

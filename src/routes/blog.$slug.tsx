@@ -1,34 +1,36 @@
 import { createContext, useContext } from "react";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { type Lang } from "../i18n";
 import { useFreeFilmOut } from "../hooks/useFreeFilmOut";
 import { useLang } from "../hooks/useLang";
-import { findPost, shareImage, type Block } from "../data/posts";
+import type { Block } from "../data/posts";
+import { loadPost } from "../lib/blog.functions";
 import { formatDate } from "../lib/formatDate";
 import { FREE_FILM_ID, isFreeFilmLink, isFreeFilmOut, premiereLabel } from "../lib/freeFilm";
 import { inlineSegments } from "../lib/inline";
+import { shareImage } from "../lib/postPictures";
 import { pageMeta } from "../lib/seo";
 import { YouTubeFacade } from "../components/YouTubeFacade";
 
 /**
- * One blog post. Content comes from src/data/posts.ts; this file only lays it
- * out. Meta is Polish on the server (the blog's default language), the body
- * follows the language toggle like every other page.
+ * One blog post. The server hands it over when its day has come (src/server/blog.server.ts) and
+ * answers 404 until then; this file only lays it out. Meta is Polish on the server (the blog's
+ * default language), the body follows the language toggle like every other page.
  */
 
 export const Route = createFileRoute("/blog/$slug")({
-  loader: ({ params }) => {
-    if (!findPost(params.slug)) throw notFound();
-    return { slug: params.slug, filmOut: isFreeFilmOut(Date.now()) };
-  },
-  head: ({ params }) => {
-    const p = findPost(params.slug);
+  loader: async ({ params }) => ({
+    post: await loadPost({ data: params.slug }),
+    filmOut: isFreeFilmOut(Date.now()),
+  }),
+  head: ({ params, loaderData }) => {
+    const p = loaderData?.post;
     const b = p?.body.pl;
     const url = `https://kamiljan.com/blog/${params.slug}`;
     return {
       meta: [
         ...pageMeta({
-          title: b ? `${b.title} | Kamil Jan` : "Blog | Kamil Jan",
+          title: b ? (b.seoTitle ?? `${b.title} | Kamil Jan`) : "Blog | Kamil Jan",
           description: b?.description ?? "",
           url,
           locale: "pl_PL",
@@ -210,11 +212,9 @@ function PostBlock({ b, lang }: { b: Block; lang: Lang }) {
 }
 
 function PostPage() {
-  const { slug, filmOut: outAtLoad } = Route.useLoaderData();
+  const { post, filmOut: outAtLoad } = Route.useLoaderData();
   const filmOut = useFreeFilmOut(outAtLoad);
   const [lang] = useLang("pl");
-  const post = findPost(slug);
-  if (!post) return null;
   const b = post.body[lang];
   const c = COPY[lang];
   const soon = !filmOut && b.blocks.some((x) => x.t === "youtube" && x.id === FREE_FILM_ID);

@@ -13,6 +13,7 @@ import { PROJECT_STATUSES, PROJECTS } from "../data/projects";
 import { SERVICES } from "../data/services";
 import { KNOWLEDGE_ITEMS } from "../data/siteMap";
 import { CONTACT, SOCIAL } from "../lib/social";
+import { postsOut } from "./blog.server";
 import {
   factLines,
   languageLine,
@@ -50,10 +51,19 @@ describe("the bot's prompt knows the site", () => {
   it("names the newest blog posts and counts all of them the way the data does", () => {
     // it used to say the blog was empty; claude-review caught that on the PR
     // that published the first post
-    const count = `${String(POSTS.length)} post${POSTS.length === 1 ? "" : "s"} so far`;
-    expect(PROMPT).toContain(count);
-    const newest = [...POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, MAX_POSTS);
-    for (const p of newest) expect(PROMPT).toContain(`kamiljan.com/blog/${p.slug}`);
+    const out = postsOut(TODAY);
+    expect(PROMPT).toContain(`${String(out.length)} posts so far`);
+    for (const p of out.slice(0, MAX_POSTS))
+      expect(PROMPT).toContain(`kamiljan.com/blog/${p.slug}`);
+  });
+
+  it("has not heard of a post whose day has not come", () => {
+    const waiting = POSTS.filter((p) => !postsOut(TODAY).includes(p));
+    for (const p of waiting) {
+      expect(PROMPT).not.toContain(p.slug);
+      expect(PROMPT).not.toContain(p.body.en.title);
+      expect(systemPrompt(p.date)).toContain(`kamiljan.com/blog/${p.slug}: ${p.body.en.title}`);
+    }
   });
 
   it("does not grow with every post: older ones become one line with the address of the blog", () => {
