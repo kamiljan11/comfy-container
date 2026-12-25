@@ -6688,7 +6688,7 @@ header[id] {
     padding: 8px 0 12px;
   }
   .omnie-head + .section-label {
-    margin-top: 28px;
+    margin-top: 36px;
   }
 }
 
@@ -9286,10 +9286,24 @@ body:has(.slw-page) .cursor-ptr.hovering .cursor-nib path:first-child {
   .sol-tab {
     padding-block: 13px;
   }
+  .sol-wrap {
+    align-items: stretch;
+  }
+  /* as tall as the list beside it, before the drawing is there too */
+  .sol-panel {
+    position: static;
+    display: flex;
+    flex-direction: column;
+  }
   .sol-art {
+    width: 100%;
     max-width: 520px;
     margin: 0 auto 24px;
     aspect-ratio: 16 / 9;
+  }
+  .sol-cta {
+    align-self: flex-start;
+    margin-top: auto;
   }
 
   /* the figure stands inside the same edges as the text */
