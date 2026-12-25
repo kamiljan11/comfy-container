@@ -168,6 +168,15 @@ describe("contents and exercises", () => {
       "Reflection on the chapter",
     ]);
     expect(at("always-try-your-very-best").map((e) => e.title)).toEqual(["25 Spiritual Virtues"]);
+    // the short book: the chapter with the weekly plan is in the list, as in the full one
+    const micro = exercises(books.short).find((g) => g.id === "practice-micro-awareness");
+    expect(micro?.items).toEqual([
+      { title: "The “Holy 5” — Core Areas of Focus", kind: "Questions", block: 4 },
+      { title: "A Weekly Practice Flow", block: 17 },
+    ]);
+    expect(at("practice-micro-awareness").map((e) => e.title)).toEqual([
+      "How the Challenge Works: A Weekly Structure",
+    ]);
     // the four places the reader of the evening missed
     expect(at("what-is-consciousness")).toHaveLength(1);
     expect(at("what-is-the-evolution-of-the-consciousness")[0].title).toBe(

@@ -34,6 +34,10 @@ for an easier way to read on small screens, with the author's words untouched.
   of the home page (`src/lib/reader/anchor.ts`), because a server never sees what follows the `#`.
 - The reader's last page also has the list of exercises, the picture credits and the imprint
   (`src/lib/books/matter.ts`, `Book.imprint`), so every form of the book has the same map.
+- That last page opens with a panel of the frame, in the reader's language and not in the author's words: the book ends,
+  and four quiet steps (the other book, the files, the exercises, the page to pass on). The exercises stand before the
+  author's disclaimer. In a list, grey marks only the line the edition added (`EDITORS_NOTE` in
+  `src/lib/reader/pages.ts`); a short name a chapter does not explain may be a link to the place that does (`nameLinks`).
 - The EPUB is written by `scripts/books/epub/` without new packages and checked by our own `check.py`.
 - The flipbook stays for windows of 900 px and more and loads only on a click.
 

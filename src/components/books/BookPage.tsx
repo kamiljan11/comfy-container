@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { FILES, READER_COPY } from "../../lib/reader/copy";
-import { BACK_ID, minutes } from "../../lib/reader/pages";
+import { BACK_ID, DISCLAIMER, minutes } from "../../lib/reader/pages";
 import type { BookInfo } from "../../lib/reader/reader.functions";
 import { loadPlace, LOOK_SCRIPT, placeHash, type Place } from "../../lib/reader/storage";
 import { Contents } from "./Contents";
@@ -48,7 +48,11 @@ export function BookPage({ book }: { book: BookInfo }) {
           <GoOn book={book} place={place} first={first.id} />
           <p className="rd-advice">
             {t.noAdvice}{" "}
-            <Link to="/ksiazki/$book/$chapter" params={{ book: book.key, chapter: BACK_ID }}>
+            <Link
+              to="/ksiazki/$book/$chapter"
+              params={{ book: book.key, chapter: BACK_ID }}
+              hash={DISCLAIMER.hash}
+            >
               {t.disclaimer}
             </Link>
           </p>

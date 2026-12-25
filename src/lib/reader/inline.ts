@@ -113,3 +113,18 @@ export function leadingMark(src: Inline): [MarkName | null, Inline] {
   const m = /^\s*\[\[([a-z]+)\]\]\s*/.exec(src);
   return m && m[1] in MARKS ? [m[1] as MarkName, src.slice(m[0].length)] : [null, src];
 }
+
+/** A short name a chapter uses without saying what it means, and the place of the book that explains it. */
+export interface NameLink {
+  name: string;
+  href: string;
+}
+
+/** The same tree with these names made links, where they stand as a word of their own. No word
+ *  changes: the name only leads somewhere. A name is letters and digits. */
+export const linkNames = (list: InlineNode[], names: NameLink[]): InlineNode[] =>
+  names.reduce(
+    (out, n) =>
+      link(out, new RegExp(`(?<![\\p{L}\\p{N}])(${n.name})(?![\\p{L}\\p{N}])`, "u"), () => n.href),
+    list,
+  );

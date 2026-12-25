@@ -12,7 +12,7 @@ import {
 } from "../../lib/books/model";
 import { FIGURE_SIZES, figureSrc } from "../../lib/reader/figures";
 import { leadingMark } from "../../lib/reader/inline";
-import { bookOfFile, otherBook } from "../../lib/reader/pages";
+import { bookOfFile, isEditorsNote, isLeadIn, otherBook } from "../../lib/reader/pages";
 import { Inline } from "./Inline";
 import { Mark } from "./Mark";
 
@@ -157,12 +157,10 @@ export function BlockView({
   }
 }
 
-/** Text from this length on goes under its name, so that the names can be skimmed. */
-const LONG_TEXT = 60;
-
+/** A name stands on its own line whenever words follow it: one rule for every list, as in the EPUB. */
 function itemClass(item: ListItem, signed: boolean, last: boolean): string | undefined {
   if (signed) return "rd-signed";
-  if (item.head) return item.text.length > LONG_TEXT ? "rd-named" : undefined;
+  if (item.head) return item.text || item.note ? "rd-named" : undefined;
   return last && item.text.length > SHORT_WORD ? "rd-long" : undefined;
 }
 
@@ -194,13 +192,20 @@ function ListView({
   const Head = block.entries ? (`h${level}` as const) : "strong";
   const isLong = (item: ListItem) => plainText(item.head ?? item.text).length > SHORT_WORD;
   const columns = block.items.filter(isLong).length * 3 <= block.items.length;
+  // a sentence that leads into the list is read as one, not as a heading
+  const leadIn = !plate && !!block.title && isLeadIn(block.title);
   return (
     <section className={`rd-list rd-${block.role}${columns ? " rd-columns" : ""}`}>
-      {block.title && (
-        <Title className="rd-label">
-          <Inline text={block.title} heading />
-        </Title>
-      )}
+      {block.title &&
+        (leadIn ? (
+          <p className="rd-leadin">
+            <Inline text={block.title} />
+          </p>
+        ) : (
+          <Title className="rd-label">
+            <Inline text={block.title} heading />
+          </Title>
+        ))}
       {/* role: Safari drops the list for a screen reader when the bullets are drawn by CSS */}
       <List
         role="list"
@@ -228,8 +233,9 @@ function ListView({
                   <Inline text={item.text} />
                 </span>
               )}
+              {/* grey is for the line of the edition; what the author wrote on has the colour of the text */}
               {item.note && (
-                <span className="rd-note">
+                <span className={isEditorsNote(item.note) ? "rd-note" : "rd-text"}>
                   {" "}
                   <Inline text={item.note} />
                 </span>

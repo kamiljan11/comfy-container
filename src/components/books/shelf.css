@@ -316,3 +316,20 @@ html:has(.books-page) .nav-cta,
     top: 64%;
   }
 }
+
+/* the site's footer on this page: one quiet row (SiteFooter.tsx) */
+.sf-quiet {
+  padding-block: 20px;
+}
+.sf-quiet .sf-bottom {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+  align-items: center;
+}
+.sf-quiet .sf-bottom a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+}

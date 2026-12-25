@@ -68,6 +68,20 @@ export function SiteFooter() {
   // the "About" menu also has #anchors into /o-mnie; the footer lists pages only
   const aboutPages = ABOUT_ITEMS[lang].filter((a) => !a.hash);
 
+  // The page of the books is for readers sent by a friend: after "who wrote it" come a name, a mail
+  // address and the privacy page, not the menu of the business (shelf.css). The header still has it.
+  if (pathname === "/ksiazki") {
+    return (
+      <footer className="sf sf-quiet">
+        <div className="sf-bottom">
+          <span>&copy; {new Date().getFullYear()} Kamil Jan Włodarczyk</span>
+          <a href="mailto:hello@kamiljan.com">hello@kamiljan.com</a>
+          <Link to="/polityka-prywatnosci">{t.privacy}</Link>
+        </div>
+      </footer>
+    );
+  }
+
   return (
     <footer className="sf">
       <div className="sf-grid">

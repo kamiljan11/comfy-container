@@ -204,6 +204,9 @@ for (const [width, size] of [
       "/ksiazki/short/always-try-your-very-best",
       "/ksiazki/short/activation-sessions",
       "/ksiazki/full/opening",
+      // the panel at the end of a book, and names that stand on their own line
+      "/ksiazki/short/after",
+      "/ksiazki/short/develop-formal-spiritual-practice",
     ]) {
       await page.goto(path);
       const wide = await page.evaluate(() => {
@@ -271,6 +274,10 @@ test("text stands out enough in every theme", async ({ page }) => {
       "/ksiazki/short",
       // the dark opener of part two has a line of permission under its engraving
       "/ksiazki/full/the-practical-spiritual-path",
+      // the panel at the end of a book and the small print
+      "/ksiazki/short/after",
+      // the one grey line of the edition, in a list
+      "/ksiazki/short/develop-formal-spiritual-practice",
     ]) {
       await page.goto(path);
       const weak = await page.evaluate(() => {

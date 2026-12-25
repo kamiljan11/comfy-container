@@ -22,12 +22,17 @@ export function Search({
   const [q, setQ] = useState("");
   const [found, setFound] = useState<{ q: string; hits: Hit[] } | null>(null);
   const [error, setError] = useState(false);
+  /** Asked with one letter: a line says why nothing comes. */
+  const [short, setShort] = useState(false);
   const list = useRef<HTMLDivElement>(null);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setError(false);
-    if (q.trim().length < 2) return setFound(null);
+    if (q.trim().length < 2) {
+      setShort(q.trim().length > 0);
+      return setFound(null);
+    }
     try {
       setFound({ q, hits: await searchHeld(book.key, q) });
       list.current?.scrollTo(0, 0);
@@ -47,6 +52,7 @@ export function Search({
             value={q}
             onChange={(e) => {
               setQ(e.target.value);
+              setShort(false);
               if (!e.target.value) setFound(null);
             }}
             placeholder={t.searchFor}
@@ -57,7 +63,7 @@ export function Search({
           <button type="submit">{t.search}</button>
         </form>
         <p className="rd-search-n" role="status">
-          {error ? t.searchFailed : found ? t.found(found.hits.length) : ""}
+          {error ? t.searchFailed : short ? t.searchShort : found ? t.found(found.hits.length) : ""}
         </p>
       </div>
       <div className="rd-sheet-scroll" ref={list}>
@@ -74,8 +80,12 @@ export function Search({
                     state={{ find: found.q }}
                     onClick={onPick}
                   >
-                    <b lang={page?.kind === "chapter" ? "en" : undefined}>
-                      {page && (page.short || pageName(page, t))}
+                    <b>
+                      <span lang={page?.kind === "chapter" ? "en" : undefined}>
+                        {page && (page.short || pageName(page, t))}
+                      </span>
+                      {/* the same words stand with the drawing and in the text: this tells them apart */}
+                      {h.block === 0 && ` · ${t.atHead}`}
                     </b>
                     <span lang="en">
                       {h.before}

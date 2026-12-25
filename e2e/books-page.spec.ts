@@ -152,14 +152,14 @@ test("the reader has an imprint, and leads to every exercise", async ({ page }) 
   await page.setViewportSize(PHONE);
   await page.goto("/ksiazki/full?lang=en");
   await expect(page.locator(".rd-advice")).toContainText("not medical or psychological advice");
-  await page.getByRole("link", { name: "About this edition" }).click();
+  await page.getByRole("link", { name: "About this edition", exact: true }).click();
   const edition = page.locator("#edition");
   await expect(edition).toBeInViewport();
   await expect(edition).toContainText("First book edition, December 2026");
   await expect(edition).toContainText("© 2026 Kamil Jan");
 
   await page.locator(".rd-bar a").click();
-  await page.getByRole("dialog").getByRole("link", { name: "Exercises" }).click();
+  await page.getByRole("dialog").getByRole("link", { name: "Exercises", exact: true }).click();
   const list = page.locator("#exercises");
   await expect(list).toBeInViewport();
   // the topic stands first, not "Reflection" five times

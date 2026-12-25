@@ -33,6 +33,15 @@ function currentBlock(body: HTMLElement): number {
   return n;
 }
 
+/** How large the running text really is, 1 = the normal size: the chosen step, less what a narrow screen
+ *  takes back so that a long word still fits (reader.css, container rd-body). */
+export function shownSize(body: HTMLElement, step: number): number {
+  const block = body.querySelector<HTMLElement>(".rd-b");
+  const whole = parseFloat(getComputedStyle(body).fontSize);
+  const real = block ? parseFloat(getComputedStyle(block).fontSize) : whole;
+  return whole > 0 && real > 0 ? (step * real) / whole : step;
+}
+
 /** Look of the text, kept on the device. A change keeps the paragraph being read in its place. */
 export function useLook(root: RefObject<HTMLElement | null>, body?: RefObject<HTMLElement | null>) {
   const [prefs, setPrefs] = useState<Prefs>(DEFAULT_PREFS);

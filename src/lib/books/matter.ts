@@ -42,6 +42,26 @@ export interface ExerciseGroup {
 /** A heading that only announces ("Step by Step:"); the one above it tells what it is about. */
 const ANNOUNCES = /^step by step/i;
 
+/** A plan to follow that the author set as a plain list under its name ("A Weekly Practice Flow:"). */
+const PLAN = /\bpractice flow$/i;
+
+/** “What thoughts are present right now?”: a question to put to oneself, in the author's quotes. */
+const ASKS = /^“[^”]*\?”/;
+
+/** Whether the heading at `at` opens a set of questions to work through: until the next heading of its
+ *  level come two or more plain lists, and every entry of them is a quoted question (the "Holy 5" of
+ *  the short book). */
+function opensQuestions(blocks: Block[], at: number): boolean {
+  const end = blocks.findIndex((b, i) => i > at && b.kind === "h" && b.level === 2);
+  const lists = blocks
+    .slice(at + 1, end < 0 ? undefined : end)
+    .filter((b) => b.kind === "list" && b.role === "plain" && !b.title);
+  return (
+    lists.length >= 2 &&
+    lists.every((l) => l.kind === "list" && l.items.every((i) => ASKS.test(plainText(i.text))))
+  );
+}
+
 function exercisesIn(chapter: Chapter): Exercise[] {
   const out: Exercise[] = [];
   /** The last heading, and how many blocks ago it stood. */
@@ -52,9 +72,13 @@ function exercisesIn(chapter: Chapter): Exercise[] {
     if (b.kind === "h") {
       if (!ANNOUNCES.test(b.text)) topic = name(b.text);
       since = 0;
+      if (b.level === 2 && opensQuestions(chapter.blocks, block))
+        out.push({ title: topic, kind: "Questions", block });
     } else if (b.kind === "practice") {
       out.push({ title: name(b.title), kind: b.when && name(b.when), block });
     } else if (b.kind !== "list") return;
+    else if (b.role === "plain" && b.title && PLAN.test(name(b.title)))
+      out.push({ title: name(b.title), block });
     else if (b.entries)
       b.items.forEach((i, item) => out.push({ title: name(i.head ?? i.text), block, item }));
     else if (b.role === "questions") {

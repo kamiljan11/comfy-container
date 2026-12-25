@@ -2,6 +2,7 @@
 // __root, so a page cannot forget it and none can have two.
 import { test, expect } from "./fixtures";
 
+// /ksiazki has the quiet form of it (e2e/reader-stranger.spec.ts)
 const PAGES = [
   "/",
   "/o-mnie",
@@ -11,7 +12,6 @@ const PAGES = [
   "/case-studies",
   "/blog",
   "/kontakt",
-  "/ksiazki",
   "/claude",
   "/cv",
 ];
