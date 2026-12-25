@@ -6,6 +6,7 @@ import { READER_COPY } from "./copy";
 import {
   chapterAt,
   chapterCount,
+  nameInBar,
   placeName,
   readToEnd,
   restingSpan,
@@ -78,6 +79,17 @@ describe("the name of a place", () => {
       FULL.find((p) => p.id === "the-guidebook-s-faq")!.title,
       "koniec książki",
     ]);
+  });
+});
+
+describe("a name in the bar", () => {
+  it("is short enough for a phone, and cut between two words", () => {
+    for (const page of [...SHORT, ...FULL]) {
+      const name = nameInBar(page, READER_COPY.pl);
+      expect(name.length, name).toBeLessThanOrEqual(27);
+      expect(name).not.toMatch(/\s…$/);
+    }
+    expect(nameInBar(SHORT[3], READER_COPY.pl)).toBe("rozdział 3");
   });
 });
 

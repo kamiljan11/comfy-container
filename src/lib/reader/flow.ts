@@ -83,6 +83,12 @@ export const sentenceCase = (s: string): string => s.charAt(0).toUpperCase() + s
 export const resumeLabel = (to: Resume, count: number, t: ReaderCopy): string =>
   to.again ? t.again : t.goOnTo(placeName(to.page, count, t));
 
+const LONGEST_NAME = 26;
 /** The same for the narrow bar: "chapter 3", without the count. */
-export const nameInBar = (page: PageInfo, t: ReaderCopy): string =>
-  page.number !== null ? t.chapter(page.number).toLowerCase() : placeName(page, 0, t);
+export function nameInBar(page: PageInfo, t: ReaderCopy): string {
+  if (page.number !== null) return t.chapter(page.number).toLowerCase();
+  const name = placeName(page, 0, t);
+  if (name.length <= LONGEST_NAME) return name;
+  const cut = name.lastIndexOf(" ", LONGEST_NAME);
+  return `${name.slice(0, cut > 0 ? cut : LONGEST_NAME)}…`;
+}

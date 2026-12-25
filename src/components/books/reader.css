@@ -1227,11 +1227,6 @@ html:has(.rd)::view-transition-new(*) {
   max-width: 100%;
 }
 .rd-where span:first-child {
-  /* the name of a chapter without a number can be long: two lines of it at most */
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
   color: var(--rd-fg);
 }
 .rd-where i {
@@ -1286,7 +1281,7 @@ html:has(.rd)::view-transition-new(*) {
     position: absolute;
     width: 1px;
     height: 1px;
-    overflow: hidden;
+    white-space: nowrap;
     clip-path: inset(50%);
   }
   .rd-step-prev {

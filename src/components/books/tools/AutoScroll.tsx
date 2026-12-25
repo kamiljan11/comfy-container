@@ -135,7 +135,8 @@ export default function AutoScroll({
     const onHand = (e: Event) => {
       // its own buttons change the pace or stop it themselves
       const own = e.target instanceof Element && e.target.closest(".rd-strip, .rd-tool-auto");
-      if (own) return;
+      // the focus stands on its buttons: only the keys that press them or move on are theirs
+      if (own && !(e instanceof KeyboardEvent && !/^(Enter| |Tab|Shift)$/.test(e.key))) return;
       onStop();
       if (e.type !== "touchstart") return;
       // the same tap must not hide the bars, which have just come back
