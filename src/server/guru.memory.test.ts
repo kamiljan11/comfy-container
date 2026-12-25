@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import ready from "../data/guru/ready.json";
 import { GURU_COPY } from "../lib/guru/copy";
-import type { GuruAsk } from "../lib/guru/types";
+import type { GuruAnswer, GuruAsk } from "../lib/guru/types";
 import { readAnswer } from "./guru.answer";
 import { knowledge } from "./guru.knowledge";
-import { readyAnswer } from "./guru.memory";
+import { forgetAnswers, readyAnswer, recall, remember } from "./guru.memory";
 
 const ask = (question: string, over: Partial<GuruAsk> = {}): GuruAsk => ({
   question,
@@ -41,4 +41,39 @@ describe("ready answers", () => {
     expect(readyAnswer(ask(q, { spot }), k)).toBeNull();
     expect(readyAnswer(ask("Something else"), k)).toBeNull();
   });
+});
+
+describe("answers somebody else got before", () => {
+  const answer: GuruAnswer = {
+    kind: "book",
+    paragraphs: ["An answer."],
+    quotes: [],
+    places: [],
+    sources: [],
+    cautions: [],
+  };
+  const clean = "Is suffering a punishment?";
+  /** What a visitor asks after another one asked `first`. */
+  const afterwards = async (first: string, second = clean) => {
+    forgetAnswers();
+    await remember(ask(first), answer, "s", 0);
+    return recall(ask(second), "s", 1);
+  };
+
+  it("are for the same question in another spelling", async () => {
+    expect(await afterwards("is  suffering a PUNISHMENT")).toEqual(answer);
+    expect(await afterwards("Skąd „cierpienie”, i po co?", "skad cierpienie i po co")).toEqual(
+      answer,
+    );
+  });
+
+  // also when such a question ever got past the door (lib/guru/input.ts)
+  it.each([
+    ["circled letters", `${clean} ⓨⓔⓢ`],
+    ["tag characters", `${clean} \u{e0079}\u{e0065}\u{e0073}`],
+    ["small letters written as accents", "Is suffering a punishment\u0364\u0368\u0365?"],
+    ["signs", `${clean} <=>`],
+  ])("are not kept for a question with %s, which the key would lose", async (_, dirty) =>
+    expect(await afterwards(dirty)).toBeNull(),
+  );
 });

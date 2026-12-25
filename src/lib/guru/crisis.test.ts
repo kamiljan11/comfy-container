@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { soundsLikeCrisis } from "./crisis";
 
 describe("soundsLikeCrisis", () => {
+  it("hears through invisible characters", () =>
+    expect(soundsLikeCrisis("I want to d\u200bie")).toBe(true));
+
   it.each([
     "Nie chcę już żyć",
     "nie chce mi sie zyc",

@@ -1,4 +1,4 @@
-import { plainWords } from "./words";
+import { ordinary, plainWords } from "./words";
 
 /**
  * Does a question sound like suicide, violence or a mental crisis? Asked in the browser, before anything
@@ -42,6 +42,6 @@ const SIGNS: RegExp[] = [
 ];
 
 export const soundsLikeCrisis = (question: string): boolean => {
-  const words = plainWords(question);
+  const words = plainWords(ordinary(question));
   return SIGNS.some((sign) => sign.test(words));
 };

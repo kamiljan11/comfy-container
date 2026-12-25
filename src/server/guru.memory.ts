@@ -25,8 +25,15 @@ const sameQuestion = (q: string): string =>
     .replace(/\s+/g, " ")
     .trim();
 
+/** Latin letters, digits and everyday punctuation. The key drops the punctuation and the accents; whatever
+ *  else it would drop could say something to the model that the next asker does not see. */
+const KEY_KEEPS_IT = /^(?:(?=\p{L})\p{Script=Latin}|[\p{Nd}\s.,;:?!'"„”“‘’…–—()/%-])*$/u;
+
 const canRemember = (ask: GuruAsk): boolean =>
-  !ask.earlier.length && !ask.spot?.block && ask.question.length <= GURU.memory.maxChars;
+  !ask.earlier.length &&
+  !ask.spot?.block &&
+  ask.question.length <= GURU.memory.maxChars &&
+  KEY_KEEPS_IT.test(ask.question.normalize("NFC"));
 
 let written: Map<string, string> | undefined;
 
