@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { openings } from "../../scripts/guru/opening";
 import ready from "../data/guru/ready.json";
 import { GURU_COPY } from "../lib/guru/copy";
 import type { GuruAnswer, GuruAsk } from "../lib/guru/types";
@@ -31,6 +32,11 @@ describe("ready answers", () => {
       expect(dropped, questions[0]).toEqual({ quotes: 0, addresses: 0, leak: false });
       expect(answer.paragraphs.join(" ")).not.toMatch(/,,|\.:|\[|\]/);
     }
+  });
+
+  it("still point at the paragraphs they were written from", async () => {
+    // another opening here: find where the paragraph stands now, correct the address, then the line
+    expect(openings(await knowledge(), ready.answers)).toEqual(ready.places);
   });
 
   it("are for a first question only", async () => {

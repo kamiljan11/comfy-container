@@ -104,7 +104,7 @@ test("answers sentence by sentence, then names the place, and the link opens it"
   await expect(page.locator(".guru-label")).toHaveText("Z książki");
   await expect(page.locator(".guru-quote blockquote")).toContainText("a doorway to growth");
   await page.locator(".guru-quote a").click();
-  await expect(page).toHaveURL(/what-is-the-essence-of-suffering#b40$/);
+  await expect(page).toHaveURL(/what-is-the-essence-of-suffering#b36$/);
   await expect(page.getByRole("dialog", { name: "Guru" })).toBeHidden();
   // the talk is still there in the next chapter, and gone after a reload
   await page.getByRole("link", { name: /Następny/ }).click();
@@ -482,4 +482,133 @@ test("two visitors at once get their own answers", async ({ browser }) => {
     await expect(p.locator(".guru-q")).toHaveText(`Twoje pytanie: Pytanie gościa ${i}?`);
     await p.context().close();
   }
+});
+
+/** Whether a hand reaches the middle of it, and nothing lies over it. */
+const free = (target: Locator) =>
+  target.evaluate((el) => {
+    const { x, y, width, height } = el.getBoundingClientRect();
+    return el.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+  });
+
+for (const [where, viewport] of [
+  ["phone", PHONE],
+  ["computer", { width: 1366, height: 768 }],
+] as const)
+  test.describe(`among the pages of the reader, on a ${where}`, () => {
+    test.use({ viewport, hasTouch: where === "phone", turn: "pages" });
+    const button = (page: Page) => page.getByRole("button", { name: "Zapytaj Guru", exact: true });
+    const pageNow = (page: Page) => page.locator(".rd-where span").first();
+    const next = (page: Page) => page.locator(".rd-step-next");
+
+    test("stands free beside the hint of the first visit, and its window covers the arrows", async ({
+      page,
+    }) => {
+      await agreedBefore(page);
+      await page.goto(CHAPTER);
+      await expect(page.locator(".rd-hint")).toBeVisible();
+      await expect(pageNow(page)).toContainText("Strona 1 ");
+      expect(await free(button(page))).toBe(true);
+      for (const other of [".rd-step-next", ".rd-step-prev", ".rd-tool-look"])
+        expect(await free(page.locator(other)), other).toBe(true);
+      const before = await pageNow(page).textContent();
+      await button(page).click();
+      const dialog = page.getByRole("dialog", { name: "Guru" });
+      await expect(dialog).toBeVisible();
+      for (const step of await page.locator(".rd-step, .rd-turn").all())
+        expect(await free(step)).toBe(false);
+      // the arrows move in the words of the question, and turn no page from anywhere in the window
+      await field(page).fill("ab");
+      await field(page).press("ArrowLeft");
+      await field(page).pressSequentially("x y");
+      await expect(field(page)).toHaveValue("ax yb");
+      await dialog.getByRole("button", { name: "Zamknij" }).focus();
+      for (const key of ["ArrowRight", "PageDown"]) await page.keyboard.press(key);
+      expect(await pageNow(page).textContent()).toBe(before);
+      await page.keyboard.press("Escape");
+      await expect(dialog).toBeHidden();
+      expect(await pageNow(page).textContent()).toBe(before);
+    });
+
+    test("knows the page one is on, and an answer opens the page it names", async ({ page }) => {
+      await agreedBefore(page);
+      await page.goto(CHAPTER);
+      await expect(button(page)).toBeVisible();
+      const first = await pageNow(page).textContent();
+      for (let i = 0; i < 4; i++) {
+        const was = (await pageNow(page).textContent()) ?? "";
+        await next(page).click();
+        await expect(pageNow(page)).not.toHaveText(was);
+      }
+      expect(await pageNow(page).textContent()).not.toBe(first);
+      await button(page).click();
+      await page.getByRole("button", { name: "Pytaj o akapit, który czytasz" }).click();
+      const start = ((await passageChip(page).textContent()) ?? "").replace("…", "").slice(0, 40);
+      const inSight = (text: string) =>
+        page.evaluate((words) => {
+          const edge = Number(document.querySelector<HTMLElement>(".rd")?.dataset.edge);
+          return [...document.querySelectorAll("[data-here] .rd-b")].some((b) => {
+            const { top, bottom } = b.getBoundingClientRect();
+            const said = (b.textContent ?? "").replace(/\s+/g, " ").trim();
+            return said.startsWith(words) && top < edge && bottom > 48;
+          });
+        }, text);
+      expect(start.length).toBeGreaterThan(5);
+      await expect(pageNow(page)).toContainText("Strona 5 ");
+      expect(await inSight(start)).toBe(true);
+      await page.waitForTimeout(GURU.page.minAgeMs);
+      await ask(page);
+      await page.locator(".guru-quote a").click();
+      await expect(page).toHaveURL(/#b36$/);
+      await expect.poll(() => inSight("Though our natural response is")).toBe(true);
+    });
+
+    test("selected words can be marked and asked about, from one menu", async ({ page }) => {
+      await agreedBefore(page);
+      await page.goto(CHAPTER);
+      await expect(button(page)).toBeVisible();
+      await next(page).click();
+      await page.evaluate(() => {
+        const edge = Number(document.querySelector<HTMLElement>(".rd")?.dataset.edge);
+        const p = [...document.querySelectorAll("[data-here] .rd-b p")].find((el) => {
+          const { top } = el.getBoundingClientRect();
+          return top > 48 && top < edge - 40;
+        });
+        if (p) window.getSelection()?.selectAllChildren(p);
+      });
+      const menu = page.getByRole("group", { name: "Zaznaczony tekst" });
+      const offer = menu.getByRole("button", { name: "Zapytaj Guru o ten fragment" });
+      await expect(offer).toBeVisible();
+      await expect(offer).toBeInViewport({ ratio: 1 });
+      expect(await free(offer)).toBe(true);
+      expect(await free(menu.getByRole("button", { name: "Zaznacz na złoto" }))).toBe(true);
+      expect(await free(next(page))).toBe(true);
+      const words = await page.evaluate(() => String(window.getSelection()).trim().slice(0, 30));
+      await offer.click();
+      await expect(passageChip(page)).toContainText(words);
+      await page.keyboard.press("Escape");
+      await expect(menu).toBeHidden();
+    });
+  });
+
+test("words of the next chapter are asked about as words of that chapter", async ({ page }) => {
+  await agreedBefore(page);
+  await page.goto(CHAPTER);
+  await expect(page.getByRole("button", { name: "Zapytaj Guru" })).toBeVisible();
+  // the next chapter comes when the end of this one is near
+  await page.locator(".rd-after").first().scrollIntoViewIfNeeded();
+  const other = page.locator('.rd-chapter[data-chapter="what-is-spirituality"]:not([data-here])');
+  await expect(other).toBeAttached();
+  const sent = page.waitForRequest((r) => (r.postData() ?? "").includes("Co to znaczy?"));
+  await other
+    .locator(".rd-b p")
+    .first()
+    .evaluate((p) => window.getSelection()?.selectAllChildren(p));
+  await page.getByRole("button", { name: "Zapytaj Guru o ten fragment" }).click();
+  await page.waitForTimeout(GURU.page.minAgeMs);
+  await ask(page, "Co to znaczy?");
+  const asked = (await sent).postData() ?? "";
+  expect(asked).toContain("what-is-spirituality");
+  expect(asked).not.toContain("what-is-the-essence-of-suffering");
+  await expect(page.locator(".guru-a-answered")).toBeVisible();
 });

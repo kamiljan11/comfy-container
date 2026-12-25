@@ -97,7 +97,13 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
   the server. Remove the override with `@vercel/blob` 3.0.1 or later (published 2026-12-21, still in the 7-day quarantine).
 - Changes stand in one line, so a flood makes readers wait and some of them read "try again". It cannot make the bill larger.
 - Those hashes expire after a day but leave the file only with the next question; the privacy policy says so.
-- A changed book: the ready answers may lose places (`guru.memory.test.ts` says so); run `scripts/guru/make-ready.ts` again.
+- A changed book: an address is only a number, so after a paragraph has gone the ones behind it move up. Seen on 2026-12-25,
+  when four repeated questions left chapter 1. `ready.json` therefore keeps the first words of every paragraph its answers
+  point at, and `guru.memory.test.ts` fails when another one stands there; correct the address, or run
+  `scripts/guru/make-ready.ts` again.
+- In the reader with pages (ADR 0024) selected words have one menu (`Highlights.tsx`): the colours, the note, and the question
+  to the guru; a browser without that menu gets the question alone. Words of a chapter that stands below the one being read
+  are asked about as words of their own chapter.
 - The guru always asks the built-in model (`model.ts`), not the one named in the store: the ceiling in dollars needs a known
   price, and one call a step means that a reader who leaves is billed once and never counts as a failure of the model.
 - Somebody with many addresses can use up the questions of a day; the bill stays under the ceiling, the book stays open.

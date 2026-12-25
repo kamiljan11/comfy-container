@@ -31,7 +31,7 @@
         "Co to jest duchowość?",
         "Czym jest praktyczna duchowość?"
       ],
-      "raw": "KIND: book\nKsiążka opisuje duchowość przede wszystkim jako rozpoznawanie i badanie wymiaru istnienia, który wykracza poza codzienną, materialną rzeczywistość [F2.1]. Nie ma jednej, powszechnie przyjętej definicji, ale dla kogoś, kto dotąd nad tym nie myślał, może to być poczucie, że w życiu jest coś więcej niż to, co widać zmysłami [F2.2]. W skrócie autor ujmuje to jako przebudzenie do pełniejszego, bardziej połączonego sposobu bycia [S2.5]. Często zaczyna się od cichej tęsknoty i prowadzi do pytań: kim jestem, po co tu jestem i co naprawdę ma znaczenie [S2.10].\nQUOTE [F2.1]: Spirituality is fundamentally about recognizing and exploring a dimension of existence that transcends ordinary material everyday reality."
+      "raw": "KIND: book\nKsiążka opisuje duchowość przede wszystkim jako rozpoznawanie i badanie wymiaru istnienia, który wykracza poza codzienną, materialną rzeczywistość [F2.1]. Nie ma jednej, powszechnie przyjętej definicji, ale dla kogoś, kto dotąd nad tym nie myślał, może to być poczucie, że w życiu jest coś więcej niż to, co widać zmysłami [F2.2]. W skrócie autor ujmuje to jako przebudzenie do pełniejszego, bardziej połączonego sposobu bycia [S2.5]. Często zaczyna się od cichej tęsknoty i prowadzi do pytań: kim jestem, po co tu jestem i co naprawdę ma znaczenie [S2.10].\nQUOTE [F2.1]: Spirituality is fundamentally about recognising and exploring a dimension of existence that transcends ordinary material everyday reality."
     },
     {
       "questions": ["O czym jest ta książka?", "O czym są te książki?", "Co jest w tej książce?"],
@@ -71,7 +71,7 @@
     },
     {
       "questions": ["What is spirituality?", "What is practical spirituality?"],
-      "raw": "KIND: book\nThe book answers in its chapter on what spirituality is. It does not give one fixed definition. It describes spirituality as recognising and exploring a dimension of existence that goes beyond ordinary material reality, a sense that there is \"something more\" to life [F2.1][F2.2]. At its heart it is a search for meaning, asking questions like \"Who am I?\" and \"Why am I here?\" [F2.11][F2.12]. The short version gives the core idea in one sentence [S2.12].\n\nQUOTE [F2.1]: Spirituality is fundamentally about recognizing and exploring a dimension of existence that transcends ordinary material everyday reality."
+      "raw": "KIND: book\nThe book answers in its chapter on what spirituality is. It does not give one fixed definition. It describes spirituality as recognising and exploring a dimension of existence that goes beyond ordinary material reality, a sense that there is \"something more\" to life [F2.1][F2.2]. At its heart it is a search for meaning, asking questions like \"Who am I?\" and \"Why am I here?\" [F2.11][F2.12]. The short version gives the core idea in one sentence [S2.12].\n\nQUOTE [F2.1]: Spirituality is fundamentally about recognising and exploring a dimension of existence that transcends ordinary material everyday reality."
     },
     {
       "questions": [
@@ -79,7 +79,7 @@
         "What are these books about?",
         "What is in the book?"
       ],
-      "raw": "KIND: book\nThe book presents itself as a guide to practical spirituality and the evolution of consciousness. Its author, Kamil Jan, writes that he synthesised the core principles of spirituality after 12 years of exploring many traditions, and that the book aims to show effective methods that enhance quality of life and reduce suffering [Fa.8]. The first part explores topics such as suffering, spirituality, consciousness and peak experiences, and the second part offers practical ways to get there, including the seven ways of practical spirituality [Fa.36][Fa.21].\n\n[Fa.8]"
+      "raw": "KIND: book\nThe book presents itself as a guide to practical spirituality and the evolution of consciousness. Its author, Kamil Jan, writes that he synthesised the core principles of spirituality after 12 years of exploring many traditions, and that the book aims to show effective methods that enhance quality of life and reduce suffering [Fa.8]. The first part explores topics such as suffering, spirituality, consciousness and peak experiences, and the second part offers practical ways to get there, including the seven ways of practical spirituality [Fa.37][Fa.21].\n\n[Fa.8]"
     },
     {
       "questions": ["What is ego?", "What is the ego?"],
@@ -89,5 +89,37 @@
       "questions": ["How do I meditate?", "How do I start meditating?", "How to meditate?"],
       "raw": "KIND: book\nThe book lists meditation among the elements of formal practice: silent sitting, mantra repetition, mindfulness, concentration techniques and guided visualisations, with Zazen and Vipassana given as examples [F14.5]. Its own method, in the Eight Limbs morning practice, moves through Pratyahara (turning attention away from the senses and scanning the body without judgment), then Dharana (anchoring focus on one point such as a mantra or the breath, and returning when the mind drifts), and then Dhyana (effort dissolving as concentration becomes effortless) [F14.16]. Start with 5 to 15 minutes a day, as the short version suggests [S14.7].\n\n[F14.16]"
     }
-  ]
+  ],
+  "places": {
+    "F1.1": "spiritual traditions suggest that suffering, at",
+    "F1.10": "- impact on the physical dimension:",
+    "F1.7": "spiritual teachings often point to a",
+    "F1.9": "many traditions say suffering starts when",
+    "F10.5": "when you are ready for the",
+    "F14.16": "- dedication to divinity dedicate the",
+    "F14.5": "elements often used in formal spiritual",
+    "F15.1": "micro-awareness is the profound yet simple",
+    "F15.2": "so much of our day can",
+    "F15.4": "functionally, micro-awareness is a practical tool",
+    "F15.9": "- as you read the email,",
+    "F2.1": "spirituality is fundamentally about recognising and",
+    "F2.11": "at its heart, spirituality is about",
+    "F2.12": "“who am i?” “why am i",
+    "F2.2": "after deep research, i discovered that",
+    "F3.1": "consciousness, in its most fundamental sense,",
+    "F3.12": "in this view, the universe is",
+    "F3.2": "this inner light is the very",
+    "F3.3": "in daily life, we move through",
+    "Fa.21": "- align with the evolutionary mindset",
+    "Fa.37": "we are going to explore those",
+    "Fa.8": "this collection is meticulously crafted to",
+    "S1.1": "suffering is something we all face,",
+    "S14.3": "your practice doesn't have to be",
+    "S14.6": "morning and evening: - morning is",
+    "S14.7": "aim for at least 5-15 minutes",
+    "S2.10": "who am i? why am i",
+    "S2.12": "key idea: spirituality is the journey",
+    "S2.5": "at its core, spirituality is about",
+    "S3.13": "micro-definitions of consciousness: - consciousness is"
+  }
 }

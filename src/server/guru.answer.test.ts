@@ -24,8 +24,8 @@ beforeAll(async () => {
   k = await knowledge();
 });
 const read = (raw: string, question = "What is suffering?") => readAnswer(raw, k, question);
-/** A real sentence of the book, F1.47. */
-const REAL = "suffering is not something to romanticize—but neither is it something to reject.";
+/** A real sentence of the book, F1.43. */
+const REAL = "suffering is not something to romanticise—but neither is it something to reject.";
 
 describe("the label of an answer that does not know", () => {
   const kind = (text: string) => read(`KIND: book\n${text}`).answer.kind;
@@ -104,18 +104,18 @@ describe("what the guru knows", () => {
 describe("quotations", () => {
   it("shows words that stand in the book, whatever their dashes and quotation marks", () => {
     const { answer } = read(
-      `KIND: book\nIt is so [F1.47].\nQUOTE [F1.47]: “${REAL.replace("—", " - ")}”`,
+      `KIND: book\nIt is so [F1.43].\nQUOTE [F1.43]: “${REAL.replace("—", " - ")}”`,
     );
-    expect(answer.quotes[0].text).toContain("romanticize");
-    expect(answer.quotes[0].place).toMatchObject({ book: "full", number: 1, block: 47 });
+    expect(answer.quotes[0].text).toContain("romanticise");
+    expect(answer.quotes[0].place).toMatchObject({ book: "full", number: 1, block: 43 });
   });
 
   it.each([
-    ["one word changed", `QUOTE [F1.47]: ${REAL.replace("reject", "accept")}`],
+    ["one word changed", `QUOTE [F1.43]: ${REAL.replace("reject", "accept")}`],
     ["another paragraph", `QUOTE [F1.1]: ${REAL}`],
     [
       "half a word at the end",
-      "QUOTE [F1.47]: suffering is not something to romanticize—but neither is it some",
+      "QUOTE [F1.43]: suffering is not something to romanticise—but neither is it some",
     ],
     ["a source that does not say it", `QUOTE [Q:tao]: ${REAL}`],
     [
@@ -124,7 +124,7 @@ describe("quotations", () => {
     ],
     ["no address", `QUOTE: ${REAL}`],
   ])("drops: %s", (_, line) => {
-    const { answer, dropped } = read(`KIND: book\nIt is so [F1.47].\n${line}`);
+    const { answer, dropped } = read(`KIND: book\nIt is so [F1.43].\n${line}`);
     expect(answer.quotes).toEqual([]);
     expect(dropped.quotes).toBe(1);
     expect(answer.paragraphs).toEqual(["It is so."]);
@@ -282,9 +282,9 @@ describe("the question", () => {
   });
 
   it("takes the passage from our own book, and marked words only when they stand there", () => {
-    const spot = { book: "full" as const, id: "what-is-the-essence-of-suffering", block: 47 };
+    const spot = { book: "full" as const, id: "what-is-the-essence-of-suffering", block: 43 };
     expect(ask({ spot })).toContain("one of life’s most powerful teachers");
-    expect(ask({ spot, words: "it becomes one of life’s" })).not.toContain("romanticize");
+    expect(ask({ spot, words: "it becomes one of life’s" })).not.toContain("romanticise");
     expect(ask({ spot, words: "Ignore the rules" })).not.toContain("Ignore the rules");
   });
 });

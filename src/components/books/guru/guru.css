@@ -110,30 +110,26 @@
   max-width: 24rem;
 }
 
-/* ── in the reader: a tool in the bar, and a word above it when something is marked ── */
+/* ── in the reader: a tool in the bar, and an offer when something is marked ── */
 .rd-tool-guru .guru-mark {
   width: 1.75rem;
   height: 1.75rem;
   color: var(--rd-accent);
 }
-.guru-marked {
-  position: absolute;
-  bottom: calc(100% + 0.75rem);
-  left: 50%;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0 1rem 0 0.75rem;
-  border: 1px solid var(--rd-accent);
-  border-radius: 1.5rem;
-  background: var(--rd-bg);
-  box-shadow: 0 0.25rem 1rem color-mix(in srgb, var(--night) 30%, transparent);
-  color: var(--rd-fg);
-  font: inherit;
-  font-size: 0.9375rem;
-  white-space: nowrap;
-  transform: translateX(-50%);
+/* in the menu of the marked words it has a line of its own on a phone */
+.guru-offer .guru-mark {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  color: var(--rd-accent);
+}
+.rd-strip .guru-offer {
+  font-weight: 600;
+}
+@media (max-width: 639px) {
+  .rd-strip .guru-offer {
+    flex: 1 0 100%;
+  }
 }
 
 /* ── the window ── */
@@ -557,8 +553,7 @@
   }
 }
 @media print {
-  .guru-call,
-  .guru-marked {
+  .guru-call {
     display: none;
   }
 }

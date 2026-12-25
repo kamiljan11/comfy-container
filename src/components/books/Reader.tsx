@@ -9,7 +9,7 @@ import { TOOLS_COPY } from "../../lib/reader/toolsCopy";
 import { EARLY_SCRIPT, LOOK_SCRIPT, SIZE_STEPS } from "../../lib/reader/storage";
 import { Chapter } from "./Chapter";
 import { Contents } from "./Contents";
-import { ReaderGuru } from "./guru/ReaderGuru";
+import { useReaderGuru } from "./guru/ReaderGuru";
 import { LookSettings } from "./LookSettings";
 import { Search } from "./Search";
 import { Sheet } from "./Sheet";
@@ -112,6 +112,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
     () => import("./tools/Highlights"),
     () => say({ text: w.notLoaded }),
   );
+  const guru = useReaderGuru({ book: book.key, chapter: page.id, root, body, lang });
   const site = useLoaded(sheet === "site", () => import("./tools/SiteMenu"), notLoaded);
   const more = useLoaded(sheet === "more", () => import("./tools/More"), notLoaded);
   useBrowserColour(prefs.theme);
@@ -270,8 +271,12 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
       {hint && !notice && !isAway && <Hint w={w} paged={paged} onAway={away} />}
       <NoticeLine notice={notice} say={say} />
       {aloud && voice && <voice.default root={root} lang={lang} onStop={stopAloud} />}
-      {marker && (
-        <marker.default root={root} book={book.key} open={open} lang={lang} w={w} say={say} />
+      {marker ? (
+        <marker.default root={root} book={book.key} open={open} lang={lang} w={w} say={say}>
+          {guru.offer}
+        </marker.default>
+      ) : (
+        guru.alone
       )}
       {auto && scroller && <scroller.default root={root} lang={lang} onStop={stopAuto} />}
       <div className="rd-bar" role="group" aria-label={t.bar} onClick={hint ? away : undefined}>
@@ -318,7 +323,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
             {t.ofBook(percent)}
           </span>
         </p>
-        <ReaderGuru book={book.key} chapter={page.id} body={body} lang={lang} />
+        {guru.tool}
         <button
           type="button"
           className="rd-tool rd-tool-look"

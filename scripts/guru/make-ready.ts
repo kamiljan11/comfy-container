@@ -16,6 +16,7 @@ import { answerQuestion } from "../../src/server/guru.ask";
 import { buildKnowledge } from "../../src/server/guru.knowledge";
 import { Bill } from "../../src/server/guru.model";
 import { dollars } from "../../src/server/guru.price";
+import { openings } from "./opening";
 
 const repo = process.argv[2];
 if (!repo) throw new Error("name the folder of the repository"); // before anything is paid for
@@ -75,6 +76,7 @@ writeFileSync(
     {
       note: "Ready answers to the questions the window offers and to frequent ones, as the model wrote them and a person read them (scripts/guru/make-ready.ts). guru.memory.ts puts them through the same checks as a fresh answer.",
       answers,
+      places: openings(k, answers),
     },
     null,
     2,

@@ -60,7 +60,7 @@ async function writeFile(req, res, pathname) {
 const ANSWER = `KIND: book
 Suffering, the book says, grows out of a misunderstanding of who we are [F1.7]. Many traditions describe it as clinging to a separate self [F1.9]. A small step for today: notice one moment in which you resist what is happening.
 
-QUOTE [F1.40]: From a spiritual perspective, suffering is not simply a negative force to be avoided, but a doorway to growth, insight, and inner transformation.`;
+QUOTE [F1.36]: From a spiritual perspective, suffering is not simply a negative force to be avoided, but a doorway to growth, insight, and inner transformation.`;
 
 async function model(req, res) {
   const asked = await body(req);

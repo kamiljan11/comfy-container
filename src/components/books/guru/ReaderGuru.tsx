@@ -1,4 +1,4 @@
-import { useEffect, useState, type RefObject } from "react";
+import { useEffect, useState, type ReactNode, type RefObject } from "react";
 import type { Lang } from "../../../i18n";
 import { GURU_COPY } from "../../../lib/guru/copy";
 import { setDraft } from "../../../lib/guru/draft";
@@ -18,18 +18,40 @@ const shorten = (s: string): string => {
   return text.length <= SHOWN ? text : `${text.slice(0, text.lastIndexOf(" ", SHOWN))}…`;
 };
 
-/** The guru in the reader: a tool in the bar, and an offer when somebody marks words of the book. */
-export function ReaderGuru({
+/** What is selected in the book. Several chapters stand on the page while somebody reads on, and only the
+ *  one being read has ids (Chapter.tsx), so the place is read from the text itself. */
+function markedNow(book: BookKey, root: HTMLElement | null): Passage | null {
+  const selection = window.getSelection();
+  const text = selection?.toString().trim() ?? "";
+  const from = selection?.rangeCount ? selection.getRangeAt(0).startContainer : null;
+  const block = (from instanceof Element ? from : from?.parentElement)?.closest(".rd-b");
+  const chapter = block?.closest<HTMLElement>(".rd-chapter")?.dataset.chapter;
+  if (text.length < 3 || !block?.parentElement || !chapter || !root?.contains(block)) return null;
+  return {
+    book,
+    id: chapter,
+    block: [...block.parentElement.children].indexOf(block) + 1,
+    shown: shorten(text),
+    words: text.slice(0, WORDS),
+  };
+}
+
+/** The guru in the reader: `tool` for the bar, with the window behind it, and `offer` while words of the
+ *  book are selected. The offer stands in the menu of the marked words (Highlights.tsx); `alone` is the same
+ *  one for a browser that has no such menu. */
+export function useReaderGuru({
   book,
   chapter,
+  root,
   body,
   lang,
 }: {
   book: BookKey;
   chapter: string;
+  root: RefObject<HTMLElement | null>;
   body: RefObject<HTMLElement | null>;
   lang: Lang;
-}) {
+}): { tool: ReactNode; offer: ReactNode; alone: ReactNode } {
   const on = useGuruIsOn();
   const [open, setOpen] = useState(false);
   const [marked, setMarked] = useState<Passage | null>(null);
@@ -37,20 +59,7 @@ export function ReaderGuru({
   useEffect(() => {
     if (!on) return;
     let timer = 0;
-    const read = () => {
-      const selection = window.getSelection();
-      const text = selection?.toString().trim() ?? "";
-      const from = selection?.rangeCount ? selection.getRangeAt(0).startContainer : null;
-      const block = (from instanceof Element ? from : from?.parentElement)?.closest(".rd-b");
-      if (text.length < 3 || !block || !body.current?.contains(block)) return setMarked(null);
-      setMarked({
-        book,
-        id: chapter,
-        block: Number(block.id.slice(1)),
-        shown: shorten(text),
-        words: text.slice(0, WORDS),
-      });
-    };
+    const read = () => setMarked(markedNow(book, root.current));
     // a touch on the offer takes the marking away first; the offer has to live a moment longer
     const later = () => {
       clearTimeout(timer);
@@ -61,9 +70,9 @@ export function ReaderGuru({
       clearTimeout(timer);
       document.removeEventListener("selectionchange", later);
     };
-  }, [on, body, book, chapter]);
+  }, [on, root, book]);
 
-  if (!on) return null;
+  if (!on) return { tool: null, offer: null, alone: null };
   const t = GURU_COPY[lang];
   const nearby = (): Passage | null => {
     const el = body.current;
@@ -73,7 +82,19 @@ export function ReaderGuru({
       : null;
   };
 
-  return (
+  const askAboutIt = () => {
+    setDraft({ passage: marked });
+    setMarked(null);
+    // the menu of the marked words goes with the selection; behind the window nothing waits
+    window.getSelection()?.removeAllRanges();
+    setOpen(true);
+  };
+  const offer = marked && !open && (
+    <button type="button" className="guru-offer" onClick={askAboutIt}>
+      <GuruMark /> {t.askAboutThis}
+    </button>
+  );
+  const tool = (
     <>
       <GuruStyles />
       <button
@@ -84,20 +105,8 @@ export function ReaderGuru({
         onClick={() => setOpen(true)}
       >
         <GuruMark />
+        <span className="rd-word">Guru</span>
       </button>
-      {marked && !open && (
-        <button
-          type="button"
-          className="guru-marked"
-          onClick={() => {
-            setDraft({ passage: marked });
-            setMarked(null);
-            setOpen(true);
-          }}
-        >
-          <GuruMark /> {t.askAboutThis}
-        </button>
-      )}
       <GuruWindow
         open={open}
         onClose={() => setOpen(false)}
@@ -107,4 +116,5 @@ export function ReaderGuru({
       />
     </>
   );
+  return { tool, offer, alone: offer && <div className="rd-strip">{offer}</div> };
 }
