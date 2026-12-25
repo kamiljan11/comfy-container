@@ -224,7 +224,9 @@ function check(key) {
   ]) {
     const list = report.named[name];
     if (!list.length) continue;
-    const lines = report.pages.flatMap((p, i) => (p.kind === kind ? [words[i]] : [])).join("\n");
+    // A few credits may stand under the index, on its last page.
+    const holds = (p) => p.kind === kind || (kind === "credits" && p.credits);
+    const lines = report.pages.flatMap((p, i) => (holds(p) ? [words[i]] : [])).join("\n");
     const printed = bare(lines);
     // A credit names its page first; an index line names it last.
     const there = (e) =>

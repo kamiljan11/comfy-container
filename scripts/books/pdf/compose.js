@@ -123,6 +123,19 @@
   }
 
   const tallOf = (rows) => rows.reduce((sum, r) => sum + r.h + r.gap, 0);
+  /** A session card under this share of a page is never cut by a page turn. */
+  const WHOLE_CARD = 0.5;
+  /** A list under this share of a page is not cut with more than `LIST_HOLE` lines of white left under its first part. */
+  const SHORT_LIST = 0.6;
+  /** A list of names in two columns that is cut by a page turn keeps this many names in each part. */
+  const LEAST_WORDS = 6;
+  const LIST_HOLE = 6;
+  /** What a panel of questions at the head of a page costs: more than a thin page before it. */
+  const BAND_FIRST = 30000;
+  /** The share of its height that a picture gives to keep the last page of a chapter whole. */
+  const PICTURE_GIVES = 0.3;
+  /** Between the frame of a warning and the tint of a panel, from text line to text line, in px. */
+  const FRAME_TO_BAND = 72;
 
   /** k of n: the place of a heading in a family of look-alike sections. */
   const dots = (k, n) => {
@@ -411,6 +424,15 @@
         inner[0].pen = NEVER;
       }
       rows.push(...inner);
+      // A short card (name, how often, a few lines, its link) is taken in at a glance: a page
+      // turn never cuts it. A long one may still be cut where its text allows.
+      if (tallOf(rows) < PAGE.height * WHOLE_CARD) {
+        const card = ++serial;
+        rows.forEach((r, i) => {
+          r.card = card;
+          if (i) r.pen = NEVER;
+        });
+      }
       return { before: 26, after: 22, rows: mark(rows, b.anchor) };
     },
     list: (b, ctx) => lists[listKind(b)](b, ctx),
@@ -420,8 +442,9 @@
     '<svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="none" style="stroke:var(--gold-ink)" stroke-width="1.2"/><path d="M9 4.6v5.6" fill="none" style="stroke:var(--gold-ink)" stroke-width="1.5" stroke-linecap="round"/><circle cx="9" cy="13" r="1" style="fill:var(--gold-ink)"/></svg>';
   /**
    * A warning beside an advice that can harm (our words, not the author's). Calm type in a
-   * double frame, the only frame of the book: it cannot be overlooked. It is never cut by a
-   * page turn, and it never leaves the advice it stands under.
+   * frame of one ink rule, the only frame of the book, with its sign: it cannot be overlooked,
+   * in grey print either. It is never cut by a page turn, and it never leaves the advice it
+   * stands under.
    */
   function warning(b) {
     const wrap = el("div", "warning");
@@ -701,7 +724,7 @@
       // Up to 26 items stand as one block; a longer list breaks into even blocks.
       const each = Math.ceil(sets.length / Math.ceil(sets.length / 26));
       for (let i = 0; i < sets.length; i += each) chunks.push([i, Math.min(sets.length, i + each)]);
-      const items = chunks.map(([from, to]) => {
+      const block = (from, to) => {
         const sum = heights.slice(from, to).reduce((a, c) => a + c, 0);
         const parts = [];
         let col = 0;
@@ -723,8 +746,22 @@
           y += heights[i];
           tallest = Math.max(tallest, y);
         }
-        return [{ h: tallest - pitch, gap: 0, pen: 0, parts, text: true }];
-      });
+        const row = { h: tallest - pitch, gap: 0, pen: 0, parts, text: true };
+        // Where the block opens a page and leaves a hole on the page before, textPages asks
+        // for it in two parts: the first as tall as the hole, the second on the next page.
+        // Each part is read down its two columns; never fewer than `LEAST_WORDS` names in a part.
+        row.split = (room) => {
+          let cut = 0;
+          for (let k = from + LEAST_WORDS; k <= to - LEAST_WORDS; k++)
+            if (block(from, k).h <= room) cut = k;
+          if (!cut) return null;
+          const second = block(cut, to);
+          Object.assign(second, { gap: 10, pen: -400, flex: 0, part: 2 });
+          return [block(from, cut), second];
+        };
+        return row;
+      };
+      const items = chunks.map(([from, to]) => [block(from, to)]);
       const title = titleRows(b, ctx);
       const before = !b.title ? 12 : title.sentence ? 12 : 26;
       const rows = stack(title, items, 10, title.sentence ? 9 : 6);
@@ -1005,9 +1042,13 @@
       // A panel of questions never opens a page: it stands under the text it asks about.
       const tinted = (r) => Boolean(r && r.band && !r.plainBand);
       if (tinted(first) && rows.length && !tinted(rows.at(-1)))
-        first.pen = Math.max(first.pen, 3000);
-      // Under the frame of a warning the tint keeps its distance.
-      if (tinted(first) && rows.at(-1)?.frame) first.gap = Math.max(first.gap, 62);
+        first.pen = Math.max(first.pen, BAND_FIRST);
+      // Under the frame of a warning the tint keeps its distance: as much white as a panel
+      // has above and below it elsewhere, and a full page does not take it back.
+      const underFrame = tinted(first) && Boolean(rows.at(-1)?.frame);
+      if (underFrame) first.gap = Math.max(first.gap, FRAME_TO_BAND);
+      // Nor does a picture move up to the tint above it; it gives a little of its height instead.
+      const underBand = b.kind === "figure" && tinted(rows.at(-1));
       // And a page gladly ends with it.
       if (tinted(rows.at(-1)) && !first.band && first.pen !== NEVER) {
         first.pen -= b.bridge ? 2500 : 150;
@@ -1017,8 +1058,13 @@
       if (announces && rows.length) first.pen = Math.max(first.pen, 2500);
       announces = b.kind === "p" && /:\s*$/.test(b.text);
       if (set.glue && rows.length) first.pen = Math.max(first.pen, set.glue);
-      first.flex = first.gap >= 10 && !keep ? 1 : 0;
+      first.flex = first.gap >= 10 && !keep && !underFrame && !underBand ? 1 : 0;
+      // The rows of one list know each other: a page turn inside it is weighed in `breaks`.
+      // Only a list that a page could hold whole; a long one must be cut somewhere.
+      const short = b.kind === "list" && !asks(b) && tallOf(set.rows) < PAGE.height * SHORT_LIST;
+      const listId = short ? ++serial : 0;
       set.rows.forEach((r, k) => {
+        if (listId && !r.list) r.list = listId;
         r.kind = r.kind || b.kind;
         if (b.kind === "figure") r.large = set.large;
         // A heading is never left with one line under it: three lines follow, or the block ends.
@@ -1068,15 +1114,22 @@
       const H = PAGE.height;
       let used = 0;
       let flex = 0;
+      let give = 0;
       for (let j = i; j < n; j++) {
         used += rows[j].h + (j > i ? rows[j].gap : 0);
         if (j > i) flex += rows[j].flex || 0;
+        // A small picture on the page that closes a chapter may give up to `PICTURE_GIVES` of
+        // its height (textPages takes it) rather than stand alone on a page; a large one keeps
+        // its size and its own page.
+        if (rows[j].fit && rows[j].large === false)
+          give = Math.max(give, rows[j].h * PICTURE_GIVES);
         // White space may close up a little when that keeps a page whole.
         const tight = Math.min(G * 1.4, flex * 7);
-        if (used > H + G * 1.4 + 1) break;
-        if (used > H + tight + 0.5) continue;
         const next = j + 1;
         const last = next === n;
+        const lent = last && tail && give ? give - (tail - 14 - Math.min(42, 7 * flex)) - 1 : 0;
+        if (used > H + Math.max(G * 1.4, lent) + 1) break;
+        if (used > H + Math.max(tight, lent) + 0.5) continue;
         const pen = last ? 0 : rows[next].pen;
         if (pen === NEVER) continue;
         const fill = used / H;
@@ -1102,6 +1155,10 @@
           const paused = tinted(rows[j]) && !tinted(rows[next]);
           const least = paused ? (rows[next].bridge ? 0.2 : 0.3) : 0.45;
           cost = 5 * rest ** 2 * (paused ? 0.4 : 1) + (fill < least ? 12000 : 0) + pen;
+          // A list cut in two with white under its first part looks ended; it then stays whole,
+          // even where the next page comes out thin.
+          if (rows[next].list && rows[next].list === rows[j].list && rest > LIST_HOLE)
+            cost += 16000;
           if (used > H) cost += 3 * (used - H);
           // A page that ends inside a paragraph is a full page.
           if (rows[next].inner && (used + Math.min(10 * flex, H - used)) / H < 0.91) cost += 3000;
@@ -1203,6 +1260,40 @@
     };
   }
 
+  /**
+   * A block of names in two columns that had to open a page (it is one row) leaves a hole on
+   * the page before. It is then cut in two parts, the first as tall as the hole; the cut is
+   * kept only if the two parts really stand on two pages and the chapter does not grow.
+   */
+  function fillHoles(rows, pages, tail) {
+    for (let p = 1; p < pages.length; p++) {
+      const [from, to] = pages[p];
+      // The row itself, or the lines tied above it (its heading, the sentence that announces it).
+      let at = from;
+      while (at < to && !rows[at].split && rows[at + 1]?.pen === NEVER) at++;
+      const row = rows[at];
+      if (!row?.split || (at > from && row.pen !== NEVER)) continue;
+      const [a, b] = pages[p - 1];
+      const used = rows.slice(a, b).reduce((sum, r, i) => sum + r.h + (i ? r.gap : 0), 0);
+      const above = rows.slice(from, at).reduce((sum, r) => sum + r.h + r.gap, 0);
+      const room = PAGE.height - used - above - row.gap;
+      const parts = room > 0 ? row.split(room) : null;
+      if (!parts) continue;
+      const [first, second] = parts;
+      for (const part of parts)
+        Object.assign(part, { kind: row.kind, list: row.list, anchors: row.anchors });
+      Object.assign(first, { gap: row.gap, pen: row.pen, flex: row.flex });
+      second.anchors = undefined;
+      const tried = [...rows.slice(0, at), first, second, ...rows.slice(at + 1)];
+      const again = paginate(tried, tail).pages;
+      const cutAt = again.findIndex(([f]) => f === at + 1);
+      if (cutAt < 0 || again.length > pages.length) continue;
+      rows.splice(at, 1, first, second);
+      return fillHoles(rows, again, tail);
+    }
+    return pages;
+  }
+
   /** Blocks -> finished pages of running text. */
   function textPages(blocks, ctx, meta) {
     const rows = flow(blocks, ctx);
@@ -1219,7 +1310,9 @@
         text: r.parts.find((p) => p.line)?.line.text.slice(0, 40),
       }));
     const closesBand = rows.at(-1).band && !rows.at(-1).plainBand;
-    const { pages } = paginate(rows, meta.closes ? (closesBand ? 52 : 30) + 25 : 0);
+    const tail = meta.closes ? (closesBand ? 52 : 30) + 25 : 0;
+    let { pages } = paginate(rows, tail);
+    pages = fillHoles(rows, pages, tail);
     if (meta.closes) {
       // The end sign takes room that is left; it never makes a page of its own.
       const [from] = pages.at(-1);
@@ -1230,7 +1323,7 @@
       const flexed = own.reduce((sum, r, i) => sum + (i ? r.flex || 0 : 0), 0);
       let over = used + gap + 25 - (PAGE.height + 14 + Math.min(42, 7 * flexed));
       const picture = own.find((r) => r.fit);
-      if (over > 0 && picture && over < picture.h * 0.3) {
+      if (over > 0 && picture && over < picture.h * PICTURE_GIVES) {
         picture.fit(picture.h - over);
         over = 0;
       }
@@ -1282,6 +1375,14 @@
             ? rows[to].wholeKind
             : null,
         midSentence: to < rows.length && Boolean(rows[to].inner),
+        // What judge.mjs measures of round five: a short card stays whole, and a list that a
+        // page could hold is not cut with a hole under its first part.
+        cutCard: to < rows.length && Boolean(rows[to].card) && rows[to].card === rows[to - 1].card,
+        listHole:
+          to < rows.length &&
+          Boolean(rows[to].list) &&
+          rows[to].list === rows[to - 1].list &&
+          (PAGE.height * (1 - set.fill)) / G > LIST_HOLE,
         pause: Boolean(own[0].pause),
         // The lines that lead on after a panel which closed the page before.
         bridgePage: from > 0 && Boolean(rows[from - 1].band && !rows[from - 1].plainBand),

@@ -32,10 +32,18 @@
   function set(text, st, y, o = {}) {
     const x = o.x ?? PAGE.x;
     const w = o.w ?? PAGE.w - 2 * PAGE.x;
-    const lines = T.breakLines(text, st, { width: w, align: "center", balance: true, ...o });
+    // `hang`: the turned lines of an item stand in by this much; the first line has the full width.
+    const hang = o.hang || 0;
+    const lines = T.breakLines(text, st, {
+      align: "center",
+      balance: true,
+      ...o,
+      width: w - hang,
+      indent: -hang,
+    });
     const tag = o.tag || "p";
     const inner = lines
-      .map((l, i) => lineHtml(linePart(l, st, null, x, w), y + i * st.lh))
+      .map((l, i) => lineHtml(linePart(l, st, null, x + hang, w - hang), y + i * st.lh))
       .join("");
     return {
       html: `<${tag}${o.attrs || ""}>${inner}</${tag}>`,
@@ -135,12 +143,18 @@
     };
     const wide = (t, strong) => T.textWidth(t || "", item, false, strong);
     /** Name and text of an item stand on one line where the line has room for both. */
-    const linesOf = (it, w) => {
+    const oneLine = (it, w) => wide(it.head, true) + wide(it.text, false) + 8 < w;
+    const linesOf = (it, w, apart = false) => {
       if (!it.head) return [it.text, it.note].filter(Boolean);
-      const fits = wide(it.head, true) + wide(it.text, false) + 8 < w;
-      const first = fits ? [`**${it.head}** ${it.text}`] : [`**${it.head}**`, it.text];
+      const first =
+        !apart && oneLine(it, w) ? [`**${it.head}** ${it.text}`] : [`**${it.head}**`, it.text];
       return [...first, it.note].filter(Boolean);
     };
+    /** One pattern for a list: where one name cannot share its line, every name stands over its text. */
+    const apartIn = (list, w) => list.some((it) => it.head && it.text && !oneLine(it, w));
+    /** In a column from the left, a turned line hangs in, and the items stand apart. */
+    const HANG = 12;
+    const APART = 7;
     // Set in capitals and measured in capitals: measured in small letters, the line stood
     // off the middle of the page.
     const shout = (t) => (/\[\[/.test(t) ? t : t.toUpperCase());
@@ -149,18 +163,32 @@
     /** Items one under another; `first` = the number the first step carries. */
     const items = (b, some, first, x, w, at, align) => {
       const steps = b.role === "steps";
+      const apart = apartIn(b.items, w);
+      const hang = align === "left" ? HANG : 0;
       let cy = at;
       some.forEach((it, i) => {
         html += "<li>";
         const own = steps ? { ...it, head: `${first + i + 1} ${it.head || ""}`.trim() } : it;
-        const said = linesOf(own, w);
-        for (const t of said) cy = put(t, item, cy, { x, w, align, balance: align === "center" });
+        const said = linesOf(own, w, apart);
+        said.forEach((t, n) => {
+          // What stands under the name of an item hangs in as a turned line does.
+          const o = n && hang ? { x: x + hang, w: w - hang } : { x, w, hang };
+          cy = put(t, item, cy, { ...o, align, balance: align === "center" });
+        });
         html += "</li>";
         // A name with its text under it needs more air than a line of its own.
-        cy += (b.items.length <= 5 ? (said.length > 1 ? 9 : 5) : 3.5) * k;
+        cy += (b.items.length <= 5 ? (said.length > 1 ? 9 : 5) : APART) * k;
       });
       return cy;
     };
+    /** Lines an item takes in a column from the left. */
+    const linesIn = (it, w) =>
+      linesOf(it, w, apartIn([it], w)).reduce(
+        (n, t, i) =>
+          n +
+          T.breakLines(t, item, { width: w - HANG, indent: i ? 0 : -HANG, align: "left" }).length,
+        0,
+      );
     blocks.forEach((b, i) => {
       if (b.kind !== "list") {
         for (const t of [b.title, b.text, b.q, b.a].flat().filter(Boolean)) {
@@ -175,13 +203,23 @@
       if (b.items.length <= 5) y = items(b, b.items, 0, x0, full, y, "center");
       else {
         // Two columns from the left; the pair stands in the middle of the page as one block.
-        const half = Math.ceil(b.items.length / 2);
+        // The columns end at about the same height: the cut falls where the lines, not the
+        // items, are halved, and the first column is never the shorter one.
+        const tall = b.items.map((it) => linesIn(it, colW) * item.lh + APART * k);
+        const whole = tall.reduce((a, c) => a + c, 0);
+        let half = 1;
+        let above = tall[0];
+        while (half < b.items.length - 1 && above < whole / 2) above += tall[half++];
         const sides = [b.items.slice(0, half), b.items.slice(half)];
         const [wl, wr] = sides.map((side) =>
           Math.max(
             ...side.flatMap((it) =>
-              linesOf(it, colW).flatMap((t) =>
-                T.breakLines(t, item, { width: colW, align: "left" }).map((l) => l.nat),
+              linesOf(it, colW).flatMap((t, n) =>
+                T.breakLines(t, item, {
+                  width: colW - HANG,
+                  indent: n ? 0 : -HANG,
+                  align: "left",
+                }).map((l, i) => l.nat + (n || i ? HANG : 0)),
               ),
             ),
           ),
@@ -583,9 +621,26 @@
       .filter((f) => f.block.source)
       .sort((a, b) => where[a.anchor] - where[b.anchor]);
     if (credited.length) {
-      starts.set("picture-credits", pages.length + 1);
       more.push({ id: "picture-credits", title: CREDITS_TITLE });
-      pages.push(...creditPages(credited, where, bookTitle));
+      // A handful of credits stands under the index on its last page, where that page has the
+      // room for all of them; a longer list has a page of its own.
+      const last = indexPages.at(-1);
+      const from = last ? last.foot + CREDITS_UNDER.above : 0;
+      const under =
+        last && credited.length <= CREDITS_UNDER.most
+          ? creditPages(credited, where, bookTitle, from)
+          : [];
+      if (under.length === 1 && under[0].fill <= 1) {
+        starts.set("picture-credits", pages.length);
+        Object.assign(last, {
+          body: last.body + under[0].body,
+          fill: under[0].fill,
+          credits: true,
+        });
+      } else {
+        starts.set("picture-credits", pages.length + 1);
+        pages.push(...creditPages(credited, where, bookTitle));
+      }
     }
 
     // last page
@@ -817,122 +872,157 @@
 
   /**
    * The index of exercises: every reflection, practice and set of steps of the book under
-   * the title of its chapter, in the order of the book, in two columns.
+   * the title of its chapter, in the order of the book, in two columns. Set as an index is:
+   * a turned line hangs in by one em, a little white parts the entries and more of it stands
+   * over a chapter name, and a column opens with a chapter name. A chapter stays in one
+   * column where it can; one that is longer than its column goes on under its name again.
    */
+  const INDEX = { hang: 11.4, entryGap: 3.5, headGap: 14, top: 62, gutter: 24 };
+  /**
+   * A chapter that the rest of its column cannot hold opens the next column when it has no
+   * more lines than `few`, or when less than `white` of the column would stay empty.
+   */
+  const INDEX_WHOLE = { few: 9, white: 0.4 };
+  /**
+   * Fewer entries than this on the last page of the index: all its pages then end at the same
+   * height, so that no page stands nearly empty. Otherwise only the two columns of the last
+   * page are evened out.
+   */
+  const INDEX_FEW = 12;
   function exerciseIndex(groups, where, bookTitle) {
     if (!groups.length) return [];
-    // `lh`: the leading of the entries; a list that ends with a few lines on a page of their
-    // own is set a little closer instead.
-    const boxesAt = (lh) => {
-      const st = { family: "Literata", size: 11.4, lh, cls: "t-index" };
-      const soft = { ...st, italic: true, cls: "t-index soft" };
-      const head = {
-        family: "Cormorant Garamond",
-        size: 15.5,
-        lh: 18,
-        weight: 600,
-        cls: "t-index-head",
+    const colW = (PAGE.body - INDEX.gutter) / 2;
+    const st = { family: "Literata", size: 11.4, lh: 15.5, cls: "t-index" };
+    const head = {
+      family: "Cormorant Garamond",
+      size: 15.5,
+      lh: 18,
+      weight: 600,
+      cls: "t-index-head",
+    };
+    const inW = colW - 26;
+    const safe = (t) => t.replace(/([*[\]\\])/g, "\\$1");
+    const headBox = (g, again) => {
+      const said = again ? `${safe(g.chapter.title)} *(continued)*` : safe(g.chapter.title);
+      const title = T.breakLines(said, head, { width: colW, align: "left" });
+      return {
+        h: title.length * head.lh + 4,
+        gap: INDEX.headGap,
+        head: true,
+        html: (x, y) =>
+          `</ul><h2>${title.map((l, i) => lineHtml(linePart(l, head, null, x, colW), y + i * head.lh)).join("")}</h2><ul>`,
       };
-      const inW = colW - 26;
-      // Everything as boxes with a height, then poured into columns.
-      const boxes = [];
-      for (const g of groups) {
-        const title = T.breakLines(g.chapter.title, head, { width: colW, align: "left" });
-        boxes.push({
-          h: title.length * head.lh + 4,
-          gap: 15,
-          head: true,
-          html: (x, y) =>
-            `</ul><h2>${title.map((l, i) => lineHtml(linePart(l, head, null, x, colW), y + i * head.lh)).join("")}</h2><ul>`,
+    };
+    const entryBox = (e) => {
+      // The words that tell one exercise from another stand first, the kind after them.
+      const told = e.kind ? `${safe(e.label)} · *${safe(e.kind)}*` : safe(e.label);
+      const w = inW - INDEX.hang;
+      const label = T.breakLines(told, st, { width: w, indent: -INDEX.hang, align: "left" });
+      const high = label.length * st.lh;
+      return {
+        h: high,
+        gap: INDEX.entryGap,
+        html: (x, y) => {
+          const lines = label.map((l, i) =>
+            lineHtml(linePart(l, st, null, INDEX.hang, w), i * st.lh),
+          );
+          const page = figure(where[e.anchor], colW - 26, 26, 0, "t-index");
+          return `<li>${linked(e.anchor, y, high, [lines.join(""), page].join(APART), x, colW)}</li>`;
+        },
+      };
+    };
+    const sets = groups.map((g) => ({ g, boxes: [headBox(g), ...g.items.map(entryBox)] }));
+    const tallOf = (boxes) => boxes.reduce((sum, b, i) => sum + b.h + (i ? b.gap : 0), 0);
+    /** Pours the chapters into columns; `high(n)` = the height of column n. */
+    const pour = (high) => {
+      const columns = [];
+      let cur = null;
+      const open = () => {
+        cur = { y: 0, room: high(columns.length), placed: [] };
+        columns.push(cur);
+      };
+      const put_ = (b) => {
+        if (cur.y) cur.y += b.gap;
+        cur.placed.push([b, cur.y]);
+        cur.y += b.h;
+      };
+      open();
+      for (const { g, boxes } of sets) {
+        const tall = tallOf(boxes);
+        const left = cur.room - cur.y;
+        // A chapter that the rest of the column cannot hold opens the next one, unless that
+        // would leave much of this column white and the chapter is a long one.
+        if (cur.y && INDEX.headGap + tall > left) {
+          const next = high(columns.length);
+          if (tall <= next && (boxes.length <= INDEX_WHOLE.few || left < INDEX_WHOLE.white * next))
+            open();
+        }
+        boxes.forEach((b, i) => {
+          let needs = (cur.y ? b.gap : 0) + b.h;
+          // A chapter name keeps two entries under it; the last entry never goes on alone.
+          const with_ = b.head ? boxes.slice(1, 3) : i === boxes.length - 2 ? [boxes[i + 1]] : [];
+          needs += with_.reduce((sum, x) => sum + x.gap + x.h, 0);
+          if (cur.y && needs > cur.room - cur.y) {
+            open();
+            if (!b.head) put_(headBox(g, true));
+          }
+          put_(b);
         });
-        for (const e of g.items) {
-          // The words that tell one exercise from another stand first, the kind after them.
-          const safe = (t) => t.replace(/([*[\]\\])/g, "\\$1");
-          const told = e.kind ? `${safe(e.label)} · *${safe(e.kind)}*` : safe(e.label);
-          const label = T.breakLines(told, st, { width: inW, align: "left" });
-          const under = [];
-          const high = (label.length + under.length) * st.lh;
-          boxes.push({
-            h: high,
-            gap: 2.5,
-            html: (x, y) => {
-              const a = label.map((l, i) => lineHtml(linePart(l, st, null, 0, inW), i * st.lh));
-              const b = under.map((l, i) =>
-                lineHtml(linePart(l, soft, null, 10, inW - 10), (label.length + i) * st.lh),
-              );
-              const page = figure(where[e.anchor], colW - 26, 26, 0, "t-index");
-              const inner = [a.join(""), b.join(""), page].filter(Boolean).join(APART);
-              return `<li>${linked(e.anchor, y, high, inner, x, colW)}</li>`;
-            },
-          });
-        }
       }
-      return boxes;
+      return columns;
     };
-    const gutter = 24;
-    const colW = (PAGE.body - gutter) / 2;
-    // Poured into columns; `air` scales the white between the lines.
-    const pour = (air, boxes = boxesAt(15.5)) => {
-      const pages = [];
-      let html = "";
-      let col = 0;
-      let y = 0;
-      let top = 62;
-      let count = 0;
-      const flush = () => {
-        const title = pages.length
-          ? ""
-          : `<h1 id="exercises">${put(INDEX_TITLE, DISPLAY.contents, 0, PAGE.body, -8)}</h1>`;
-        const body = `${title}<ul>${html}</ul>`;
-        pages.push({ kind: "index", head: bookTitle, body, fill: 1, count });
-        html = "";
-        col = 0;
-        y = 0;
-        top = 0;
-        count = 0;
-      };
-      boxes.forEach((b, i) => {
-        // A chapter title is never the last line of a column.
-        const next = boxes[i + 1];
-        const needs = b.gap * air + b.h + (b.head && next ? next.gap * air + next.h : 0);
-        if (y && top + y + needs > PAGE.height) {
-          if (col === 1) flush();
-          else col = 1;
-          y = 0;
-        }
-        if (y) y += b.gap * air;
-        html += b.html(col * (colW + gutter), top + y);
-        y += b.h;
-        count += 1;
+    const full = (n) => PAGE.height - (n < 2 ? INDEX.top : 0);
+    const entriesOf = (cols) =>
+      cols.reduce((n, c) => n + c.placed.filter(([b]) => !b.head).length, 0);
+    let columns = pour(full);
+    const sheets = Math.ceil(columns.length / 2);
+    const few = sheets > 1 && entriesOf(columns.slice(2 * (sheets - 1))) < INDEX_FEW;
+    // `foot`: where a column may end at the lowest, measured from the head of the page.
+    const evened = (n) => few || n >= 2 * (sheets - 1);
+    for (let foot = 100; foot < PAGE.height; foot += 6) {
+      const top = (n) => (n < 2 ? INDEX.top : 0);
+      const even = pour((n) => (evened(n) ? Math.min(foot - top(n), full(n)) : full(n)));
+      if (even.length <= 2 * sheets) {
+        columns = even;
+        break;
+      }
+    }
+    const pages = [];
+    for (let n = 0; n < columns.length; n += 2) {
+      const pair = columns.slice(n, n + 2);
+      const top = n < 2 ? INDEX.top : 0;
+      const html = pair
+        .map((c, k) =>
+          c.placed.map(([b, y]) => b.html(k * (colW + INDEX.gutter), top + y)).join(""),
+        )
+        .join("");
+      const title = n
+        ? ""
+        : `<h1 id="exercises">${put(INDEX_TITLE, DISPLAY.contents, 0, PAGE.body, -8)}</h1>`;
+      const foot = top + Math.max(...pair.map((c) => c.y));
+      pages.push({
+        kind: "index",
+        head: bookTitle,
+        body: `${title}<ul>${html}</ul>`,
+        fill: foot / PAGE.height,
+        foot,
+        // judge.mjs: every column opens with the name of a chapter.
+        headless: pair.filter((c) => !c.placed[0][0].head).length,
       });
-      flush();
-      return pages;
-    };
-    // A last page with a few lines only is taken back by setting the lines a little closer.
-    const pages = pour(1);
-    if (pages.length > 1 && pages.at(-1).count < 12) {
-      for (const [air, lh] of [
-        [0.6, 15.5],
-        [0.45, 14.6],
-        [0.3, 14],
-      ]) {
-        const closer = pour(air, boxesAt(lh));
-        if (closer.length < pages.length) return closer;
-      }
     }
     return pages;
   }
 
   /** The sources of the pictures, in the order of the book, each with its page. */
-  function creditPages(list, where, bookTitle) {
+  function creditPages(list, where, bookTitle, from = 0) {
     const st = { family: "Literata", size: 11.4, lh: 15.5, cls: "t-index" };
     const pages = [];
     let html = "";
-    let y = 62;
+    let y = from + 62;
     const flush = () => {
       const title = pages.length
         ? ""
-        : `<h1 id="picture-credits">${put(CREDITS_TITLE, DISPLAY.contents, 0, PAGE.body, -8)}</h1>`;
+        : `<h1 id="picture-credits">${put(CREDITS_TITLE, DISPLAY.contents, 0, PAGE.body, from - 8)}</h1>`;
       const body = `${title}<ul>${html}</ul>`;
       pages.push({ kind: "credits", head: bookTitle, body, fill: y / PAGE.height });
       html = "";
@@ -944,7 +1034,7 @@
     }));
     // The white between the entries closes up a little rather than send two lines to a new page.
     const high = set.reduce((sum, e) => sum + e.lines.length * st.lh, 0);
-    const room = (PAGE.height - 62 - high) / Math.max(1, set.length - 1);
+    const room = (PAGE.height - from - 62 - high) / Math.max(1, set.length - 1);
     const gap = room >= 3 ? Math.min(5.5, room) : 5.5;
     for (const { f, lines } of set) {
       const own = lines.length * st.lh;
@@ -959,6 +1049,8 @@
     flush();
     return pages;
   }
+  /** The height that a few credits take under the index, title and white above it included; 0 = a page of their own. */
+  const CREDITS_UNDER = { above: 64, most: 6 };
 
   window.BookPages = { build };
 })();

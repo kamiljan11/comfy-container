@@ -62,6 +62,17 @@ describe("rules of the set pages", () => {
     ],
     ["an ornament first on a page", page({ restFirst: true }), "ornament opens the page"],
     [
+      "a short list cut with a hole",
+      page({ listHole: true }),
+      "cut with white under its first part",
+    ],
+    ["a short session card cut in two", page({ cutCard: true }), "session card is cut"],
+    [
+      "an index column without a chapter name",
+      { kind: "index", no: 220, headless: 1 },
+      "1 columns of the index open without a chapter name",
+    ],
+    [
       "a warning parted from its advice",
       page({ frames: [{ first: true }] }),
       "warning opens the page",

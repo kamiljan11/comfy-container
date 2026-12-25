@@ -350,12 +350,13 @@ a {
   border-radius: 50%;
   background: var(--gold-line);
 }
-/* The frame of a warning: the only frame of the book. */
+/* The frame of a warning: the only frame of the book. One rule of 0.9 pt in ink: it holds in
+   grey print, and it does not look like a notice from another book beside the cream panels. */
 .frame {
   position: absolute;
   left: 0;
   width: 109mm;
-  border: 3.2px double var(--ink);
+  border: 1.2px solid var(--ink);
 }
 .band {
   position: absolute;
