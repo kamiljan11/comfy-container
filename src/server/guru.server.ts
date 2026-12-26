@@ -16,6 +16,7 @@ import { knowledge, type Knowledge } from "./guru.knowledge";
 import { ledgerFromEnv } from "./guru.ledger";
 import { readyAnswer, recall, remember } from "./guru.memory";
 import { Bill } from "./guru.model";
+import { guruSecret } from "./guru.secret";
 import { dollars, millionths } from "./guru.price";
 import { guruIsOn } from "./guruSwitch";
 import { createLimiter } from "./rateLimit";
@@ -28,7 +29,7 @@ export const GURU_VISITOR_WINDOW_MS = 10 * 60_000;
 const loop = createLimiter({ windowMs: GURU_VISITOR_WINDOW_MS, max: GURU.network.hour });
 
 /** Signs page tokens and hides addresses. Only a hash made with it ever leaves the server. */
-const secretOf = (): string => process.env.GURU_SECRET || process.env.ANTHROPIC_API_KEY || "";
+const secretOf = (): Promise<string> => guruSecret(process.env);
 
 export interface Caller {
   ip: string;
@@ -39,7 +40,7 @@ export interface Caller {
 
 export async function guruPage(ip: string, now = Date.now()): Promise<GuruPage> {
   if (!ledgerFromEnv() || !(await guruIsOn(now))) return { token: null };
-  return { token: await pageToken(ip, secretOf(), now) };
+  return { token: await pageToken(ip, await secretOf(), now) };
 }
 
 /** One line for every question that was turned away: the reason, never who asked or what. */
@@ -79,7 +80,7 @@ async function answer(
   // before everything else, also before the limits
   if (soundsLikeCrisis(ask.question)) return { reply: { ok: true, crisis: true } };
   if (!ask.agreed) return no("no-consent", { ok: false, error: "no-consent" });
-  const secret = secretOf();
+  const secret = await secretOf();
   const ledger = ledgerFromEnv();
   try {
     if (!ledger) return no("no-store", { ok: false, error: "off" });
