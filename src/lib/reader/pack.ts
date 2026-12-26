@@ -2,13 +2,15 @@
  *  with its hash (scripts/books/offline-list.ts). A saving fetches what is on the list and not here yet, checks it,
  *  and last of all writes one entry that names the files: that entry IS the set. public/ksiazki-sw.js reads it. */
 import type { FileList } from "../../../scripts/books/offline-list";
+import { textMark } from "./textId";
 
 /** The worker knows these two names. */
 export const SET_CACHE = "kjb-set-v1";
 export const SET = "/ksiazki/-/set.json";
 const LIST = "/ksiazki-files.json";
-/** Kept page by page by the worker for whoever has no set; a set has all of it. */
-const ONE_BY_ONE = /^kjb-(pages|pictures|fonts)-/;
+/** Kept one by one for whoever has no set. A set has all of it and is newer than what lies there when it is made; so the
+ *  text of the books that is kept there afterwards (held.ts) is the newer one again. */
+const ONE_BY_ONE = /^kjb-(pages|pictures|fonts|books)-/;
 /** What the button says before anybody has measured; e2e/books-app.spec.ts compares it with the real size. */
 export const PACK_MB = 10;
 
@@ -20,11 +22,16 @@ export interface Kept {
   fonts: boolean;
   /** Address -> key in SET_CACHE. A key has the hash or the version in it, so nothing is ever written over. */
   files: Record<string, string>;
+  /** The code of the sets before, for an app that was open when this one was made: it goes on running that code and
+   *  may still ask for a part of it. Goes at the first start with the code of this set. */
+  before?: Record<string, string>;
 }
+const keysOf = (kept: Kept | null) =>
+  kept ? [...Object.values(kept.files), ...Object.values(kept.before ?? {})] : [];
 
-/** The net is gone, the device is full, the site was renewed meanwhile, the browser has cleared its room, or it has no
- *  worker that could open the books. */
-export type Trouble = "net" | "room" | "renewed" | "lost" | "browser";
+/** The net is gone, the device is full, the site was renewed meanwhile, the browser has cleared its room, it has no
+ *  worker that could open the books, or a mistake of ours. */
+export type Trouble = "net" | "room" | "renewed" | "lost" | "browser" | "unknown";
 export class PackError extends Error {
   readonly why: Trouble;
   constructor(why: Trouble, message: string) {
@@ -98,10 +105,42 @@ async function ask(url: string, right: (body: Blob) => boolean | Promise<boolean
   throw failed;
 }
 
-async function askList(): Promise<FileList> {
-  const body = await ask(LIST, async (b) => (await b.text()).startsWith("{"));
-  return JSON.parse(await body.text()) as FileList;
+function listOf(text: string): FileList | null {
+  try {
+    const l = JSON.parse(text) as Partial<FileList> | null;
+    return l?.rev && l.entry && l.text && l.files && Array.isArray(l.pages)
+      ? (l as FileList)
+      : null;
+  } catch {
+    return null; // not a list: a page of the host in its place
+  }
 }
+async function askList(): Promise<FileList> {
+  const body = await ask(LIST, async (b) => listOf(await b.text()) !== null);
+  return listOf(await body.text())!;
+}
+
+const TRIED = "kj-reader-set-tried";
+const DAY_MS = 24 * 3600 * 1000;
+/** A renewal nobody has asked for that ended without all of it (no room, no typefaces) waits a day, or for the next
+ *  release: it would fetch megabytes at every start and throw them away. */
+const tried = {
+  today: (what: string) => {
+    try {
+      const [was, at] = (localStorage.getItem(TRIED) ?? "").split(" ");
+      return was === what && Date.now() - Number(at) < DAY_MS;
+    } catch {
+      return false; // blocked storage remembers nothing
+    }
+  },
+  note: (what: string) => {
+    try {
+      localStorage.setItem(TRIED, `${what} ${Date.now()}`);
+    } catch (err) {
+      console.warn("[reader] could not note the try", err); // then it is made again
+    }
+  },
+};
 
 const AT_ONCE = 4;
 /** Four at a time. The first failure ends it, once the others have finished what they had begun. */
@@ -126,7 +165,7 @@ async function sweep(cache: Cache, files: string[]) {
 }
 
 /** The text of a book as data; comes from the server function of the open page. */
-export type Texts = () => Promise<Record<string, string>>;
+export type Texts = (text: string) => Promise<Record<string, string>>;
 
 /** Fetches everything of one release that is not here, and returns the entry that names it all. */
 async function fill(
@@ -163,17 +202,17 @@ async function fill(
     await bring(url, hash, async (b) => (await hashOf(b)) === hash);
   });
   // a page is made anew for every visitor, with the time in it, so it has no hash of its own: it is of this release
-  // when it starts with the script of this release
+  // when it starts with the script and carries the mark of the text of this release
+  const ofThis = async (b: Blob) => {
+    const html = await b.text();
+    return html.includes(list.entry) && html.includes(textMark(list.text));
+  };
   const sheets = new Set<string>();
   await each(list.pages, async (path) => {
-    const html = await (
-      await bring(`${path}?lang=${lang}`, list.rev, async (b) =>
-        (await b.text()).includes(list.entry),
-      )
-    ).text();
+    const html = await (await bring(`${path}?lang=${lang}`, list.rev, ofThis)).text();
     fontSheetsIn(html).forEach((s) => sheets.add(s));
   });
-  const text = await texts().catch((err: unknown) => {
+  const text = await texts(list.text).catch((err: unknown) => {
     // an open tab of an older release may ask for a function that is gone; a lost net shows in saveBooks()
     throw new PackError("renewed", `the text did not come: ${String(err)}`);
   });
@@ -210,18 +249,58 @@ async function changeOver(cache: Cache, kept: Kept): Promise<Kept> {
     throw new PackError("room", String(err));
   }
   if ((await keptSet())?.rev !== kept.rev) throw new PackError("lost", "the set is gone");
-  await sweep(cache, Object.values(kept.files));
+  await sweep(cache, keysOf(kept));
   for (const name of await caches.keys()) if (ONE_BY_ONE.test(name)) await caches.delete(name);
   return kept;
 }
 
+/** The code a set has, and the code it still has for an open app. */
+const codeIn = (kept: Kept | null): Record<string, string> => ({
+  ...kept?.before,
+  ...Object.fromEntries(
+    Object.entries(kept?.files ?? {}).filter(([url]) => url.startsWith("/assets/")),
+  ),
+});
+
+export interface Saving {
+  lang: string;
+  texts: Texts;
+  told: (share: number) => void;
+  /** Somebody has pressed the button. */
+  asked: boolean;
+  /** The script the page that saves was started with. */
+  running: string;
+}
+
+/** One saving by one list. */
+async function save(cache: Cache, list: FileList, old: Kept | null, how: Saving): Promise<Kept> {
+  // a page with the code of today is a new start: nothing runs the code of before any more
+  const started = how.running === list.entry;
+  const what = `${list.rev}-${how.lang}`;
+  const same = old?.rev === list.rev && old.lang === how.lang ? old : null;
+  if (same && started && same.before) {
+    delete same.before;
+    await cache.put(SET, new Response(JSON.stringify(same)));
+  }
+  await sweep(cache, [...keysOf(old), ...(same ? [] : await begun(cache, list))]);
+  if (same && (same.fonts || (!how.asked && tried.today(what)))) return same;
+  if (!how.asked && tried.today(what)) throw new PackError("room", "tried today already");
+  const kept = await fill(cache, list, how.lang, how.texts, how.told);
+  if (!started && !same) kept.before = codeIn(old);
+  if (!kept.fonts) tried.note(what);
+  return changeOver(cache, kept);
+}
+
+/** What an attempt that was cut off has brought of this very release. */
+async function begun(cache: Cache, list: FileList): Promise<string[]> {
+  const marks = new Set([list.rev, "face", ...Object.values(list.files)]);
+  const all = (await cache.keys()).map(({ url }) => url);
+  return all.filter((url) => marks.has(new URL(url).searchParams.get("kept") ?? ""));
+}
+
 /** Keeps both books as the site has them now, or finds that they are kept already. Null = switched off, and the room is
  *  given back. Runs under the lock of usePack.ts only. Throws a PackError. */
-export async function saveBooks(
-  lang: string,
-  texts: Texts,
-  told: (share: number) => void,
-): Promise<Kept | null> {
+export async function saveBooks(how: Saving): Promise<Kept | null> {
   let list = await askList();
   for (let again = false; ; again = true) {
     if (list.off) {
@@ -229,18 +308,20 @@ export async function saveBooks(
       return null;
     }
     const old = await keptSet();
-    if (old && old.rev === list.rev && old.lang === lang && old.fonts) return old;
-    let cache: Cache | undefined;
+    const cache = await caches.open(SET_CACHE).catch((err: unknown) => {
+      throw new PackError("room", String(err));
+    });
     try {
-      cache = await caches.open(SET_CACHE);
-      return await changeOver(cache, await fill(cache, list, lang, texts, told));
+      return await save(cache, list, old, how);
     } catch (err) {
-      const why = err instanceof PackError ? err.why : "room"; // caches.open() itself
-      if (why === "room" && cache) await sweep(cache, Object.values(old?.files ?? {}));
+      const why = err instanceof PackError ? err.why : "unknown";
+      if (why === "room") {
+        tried.note(`${list.rev}-${how.lang}`);
+        await sweep(cache, keysOf(old));
+      }
       // the site may have changed in the middle, then once more by the list of now; or the net is gone, says askList()
       const now = why === "renewed" ? await askList() : list;
-      if (again || now.rev === list.rev)
-        throw err instanceof PackError ? err : new PackError(why, String(err));
+      if (again || now.rev === list.rev) throw err;
       list = now;
     }
   }

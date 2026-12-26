@@ -65,13 +65,26 @@ export function fakeCaches() {
     },
   };
   const count = (name: string) => all.get(name)?.size ?? 0;
-  return { all, st, caches, used, count, names: () => [...all.keys()].filter(count) };
+  /** localStorage of the same browser. */
+  const local = new Map<string, string>();
+  const has = async (name: string) => all.has(name);
+  return {
+    all,
+    st,
+    caches: { ...caches, has },
+    used,
+    count,
+    local,
+    names: () => [...all.keys()].filter(count),
+  };
 }
 
 export function fakeNet() {
   const n = {
     release: "A",
     picture: "p1",
+    /** The text of the books, which no file name tells. */
+    text: "t1",
     online: true,
     google: true,
     /** The host has the page of the new release, not its files yet. */
@@ -81,6 +94,8 @@ export function fakeNet() {
     count: 0,
     dieAfter: Infinity,
     deployAfter: Infinity,
+    /** Every answer takes this long, ms. */
+    slow: 0,
     /** The n-th request and all after it never get an answer. */
     silentFrom: Infinity,
     /** Addresses whose body breaks off the next time. */
@@ -99,8 +114,8 @@ export function fakeNet() {
         Object.entries(n.files()).map(([k, v]) => [k, shaOf(v)]),
       );
       const pages = ["/ksiazki", PAGE];
-      const rev = shaOf(JSON.stringify([files, pages]));
-      const list = { rev, entry: `/assets/index-${n.release}.js`, files, pages };
+      const rev = shaOf(JSON.stringify([files, pages, n.text]));
+      const list = { rev, entry: `/assets/index-${n.release}.js`, text: n.text, files, pages };
       return n.off ? { ...list, off: true, files: {} as typeof files, pages: [] } : list;
     },
     answer: (url: URL): Response | null => {
@@ -111,7 +126,7 @@ export function fakeNet() {
           : null;
       if (hostname.endsWith("gstatic.com")) return n.google ? new Response("face") : null;
       if (p === "/ksiazki-files.json") return new Response(JSON.stringify(n.list()));
-      if (p.startsWith("/ksiazki")) return new Response(pageOf(n.release));
+      if (p.startsWith("/ksiazki")) return new Response(pageOf(n.release, n.text));
       const text = n.files()[p];
       const code = p.startsWith("/assets/");
       if (text !== undefined && !(code && n.window))
@@ -130,6 +145,7 @@ export function fakeNet() {
         return new Promise((_, no) => {
           how.signal?.addEventListener("abort", () => no(new DOMException("late", "AbortError")));
         });
+      if (n.slow) await new Promise((r) => setTimeout(r, n.slow));
       const r = n.online ? n.answer(new URL(url)) : null;
       if (!r) throw new TypeError("Failed to fetch");
       const path = url.replace(HERE, "");
@@ -146,8 +162,8 @@ export function fakeNet() {
 }
 const LASTS = { "cache-control": "public, max-age=31536000, immutable" };
 /** Like a real one: made anew for everybody, with the time in it. */
-export const pageOf = (release: string) =>
-  `<i>${release}</i><script src="/assets/index-${release}.js"></script><link rel="stylesheet" href="/assets/reader-${release}.css"><img src="${COVER}"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=L"><script>u:${process.hrtime.bigint()}</script>`;
+export const pageOf = (release: string, text: string) =>
+  `<i>${release}</i><meta name="books-text" content="books-text ${text}"><b>${text}</b><script src="/assets/index-${release}.js"></script><link rel="stylesheet" href="/assets/reader-${release}.css"><img src="${COVER}"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=L"><script>u:${process.hrtime.bigint()}</script>`;
 
 export function fakeWorker(
   box: ReturnType<typeof fakeCaches>,

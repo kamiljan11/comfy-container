@@ -178,8 +178,8 @@ gosc dostaje dopisek z adresem. `[lead] AI brief failed` = skrot leada nie powst
 - **Sprawdzenie:** DevTools → Application → Manifest (na `/ksiazki`), Service workers (scope `/ksiazki`), Cache storage `kjb-set-v1`: wpis
   `/ksiazki/-/set.json` = komplet obu ksiazek jest caly i wymienia swoje pliki. Ostrzezenia w konsoli: `[reader]`, `[ksiazki-sw]`.
 - **Lista plikow** `/ksiazki-files.json` powstaje przy kazdym buildzie (`scripts/books/offline-list.ts`). Tekst, obraz i nowy deploy odswiezaja
-  komplet same, przy nastepnym otwarciu z internetem. Po deployu sprawdz: `curl -sI https://kamiljan.com/ksiazki-files.json` = 200,
-  `cache-control: public, max-age=0, must-revalidate`.
+  komplet same, przy nastepnym otwarciu z internetem. **Po kazdym deployu:** `node scripts/books/check-live-list.mjs https://kamiljan.com`
+  pobiera cala liste, porownuje skrot kazdego pliku, znak wydania na kazdej stronie i naglowek listy; kod wyjscia 0 = wszystko sie zgadza.
 - **Zmienilem reguly w `public/ksiazki-sw.js`:** nic wiecej nie trzeba. `VERSION` podbij tylko, gdy zmienia sie postac zapisanych plikow, bo
   czytelnicy traca wtedy zapisane rozdzialy.
 - **Wylaczenie samych kompletow:** `KEEP_BOOKS = false` w `src/lib/reader/offline.ts` i deploy. Strony oddaja miejsce, przycisk znika, zwykle

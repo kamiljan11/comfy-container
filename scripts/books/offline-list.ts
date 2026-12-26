@@ -15,6 +15,8 @@ export interface FileList {
   rev: string;
   /** The script every page of this release starts with. */
   entry: string;
+  /** The mark of the text of the books (src/lib/reader/textId.ts). */
+  text: string;
   files: Record<string, string>;
   pages: string[];
 }
@@ -86,9 +88,11 @@ export function codeOf(bundle: Record<string, Chunk>): { entry: string; code: st
 }
 
 export function offlineList(root = process.cwd()): Plugin {
+  const text = hash(TEXTS.map((f) => hash(readFileSync(join(root, f)))).join());
   return {
     name: "books-offline-list",
     apply: "build",
+    config: () => ({ define: { __BOOKS_TEXT__: JSON.stringify(text) } }),
     // after everything that may still change a file
     writeBundle: {
       order: "post",
@@ -100,11 +104,9 @@ export function offlineList(root = process.cwd()): Plugin {
         for (const f of picturesIn(join(root, "public")))
           files[`/${f}`] = hash(readFileSync(join(root, "public", f)));
         const pages = pagesIn(root);
-        const texts = TEXTS.map((f) => hash(readFileSync(join(root, f))));
-        const rev = hash(JSON.stringify([files, pages, texts]));
-        const list: FileList = KEEP_BOOKS
-          ? { rev, entry: `/${entry}`, files, pages }
-          : { off: true, rev, entry: `/${entry}`, files: {}, pages: [] };
+        const rev = hash(JSON.stringify([files, pages, text]));
+        const list: FileList = { rev, entry: `/${entry}`, text, files, pages };
+        if (!KEEP_BOOKS) Object.assign(list, { off: true, files: {}, pages: [] });
         writeFileSync(join(dir, NAME), JSON.stringify(list));
       },
     },

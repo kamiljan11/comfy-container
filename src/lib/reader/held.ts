@@ -42,7 +42,7 @@ async function toDevice(key: BookKey, whole: WholeBook): Promise<void> {
 
 async function fromDevice(key: BookKey): Promise<WholeBook | null> {
   try {
-    // the copy of the last visit with the net; else the one in the whole set
+    // the copy of the last visit with the net is newer than the set, which clears it away when it is made (pack.ts)
     const inSet = (await keptSet())?.files[addressOf(key)] ?? "none";
     const kept: unknown = await (
       (await caches.match(addressOf(key), { cacheName: CACHE })) ?? (await caches.match(inSet))
@@ -54,14 +54,15 @@ async function fromDevice(key: BookKey): Promise<WholeBook | null> {
 }
 
 const ANSWERS_MS = 45_000;
-/** The text of both books as the server has it now, by the address it is kept under. Throws when no answer comes. */
-export async function freshBooks(): Promise<Record<string, string>> {
+/** The text of both books as the server has it now, by the address it is kept under. Throws when no answer comes, or
+ *  another text than the one asked for. */
+export async function freshBooks(text: string): Promise<Record<string, string>> {
   const late = new Promise<never>((_, no) =>
     setTimeout(() => no(new Error("no answer")), ANSWERS_MS),
   );
   const one = async (key: BookKey) => {
     const whole = await Promise.race([getWhole({ data: { book: key } }), late]);
-    if (!isWhole(whole)) throw new Error("not a book");
+    if (!isWhole(whole) || whole.text !== text) throw new Error("not this text");
     return [addressOf(key), JSON.stringify(whole)] as const;
   };
   return Object.fromEntries(await Promise.all([one("short"), one("full")]));

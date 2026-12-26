@@ -116,13 +116,17 @@ async function run(lang: Lang, asked: boolean) {
   try {
     if (!(await workerOfToday())) throw new PackError("browser", "no worker that knows sets");
     if (isStandalone()) await askForRoom();
-    const kept = await saveBooks(lang, freshBooks, saving);
+    const running = [...document.scripts].find((s) => s.src.includes("/assets/"))?.src ?? "";
+    const kept = await saveBooks({
+      ...{ lang, asked, texts: freshBooks, told: saving },
+      running: running && new URL(running).pathname,
+    });
     if (kept && (await askWorker()) !== kept.rev)
       throw new PackError("lost", "the worker cannot open the set");
     tell(kept ? { is: "kept", kept } : OFF);
   } catch (err) {
     console.warn("[reader] the books were not kept", err);
-    const why = err instanceof PackError ? err.why : "net";
+    const why = err instanceof PackError ? err.why : "unknown";
     // an older set is whole and goes on serving, as long as there is a worker to open it
     if (old && why !== "browser" && (await askWorker())) return tell({ is: "kept", kept: old });
     tell(loud ? { is: "failed", why } : OFF);
@@ -154,8 +158,12 @@ async function look(): Promise<Kept | null> {
 
 /** Looks, and brings the books up to the site of today for whoever has them or has the app. */
 async function lookAndRenew(lang: Lang): Promise<void> {
-  const wants = (await look()) || isStandalone() || justInstalled();
+  const kept = await look();
+  const wants = kept || isStandalone() || justInstalled();
   if (KEEP_BOOKS && wants && navigator.onLine && !savesData()) await keepBooks(lang, false);
+  // what a saving that was closed in the middle has left, and nobody goes on with
+  else if (!kept && state.is === "none")
+    await navigator.locks.request(SET_CACHE, { ifAvailable: true }, (mine) => mine && dropSet());
 }
 
 /** The books kept for reading without the net: what there is, and the button's action. An installed app keeps

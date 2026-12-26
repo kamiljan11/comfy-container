@@ -25,11 +25,16 @@ had been opened; an installed app is expected to have the book in it.
   hash, every page, and one version for all of it, the text included. A saving (`src/lib/reader/pack.ts`) follows this list and not the code
   of the open tab, which may be of an older release. Every file is checked against its hash, whichever cache has answered on the way.
 - **A page has no hash of its own.** The server makes it anew for every visitor; two copies differ only in the time they were made at (tested).
-  Its key is the version of the list, which covers the text and the code it is made of, and it is taken only when it starts with the
-  script of that release. Each language is a page of its own.
+  Its key is the version of the list, and it is taken only when it carries both marks of that release: the name of its script, and the mark of
+  the text of the books (`textId.ts`), because a release that corrects only the text may keep every file name. The text as data carries the
+  same mark. Each language is a page of its own.
 - **One cache, one entry that is the set.** Files lie in `kjb-set-v1` under address and hash and are never written over. The entry
   `/ksiazki/-/set.json` names them and is written last, after a look that every file is there: that one write is the change from the old set
-  to the new. A renewal fetches only what is new. Files no entry names are swept out, only under the lock.
+  to the new. A renewal fetches only what is new. Files no entry names are swept out at every start,
+  only under the lock.
+- **An app that is open while its set is renewed** goes on running the code of before, and may load a part of it only later. The entry names
+  that code beside its own files (`before`), and the first start with the new code lets it go.
+- **A renewal nobody has asked for** that found no room, or no typefaces, is tried again after a day or for the next release, not at every start.
 - **A deploy in the middle** shows as a file with another hash or a 404: the saving asks for the list again and starts once more by itself.
   When that fails too, the reader is told that the site has just been renewed, with a button that reloads it.
 - **One tab saves at a time** (`navigator.locks`, Safari from 15.4; without them the books are not offered for keeping). The other tabs show

@@ -10,6 +10,7 @@ import {
   type ReaderPage,
 } from "./pages";
 import { forScreen } from "./screen";
+import { TEXT_ID } from "./textId";
 
 export interface BookInfo {
   key: BookKey;
@@ -23,6 +24,8 @@ export interface BookInfo {
 export interface WholeBook {
   book: BookInfo;
   pages: ReaderPage[];
+  /** Which text this is (textId.ts). */
+  text?: string;
 }
 
 export const isBookKey = (v: unknown): v is BookKey => v === "short" || v === "full";
@@ -76,7 +79,7 @@ export const getWhole = createServerFn({ method: "GET" })
   .handler(async ({ data }): Promise<WholeBook | null> => {
     if (!data) return null;
     const { info: book, pages } = await info(data.book);
-    return { book, pages };
+    return { book, pages, text: TEXT_ID };
   });
 
 export function toSearchInput(raw: unknown): { book: BookKey; q: string } | null {

@@ -1,3 +1,5 @@
+import { TEXT_ID } from "./textId";
+
 /** What makes a page of /ksiazki a page of the app of the books (ADR 0027). Only the routes of the books have it;
  *  the dictionary has an app and a manifest of its own. */
 export const bookAppHead = {
@@ -5,6 +7,7 @@ export const bookAppHead = {
     { name: "apple-mobile-web-app-title", content: "Spirituality" },
     { name: "apple-mobile-web-app-capable", content: "yes" },
     { name: "mobile-web-app-capable", content: "yes" },
+    { name: "books-text", content: `books-text ${TEXT_ID}` },
   ],
   links: [
     { rel: "manifest", href: "/ksiazki.webmanifest" },

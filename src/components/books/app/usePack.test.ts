@@ -33,14 +33,14 @@ let worker: ReturnType<typeof fakeWorker>;
 let locks: LockManager;
 let clock: ReturnType<typeof setInterval>;
 beforeEach(() => {
+  // a second passes in a few milliseconds, for the worker too
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] });
+  clock = setInterval(() => void vi.advanceTimersByTimeAsync(250), 1);
   box = fakeCaches();
   net = fakeNet();
   worker = fakeWorker(box, net);
   locks = fakeLocks();
   vi.spyOn(console, "warn").mockImplementation(() => {});
-  // a second passes in a few milliseconds
-  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] });
-  clock = setInterval(() => void vi.advanceTimersByTimeAsync(250), 1);
 });
 afterEach(() => {
   clearInterval(clock);
@@ -91,12 +91,19 @@ async function tab({
   vi.resetModules();
   world.whole = async (key) => {
     if (!net.online) throw new TypeError("Failed to fetch");
-    return { book: { pages: [] }, pages: [{ id: "x", text: key + net.release }] };
+    return { book: { pages: [] }, pages: [{ id: "x", words: key + net.text }], text: net.text };
   };
   vi.stubGlobal("caches", box.caches);
   vi.stubGlobal("fetch", (k: string, how: RequestInit) => worker.fetch(k, how));
+  vi.stubGlobal("localStorage", {
+    getItem: (k: string) => box.local.get(k) ?? null,
+    setItem: (k: string, v: string) => void box.local.set(k, v),
+  });
   vi.stubGlobal("location", { href: `${HERE}/ksiazki` });
-  vi.stubGlobal("document", { scripts: [{ src: `${HERE}/assets/index-${code}.js` }] });
+  vi.stubGlobal("document", {
+    scripts: [{ src: `${HERE}/assets/index-${code}.js` }],
+    querySelector: () => null,
+  });
   vi.stubGlobal("window", {
     addEventListener() {},
     setTimeout,
@@ -126,7 +133,8 @@ async function tab({
   });
   const page = await import("./usePack");
   return {
-    save: (asked = true) => page.keepBooks("pl", asked),
+    save: (asked = true, lang: "pl" | "en" = "pl") => page.keepBooks(lang, asked),
+    book: async () => (await import("../../../lib/reader/held")).holdBook("full"),
     state: () => page.usePack("pl").pack as PackState,
     /** What happens by itself a moment after a page was opened. */
     visit: async () => {
@@ -160,6 +168,12 @@ async function onAPlane(path = `${PAGE}?lang=pl`) {
     [net.online, net.http] = [online, http];
   }
 }
+/** Every page and both texts of the set, by the text of the books they hold. */
+async function textsInSet() {
+  const { files } = (await kept())!;
+  const all = Object.keys(files).filter((u) => u.startsWith("/ksiazki") && !u.includes("png"));
+  return [...new Set(await Promise.all(all.map(async (u) => /t\d/.exec((await inSet(u))!)![0])))];
+}
 const say = (s: PackState) => (s.is === "failed" ? `failed ${s.why}` : s.is);
 
 it("keeps everything, and a chapter that was never opened reads on a plane", async () => {
@@ -169,7 +183,7 @@ it("keeps everything, and a chapter that was never opened reads on a plane", asy
   expect(await onAPlane()).toBe("A");
   expect(await onAPlane(PAGE)).toBe("A"); // the address without a language is sent on
   expect(await inSet("https://fonts.gstatic.com/s/a.woff2")).toBe("face");
-  expect(JSON.parse((await inSet("/ksiazki/-/full.json"))!).pages[0].text).toBe("fullA");
+  expect(JSON.parse((await inSet("/ksiazki/-/full.json"))!).pages[0].words).toBe("fullt1");
 });
 
 describe("a full device", () => {
@@ -184,6 +198,7 @@ describe("a full device", () => {
       expect(r.status).toBe(200);
     await worker.settled();
     expect(box.used()).toBe(0);
+    expect(console.warn).toHaveBeenCalledWith("[ksiazki-sw] not kept", expect.anything());
   });
   it("does not even wait for the keeping", async () => {
     const never = { put: () => new Promise(() => {}), keys: async () => [], match: async () => {} };
@@ -218,6 +233,7 @@ it("typefaces that did not come once are asked for again, and only they", async 
   await (await tab()).save();
   expect(await kept()).toMatchObject({ fonts: false });
   net.google = true;
+  vi.setSystemTime(Date.now() + 25 * 3600_000);
   net.log.length = 0;
   const t = await tab();
   await t.save(false);
@@ -260,6 +276,17 @@ describe("a net that says nothing", () => {
     for (let i = 0; i < 5; i++) await worker.picture(COVER);
     expect(Date.now() - from - once).toBeLessThan(4000);
   });
+});
+
+it("the quiet minute ends with the first answer of the net", async () => {
+  await (await tab()).save();
+  net.slow = 20_000; // a slow net, not a dead one
+  const from = Date.now();
+  await worker.open(`${PAGE}?lang=pl`); // from the set, after four seconds
+  expect(Date.now() - from).toBeLessThan(20_000);
+  await worker.settled();
+  [net.slow, net.picture] = [0, "p2"];
+  expect(await (await worker.picture(COVER)).text()).toBe("p2");
 });
 
 describe("switched off", () => {
@@ -441,13 +468,203 @@ describe("a picture replaced under the same name", () => {
   });
 });
 
-it("two tabs in two languages save one after the other and leave one whole set", async () => {
-  const one = await tab();
-  const two = await tab();
-  await Promise.all([one.save(), two.save()]);
-  await vi.waitFor(() => expect([say(one.state()), say(two.state())]).toEqual(["kept", "kept"]));
-  expect(box.names()).toEqual([SET]);
-  expect(await onAPlane()).toBe("A");
+describe("two tabs", () => {
+  it("in two languages at the same moment: one saves, the other shows it", async () => {
+    const one = await tab();
+    const two = await tab();
+    await Promise.all([one.save(true, "pl"), two.save(true, "en")]);
+    await vi.waitFor(() => expect([say(one.state()), say(two.state())]).toEqual(["kept", "kept"]));
+    expect(net.log.filter((u) => u === COVER)).toHaveLength(1);
+    expect(await kept()).toMatchObject({ lang: "pl" });
+  });
+  it("in two languages one after the other: the set is the last one's, whole, and says so", async () => {
+    await (await tab()).save(true, "pl");
+    const files = box.count(SET);
+    await (await tab()).save(true, "en");
+    expect(await kept()).toMatchObject({ lang: "en" });
+    expect(box.count(SET)).toBe(files);
+    net.online = false;
+    const sent = await worker.open(`${PAGE}?lang=pl`);
+    expect([sent.status, sent.headers.get("location")]).toEqual([302, `${HERE}${PAGE}?lang=en`]);
+  });
+});
+
+describe("a release that corrects only the text", () => {
+  /** The host answers the first pages, or the text as data, from the build before. */
+  const mixed = (pages: number) => {
+    const [answer, now] = [net.answer, net.text];
+    net.answer = (url) => {
+      const old = url.pathname.startsWith("/ksiazki/") && pages-- > 0;
+      net.text = old ? "t1" : now;
+      const r = answer(url);
+      net.text = now;
+      return r;
+    };
+  };
+  it("never mixes pages of the build before into the new set", async () => {
+    await (await tab()).save();
+    net.text = "t2";
+    mixed(1);
+    const t = await tab();
+    await t.save(false);
+    expect(say(t.state())).toBe("kept");
+    expect(await textsInSet()).toEqual(["t2"]);
+  });
+  it("nor the text as data: then the set of before stays", async () => {
+    await (await tab()).save();
+    net.text = "t2";
+    const t = await tab();
+    const whole = world.whole;
+    world.whole = async (key) => ({ ...((await whole(key)) as object), text: "t1" });
+    await t.save(false);
+    expect(await textsInSet()).toEqual(["t1"]);
+  });
+});
+
+describe("an app that was open when the set was renewed", () => {
+  it("can still load its tools on a plane, until it is started with the new code", async () => {
+    const open = await tab({ code: "A" });
+    await open.save();
+    [net.release, net.picture] = ["B", "p2"];
+    await open.save(false);
+    expect(await onAPlane()).toBe("B");
+    [net.online, net.http] = [false, new Map()]; // not out of the browser's own cache either
+    expect(await (await worker.script("/assets/tool-A.js")).text()).toContain("tool A");
+    net.online = true;
+    await (await tab({ code: "B" })).save(false);
+    expect(await kept()).not.toHaveProperty("before");
+    expect([...box.all.get(SET)!.keys()].filter((k) => k.includes("-A."))).toEqual([]);
+  });
+});
+
+describe("saved is said only when it is true", () => {
+  it("not when the worker cannot open the set", async () => {
+    worker = fakeWorker(box, net, WORKER.replace('set?.rev ?? ""', '""'));
+    const t = await tab();
+    await t.save();
+    expect(say(t.state())).toBe("failed lost");
+  });
+  it("and no entry is written when a file has gone meanwhile", async () => {
+    const answer = net.answer;
+    net.answer = (url) => {
+      // the browser clears something in the middle
+      if (url.hostname.endsWith("gstatic.com"))
+        for (const k of box.all.get(SET)!.keys())
+          if (k.includes(COVER)) box.all.get(SET)!.delete(k);
+      return answer(url);
+    };
+    const t = await tab();
+    await t.save();
+    expect(say(t.state())).toBe("failed lost");
+    expect(await kept()).toBeUndefined();
+  });
+  it("a mistake of ours is not told as a full device", async () => {
+    vi.spyOn(crypto.subtle, "digest").mockRejectedValue(new RangeError("ours"));
+    vi.spyOn(box.caches, "open").mockResolvedValue({
+      keys: () => Promise.reject(new RangeError("ours")),
+    } as never);
+    const t = await tab();
+    await t.save();
+    expect(say(t.state())).toBe("failed unknown");
+    expect(box.local.size).toBe(0); // and the next start may try again
+  });
+  it("nor is an answer that is no list", async () => {
+    const answer = net.answer;
+    net.answer = (url) => (url.pathname.includes("files") ? new Response("{}") : answer(url));
+    const t = await tab();
+    await t.save();
+    expect(say(t.state())).toBe("failed renewed");
+  });
+});
+
+describe("nothing is done for nothing", () => {
+  const requests = async () => {
+    net.count = 0;
+    await (await tab()).save(false);
+    return net.count;
+  };
+  it("a renewal that did not fit waits a day, or for the next release, or for the button", async () => {
+    net.pad = "x".repeat(1000);
+    await (await tab()).save();
+    box.st.quota = box.used() + 2500;
+    net.release = "B";
+    expect(await requests()).toBeGreaterThan(3);
+    expect(await requests()).toBe(1); // the list
+    vi.setSystemTime(Date.now() + 25 * 3600_000);
+    expect(await requests()).toBeGreaterThan(3);
+    expect(await requests()).toBe(1);
+    net.release = "C";
+    expect(await requests()).toBeGreaterThan(3);
+    box.st.quota = Infinity;
+    await (await tab()).save(true);
+    expect(await onAPlane()).toBe("C");
+  });
+  it("typefaces that are blocked are asked for once a day", async () => {
+    net.google = false;
+    await (await tab()).save();
+    expect(await requests()).toBe(1);
+    vi.setSystemTime(Date.now() + 25 * 3600_000);
+    expect(await requests()).toBeGreaterThan(1);
+  });
+  it("a browser that was closed while it cleared up leaves nothing behind", async () => {
+    await (await tab()).save();
+    const files = box.count(SET);
+    for (const k of ["/assets/old.js?kept=1", `${PAGE}?lang=pl&kept=old`])
+      box.all.get(SET)!.set(HERE + k, { r: new Response("x"), size: 1 });
+    await (await tab()).save(false);
+    expect(box.count(SET)).toBe(files);
+  });
+  it("a second press goes on where the first was cut off", async () => {
+    net.dieAfter = 7;
+    const t = await tab();
+    await t.save();
+    expect(say(t.state())).toBe("failed net");
+    [net.online, net.dieAfter, net.log.length] = [true, Infinity, 0];
+    await t.save();
+    expect(say(t.state())).toBe("kept");
+    expect(net.log.filter((u) => /assets|books.web/.test(u))).toEqual([]);
+  });
+  it("nor does a first saving that was given up, once the page is opened again", async () => {
+    net.dieAfter = 7;
+    await (await tab()).save();
+    expect(box.count(SET)).toBeGreaterThan(0);
+    [net.online, net.dieAfter] = [true, Infinity];
+    await (await tab()).visit();
+    expect(box.count(SET)).toBe(0);
+  });
+});
+
+describe("the text of the chapters ahead, without the net", () => {
+  const ahead = async () => {
+    net.online = false;
+    const book = (await (await tab()).book()) as unknown as { pages: { words: string }[] };
+    net.online = true;
+    return book.pages[0].words;
+  };
+  it("is that of the set when the set is newer", async () => {
+    await (await tab()).book(); // a chapter was opened once
+    net.text = "t2";
+    await (await tab()).save();
+    expect(await ahead()).toBe("fullt2");
+  });
+  it("is that of the last visit when that is newer", async () => {
+    await (await tab()).save();
+    net.text = "t2";
+    await (await tab()).book();
+    expect(await ahead()).toBe("fullt2");
+  });
+});
+
+it("a storage that fails never harms a reader with the net", async () => {
+  await (await tab()).save();
+  vi.spyOn(box.caches, "match").mockRejectedValue(new DOMException("broken", "UnknownError"));
+  vi.spyOn(box.caches, "open").mockRejectedValue(new DOMException("broken", "UnknownError"));
+  for (const r of [
+    await worker.open(PAGE),
+    await worker.script("/assets/tool-A.js"),
+    await worker.picture(COVER),
+  ])
+    expect(r.status).toBe(200);
 });
 
 describe("a reader without a set", () => {

@@ -43,6 +43,7 @@ const COPY: Record<Lang, Copy> = {
       renewed:
         "Strona została właśnie odnowiona i nie wszystko udało się zapisać. Odśwież ją i zapisz książki jeszcze raz.",
       lost: "Przeglądarka usunęła zapisane pliki, zanim zapis się skończył. Spróbuj jeszcze raz.",
+      unknown: "Nie udało się zapisać książek. Spróbuj jeszcze raz.",
       browser:
         "Przeglądarka nie włączyła czytania bez internetu na tej stronie, więc nic nie zostało zapisane. Zamknij kartę, otwórz ją jeszcze raz i spróbuj ponownie.",
     },
@@ -78,6 +79,7 @@ const COPY: Record<Lang, Copy> = {
       renewed:
         "The site has just been renewed and not everything could be saved. Reload the page and save the books again.",
       lost: "The browser removed the saved files before all of them were here. Try again.",
+      unknown: "The books could not be saved. Try again.",
       browser:
         "The browser did not turn on offline reading for this page, so nothing was saved. Close the tab, open it again and try once more.",
     },

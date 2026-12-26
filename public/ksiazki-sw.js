@@ -57,15 +57,24 @@ function pageKey(url, lang = url.searchParams.get("lang")) {
   return `${url.pathname.replace(/\/+$/, "")}${query}`;
 }
 
-/** A copy out of a cache; does not make the cache when it is not there. */
-const from = (name, key) => caches.match(key, { cacheName: name, ignoreVary: true });
+/** A copy out of a cache, or out of any (""); does not make the cache when it is not there. A storage that fails is as
+ *  good as empty: a reader with the net must not notice. */
+async function from(name, key) {
+  try {
+    return await caches.match(key, { ...(name ? { cacheName: name } : {}), ignoreVary: true });
+  } catch (e) {
+    console.warn("[ksiazki-sw] cannot read what is kept", String(e));
+    return undefined;
+  }
+}
 
 /* ── the whole set ── */
 
-const theSet = async () => (await from(SET_CACHE, SET))?.json();
+const theSet = async () => (await from(SET_CACHE, SET))?.json().catch(() => undefined);
 
 async function inSet(set, address) {
-  const key = set.files[address];
+  // "before": the code an app still runs that was open when the set was renewed
+  const key = set.files[address] ?? set.before?.[address];
   return key && from(SET_CACHE, key);
 }
 
@@ -123,7 +132,7 @@ async function storeFilesOf(html) {
   const named = html.matchAll(/(?:src|href)="(\/(?:assets|books\/web|books\/plates)\/[^"?#]+)"/g);
   const here = await Promise.all(
     [...new Set([...named].map((m) => m[1]))].map(async (path) => {
-      if (await caches.match(path)) return true;
+      if (await from("", path)) return true;
       const code = path.startsWith("/assets/");
       const r = await fetch(path).catch(() => undefined); // the net went away: the next visit tries again
       if (r?.ok) await store(code ? ASSETS : PICTURES, path, r);
@@ -192,7 +201,7 @@ async function page(request, event) {
 async function code(request, event) {
   const set = await theSet();
   const hit =
-    (set && (await inSet(set, new URL(request.url).pathname))) || (await caches.match(request));
+    (set && (await inSet(set, new URL(request.url).pathname))) || (await from("", request));
   if (hit) return hit;
   const r = await fetch(request);
   if (r.ok && !set) event.waitUntil(store(ASSETS, request, r.clone()));

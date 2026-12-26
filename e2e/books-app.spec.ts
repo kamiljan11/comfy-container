@@ -99,7 +99,9 @@ test("a page of the books is the same for everybody, but for the time it was mad
   ).text();
   const still = (html: string) => html.replace(/\bu:\d+/g, "u:0");
   expect(still(two)).toBe(still(one));
-  expect(one).toContain(list.entry); // what a saving knows the release by
+  // what a saving knows the release by: its script, and the mark of its text
+  expect(one).toContain(list.entry);
+  expect(one).toContain(`content="books-text ${list.text}"`);
 });
 
 test("Android: the button opens the browser's own dialog, and then the books are kept", async ({
