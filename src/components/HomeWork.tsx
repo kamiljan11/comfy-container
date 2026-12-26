@@ -1,4 +1,3 @@
-import type { FocusEvent } from "react";
 import { HOME_WORK } from "../content/homeWork";
 import {
   HOME_SYSTEMS,
@@ -13,6 +12,7 @@ import { langHref } from "../lib/langHref";
 import { SOCIAL } from "../lib/social";
 import { localizeYears } from "../lib/years";
 import { SectionHead } from "./SectionHead";
+import { SwipeRow } from "./SwipeRow";
 
 /**
  * The projects on the homepage, in two kinds that look different on purpose: systems built for
@@ -21,12 +21,6 @@ import { SectionHead } from "./SectionHead";
  */
 
 const external = { target: "_blank", rel: "noreferrer" } as const;
-
-/** In the swipe rows of a phone the browser leaves a focused card half outside; this brings it in whole. */
-const showFocused = (e: FocusEvent<HTMLElement>) => {
-  if (e.target.matches(":focus-visible"))
-    e.target.closest(".work-row, .tool")?.scrollIntoView({ inline: "center", block: "nearest" });
-};
 
 function SystemRow({ p, lang }: { p: SystemProject; lang: Lang }) {
   const t = HOME_WORK[lang];
@@ -61,11 +55,13 @@ function SystemRow({ p, lang }: { p: SystemProject; lang: Lang }) {
     </>
   );
   return p.caseStudy ? (
-    <a className="work-row work-row-link" href={caseStudyHref(p.caseStudy, lang)}>
+    <a data-card className="work-row work-row-link" href={caseStudyHref(p.caseStudy, lang)}>
       {inner}
     </a>
   ) : (
-    <div className="work-row">{inner}</div>
+    <div data-card className="work-row">
+      {inner}
+    </div>
   );
 }
 
@@ -77,7 +73,7 @@ function ToolCard({ p, lang }: { p: ToolProject; lang: Lang }) {
   const words = { open, code: p.site ? t.code : open, caseStudy: t.caseStudy };
   const shot = t.shots[p.id];
   return (
-    <li className="tool">
+    <li data-card className="tool">
       <img
         className="tool-shot"
         src={shot.src}
@@ -123,28 +119,25 @@ export function HomeWork({ lang }: { lang: Lang }) {
           <p>{t.systems.note}</p>
           <a href={langHref("/case-studies", lang)}>{t.systems.all} →</a>
         </div>
-        <div className="work-table" onFocus={showFocused}>
-          {HOME_SYSTEMS.map((p) => (
-            <SystemRow key={p.id} p={p} lang={lang} />
-          ))}
-        </div>
-
-        <div className="work-swipe-hint" aria-hidden="true">
-          {t.tools.swipe} →
-        </div>
+        <SwipeRow hint={t.tools.swipe}>
+          <div className="work-table">
+            {HOME_SYSTEMS.map((p) => (
+              <SystemRow key={p.id} p={p} lang={lang} />
+            ))}
+          </div>
+        </SwipeRow>
 
         <div className="work-kind">
           <h3>{t.tools.title}</h3>
           <p>{t.tools.note}</p>
         </div>
-        <ul className="tools" onFocus={showFocused}>
-          {HOME_TOOLS.map((p) => (
-            <ToolCard key={p.id} p={p} lang={lang} />
-          ))}
-        </ul>
-        <div className="work-swipe-hint" aria-hidden="true">
-          {t.tools.swipe} →
-        </div>
+        <SwipeRow hint={t.tools.swipe}>
+          <ul className="tools">
+            {HOME_TOOLS.map((p) => (
+              <ToolCard key={p.id} p={p} lang={lang} />
+            ))}
+          </ul>
+        </SwipeRow>
         <div className="work-more">
           <h4>{t.more.title}</h4>
           <ul>

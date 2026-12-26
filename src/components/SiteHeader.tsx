@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { type Lang } from "../i18n";
+import { HEADER_COPY } from "../content/headerCopy";
 import { SERVICE_GROUPS } from "../data/services";
 import { AREAS } from "../data/areas";
 import { usePageLang } from "../hooks/usePageLang";
 import { LangToggle } from "./LangToggle";
 import { CommandPalette } from "./CommandPalette";
+import { Chevron, SiteMenu } from "./SiteMenu";
 import { ABOUT_ITEMS, KNOWLEDGE_ITEMS } from "../data/siteMap";
 import { PALETTE_COPY } from "../lib/palette";
 import { useCommandPalette } from "../hooks/useCommandPalette";
@@ -18,74 +19,16 @@ import { useCommandPalette } from "../hooks/useCommandPalette";
  * Dropdowns open on click, not hover (Kamil's call, and it is also the only
  * behaviour that works the same with a mouse, a keyboard and a finger), close
  * on Escape, on a click outside and on navigation. Below 900px the same items
- * become a full-screen sheet with the groups as accordions. Internal links are
+ * become a full-screen sheet with the groups as accordions (SiteMenu.tsx). Internal links are
  * router <Link>s, so moving between pages stays client-side.
  */
 
 type Menu = "services" | "areas" | "knowledge" | "about";
 
-type Copy = {
-  nav: string;
-  services: string;
-  allServices: string;
-  areas: string;
-  allAreas: string;
-  cases: string;
-  blog: string;
-  knowledge: string;
-  about: string;
-  cta: string;
-  menu: string;
-};
-
-const COPY: Record<Lang, Copy> = {
-  en: {
-    nav: "Main",
-    services: "Services",
-    allServices: "All services",
-    areas: "Areas",
-    allAreas: "All areas",
-    cases: "Case studies",
-    blog: "Blog",
-    knowledge: "Knowledge",
-    about: "About",
-    cta: "Free consultation",
-    menu: "Menu",
-  },
-  pl: {
-    nav: "Główne",
-    services: "Usługi",
-    allServices: "Wszystkie usługi",
-    areas: "Obszary",
-    allAreas: "Wszystkie obszary",
-    cases: "Realizacje",
-    blog: "Blog",
-    knowledge: "Wiedza",
-    about: "O mnie",
-    cta: "Bezpłatna konsultacja",
-    menu: "Menu",
-  },
-};
-
-function Chevron() {
-  return (
-    <svg className="nav-dd-chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-      <path
-        d="M2 3.5 5 6.5 8 3.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [lang, toggleLang] = usePageLang();
-  const t = COPY[lang];
+  const t = HEADER_COPY[lang];
   const serviceGroups = SERVICE_GROUPS[lang];
   const areas = AREAS[lang];
   const aboutItems = ABOUT_ITEMS[lang];
@@ -94,10 +37,8 @@ export function SiteHeader() {
 
   const [open, setOpen] = useState<Menu | null>(null);
   const [sheet, setSheet] = useState(false);
-  const [sheetGroup, setSheetGroup] = useState<Menu | null>(null);
   const palette = useCommandPalette();
   const navRef = useRef<HTMLElement>(null);
-  const sheetRef = useRef<HTMLDivElement>(null);
   const hamburgerRef = useRef<HTMLButtonElement>(null);
   const buttons = useRef<Record<Menu, HTMLButtonElement | null>>({
     services: null,
@@ -130,20 +71,6 @@ export function SiteHeader() {
     };
   }, [open]);
 
-  // the sheet takes focus when it opens and hands it back to the hamburger on
-  // Escape, so a keyboard user always knows where they are
-  useEffect(() => {
-    if (!sheet) return;
-    sheetRef.current?.querySelector<HTMLElement>("button, a")?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      setSheet(false);
-      hamburgerRef.current?.focus();
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [sheet]);
-
   // the palette covers the page, so whatever menu was open closes under it
   useEffect(() => {
     if (!palette.open) return;
@@ -154,11 +81,11 @@ export function SiteHeader() {
   const toggle = (m: Menu) => setOpen((o) => (o === m ? null : m));
   const current = (p: string) =>
     pathname === p || pathname.startsWith(`${p}/`) ? "page" : undefined;
-  // an in-page link (/#about on the homepage) does not change the path, so the
-  // pathname effect would leave the sheet covering the section it jumped to
-  const closeSheetOnLink = (e: MouseEvent<HTMLDivElement>) => {
-    if ((e.target as Element).closest("a")) setSheet(false);
-  };
+  /** Escape hands the focus back to the button; a link takes it along to the new place. */
+  const closeSheet = useCallback((back?: "back") => {
+    setSheet(false);
+    if (back) hamburgerRef.current?.focus();
+  }, []);
 
   return (
     <>
@@ -358,108 +285,7 @@ export function SiteHeader() {
 
       {/* after <nav> on purpose: Tab from the hamburger (the last item in the
           bar) must land in the sheet, not skip past it into the page */}
-      <div
-        id="site-menu"
-        ref={sheetRef}
-        className={`mobile-menu${sheet ? " open" : ""}`}
-        onClick={closeSheetOnLink}
-      >
-        <div className="mm-group">
-          <button
-            type="button"
-            className="mm-toggle"
-            aria-expanded={sheetGroup === "services"}
-            aria-controls="mm-services"
-            onClick={() => setSheetGroup((g) => (g === "services" ? null : "services"))}
-          >
-            {t.services}
-            <Chevron />
-          </button>
-          <div className="mm-sub" id="mm-services" hidden={sheetGroup !== "services"}>
-            {serviceGroups.map((g) => (
-              <div key={g.id} className="mm-part" role="group" aria-label={g.title}>
-                <span className="mm-part-title" aria-hidden="true">
-                  {g.title}
-                </span>
-                {g.list.map((s) => (
-                  <Link key={s.slug} to="/uslugi/$slug" params={{ slug: s.slug }}>
-                    {s.navLabel}
-                  </Link>
-                ))}
-              </div>
-            ))}
-            <Link to="/uslugi" className="mm-all">
-              {t.allServices} →
-            </Link>
-          </div>
-        </div>
-        <div className="mm-group">
-          <button
-            type="button"
-            className="mm-toggle"
-            aria-expanded={sheetGroup === "areas"}
-            aria-controls="mm-areas"
-            onClick={() => setSheetGroup((g) => (g === "areas" ? null : "areas"))}
-          >
-            {t.areas}
-            <Chevron />
-          </button>
-          <div className="mm-sub" id="mm-areas" hidden={sheetGroup !== "areas"}>
-            {areas.map((a) => (
-              <Link key={a.slug} to="/obszary/$slug" params={{ slug: a.slug }}>
-                {a.navLabel}
-              </Link>
-            ))}
-            <Link to="/obszary" className="mm-all">
-              {t.allAreas} →
-            </Link>
-          </div>
-        </div>
-        <Link to="/case-studies">{t.cases}</Link>
-        <Link to="/blog">{t.blog}</Link>
-        <div className="mm-group">
-          <button
-            type="button"
-            className="mm-toggle"
-            aria-expanded={sheetGroup === "knowledge"}
-            aria-controls="mm-knowledge"
-            onClick={() => setSheetGroup((g) => (g === "knowledge" ? null : "knowledge"))}
-          >
-            {t.knowledge}
-            <Chevron />
-          </button>
-          <div className="mm-sub" id="mm-knowledge" hidden={sheetGroup !== "knowledge"}>
-            {knowledgeItems.map((k) => (
-              <Link key={k.to} to={k.to}>
-                {k.label}
-              </Link>
-            ))}
-          </div>
-        </div>
-        <div className="mm-group">
-          <button
-            type="button"
-            className="mm-toggle"
-            aria-expanded={sheetGroup === "about"}
-            aria-controls="mm-about"
-            onClick={() => setSheetGroup((g) => (g === "about" ? null : "about"))}
-          >
-            {t.about}
-            <Chevron />
-          </button>
-          <div className="mm-sub" id="mm-about" hidden={sheetGroup !== "about"}>
-            {aboutItems.map((a) => (
-              <Link key={a.label} to={a.to} hash={a.hash}>
-                {a.label}
-              </Link>
-            ))}
-          </div>
-        </div>
-        <div className="mobile-menu-divider" />
-        <Link to="/kontakt" className="mobile-menu-cta">
-          {t.cta}
-        </Link>
-      </div>
+      <SiteMenu lang={lang} open={sheet} pathname={pathname} onClose={closeSheet} />
 
       <CommandPalette
         lang={lang}

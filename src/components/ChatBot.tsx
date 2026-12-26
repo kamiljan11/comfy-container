@@ -18,9 +18,12 @@ import {
   wizardAnswer,
   wizardMsg,
 } from "../lib/chat";
-import { loadChat, markNudgeSeen, nudgeSeen, saveChat } from "../lib/chatStore";
+import { useChatHint } from "../hooks/useChatHint";
+import { useStepAside } from "../hooks/useStepAside";
+import { loadChat, saveChat } from "../lib/chatStore";
 import { CHAT_TEXTS } from "../lib/chatTexts";
 import { CONTACT } from "../lib/social";
+import { hasFinePointer } from "./books/guru/useKeptFocus";
 
 /** Links open in a new tab, an e-mail address in the mail program. */
 function renderText(text: string) {
@@ -91,7 +94,6 @@ export default function ChatBot({ lang }: { lang: Lang }) {
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [phase, setPhase] = useState(0);
-  const [nudge, setNudge] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([greeting(t)]);
   // lead form
   const [leadOpen, setLeadOpen] = useState(false);
@@ -103,7 +105,12 @@ export default function ChatBot({ lang }: { lang: Lang }) {
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const fabRef = useRef<HTMLButtonElement>(null);
+  const hintRef = useRef<HTMLButtonElement>(null);
   const hydrated = useRef(false);
+  const aside = useStepAside();
+  const hint = useChatHint(hintRef, { open, aside });
 
   const scrollToEnd = () =>
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
@@ -117,12 +124,6 @@ export default function ChatBot({ lang }: { lang: Lang }) {
   useEffect(() => {
     if (hydrated.current) saveChat(msgs);
   }, [msgs]);
-
-  useEffect(() => {
-    if (open || nudgeSeen()) return;
-    const id = window.setTimeout(() => setNudge(true), 4500);
-    return () => window.clearTimeout(id);
-  }, [open]);
 
   useEffect(() => {
     setMsgs((m) => (m.length <= 1 ? [greeting(t)] : m));
@@ -140,18 +141,18 @@ export default function ChatBot({ lang }: { lang: Lang }) {
   useEffect(() => {
     if (open) {
       scrollToEnd();
-      if (!leadOpen) inputRef.current?.focus();
+      // on a phone the field would bring the keyboard up, over the questions one can just tap
+      if (!leadOpen && hasFinePointer()) inputRef.current?.focus();
     }
   }, [open, msgs, busy, leadOpen]);
 
-  const dismissNudge = () => {
-    setNudge(false);
-    markNudgeSeen();
-  };
+  useEffect(() => {
+    if (open && !hasFinePointer()) panelRef.current?.focus({ preventScroll: true });
+  }, [open]);
 
-  const toggle = () => {
-    dismissNudge();
-    setOpen((o) => !o);
+  const close = () => {
+    setOpen(false);
+    fabRef.current?.focus({ preventScroll: true });
   };
 
   const ask = async (history: Msg[]) => {
@@ -267,7 +268,17 @@ export default function ChatBot({ lang }: { lang: Lang }) {
   return (
     <>
       {/* Panel */}
-      <div className={`chatbot-panel${open ? " open" : ""}`} role="dialog" aria-label={t.title}>
+      <div
+        className={`chatbot-panel${open ? " open" : ""}`}
+        role="dialog"
+        aria-label={t.title}
+        id="chat-panel"
+        ref={panelRef}
+        tabIndex={-1}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") close();
+        }}
+      >
         <div className="chatbot-head">
           <div className="chatbot-head-id">
             <span className="chatbot-dot" />
@@ -276,7 +287,7 @@ export default function ChatBot({ lang }: { lang: Lang }) {
               <div className="chatbot-sub">{t.sub}</div>
             </div>
           </div>
-          <button className="chatbot-close" onClick={() => setOpen(false)} aria-label="Close">
+          <button className="chatbot-close" onClick={close} aria-label={t.close}>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path
                 d="M4 4l8 8M12 4l-8 8"
@@ -461,7 +472,7 @@ export default function ChatBot({ lang }: { lang: Lang }) {
               placeholder={t.placeholder}
               aria-label={t.placeholder}
             />
-            <button type="submit" disabled={busy || !input.trim()} aria-label="Send">
+            <button type="submit" disabled={busy || !input.trim()} aria-label={t.send}>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path
                   d="M2 8h10M8 4l4 4-4 4"
@@ -488,29 +499,26 @@ export default function ChatBot({ lang }: { lang: Lang }) {
         </div>
       </div>
 
-      {/* Nudge bubble */}
-      {nudge && !open && (
-        <button className="chatbot-nudge" onClick={toggle} aria-label={t.nudge}>
+      {hint !== "over" && !open && (
+        <button
+          ref={hintRef}
+          type="button"
+          className={`chatbot-nudge${hint === "shown" ? " on" : ""}`}
+          onClick={() => setOpen(true)}
+        >
           {t.nudge}
-          <span
-            className="chatbot-nudge-x"
-            role="button"
-            aria-label="Dismiss"
-            onClick={(e) => {
-              e.stopPropagation();
-              dismissNudge();
-            }}
-          >
-            ×
-          </span>
         </button>
       )}
 
       {/* FAB */}
       <button
-        className={`chatbot-fab${open ? " active" : ""}`}
-        onClick={toggle}
-        aria-label={t.title}
+        ref={fabRef}
+        type="button"
+        className={`chatbot-fab${open ? " active" : ""}${aside && !open ? " aside" : ""}`}
+        onClick={() => setOpen((o) => !o)}
+        aria-label={open ? t.close : t.title}
+        aria-expanded={open}
+        aria-controls="chat-panel"
       >
         <span className="chatbot-fab-ring" />
         {open ? (
