@@ -266,8 +266,8 @@ function BlogPage() {
           <p role="status">{kind !== ALL && `${c.shown} ${String(ofKind(posts, kind).length)}`}</p>
         </div>
         <ul className="blog-list" ref={list}>
-          {posts.map((p, i) => (
-            <BlogCard key={p.slug} post={p} lang={lang} eager={i === 0} place={placeOf(p)} />
+          {posts.map((p) => (
+            <BlogCard key={p.slug} post={p} lang={lang} eager={p === shown[0]} place={placeOf(p)} />
           ))}
         </ul>
         {waiting > 0 && (

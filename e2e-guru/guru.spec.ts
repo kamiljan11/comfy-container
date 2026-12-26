@@ -453,9 +453,11 @@ test("a slow answer can be stopped, and the question comes back into the field",
 }) => {
   await openGuru(page);
   await set({ model: "slow" });
-  const { left } = await seen();
+  const { left, calls } = await seen();
   await ask(page, "Długie pytanie?");
   await expect(page.locator(".guru-a-waiting")).toBeVisible();
+  // stopped before the provider was asked, there would be nothing to stop
+  await expect.poll(async () => (await seen()).calls).toBeGreaterThan(calls);
   await page.getByRole("button", { name: "Przerwij" }).click();
   await expect(page.locator(".guru-turn")).toHaveCount(0);
   await expect(field(page)).toHaveValue("Długie pytanie?");
