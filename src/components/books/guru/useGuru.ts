@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { startTransition, useEffect, useState } from "react";
 import type { Lang } from "../../../i18n";
 import { soundsLikeCrisis } from "../../../lib/guru/crisis";
 import { putBack } from "../../../lib/guru/draft";
@@ -48,7 +48,12 @@ export function useGuruIsOn(): boolean {
   useEffect(() => {
     let here = true;
     void openPage().then((p) => {
-      if (here) setOn(p !== null);
+      if (!here) return;
+      // The guru brings its styles and typefaces along, and React waits for them. Without a transition it
+      // took the whole page away for that long: a third of a second of nothing (live, 26.12.2026).
+      startTransition(() => {
+        setOn(p !== null);
+      });
     });
     return () => {
       here = false;

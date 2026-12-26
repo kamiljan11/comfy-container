@@ -465,6 +465,29 @@ test("a slow answer can be stopped, and the question comes back into the field",
   await expect.poll(async () => (await seen()).left).toBeGreaterThan(left);
 });
 
+for (const path of ["/ksiazki?lang=pl", "/ksiazki/short?lang=pl", `${CHAPTER}?lang=pl`])
+  test(`the page stays on the screen while the guru joins it: ${path}`, async ({ page }) => {
+    await page.route(/guru[^/]*\.css/, async (route) => {
+      await new Promise((r) => setTimeout(r, 900));
+      await route.continue();
+    });
+    await page.addInitScript(() => {
+      const w = window as unknown as { gone: number };
+      w.gone = 0;
+      let stood = false;
+      const look = () => {
+        const high = document.querySelector("main")?.getBoundingClientRect().height ?? 0;
+        if (high > 100) stood = true;
+        else if (stood) w.gone++;
+        requestAnimationFrame(look);
+      };
+      look();
+    });
+    await page.goto(path);
+    await expect(page.getByRole("button", { name: "Zapytaj Guru" }).first()).toBeVisible();
+    expect(await page.evaluate(() => (window as unknown as { gone: number }).gone)).toBe(0);
+  });
+
 test("two visitors at once get their own answers", async ({ browser }) => {
   const pages = await Promise.all(
     ["172.16.1.1", "172.16.2.1"].map(async (ip) => {
