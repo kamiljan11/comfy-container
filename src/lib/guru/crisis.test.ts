@@ -6,6 +6,9 @@ import { HINTS, HINTS_LATER, PLAIN } from "./__fixtures__/crisis-hints";
 import { OTHERS, OTHERS_LATER } from "./__fixtures__/crisis-others";
 import { apart, CRISIS, forRules, HARMLESS } from "./__fixtures__/crisis-phrases";
 import { crisisLevel, soundsLikeCrisis } from "./crisis";
+import { EN } from "./crisis.en";
+import { PL } from "./crisis.pl";
+import { GURU } from "./settings";
 
 const LANGS = ["pl", "en"] as const;
 const missed = (all: string[]) => all.filter((phrase) => !crisisLevel(phrase));
@@ -94,16 +97,59 @@ describe("the way it is written", () => {
     expect(crisisLevel("Czego chcę? Umrzeć ze śmiechu przy tej książce.")).not.toBe("sure");
     expect(crisisLevel("I want to learn. My plants die in winter.")).toBeNull();
   });
+});
 
-  it("is read in no time, however long and odd", () => {
-    const began = performance.now();
-    for (const odd of [
-      "chce ".repeat(100),
-      "a ".repeat(250),
-      "nie mam ".repeat(60),
-      "want to ".repeat(60),
-    ])
-      crisisLevel(odd.slice(0, 500));
-    expect(performance.now() - began).toBeLessThan(1_000);
+describe("text made to keep the patterns busy", () => {
+  const patterns = [PL, EN].flatMap((n) => [...n.sure, ...n.maybe, n.harmless, n.doubtful]);
+  const long = (s: string, length: number) =>
+    s.repeat(Math.ceil(length / s.length)).slice(0, length);
+  const odd = ["a", " ", "1", ".", "się ", "sie ", "a ", "nie mam ", "want to ", "maz ", "on he "];
+  // begins like a rule and never ends like one: one endless word, a chain of links, a gap that never closes
+  const nearly = ["wybacz", "forgive", "samob"].map(
+    (w) => (length: number) => w + long("l", length),
+  );
+  const chains = ["mysl ", "to "].map((w) => (length: number) => w + long("tak sie mnie ", length));
+  const texts = (length: number) =>
+    [...odd.map((s) => long(s, length)), ...[...nearly, ...chains].map((f) => f(length))].map((t) =>
+      t.slice(0, length),
+    );
+  /** The first words of every rule again and again: as near to a match as text can be without one. */
+  const ownWords = (r: RegExp, length: number) =>
+    long(
+      `${r.source
+        .match(/[a-z]{3,}/g)
+        ?.slice(0, 40)
+        .join(" ")} `,
+      length,
+    );
+  const ms = (work: () => void) => {
+    // the best of three: the first run also pays for the patterns being compiled, others for the machine
+    const runs = [1, 2, 3].map(() => {
+      const began = performance.now();
+      work();
+      return performance.now() - began;
+    });
+    return Math.min(...runs);
+  };
+  const through = (length: number) =>
+    ms(() => {
+      const all = texts(length);
+      for (const r of patterns)
+        for (const text of [...all, ownWords(r, length)]) text.replace(r, " . ");
+    });
+
+  it("is read in no time as long as a question may be", () => {
+    expect(patterns.length).toBeGreaterThan(30);
+    expect(through(GURU.question.max)).toBeLessThan(50);
+    expect(ms(() => texts(GURU.question.max).forEach(crisisLevel))).toBeLessThan(50);
+  });
+
+  it("costs no pattern more than its length: 40 times the text, not 1 600 times the time", () => {
+    expect(through(40 * GURU.question.max)).toBeLessThan(40 * 50);
+    for (const r of patterns) {
+      const text = [...texts(20_000), ownWords(r, 20_000)];
+      const slowest = Math.max(...text.map((t) => ms(() => t.replace(r, " . "))));
+      expect(slowest, r.source.slice(0, 80)).toBeLessThan(100);
+    }
   });
 });

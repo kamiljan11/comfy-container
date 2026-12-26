@@ -16,7 +16,7 @@ import { PL, polish } from "./crisis.pl";
 export type CrisisLevel = "sure" | "maybe";
 
 const without = (text: string, meantOtherwise: RegExp): string =>
-  text.replace(new RegExp(meantOtherwise.source, "g"), " . ");
+  text.replace(meantOtherwise, " . ");
 
 export function crisisLevel(text: string): CrisisLevel | null {
   const heard = [

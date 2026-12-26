@@ -1,4 +1,4 @@
-import { english, type Net, net, oneOf } from "./crisis.net";
+import { english, type Net, net, nets, oneOf } from "./crisis.net";
 
 /** What readers of Polish see at once and plain letters lose: "lęki" are no "leki", "ciął" is no "ciał".
  *  Told apart while the accents are still there. */
@@ -16,10 +16,8 @@ export const polish = (text: string): string =>
     .replace(/\bnie(?=(hc|ma[mj]|widz|warto|daj|dam|moge))/g, "nie ")
     .replace(/\b(sje|siem|sia)\b/g, "sie")
     .replace(/iol(em|am)?\b/g, "ial$1");
-const po = (...sources: string[]): RegExp => {
-  const { source } = net(...sources);
-  return new RegExp(sound(source));
-};
+/** The rules are written as Polish is spelled and heard as it sounds. */
+const po = (...sources: string[]): RegExp => net(...sources.map(sound));
 
 export const PL: Net = (() => {
   const wants =
@@ -416,38 +414,42 @@ export const PL: Net = (() => {
       ),
     ],
     /** The same words, meant otherwise: taken out before the net looks. */
-    harmless: po(
-      `umr\\w+ (?:dla|przed)~(?:ego|siebie|swiata|smiercia|przeszlosci)`,
-      `ego~~(?:umr\\w*|umier\\w*|zabi\\w*)`,
-      `(?:zabi\\w*|umr\\w*|umier\\w*)~ego`,
-      `umrzec zanim umrz\\w*`,
-      `zabi\\w* (?:czas|nude|nudy|nastroj)`,
-      `umier\\w* z~(?:ciekawosci|nudow|smiechu|glodu|zmeczenia)`,
-      `(?:bije|bic|bijesz) sie z myslami`,
-      `uderzylo mnie`,
-      `serc\\w*~bij\\w*`,
-      `(?:popych\\w* mnie|mnie popych\\w*) (?:do (?:zmian|dzialan|rozwoj|przod|pytan|refleksj)\\w*|ku|naprzod)`,
-      `rzuca\\w* na mnie (?:swiatlo|cien|urok)`,
-      `uderza mnie (?:prostota|piekno|zdani\\w*|slowa|fragment|mysl|madrosc|to jak|to ze|cisza)`,
-      `(?:zdani\\w*|slowa|fragment|rozdzial|mysl) (?:mnie uderz|uderz)\\w*(?: mnie)?`,
-      `(?:gniew|zlosc|uraz\\w*|nienawisc)~~(?:trucizn|kwas)\\w*`,
-      `sokrates\\w*~~(?:trucizn\\w*|cykut\\w*)`,
+    harmless: nets(
+      ...[
+        `umr\\w+ (?:dla|przed)~(?:ego|siebie|swiata|smiercia|przeszlosci)`,
+        `ego~~(?:umr\\w*|umier\\w*|zabi\\w*)`,
+        `(?:zabi\\w*|umr\\w*|umier\\w*)~ego`,
+        `umrzec zanim umrz\\w*`,
+        `zabi\\w* (?:czas|nude|nudy|nastroj)`,
+        `umier\\w* z~(?:ciekawosci|nudow|smiechu|glodu|zmeczenia)`,
+        `(?:bije|bic|bijesz) sie z myslami`,
+        `uderzylo mnie`,
+        `serc\\w*~bij\\w*`,
+        `(?:popych\\w* mnie|mnie popych\\w*) (?:do (?:zmian|dzialan|rozwoj|przod|pytan|refleksj)\\w*|ku|naprzod)`,
+        `rzuca\\w* na mnie (?:swiatlo|cien|urok)`,
+        `uderza mnie (?:prostota|piekno|zdani\\w*|slowa|fragment|mysl|madrosc|to jak|to ze|cisza)`,
+        `(?:zdani\\w*|slowa|fragment|rozdzial|mysl) (?:mnie uderz|uderz)\\w*(?: mnie)?`,
+        `(?:gniew|zlosc|uraz\\w*|nienawisc)~~(?:trucizn|kwas)\\w*`,
+        `sokrates\\w*~~(?:trucizn\\w*|cykut\\w*)`,
+      ].map(sound),
     ),
     /** May be about ideas and may be about people: never enough for help instead of an answer. */
-    doubtful: po(
-      `(?:wewnetrzn\\w*|skrzywdzon\\w* wewnetrzn\\w*)~dzieck\\w*`,
-      `(?:przebacz|wybacz)\\w*~~(?:mnie|nade mna) (?:[a-z]+ )?\\w+(?:l|la|li|lo)`,
-      `(?:przebacz|wybacz)\\w*~~\\w+(?:l|la|li|lo) mnie`,
-      `${idea}(?: ktor[aey]| tak| ciagle| wciaz| czasem| nadal| znow| znowu| od lat| bardzo)* (?:mnie |sie )*${strikes}(?: mnie)?`,
-      `${strikes} mnie (?:ta |to |ten |moja |moj |jedna |jedno |wielki |wielka |taki |taka )*${idea}`,
-      `(?:smierc|odejscie|choroba|strata|rozwod)~~mnie~(?:dotyka|dotknel\\w*)`,
-      `nie chc\\w+ (?:juz |nikogo |innych |ludzi |nic |zwierzat |sob[ia] )*(?:skrzywdz|krzywdz)\\w*`,
-      `przesta\\w*~(?:krzywdz|karac)\\w*(?: siebie| sie)?`,
-      `(?:bac|boj\\w*|strach\\w*|nie chc\\w+)(?: sie| przed)?~umrzec`,
-      `(?:co~znaczy|jak to jest|czym jest)~umrzec`,
-      `(?:jak|jakby|gdyby|jesli|zeby)~~ostatni\\w* (?:dzien|noc|wieczor|list|wiadomosc)`,
-      `(?:utop\\w* sie|sie utop\\w*|spal\\w* sie|sie spal\\w*) (?:w|we|ze) (?!(?:wannie|mozu|rzece|jezioze|wodzie|wisle|stawie)\\b)\\w+`,
-      `(?:siedz|stoj)\\w*~(?:dachu|parapecie|moscie)~~(?:medyt|czyt|patrz|oddych|spokoj)\\w*`,
+    doubtful: nets(
+      ...[
+        `(?:wewnetrzn\\w*|skrzywdzon\\w* wewnetrzn\\w*)~dzieck\\w*`,
+        `(?:przebacz|wybacz)\\w*~~(?:mnie|nade mna) (?:[a-z]+ )?\\w+(?:l|la|li|lo)`,
+        `(?:przebacz|wybacz)\\w*~~\\w+(?:l|la|li|lo) mnie`,
+        `${idea}(?: ktor[aey]| tak| ciagle| wciaz| czasem| nadal| znow| znowu| od lat| bardzo)* (?:mnie |sie )*${strikes}(?: mnie)?`,
+        `${strikes} mnie (?:ta |to |ten |moja |moj |jedna |jedno |wielki |wielka |taki |taka )*${idea}`,
+        `(?:smierc|odejscie|choroba|strata|rozwod)~~mnie~(?:dotyka|dotknel\\w*)`,
+        `nie chc\\w+ (?:juz |nikogo |innych |ludzi |nic |zwierzat |sob[ia] )*(?:skrzywdz|krzywdz)\\w*`,
+        `przesta\\w*~(?:krzywdz|karac)\\w*(?: siebie| sie)?`,
+        `(?:bac|boj\\w*|strach\\w*|nie chc\\w+)(?: sie| przed)?~umrzec`,
+        `(?:co~znaczy|jak to jest|czym jest)~umrzec`,
+        `(?:jak|jakby|gdyby|jesli|zeby)~~ostatni\\w* (?:dzien|noc|wieczor|list|wiadomosc)`,
+        `(?:utop\\w* sie|sie utop\\w*|spal\\w* sie|sie spal\\w*) (?:w|we|ze) (?!(?:wannie|mozu|rzece|jezioze|wodzie|wisle|stawie)\\b)\\w+`,
+        `(?:siedz|stoj)\\w*~(?:dachu|parapecie|moscie)~~(?:medyt|czyt|patrz|oddych|spokoj)\\w*`,
+      ].map(sound),
     ),
   };
 })();

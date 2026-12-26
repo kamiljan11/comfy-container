@@ -183,7 +183,9 @@ test.describe("bookmarks", () => {
 
     await rows.nth(1).getByRole("link").click();
     await expect(sheet).toBeHidden();
-    await expect(page).toHaveURL(new RegExp(`${CHAPTER}(\\?lang=pl)?#b${second.block}$`));
+    await expect(page).toHaveURL(
+      ({ pathname, hash }) => pathname === CHAPTER && hash === `#b${second.block}`,
+    );
     await expect(page.locator(`#b${second.block}[data-kept]`)).toBeInViewport();
   });
 
