@@ -222,6 +222,7 @@ test.describe("bookmarks", () => {
     await expect(page.locator(".rd[data-ready]")).toBeVisible();
     await mark(page).click();
     sheet = await list(page);
+    await expect(sheet).toContainText("wróci też to, co usunięto po zapisaniu pliku");
     await sheet.locator('input[type="file"]').setInputFiles(path);
     await expect(sheet.locator(".rd-notice")).toContainText("Nowych pozycji: 1.");
     await expect(sheet.locator(".rd-note-entry")).toHaveCount(2);

@@ -8,8 +8,8 @@ import {
   furtherPlace,
   MAX_FILE,
   mergeNotes,
-  toFile,
 } from "../../../lib/reader/backup";
+import { saveBackup } from "../../../lib/reader/backupFile";
 import { pageName, type ReaderCopy } from "../../../lib/reader/copy";
 import { heldPage } from "../../../lib/reader/held";
 import {
@@ -28,7 +28,6 @@ import {
   forgetLoadedPlace,
   loadedPlace,
   loadPlace,
-  loadPrefs,
   placeHash,
   saveLoadedPlace,
   savePlace,
@@ -53,7 +52,7 @@ const COPY = {
     copyFailed: "Przeglądarka nie pozwoliła skopiować tekstu.",
     other: "Na innym urządzeniu",
     otherLead:
-      "Zakładki, notatki i miejsce czytania są tylko w tej przeglądarce. Żeby mieć je gdzie indziej, zapisz plik tutaj i wczytaj go tam. Plik obejmuje obie książki.",
+      "Zakładki, notatki i miejsce czytania są tylko w tej przeglądarce. Żeby mieć je gdzie indziej, zapisz plik tutaj i wczytaj go tam. Plik obejmuje obie książki. Wczytanie niczego nie usuwa, ale wróci też to, co usunięto po zapisaniu pliku.",
     toFile: "Zapisz do pliku",
     fromFile: "Wczytaj z pliku",
     loaded: (n: number) =>
@@ -78,7 +77,7 @@ const COPY = {
     copyFailed: "The browser did not allow the text to be copied.",
     other: "On another device",
     otherLead:
-      "Bookmarks, notes and the place where you stopped are only in this browser. To have them elsewhere, save a file here and load it there. The file holds both books.",
+      "Bookmarks, notes and the place where you stopped are only in this browser. To have them elsewhere, save a file here and load it there. The file holds both books. Loading removes nothing, but what was deleted after the file was saved comes back too.",
     toFile: "Save to a file",
     fromFile: "Load from a file",
     loaded: (n: number) =>
@@ -154,23 +153,7 @@ export function NotesPanel({
       () => setMessage(c.copyFailed),
     );
   };
-  const save = () => {
-    const now = new Date();
-    const one = (key: (typeof BOOK_KEYS)[number]) => ({
-      place: loadPlace(key),
-      notes: readNotes(key),
-    });
-    const data = toFile(
-      { look: loadPrefs(), books: { short: one("short"), full: one("full") } },
-      now,
-    );
-    const url = URL.createObjectURL(new Blob([data], { type: "application/json" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${c.file}-${now.toISOString().slice(0, 10)}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 10_000);
-  };
+  const save = () => saveBackup(c.file);
   const load = async (chosen: File | undefined) => {
     if (!chosen) return;
     const data = chosen.size > MAX_FILE ? null : fromFile(await chosen.text());

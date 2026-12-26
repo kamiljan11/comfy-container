@@ -101,7 +101,7 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
   when four repeated questions left chapter 1. `ready.json` therefore keeps the first words of every paragraph its answers
   point at, and `guru.memory.test.ts` fails when another one stands there; correct the address, or run
   `scripts/guru/make-ready.ts` again.
-- In the reader with pages (ADR 0024) selected words have one menu (`Highlights.tsx`): the colours, the note, and the question
+- In the reader with pages (ADR 0026) selected words have one menu (`Highlights.tsx`): the colours, the note, and the question
   to the guru; a browser without that menu gets the question alone. Words of a chapter that stands below the one being read
   are asked about as words of their own chapter.
 - The guru always asks the built-in model (`model.ts`), not the one named in the store: the ceiling in dollars needs a known

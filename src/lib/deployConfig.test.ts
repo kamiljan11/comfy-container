@@ -16,6 +16,14 @@ describe("deploy config: no deployment pinning", () => {
     expect(config).toContain('"__vdpl=; Path=/; Max-Age=0; SameSite=Strict; Secure; HttpOnly"');
     expect(config).toContain('{ type: "header", key: "Sec-Fetch-Dest", value: "document" }');
     expect(config).toMatch(/continue:\s*true/);
-    expect(config).toMatch(/config:\s*\{\s*routes:\s*\[DROP_SKEW_COOKIE, SECURITY_HEADERS\]\s*\}/);
+    expect(config).toMatch(
+      /config:\s*\{\s*routes:\s*\[DROP_SKEW_COOKIE, SECURITY_HEADERS, FILE_LIST\]\s*\}/,
+    );
+  });
+
+  it("never lets anybody keep the list of the books' files: a device would save by an old release", () => {
+    expect(config).toMatch(
+      /FILE_LIST = \{\s*src: "\/ksiazki-files\\\\\.json",\s*headers: \{ "Cache-Control": "public, max-age=0, must-revalidate" \}/,
+    );
   });
 });

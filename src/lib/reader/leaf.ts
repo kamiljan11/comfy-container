@@ -1,4 +1,4 @@
-/** A chapter cut into pages of the size of the screen (ADR 0024). Heights are pixels from the top of the chapter.
+/** A chapter cut into pages of the size of the screen (ADR 0026). Heights are pixels from the top of the chapter.
  *  Pure; what is on the page is measured in src/components/books/pages/measure.ts. */
 
 /** Something that must stay whole: a line of text, a picture, a small table. */

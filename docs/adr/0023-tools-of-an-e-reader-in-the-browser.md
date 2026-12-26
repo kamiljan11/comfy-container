@@ -24,7 +24,7 @@ existed, but behind a small "Aa" he had not found. He also asked for calm: comfo
   once.
 - **Everything a reader makes stays in the browser** (`localStorage`): `kj-reader-notes-<book>` (bookmarks, marked words, notes), next
   to the place and the look. No account, nothing is sent. "Save to a file / load from a file" moves it to another device; loading
-  only adds (`src/lib/reader/backup.ts`).
+  only adds (`src/lib/reader/backup.ts`), so a mark deleted after the file was saved comes back; the panel says so beside the button.
 - **An edit names what it changes** (`editNotes`: entries set by their id, ids taken away) and is applied to what is on the device at
   that moment, never to a list held in memory: two tabs do not erase each other. An entry this version does not know stays
   untouched, a value nobody can read is put aside (`…-damaged`), and an edit the device did not take is said to the reader.
@@ -46,7 +46,7 @@ existed, but behind a small "Aa" he had not found. He also asked for calm: comfo
 ## Alternatives considered
 
 - An account, to have the notes everywhere: personal data on a server, for a book that is free and needs no sign-up. The file does it.
-- A mode that turns pages like an e-reader: left out here, decided and built in 0024.
+- A mode that turns pages like an e-reader: left out here, decided and built in 0026.
 - `speechSynthesis.pause()`: on phones it loses the voice. A pause stops, and going on says the same sentence again.
 
 ## Consequences

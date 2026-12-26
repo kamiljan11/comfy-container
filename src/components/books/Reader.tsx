@@ -8,6 +8,8 @@ import type { BookInfo } from "../../lib/reader/reader.functions";
 import { allowVoice } from "../../lib/reader/speech";
 import { TOOLS_COPY } from "../../lib/reader/toolsCopy";
 import { EARLY_SCRIPT, LOOK_SCRIPT, SIZE_STEPS } from "../../lib/reader/storage";
+import { useAppLinks } from "./app/useAppLinks";
+import { usePack } from "./app/usePack";
 import { Chapter } from "./Chapter";
 import { Contents } from "./Contents";
 import { useReaderGuru } from "./guru/ReaderGuru";
@@ -119,6 +121,8 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
   const site = useLoaded(sheet === "site", () => import("./tools/SiteMenu"), notLoaded);
   const more = useLoaded(sheet === "more", () => import("./tools/More"), notLoaded);
   useBrowserColour(prefs.theme);
+  useAppLinks();
+  usePack(lang);
   useArrival(root, current);
   useKeptBook(book.key, page, next?.id);
   const order = useMemo(() => book.pages.map((p) => p.id), [book]);
@@ -401,6 +405,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
             book={book}
             t={t}
             w={w}
+            lang={lang}
             leftBook={t.about(leftBook)}
             notes={notes.length}
             turn={paged ? "pages" : "scroll"}

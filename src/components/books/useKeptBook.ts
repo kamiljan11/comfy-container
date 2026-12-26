@@ -21,10 +21,12 @@ function fetchPictures(page: ReaderPage) {
   }
 }
 
+export const registerWorker = () => navigator.serviceWorker.register(WORKER, { scope: SCOPE });
+
 /** The service worker keeps opened pages for a start without the net (public/ksiazki-sw.js). */
 async function keepPages(paths: string[]) {
   if (!("serviceWorker" in navigator)) return;
-  await navigator.serviceWorker.register(WORKER, { scope: SCOPE });
+  await registerWorker();
   const ready = await navigator.serviceWorker.ready;
   ready.active?.postMessage({ type: "keep", urls: paths });
 }

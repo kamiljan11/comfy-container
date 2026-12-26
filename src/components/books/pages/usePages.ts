@@ -54,7 +54,7 @@ const roomOf = (root: HTMLElement) => window.innerHeight - TOP - barOf(root);
 export const edgeOf = (root: HTMLElement): number =>
   Number(root.dataset.edge) || window.innerHeight;
 
-/** Reading page by page (ADR 0024). The text is the one that scrolls: a page is a place of it, moved to at
+/** Reading page by page (ADR 0026). The text is the one that scrolls: a page is a place of it, moved to at
  *  once, and what does not fit whole is covered (Covers.tsx). So the kept place, bookmarks, links and
  *  search know nothing of pages: wherever they move the text, the page around that place is shown. */
 export function usePages({

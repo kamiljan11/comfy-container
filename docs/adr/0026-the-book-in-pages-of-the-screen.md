@@ -1,4 +1,4 @@
-# 0024 — The book in pages of the size of the screen
+# 0026 — The book in pages of the size of the screen
 
 - Status: proposed
 - Date: 2026-12-25

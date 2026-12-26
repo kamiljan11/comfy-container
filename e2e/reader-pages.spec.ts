@@ -1,4 +1,4 @@
-// The book in pages of the size of the screen, one after another, forward and back (ADR 0024; Kamil,
+// The book in pages of the size of the screen, one after another, forward and back (ADR 0026; Kamil,
 // 25.12.2026: "there should be the navigation, so that the pages go in turn, or back").
 import type { Page } from "@playwright/test";
 import { SIZE_STEPS } from "../src/lib/reader/storage";

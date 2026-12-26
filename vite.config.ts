@@ -5,6 +5,7 @@
 //     error logger plugins, and sandbox detection (port/host/strictPort).
 // You can pass additional config via defineConfig({ vite: { ... } }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { offlineList } from "./scripts/books/offline-list.ts";
 
 /**
  * Vercel's Skew Protection pins a browser to one deployment through the `__vdpl` cookie, which the
@@ -20,6 +21,14 @@ const DROP_SKEW_COOKIE = {
   headers: {
     "Set-Cookie": "__vdpl=; Path=/; Max-Age=0; SameSite=Strict; Secure; HttpOnly",
   },
+  continue: true,
+};
+
+/** What the books need to be read without the net (scripts/books/offline-list.ts): asked for anew every time, so that
+ *  a device never saves by the list of an older release. */
+const FILE_LIST = {
+  src: "/ksiazki-files\\.json",
+  headers: { "Cache-Control": "public, max-age=0, must-revalidate" },
   continue: true,
 };
 
@@ -40,8 +49,8 @@ const SECURITY_HEADERS = {
 const nitro: { preset?: string } & Record<string, unknown> = {
   vercel: {
     skewProtection: false,
-    config: { routes: [DROP_SKEW_COOKIE, SECURITY_HEADERS] },
+    config: { routes: [DROP_SKEW_COOKIE, SECURITY_HEADERS, FILE_LIST] },
   },
 };
 
-export default defineConfig({ nitro });
+export default defineConfig({ nitro, vite: { plugins: [offlineList()] } });
