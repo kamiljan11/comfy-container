@@ -2434,6 +2434,13 @@ html:has(.rd-front) .nav:not(.nav-sheet-open) {
   margin-bottom: 1.75rem;
   box-shadow: 0 0.5rem 2.5rem color-mix(in srgb, black 55%, transparent);
 }
+/* a phone: words that may stand at the bottom of the first screen leave the corner to the round button of the
+   guru (GuruCorner.tsx) */
+@media (max-width: 640px) {
+  .rd-front .rd-cover :is(.rd-time, .rd-advice) {
+    max-width: calc(100vw - 2 * 5.25rem);
+  }
+}
 .rd-by {
   margin-top: 1.25rem;
   font-size: 1.125rem;

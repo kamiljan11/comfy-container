@@ -15,8 +15,8 @@ export function GuruCorner({ lang }: { lang: Lang }) {
   return useGuruIsOn() ? <Corner lang={lang} /> : null;
 }
 
-/** What the button makes room for wherever the page stops: the install card and the links of the footer. */
-const FREE = ".book-app, .sf a";
+/** Whose words it never covers, wherever the page stops: the install card and the footer. */
+const FREE = ".book-app, .sf";
 
 function Corner({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState(false);

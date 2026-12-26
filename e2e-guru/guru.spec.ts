@@ -46,7 +46,6 @@ async function openGuru(page: Page, path = CHAPTER, agreed = true) {
   await page.goto(path);
   const button = page.getByRole("button", { name: "Zapytaj Guru" });
   await expect(button).toBeVisible();
-  if (path !== CHAPTER) await toEnd(page); // on the first screen of a phone it waits for an empty place
   await button.click();
   await expect(page.getByRole("dialog", { name: "Guru" })).toBeVisible();
   await page.waitForTimeout(GURU.page.minAgeMs); // the server takes no question from a page this young
@@ -654,7 +653,7 @@ const scrollBy = async (page: Page, by: number, times: number) => {
     await page.waitForTimeout(60);
   }
 };
-/** Words, buttons and links that lie under the button. */
+/** Words that lie under the button, labels of buttons and links among them. */
 const underneath = (page: Page) =>
   page.evaluate(() => {
     const button = document.querySelector(".guru-corner")?.getBoundingClientRect();
@@ -667,7 +666,7 @@ const underneath = (page: Page) =>
     return [...document.querySelectorAll("main *, .sf *")]
       .filter((el) => {
         if (!el.checkVisibility()) return false; // a list of the footer that is folded
-        if (el.matches("a, button")) return meets(el.getBoundingClientRect());
+        if (el.getBoundingClientRect().width <= 1) return false; // words for a screen reader only
         const words = document.createRange();
         return [...el.childNodes].some((n) => {
           if (n.nodeType !== Node.TEXT_NODE || !n.textContent?.trim()) return false;
@@ -684,7 +683,6 @@ for (const path of ["/ksiazki", "/ksiazki/short", "/ksiazki/full"])
       await page.goto(path);
       await expect(corner(page)).toBeVisible();
       await expect(page.getByRole("button", { name: "Zapytaj Guru" })).toHaveCount(1);
-      await toEnd(page);
       const box = await corner(page).boundingBox();
       expect(box).toMatchObject({ width: 56, height: 56, x: 390 - 56 - 20, y: 844 - 56 - 20 });
       await corner(page).tap();
@@ -693,24 +691,40 @@ for (const path of ["/ksiazki", "/ksiazki/short", "/ksiazki/full"])
       await expect(corner(page)).toBeFocused();
     });
 
-    test("covers nothing on the first screen, at a rest while reading down, or at the end", async ({
-      page,
-    }) => {
-      for (const height of [844, 667, 740]) {
-        await page.setViewportSize({ width: 390, height });
-        await page.goto(path);
-        await expect(corner(page)).toBeVisible();
-        await page.waitForTimeout(1_200);
-        expect(await underneath(page), `first screen, ${height}`).toEqual([]);
-        for (let stop = 0; stop < 4; stop++) {
-          await scrollBy(page, 170, 3);
-          await page.waitForTimeout(900);
-          expect(await underneath(page), `rest ${stop}, ${height}`).toEqual([]);
-        }
-        await toEnd(page);
-        expect(await inWindow(page)).toBe(true);
-        expect(await underneath(page)).toEqual([]);
+    for (const [width, height] of [
+      [360, 640],
+      [390, 844],
+      [430, 932],
+      [360, 740],
+      [375, 667],
+      [412, 915],
+    ])
+      for (const lang of ["pl", "en"])
+        test(`is there at once and covers no word: ${width} x ${height}, ${lang}`, async ({
+          page,
+        }) => {
+          await page.setViewportSize({ width, height });
+          await page.goto(`${path}?lang=${lang}`);
+          // it joins with the server's word that the guru is on; from then on it has no reason to wait
+          await corner(page).waitFor({ state: "attached" });
+          await expect(corner(page)).toBeInViewport({ ratio: 1, timeout: 1_000 });
+          await page.evaluate(() => document.fonts.ready);
+          await page.waitForTimeout(600);
+          await expect(corner(page)).toBeInViewport({ ratio: 1 });
+          expect(await underneath(page)).toEqual([]);
+        });
+
+    test("covers no word at a rest while reading down, or at the end", async ({ page }) => {
+      await page.goto(path);
+      await expect(corner(page)).toBeVisible();
+      for (let stop = 0; stop < 5; stop++) {
+        await scrollBy(page, 170, 3);
+        await page.waitForTimeout(900);
+        expect(await underneath(page), `rest ${stop}`).toEqual([]);
       }
+      await toEnd(page);
+      expect(await inWindow(page)).toBe(true);
+      expect(await underneath(page)).toEqual([]);
     });
 
     test("comes back for whoever scrolls up", async ({ page }) => {
@@ -721,17 +735,20 @@ for (const path of ["/ksiazki", "/ksiazki/short", "/ksiazki/full"])
       await expect.poll(() => inWindow(page)).toBe(true);
     });
 
-    test("never lies on the card that installs the books", async ({ page }) => {
+    test("never lies on the words of the card that installs the books", async ({ page }) => {
       await page.goto(path);
       await expect(corner(page)).toBeVisible();
       const card = page.locator(".book-app");
-      await card.evaluate((el) => {
-        const { top, height } = el.getBoundingClientRect();
-        // the middle of the card at the height of the button, reached on the way up
-        window.scrollTo(0, window.scrollY + top + height / 2 - window.innerHeight + 48 + 120);
-      });
-      await scrollBy(page, -40, 3);
-      await expect.poll(() => inWindow(page)).toBe(false);
+      for (const part of [0.2, 0.5, 0.8]) {
+        await card.evaluate((el, at) => {
+          const { top, height } = el.getBoundingClientRect();
+          // this part of the card at the height of the button, reached on the way up
+          window.scrollTo(0, window.scrollY + top + height * at - window.innerHeight + 48 + 60);
+        }, part);
+        await scrollBy(page, -30, 2);
+        await page.waitForTimeout(700);
+        expect(await underneath(page), `at ${part}`).toEqual([]);
+      }
     });
   });
 

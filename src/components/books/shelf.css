@@ -309,6 +309,11 @@ html:has(.books-page) .nav-cta,
   .shelf-book {
     grid-template-columns: minmax(0, 1fr);
   }
+  .shelf-cover,
+  .shelf-text {
+    grid-column: 1;
+    grid-row: auto;
+  }
   .shelf-cover {
     width: 116px;
   }
@@ -356,6 +361,35 @@ html:has(.books-page) .nav-cta,
   }
   .shelf-devices {
     margin-top: -16px;
+  }
+}
+/* a phone: the round button of the guru stands at the bottom right from the first moment on, whatever the
+   height of the screen (GuruCorner.tsx). So no word lies in the last 76 px of the first screen: there are the
+   cover, the end of the "Read" button and the empty end of the second tile */
+@media (max-width: 640px) {
+  .shelf-book {
+    grid-template-columns: minmax(0, 1fr) 116px;
+  }
+  .shelf-cover {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .shelf-text {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .shelf-whole {
+    padding-right: 4rem;
+  }
+  .shelf-link {
+    order: 1;
+    padding-left: 0;
+  }
+  .shelf-actions :is(.btn-primary, .btn-ghost) {
+    order: 2;
+  }
+  .shelf-files li:last-child a {
+    padding-right: 4rem;
   }
 }
 @media (min-width: 900px) {

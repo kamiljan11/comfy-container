@@ -1,14 +1,11 @@
 import { useEffect, useState, type RefObject } from "react";
-import { isFree, meets } from "../lib/freeSpot";
+import { holdsWords } from "../lib/freeSpot";
 import { useStepAside } from "./useStepAside";
 
 /** So long after the last move the page stands still. */
 const STILL_MS = 250;
 /** The first screen, as in stepAside.ts. */
 const FIRST = 240;
-
-/** Not what a folded list hides. Browsers of before 2024 cannot tell; there the button rather goes. */
-const isSeen = (el: Element): boolean => !("checkVisibility" in el) || el.checkVisibility();
 
 /** Where the button has its place, also while it is away from it. */
 function placeOf(el: HTMLElement): DOMRect {
@@ -20,15 +17,15 @@ function placeOf(el: HTMLElement): DOMRect {
 }
 
 /**
- * Whether a round button in the corner stands aside. The chat of the home page only does so while somebody
- * reads down a phone; this one stands beside books, so on top of that
- *   - it never lies on what `keepFree` names, wherever the page stops;
- *   - on the first screen, before anybody has moved, it comes only when nothing lies under it;
- *   - while reading down it comes back at every rest where its place is empty.
+ * Whether a round button in the corner stands aside. It is there from the first moment on (Kamil, 26.12.2026:
+ * it belongs in the corner), and the pages of the books keep that corner of the first screen free of words. Aside
+ *   - while somebody reads down a phone, as the chat of the home page does; it comes back at a rest;
+ *   - on the first screen and at a rest while reading down, when it would cover a word;
+ *   - from the words in `keepFree` wherever the page stops, also on the way up.
  */
 export function useCorner(button: RefObject<HTMLElement | null>, keepFree: string): boolean {
   const down = useStepAside();
-  const [room, setRoom] = useState({ first: true, taken: false, empty: false });
+  const [spot, setSpot] = useState({ first: true, still: true, words: false, kept: false });
   useEffect(() => {
     let frame = 0;
     let timer = 0;
@@ -36,12 +33,11 @@ export function useCorner(button: RefObject<HTMLElement | null>, keepFree: strin
       const el = button.current;
       if (!el) return;
       const place = placeOf(el);
-      setRoom({
+      setSpot({
         first: window.scrollY < FIRST,
-        taken: [...document.querySelectorAll(keepFree)].some(
-          (x) => meets(x.getBoundingClientRect(), place) && isSeen(x),
-        ),
-        empty: still && isFree(place, el),
+        still,
+        words: holdsWords(place, el),
+        kept: holdsWords(place, el, keepFree),
       });
     };
     const soon = () => {
@@ -52,9 +48,9 @@ export function useCorner(button: RefObject<HTMLElement | null>, keepFree: strin
       clearTimeout(timer);
       timer = window.setTimeout(() => look(true), STILL_MS);
     };
-    soon();
+    look(true);
     // pictures, letters and the install card come after the first look
-    const grown = new ResizeObserver(soon);
+    const grown = new ResizeObserver(() => look(true));
     grown.observe(document.body);
     window.addEventListener("scroll", soon, { passive: true });
     window.addEventListener("resize", soon);
@@ -66,5 +62,7 @@ export function useCorner(button: RefObject<HTMLElement | null>, keepFree: strin
       window.removeEventListener("resize", soon);
     };
   }, [button, keepFree]);
-  return room.taken || ((down || room.first) && !room.empty);
+  if (spot.kept) return true;
+  if (down) return !spot.still || spot.words;
+  return spot.first && spot.words;
 }
