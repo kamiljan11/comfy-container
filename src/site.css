@@ -8241,7 +8241,8 @@ header[id] {
 .fold-end,
 .ph-start,
 .toc-bar,
-.pm-divider-b {
+.pm-divider-b,
+.fold-narrow {
   display: none;
 }
 .fold-quiet + .cv-sec > p:first-child {
@@ -8260,9 +8261,18 @@ header[id] {
     /* clip, not hidden: hidden would become the scroller the entrance of the figures is measured in */
     overflow-y: clip;
   }
-  .fold[open]::details-content {
+  .fold[open]::details-content,
+  .fold-wait:has(h2:target) > .fold::details-content {
+    /* the second: a shared link shows its section at once, before the script opens it for good */
     content-visibility: visible;
     block-size: auto;
+  }
+  .fold-wait:has(h2:target) .fold-gist,
+  .fold-wide {
+    display: none;
+  }
+  .fold-narrow {
+    display: block;
   }
   .fold > .fold-sum,
   .fold-quiet > .fold > .fold-sum {
@@ -9193,9 +9203,11 @@ header[id] {
   /* "wyspecjalizowanych" has to fit half of the smallest phone in one piece */
   .cv-page .ai-stat-l {
     font-size: 13px;
+    letter-spacing: -0.015em;
   }
   .cv-page .ai-stats {
-    gap: 0 12px;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: 0 8px;
   }
 }
 @keyframes toc-up {

@@ -3,10 +3,22 @@
  * folds live here (what counts as a phone, what the one line says, how a link opens its section), apart
  * from the components, so they run in the node test environment.
  */
-import type { Item, Section } from "../components/claude/types";
+import type { FigureKey, Item, Section } from "../components/claude/types";
 
 /** A phone, also one held sideways: turning it must not unfold sixty screens. Same query as in site.css. */
 export const FOLD_QUERY = "(max-width: 768px), (max-height: 500px) and (pointer: coarse)";
+
+/** Figures that are wide drawings and have a second shape for a phone (components/claude/phoneFigures.tsx). */
+export const COLUMN_FIGURES: ReadonlySet<FigureKey> = new Set<FigureKey>([
+  "arch",
+  "mind",
+  "pipe",
+  "review",
+  "rounds",
+  "loop",
+  "vault",
+  "calib",
+]);
 
 /** Shorter than this a first sentence ("Version 1.8.0.") says nothing yet, so the next one joins it. */
 const GIST_MIN = 40;

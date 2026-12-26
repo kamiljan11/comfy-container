@@ -3,6 +3,7 @@ import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { en } from "../../content/claude/en";
 import { pl } from "../../content/claude/pl";
+import { COLUMN_FIGURES } from "../../lib/pageFold";
 import { stringsIn } from "../../lib/wholeNumber";
 import { Figure } from "./Figure";
 import type { FigureKey } from "./types";
@@ -101,6 +102,8 @@ describe("/claude figures", () => {
             expect(html, `${k}: ${e.id}`).toContain(`data-explain="${e.id}"`);
           }
           expect(html, k).not.toContain("<svg");
+          const wide = renderToString(createElement(Figure, { k, f: c.figures }));
+          expect(html !== wide, `${k} has a shape of its own`).toBe(COLUMN_FIGURES.has(k));
         }
       });
 

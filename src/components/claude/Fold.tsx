@@ -66,7 +66,10 @@ export function FoldSection({
     );
   }
   return (
-    <section className={`${className} fold-sec`} aria-labelledby={id}>
+    <section
+      className={`${className} fold-sec${mode === "server" ? " fold-wait" : ""}`}
+      aria-labelledby={id}
+    >
       <details className="fold">
         <summary className="fold-sum">
           <h2 id={id}>{title}</h2>

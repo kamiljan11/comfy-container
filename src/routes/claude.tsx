@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
-import { Fragment, useEffect, type MouseEvent } from "react";
+import { Fragment, useLayoutEffect, type MouseEvent } from "react";
 import { ContentsBar } from "../components/claude/ContentsBar";
 import { SkillsTab } from "../components/claude/SkillsTab";
 import { ExplainedFigure } from "../components/claude/Explain";
@@ -15,7 +15,14 @@ import { useFoldMode, type FoldMode } from "../hooks/useFoldMode";
 import { useLang } from "../hooks/useLang";
 import { type Lang } from "../i18n";
 import { hashToId } from "../lib/caseStudyHash";
-import { asQuestions, firstSentence, gistOf, isLongList, revealId } from "../lib/pageFold";
+import {
+  asQuestions,
+  COLUMN_FIGURES,
+  firstSentence,
+  gistOf,
+  isLongList,
+  revealId,
+} from "../lib/pageFold";
 import { pageMeta } from "../lib/seo";
 
 export const Route = createFileRoute("/claude")({
@@ -256,7 +263,21 @@ function SectionBlock({
   mode: FoldMode;
 }) {
   const explained = s.figure ? c.explain[s.figure] : undefined;
-  const figure = s.figure && <Figure k={s.figure} f={c.figures} phone={mode === "phone"} />;
+  // the HTML before the script carries both shapes of a wide drawing and the CSS shows the right one
+  const figure =
+    s.figure &&
+    (mode === "server" && COLUMN_FIGURES.has(s.figure) ? (
+      <>
+        <div className="fold-wide">
+          <Figure k={s.figure} f={c.figures} />
+        </div>
+        <div className="fold-narrow">
+          <Figure k={s.figure} f={c.figures} phone />
+        </div>
+      </>
+    ) : (
+      <Figure k={s.figure} f={c.figures} phone={mode === "phone"} />
+    ));
   return (
     <FoldSection
       mode={mode}
@@ -388,7 +409,8 @@ function PhoneStart({ c, lang }: { c: Content; lang: Lang }) {
  */
 function useOpenLinked(mode: FoldMode) {
   const hash = useRouterState({ select: (s) => s.location.hash });
-  useEffect(() => {
+  // before the next paint: until now the CSS held the linked section open (.fold-wait in site.css)
+  useLayoutEffect(() => {
     if (mode !== "phone") return;
     revealId(hashToId(hash), document);
     const onHashChange = () => {
@@ -411,15 +433,16 @@ function useOpenLinked(mode: FoldMode) {
 }
 
 function ClaudePage() {
-  const [lang] = useLang("en");
-  const { tab } = Route.useSearch();
+  const { tab, lang: asked } = Route.useSearch();
+  // a language in the address counts on the server already: its text does not change under the reader
+  const [lang] = useLang(asked ?? "en");
   const mode = useFoldMode();
   const onLink = useOpenLinked(mode);
   const c = CONTENT[lang];
 
   if (tab === "skills") {
     return (
-      <main className="cv-page">
+      <main className="cv-page" lang={lang}>
         <article className="cv-paper" onClick={onLink}>
           <ClaudeHead title={c.title} role={c.role} lang={lang} />
           <SkillsTab lang={lang} mode={mode} />
@@ -429,7 +452,7 @@ function ClaudePage() {
   }
 
   return (
-    <main className="cv-page">
+    <main className="cv-page" lang={lang}>
       <div className="read-progress" aria-hidden="true" />
       <article className="cv-paper" onClick={onLink}>
         <ClaudeHead title={c.title} role={c.role} lang={lang} />
