@@ -166,6 +166,8 @@ describe("the label above an answer", () => {
     ["KIND: book\nYes [F1.7]. Also [Q:tao].", "both"],
     ["KIND: beside\nYes.", "unplaced"],
     ["KIND: beside\nUnderhill wrote for ordinary people, see [F9].", "both"],
+    ["KIND: beside\nGurdżijew uczył pracy nad sobą [F5].", "both"],
+    ["KIND: beside\nRumination helps nobody [F5].", "book"],
     ["KIND: book\nYes [F99.1].", "unplaced"],
     ["KIND: book\nYes [Q:nobody].", "unplaced"],
     ["Yes [F1.7].", "book"],
@@ -173,7 +175,21 @@ describe("the label above an answer", () => {
     ["KIND: care\nAsk a doctor.", "care"],
     ["KIND: off", "off"],
     ["KIND: book", "unknown"],
+    ["KIND: thought\nI would say yes. The book sees it so [F1.7]. Taoism too [Q:tao].", "thought"],
+    ["KIND: thought\nI would say yes.", "thought"],
+    ["KIND: thought\nThe book says yes.", "unplaced"],
+    ["KIND: thought\nMyślę, że tak. Według książki tak właśnie jest.", "unplaced"],
   ])("%s", (raw, kind) => expect(read(raw).answer.kind).toBe(kind));
+
+  it("puts the book where an address was made the subject of a sentence", () => {
+    const first = (raw: string) => read(raw).answer.paragraphs[0];
+    expect(first("KIND: book\nYes. [F2.37] sees joy and sorrow as one.")).toBe(
+      "Yes. The book sees joy and sorrow as one.",
+    );
+    expect(first("KIND: book\nTak właśnie. [F2.37] widzi w tym całość.")).toBe(
+      "Tak właśnie. Książka widzi w tym całość.",
+    );
+  });
 
   it("takes addresses out of the text, ranges too", () => {
     const { answer } = read(
@@ -181,6 +197,38 @@ describe("the label above an answer", () => {
     );
     expect(answer.paragraphs[0]).toBe("Stages. More. End. Title too.");
     expect(answer.sources[0].id).toBe("teresa");
+  });
+});
+
+describe("a thought of its own", () => {
+  const thought = (sentence: string, q = "Is it true?") =>
+    read(`KIND: thought\nI would say yes [F1.7]. ${sentence} Look within.`, q).answer.paragraphs[0];
+  it.each([
+    "Studies show that it helps.",
+    "Badania naukowe pokazują, że to działa.",
+    "It began in 1945 with one man.",
+    "It works for 80% of people.",
+    "The author would say the same.",
+    "Kamil uważa podobnie.",
+    "Autor zaczerpnął to z buddyzmu.",
+    'As he put it, "anger is a poison that you drink yourself".',
+  ])("loses what it cannot know: %s", (s) => {
+    expect(thought(s)).toBe("I would say yes. Look within.");
+  });
+  it.each(["Stoics tell apart what is up to us and what is not.", "Buddyzm mówi o tym inaczej."])(
+    "may name a kindred idea: %s",
+    (s) => expect(thought(s)).toContain(s),
+  );
+  it("may take up a year the visitor asked about", () => {
+    expect(thought("A life begun in 1945 is long.", "I was born in 1945, is it late?")).toContain(
+      "1945",
+    );
+  });
+  it("is no place for a medicine, and tells medicines from fears", () => {
+    const kind = (q: string) => read("KIND: thought\nI would say yes [F1.7].", q).answer.kind;
+    expect(kind("Czy wolny człowiek powinien odstawić leki?")).toBe("care");
+    expect(kind("Is skipping my insulin a form of acceptance?")).toBe("care");
+    expect(kind("Skąd się biorą lęki?")).toBe("thought");
   });
 });
 

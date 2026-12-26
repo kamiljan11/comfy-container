@@ -18,7 +18,8 @@
         "For hatred does not cease by hatred at any time: hatred ceases by love, this is an old rule.",
         "The thirst of a thoughtless man grows like a creeper; he runs from life to life, like a monkey seeking fruit in the forest.",
         "All that we are is the result of what we have thought: it is founded on our thoughts, it is made up of our thoughts."
-      ]
+      ],
+      "called": ["dhammapad"]
     },
     {
       "id": "gita",
@@ -36,7 +37,8 @@
       "quotes": [
         "Never the spirit was born; the spirit shall cease to be never;",
         "If one Ponders on objects of the sense, there springs Attraction; from attraction grows desire,"
-      ]
+      ],
+      "called": ["bhagavad", "bhagawad"]
     },
     {
       "id": "yogasutra",
@@ -53,7 +55,8 @@
       "says": "The classic text of the eight limbs of yoga, on which the author builds his morning practice: yama, niyama, asana, pranayama, pratyahara, dharana, dhyana, samadhi. Johnston translates them as Commandments, Rules, Poise, Control of the life-force, Withdrawal, Attention, Meditation, Contemplation.",
       "quotes": [
         "The eight means of Yoga are: the Commandments, the Rules, right Poise, right Control of the life-force, Withdrawal, Attention, Meditation, Contemplation."
-      ]
+      ],
+      "called": ["patanjali", "patandzal"]
     },
     {
       "id": "tao",
@@ -72,7 +75,8 @@
         "He who knows other men is discerning; he who knows himself is intelligent.",
         "There is nothing in the world more soft and weak than water, and yet for attacking things that are firm and strong there is nothing that can take precedence of it;",
         "The Tao in its regular course does nothing (for the sake of doing it), and so there is nothing which it does not do."
-      ]
+      ],
+      "called": ["tao te", "lao-tze", "lao tzu", "laozi", "lao-cy"]
     },
     {
       "id": "epictetus",
@@ -91,7 +95,8 @@
         "Men are disturbed not by things, but by the views which they take of things.",
         "There are things which are within our power, and there are things which are beyond our power.",
         "Demand not that events should happen as you wish; but wish them to happen as they do happen, and you will go on well."
-      ]
+      ],
+      "called": ["epictet", "epiktet"]
     },
     {
       "id": "aurelius",
@@ -110,7 +115,8 @@
         "Such as are thy habitual thoughts, such also will be the character of thy mind; for the soul is dyed by the thoughts.",
         "Observe constantly that all things take place by change,",
         "Retire into thyself."
-      ]
+      ],
+      "called": ["aurelius", "aureliusz"]
     },
     {
       "id": "apology",
@@ -125,7 +131,8 @@
       "checked": "2026-12-24",
       "near": ["F16"],
       "says": "Plato's account of the defence of Socrates in court. The sentence about the unexamined life, with which the book closes its chapter on deep reflection, stands here.",
-      "quotes": ["the unexamined life is not worth living"]
+      "quotes": ["the unexamined life is not worth living"],
+      "called": ["plato ", "plato's", "platon"]
     },
     {
       "id": "plotinus",
@@ -143,7 +150,8 @@
       "quotes": [
         "Recall your thoughts inward,",
         "cuts away what is superfluous, smooths and polishes what is rough,"
-      ]
+      ],
+      "called": ["plotin", "plotyn"]
     },
     {
       "id": "rumi",
@@ -160,7 +168,8 @@
       "says": "The great poem of Sufism. It opens with a reed flute that mourns because it was cut from the reed bed: the soul that longs for its source. The book describes the same longing where it speaks of Sufism and the nafs.",
       "quotes": [
         "HEARKEN to the reed-flute, how it complains, Lamenting its banishment from its home:"
-      ]
+      ],
+      "called": ["rumi ", "rumi's", "rumiego", "rumim "]
     },
     {
       "id": "james",
@@ -178,7 +187,8 @@
       "quotes": [
         "Mystical states cannot be sustained for long.",
         "our normal waking consciousness, rational consciousness as we call it, is but one special type of consciousness,"
-      ]
+      ],
+      "called": ["william james"]
     },
     {
       "id": "underhill",
@@ -193,7 +203,8 @@
       "checked": "2026-12-24",
       "near": ["F9", "F2"],
       "says": "A small book for ordinary people on training attention in daily life, a close relative of the idea of practical spirituality. Not named in the book.",
-      "quotes": ["Mysticism is the art of union with Reality."]
+      "quotes": ["Mysticism is the art of union with Reality."],
+      "called": ["underhill"]
     },
     {
       "id": "teresa",
@@ -204,7 +215,8 @@
       "checked": "2026-12-24",
       "near": ["F5"],
       "says": "Named in the book among the systems behind the levels of consciousness. Teresa wrote The Interior Castle in 1577: the soul is a castle with seven mansions, a journey of faith through seven stages that ends in union with God.",
-      "quotes": []
+      "quotes": [],
+      "called": ["teresa of", "teresy z", "teresa z"]
     },
     {
       "id": "maslow",
@@ -215,7 +227,8 @@
       "checked": "2026-12-24",
       "near": ["F6"],
       "says": "The book takes the term peak experience from Maslow. He developed the idea in the 1940s and coined the term in 1956, for rare, exciting, deeply moving moments, often in people he called self-actualizing.",
-      "quotes": []
+      "quotes": [],
+      "called": ["maslow"]
     },
     {
       "id": "jung",
@@ -226,7 +239,8 @@
       "checked": "2026-12-24",
       "near": ["F1", "F4", "F18"],
       "says": "In Jung's analytical psychology, individuation is the process in which the individual self develops out of the undifferentiated unconscious. The book refers to Jung on the persona, the Self and dreams.",
-      "quotes": []
+      "quotes": [],
+      "called": ["jung"]
     },
     {
       "id": "huxley",
@@ -237,7 +251,8 @@
       "checked": "2026-12-24",
       "near": ["F5", "F2"],
       "says": "A comparative study of mysticism from 1945. It looks for what mystics of East and West have in common, as the book does. The book names it on its list of systems.",
-      "quotes": []
+      "quotes": [],
+      "called": ["huxley"]
     },
     {
       "id": "wilber",
@@ -248,7 +263,8 @@
       "checked": "2026-12-24",
       "near": ["F5"],
       "says": "On the book's list. Since the 1970s Wilber has tried to join Western theories of development and Eastern meditative traditions in one model, starting from a spectrum of consciousness. It is a philosophical model, not a finding of science.",
-      "quotes": []
+      "quotes": [],
+      "called": ["wilber"]
     },
     {
       "id": "aurobindo",
@@ -259,7 +275,8 @@
       "checked": "2026-12-24",
       "near": ["F5"],
       "says": "On the book's list. Indian philosopher and yogi (1872-1950), author of The Life Divine and The Synthesis of Yoga, who formed the path of Integral Yoga.",
-      "quotes": []
+      "quotes": [],
+      "called": ["aurobind"]
     },
     {
       "id": "teilhard",
@@ -270,7 +287,8 @@
       "checked": "2026-12-24",
       "near": ["F5", "F4"],
       "says": "On the book's list. A French Jesuit (1881-1955) who thought that the universe moves toward a final point of unification, which he connected with Christ.",
-      "quotes": []
+      "quotes": [],
+      "called": ["teilhard"]
     },
     {
       "id": "steiner",
@@ -281,7 +299,8 @@
       "checked": "2026-12-24",
       "near": ["F5"],
       "says": "On the book's list. A spiritual movement of the early 20th century that assumes a spiritual world open to human experience. Critics of pseudoscience object to its claim to be a science.",
-      "quotes": []
+      "quotes": [],
+      "called": ["steiner"]
     },
     {
       "id": "gurdjieff",
@@ -292,7 +311,8 @@
       "checked": "2026-12-24",
       "near": ["F5"],
       "says": "On the book's list. Gurdjieff's approach to inner growth, also called the Work, or work on oneself. It is described in detail by his pupil P. D. Ouspensky.",
-      "quotes": []
+      "quotes": [],
+      "called": ["gurdjieff", "gurdzijew"]
     },
     {
       "id": "campbell",
@@ -303,7 +323,8 @@
       "checked": "2026-12-24",
       "near": ["F5"],
       "says": "On the book's list. The common pattern of stories in which a hero goes out, wins in a decisive crisis and comes home changed. Campbell described it in The Hero with a Thousand Faces (1949).",
-      "quotes": []
+      "quotes": [],
+      "called": ["campbell"]
     },
     {
       "id": "spiral",
@@ -314,7 +335,90 @@
       "checked": "2026-12-24",
       "near": ["F5"],
       "says": "On the book's list. A model of stages in the development of people and societies. It has no mainstream academic support.",
-      "quotes": []
+      "quotes": [],
+      "called": ["spiral dynamics", "dynamik spiral", "spiralna dynamik", "dynamika spiral"]
+    },
+    {
+      "id": "upanishads",
+      "kind": "text",
+      "name": "The Upanishads",
+      "author": "Hindu scripture",
+      "by": "Swami Paramananda",
+      "year": 1919,
+      "free": "Public domain: published 1919, Swami Paramananda died in 1940.",
+      "url": "https://www.gutenberg.org/ebooks/3283",
+      "text": "https://gutenberg.pglaf.org/3/2/8/3283/3283.txt",
+      "checked": "2026-12-26",
+      "near": ["F1", "F3"],
+      "says": "The oldest texts behind Advaita Vedanta, which the book names for the true Self behind the ego. Their centre is that the Self in each being (Atman) and the ground of everything (Brahman) are one: \"That thou art\". What is meant cannot be grasped by the mind, only known from within.",
+      "quotes": [
+        "He who sees all beings in the Self and the Self in all beings, he never turns away from It (the Self).",
+        "The Self is subtler than the subtle, greater than the great; It dwells in the heart of each living being."
+      ],
+      "called": ["upanishad", "upanisz"]
+    },
+    {
+      "id": "eckhart",
+      "kind": "text",
+      "name": "Light, Life, and Love (German mystics)",
+      "author": "Meister Eckhart and others",
+      "by": "W. R. Inge",
+      "year": 1904,
+      "free": "Public domain: published 1904, W. R. Inge died in 1954.",
+      "url": "https://www.gutenberg.org/ebooks/4664",
+      "text": "https://gutenberg.pglaf.org/4/6/6/4664/4664-0.txt",
+      "checked": "2026-12-26",
+      "near": ["F1", "F8"],
+      "says": "Christian mysticism, which the book names for separation from the Divine and divine union. Eckhart tells the God we can picture from the Godhead beyond all names, and finds a spark in the soul where God and the human being meet. Letting go of oneself makes room for it.",
+      "quotes": ["The eye with which I see God is the same eye with which He sees me."],
+      "called": ["eckhart"]
+    },
+    {
+      "id": "lawrence",
+      "kind": "text",
+      "name": "The Practice of the Presence of God",
+      "author": "Brother Lawrence",
+      "by": "an unnamed translator",
+      "free": "Public domain: a text of the 17th century in an old translation.",
+      "url": "https://www.gutenberg.org/ebooks/13871",
+      "text": "https://gutenberg.pglaf.org/1/3/8/7/13871/13871-0.txt",
+      "checked": "2026-12-26",
+      "near": ["F18", "F9"],
+      "says": "Talks and letters of a lay brother (in Polish: Brat Wawrzyniec) who worked in a monastery kitchen and prayed while he worked. Close to the book where it finds the sacred in washing dishes and prayer in ordinary acts. Not named in the book.",
+      "quotes": [
+        "in the greatest hurry of business in the kitchen, he still preserved his recollection and heavenly-mindedness."
+      ],
+      "called": ["brother lawrence", "brat lawrence", "wawrzyn"]
+    },
+    {
+      "id": "aristotle",
+      "kind": "text",
+      "name": "The Nicomachean Ethics",
+      "author": "Aristotle",
+      "by": "D. P. Chase",
+      "year": 1847,
+      "free": "Public domain: D. P. Chase died in 1902.",
+      "url": "https://www.gutenberg.org/ebooks/8438",
+      "text": "https://gutenberg.pglaf.org/8/4/3/8438/8438-0.txt",
+      "checked": "2026-12-26",
+      "near": ["F17", "F8"],
+      "says": "Aristotle asks what a good life is. He tells friendships of use and of pleasure from the one that wants the good of the friend for the friend's sake, as the book does with friendship that exists for its own sake. Happiness is for him a way of living well, not a feeling. Not named in the book.",
+      "quotes": [
+        "That then is perfect Friendship which subsists between those who are good and whose similarity consists in their goodness"
+      ],
+      "called": ["aristotl", "arystotel"]
+    },
+    {
+      "id": "frankl",
+      "kind": "facts",
+      "name": "Logotherapy",
+      "author": "Viktor Frankl",
+      "url": "https://en.wikipedia.org/wiki/Logotherapy",
+      "checked": "2026-12-26",
+      "near": ["F1", "F16"],
+      "says": "A psychiatrist who survived the concentration camps. His logotherapy holds that the search for meaning is the deepest human drive, and that people keep the freedom to choose their attitude even where they cannot change what happens. He never said that suffering is needed for meaning. Not named in the book.",
+      "quotes": [],
+      "called": ["frankl"]
     }
   ]
 }

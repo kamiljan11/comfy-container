@@ -1,10 +1,12 @@
 /**
  * What the guru knows: the books (src/data/books, the same model the reader shows) and the helper
- * sources (src/data/guru/sources.json). The contents and the sources stand in every prompt; the chapters
+ * sources (src/data/guru/sources.json), and how the book thinks (src/data/guru/mind.json), for questions it
+ * leaves open. The contents, the thinking and the sources stand in every prompt; the chapters
  * a question needs are added whole, with an address in front of every paragraph (ADR 0020: the same
  * quality as both books in every prompt, for about a third of the price of a first question). The addresses
  * lead back: from "[F3.12]" to a place in the reader, and to the words that stand there.
  */
+import mind from "../data/guru/mind.json";
 import sources from "../data/guru/sources.json";
 import type { Place, SourceRef, Spot } from "../lib/guru/types";
 import { blockStrings, plainText, type Block, type Book } from "../lib/books/model";
@@ -15,6 +17,8 @@ import { readerPages, type BookKey, type ReaderPage } from "../lib/reader/pages"
 export interface HelperSource extends SourceRef {
   kind: string;
   near: string[];
+  /** How an answer names it in either language, in plain letters, without its ending. */
+  called: string[];
   says: string;
   quotes: string[];
   /** Translator; only texts have one. */
@@ -23,7 +27,7 @@ export interface HelperSource extends SourceRef {
 }
 
 export interface Knowledge {
-  /** Contents of the book and the helper sources; the same bytes in every prompt. */
+  /** Contents of the book, how it thinks, and the helper sources; the same bytes in every prompt. */
   overview: string;
   /** "F3" -> the chapter. */
   chapters: Map<string, { book: BookKey; page: ReaderPage }>;
@@ -118,12 +122,31 @@ function writeSources(all: HelperSource[]): string {
   ].join("\n");
 }
 
+/** What an answer of kind "thought" is built from. */
+function writeMind(): string {
+  const dashed = (lines: string[]) => lines.map((l) => `- ${l}`);
+  return [
+    '==== HOW THE BOOK THINKS (our notes about the book, not its text: say "the book says" only for what the addressed paragraph holds) ====',
+    "Principles it reasons by:",
+    ...dashed(mind.principles),
+    "How it meets what is hard:",
+    ...dashed(mind.handles),
+    "What it says around the big words it never defines:",
+    ...Object.entries(mind.words).map(([word, hints]) => `- ${word}: ${hints}`),
+    "Its kin among traditions, found by us and not listed by the book. Sure = the book names it too; likely = the book does NOT mention it. Never say that the author took it from there:",
+    ...dashed(mind.roots),
+    mind.apart,
+    "Its tone:",
+    ...dashed(mind.tone),
+  ].join("\n");
+}
+
 export function buildKnowledge(full: Book, short: Book): Knowledge {
   const f = codes("full", readerPages(full));
   const s = codes("short", readerPages(short));
   const helpers = sources.sources as HelperSource[];
   return {
-    overview: `${writeContents(f, new Map(s))}\n\n${writeSources(helpers)}`,
+    overview: `${writeContents(f, new Map(s))}\n\n${writeMind()}\n\n${writeSources(helpers)}`,
     chapters: new Map([...f, ...s].map(([code, page]) => [code, { book: bookOf(code), page }])),
     sources: new Map(helpers.map((h) => [h.id, h])),
   };

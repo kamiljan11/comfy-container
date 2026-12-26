@@ -5,6 +5,8 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
+- Guru: "Ask the Guru" on /ksiazki and the title pages is a round button at the bottom right, like the chat on the home page, with a hint that shows once; it steps aside while somebody reads down a phone and never lies on the install card or a link of the footer. In the reader it stands at the right end of the bar.
+- Guru: a hard question gets an answer. Where the book leaves something open (what God is, where evil comes from), the Guru reasons on from the principles of the book and one or two traditions its thoughts are kin to, and the page says above it that this is the Guru's own thought and not the book. Five more helper sources (Upanishads, German mystics, Brother Lawrence, Aristotle, Frankl). Hard facts it does not know it still does not know; crisis and medical questions are handled as before.
 - /ksiazki, title pages and the reader: the page no longer goes blank for a third of a second when the Guru joins it (React waited for its styles outside a transition).
 - /claude on a phone: a shared link to a section keeps its title under the header while fonts and pictures still arrive (it slid up to 90 px under it on a first visit); the first move of the reader ends that (`src/lib/holdPlace.ts`).
 - Footer on a phone, every page: one screen instead of two and a half (1530 -> about 640 px at 390 px). The four groups of links are rows that open, mail and WhatsApp are buttons; all links stay in the HTML. On a computer it looks as before.

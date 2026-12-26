@@ -51,8 +51,8 @@ export const GURU = {
   },
   answer: {
     /** Tokens, the model's thinking included. A normal answer takes 200 to 500; with 1500 two of 76
-     *  were cut in the middle (24.12.2026). */
-    maxOutput: 2500,
+     *  were cut in the middle (24.12.2026), with 2500 one of 76 hard ones (26.12.2026). */
+    maxOutput: 3500,
     /** The first step only names chapters. It takes about a second; one that hangs is asked again. */
     maxWhere: 40,
     whereLimitMs: 7_000,

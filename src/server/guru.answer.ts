@@ -10,7 +10,7 @@ import { blockText, placeOf, refOf, type Knowledge } from "./guru.knowledge";
 import { GURU_RULES } from "./guru.prompt";
 import { plain } from "./plain";
 
-const KINDS = ["book", "beside", "unknown", "care", "off", "crisis"] as const;
+const KINDS = ["book", "beside", "thought", "unknown", "care", "off", "crisis"] as const;
 type Kind = (typeof KINDS)[number];
 
 const MAX_PLACES = 4;
@@ -74,6 +74,11 @@ const ADDRESS = String.raw`[FS](?:\d{1,2}|[a-z])(?:\.\d{1,3})?|Q:[a-z]+`;
 const REFS = new RegExp(
   String.raw`\s*\[(?:${ADDRESS})(?:\s*[,;–-]\s*(?:${ADDRESS}|\d{1,3}))*\]`,
   "g",
+);
+/** An address where a sentence begins and goes on in small letters. */
+const AS_SUBJECT = new RegExp(
+  String.raw`(^|\n|[.!?]\s+)\[(?:${ADDRESS})(?:\s*[,;]\s*(?:${ADDRESS}))*\]\s+(?=\p{Ll})`,
+  "gu",
 );
 /** An address in the prose that nobody asked for: "Practical Spirituality (F9)". */
 const BARE = /\s*\([FS]\d{1,2}(?:\.\d{1,3})?\)/g;
@@ -169,8 +174,11 @@ export function readAnswer(raw: string, k: Knowledge, question: string): ReadRes
   for (const group of text.match(REFS) ?? [])
     for (const code of group.match(new RegExp(ADDRESS, "g")) ?? [])
       if (!cite(code)) dropped.addresses++;
+  const theBook = /[ąćęłńśźż]/i.test(text) ? "Książka" : "The book";
   text = plain(
     text
+      // "[F2.37] sees joy ...": the model made the address the subject of its sentence
+      .replace(AS_SUBJECT, (_, before: string) => `${before}${theBook} `)
       .replace(REFS, "")
       .replace(BARE, "")
       // "a [F1.1], b [F1.2], [F1.3]." leaves its commas behind
@@ -179,10 +187,13 @@ export function readAnswer(raw: string, k: Knowledge, question: string): ReadRes
       .replace(/([.!?])[;:]+(?=\s|$)/g, "$1"),
   );
 
-  // the model says itself that it speaks from outside the book, and names the author: the source is known
-  if (said === "beside" && !sources.length)
+  // the model says itself that it speaks from outside the book, and names the author without the address:
+  // the source is known, and a label "from the book" would be wrong
+  if (said === "beside" || said === "thought") {
+    const words = ` ${plainWords(text).replace(/[^a-z0-9'-]+/g, " ")} `;
     for (const s of k.sources.values())
-      if (text.includes(s.author.split(" ").at(-1) ?? s.author)) cite(`Q:${s.id}`);
+      if (s.called.some((name) => words.includes(` ${name}`))) cite(`Q:${s.id}`);
+  }
 
   const allowed = quotableOf(k);
   const asked = plainWords(question);
@@ -191,6 +202,11 @@ export function readAnswer(raw: string, k: Knowledge, question: string): ReadRes
     [...sentence.matchAll(QUOTED)].every(
       ([, q]) => count(q) < QUOTE_WORDS || standsInEven(allowed, q.replace(/[.,;!?]$/, "")),
     );
+  /** False: what a thought may never claim (THOUGHT in the rules): research, years, pages, words of the author. */
+  const modest = (sentence: string): boolean =>
+    said !== "thought" ||
+    (!CLAIMS.test(plainWords(sentence)) &&
+      (sentence.match(FIGURES) ?? []).every((f) => allowed.includes(f) || question.includes(f)));
   const paragraphs = text
     .split(/\n+/)
     .map((p) =>
@@ -204,7 +220,7 @@ export function readAnswer(raw: string, k: Knowledge, question: string): ReadRes
         )
         .split(/(?<=[.!?…]["”»]?)\s+(?=\p{Lu}|["„“«])/u)
         .filter((sentence) => {
-          if (honest(sentence)) return true;
+          if (honest(sentence) && modest(sentence)) return true;
           dropped.quotes++;
           return false;
         })
@@ -213,13 +229,15 @@ export function readAnswer(raw: string, k: Knowledge, question: string): ReadRes
     )
     .filter(Boolean);
 
+  // however philosophical the question sounds; read with its accents, "lęki" (fears) are no "leki"
+  const kind = said === "thought" && MEDICINE.test(question.normalize("NFC")) ? "care" : said;
   const everything = plainWords([question, ...paragraphs, ...quotes.map((q) => q.text)].join(" "));
   const cautions = CAUTIONS.filter((c) => c.when.test(everything)).map((c) => c.id);
   return {
     crisis: false,
     dropped,
     answer: {
-      kind: paragraphs.length ? honestKind(said, places, sources, paragraphs) : "unknown",
+      kind: paragraphs.length ? honestKind(kind, places, sources, paragraphs) : "unknown",
       paragraphs,
       quotes,
       places: places.slice(0, MAX_PLACES),
@@ -228,6 +246,14 @@ export function readAnswer(raw: string, k: Knowledge, question: string): ReadRes
     },
   };
 }
+
+/** Years, percentages, page numbers. */
+const FIGURES = /\b1\d{3}\b|\b20\d\d\b|\b\d+(?:[.,]\d+)? ?%/g;
+const CLAIMS =
+  /\b(studies|research|scientists|science) (\w+ )?(shows?|proves?|proved|found|confirms?)\b|\bbadania (\w+ )?(pokazuj|dowodz|dowiod|potwierdz|wykaz)\w*|\bnaukowcy (\w+ )?(udowodni|dowied|potwierdz)\w*|\b(kamil|kamil jan|the author|autor) (\w+ )?(thinks|believes|would (say|answer|think)|mysli|uwaza|sadzi|(powiedzial|odpowiedzial|pomyslal)by)\b|\bthe author (took|borrowed)\b|\bautor (zaczerpnal|wzial|zapozyczyl)\b/;
+
+const MEDICINE =
+  /(?<!\p{L})(leki|leków|lekami|lekach|tablet\p{L}*|antydepres\p{L}*|insulin\p{L}*|medications?|medicines?|antidepress\p{L}*|dosage)(?!\p{L})/iu;
 
 /** "I cannot tell", said by the guru about itself. */
 const CANNOT_TELL =
@@ -249,6 +275,10 @@ function admitsNotKnowing(paragraphs: string[]): boolean {
   );
 }
 
+/** "The book says", in both languages. */
+const BOOK_SAYS =
+  /\b(ksiazka|autor) (\w+ ){0,2}(mowi|pisze|uczy|twierdzi|widzi|opisuje|nazywa|uwaza)\b|\bwedlug (ksiazki|autora)\b|\b(book|author) (\w+ ){0,2}(says|writes|teaches|holds|sees|describes|calls)\b|\baccording to the (book|author)\b/;
+
 /** The label follows what the answer can show, not what the model says about it. */
 function honestKind(
   said: Kind | undefined,
@@ -257,6 +287,9 @@ function honestKind(
   paragraphs: string[],
 ): AnswerKind {
   if (said === "care" || said === "unknown") return said;
+  // its own attempt keeps that label whatever it leans on, but not words of the book without a place
+  if (said === "thought")
+    return !places.length && BOOK_SAYS.test(plainWords(paragraphs.join(" "))) ? "unplaced" : said;
   if (places.length && sources.length) return "both";
   // "From the book" above "the book does not mention him" would be a lie (seen 24.12.2026)
   if (!sources.length && admitsNotKnowing(paragraphs)) return "unknown";

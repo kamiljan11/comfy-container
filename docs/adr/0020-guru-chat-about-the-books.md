@@ -19,6 +19,15 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
 - **The code has the last word** (`guru.answer.ts`). The model writes addresses like `[F3.12]`; only places and sources that
   exist become links, a quotation is shown only when it stands there word for word, and the label ("from the book", "not
   in the book, close to it is ...", "I do not know") follows what the answer can show. Text streams by checked sentences.
+- **A thought of its own** (Kamil, 2026-12-26: it should pick up what kindred sources say and work out an answer to a hard
+  question). A question of life, or a big word the book only circles around (God, soul, evil), gets kind `thought`: the
+  model reasons from the book's principles and hints, then lets one or two kindred traditions speak, then gives the
+  question back. Above it stands "the Guru's own thought, not the book". What it reasons from is `src/data/guru/mind.json`:
+  principles with addresses, what the book says around each big word, the traditions its thoughts are kin to, its tone. That
+  kinship is a finding of ours and Kamil corrects it; the guru may never say that he took something from somewhere, and
+  living people are not in it. `unknown` is left for hard facts. Code (`guru.answer.ts`) takes out of a thought every year,
+  percentage, "studies show" and word put into the author's mouth, calls it `unplaced` when it names the book without a
+  place, and turns it into `care` when the question names a medicine. The rules for crisis, care and off are the same.
 - **Helper sources** (`src/data/guru/sources.json`): from the names and traditions of the book; quotations only from texts in
   the public domain, checked by `scripts/guru/check-sources.mjs`; short facts for the rest.
 - **Crisis first.** `crisis.ts` runs in the browser before anything is sent, again on the server before every limit, and the
@@ -97,9 +106,11 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
   the server. Remove the override with `@vercel/blob` 3.0.1 or later (published 2026-12-21, still in the 7-day quarantine).
 - Changes stand in one line, so a flood makes readers wait and some of them read "try again". It cannot make the bill larger.
 - Those hashes expire after a day but leave the file only with the next question; the privacy policy says so.
+- The thinking made the cached part of a prompt grow from 28 500 to 41 000 characters (11 300 to 16 100 tokens in a first
+  step), and an answer to the usual questions from 0.0012 to 0.0015 USD; a hard one costs about 0.0025.
 - A changed book: an address is only a number, so after a paragraph has gone the ones behind it move up. Seen on 2026-12-25,
-  when four repeated questions left chapter 1. `ready.json` therefore keeps the first words of every paragraph its answers
-  point at, and `guru.memory.test.ts` fails when another one stands there; correct the address, or run
+  when four repeated questions left chapter 1. `ready.json` and `mind.json` therefore keep the first words of every
+  paragraph they point at, and a test fails when another one stands there; correct the address, or run
   `scripts/guru/make-ready.ts` again.
 - In the reader with pages (ADR 0026) selected words have one menu (`Highlights.tsx`): the colours, the note, and the question
   to the guru; a browser without that menu gets the question alone. Words of a chapter that stands below the one being read

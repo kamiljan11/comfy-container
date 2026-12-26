@@ -27,10 +27,12 @@ export interface SourceRef {
 
 /**
  * book: the answer stands in the book and names the place. beside: not in the book, a named source is
- * close to it. both: a bit of each. unknown: neither. care: a matter for a doctor, a lawyer or an adviser. unplaced: the
+ * close to it. both: a bit of each. thought: neither settles it, the guru reasons on from them. unknown: a
+ * fact that neither has. care: a matter for a doctor, a lawyer or an adviser. unplaced: the
  * model named no place that exists. off: not a question for this chat.
  */
-export type AnswerKind = "book" | "beside" | "both" | "unknown" | "care" | "unplaced" | "off";
+export type AnswerKind =
+  "book" | "beside" | "both" | "thought" | "unknown" | "care" | "unplaced" | "off";
 
 export interface GuruQuote {
   text: string;

@@ -70,7 +70,7 @@ export const GURU_COPY: Record<Lang, GuruCopy> = {
   pl: {
     ask: "Zapytaj Guru",
     invite: "Czat AI, który zna obie książki i mówi, który rozdział otworzyć.",
-    who: "Jestem AI, nie Kamilem. Znam obie książki i kilka źródeł bliskich im myślą. Mogę się mylić, dlatego podaję miejsce w książce.",
+    who: "Jestem AI, nie Kamilem. Znam obie książki i źródła bliskie im myślą: powiem, który rozdział otworzyć, a gdy książka milczy, pomyślę razem z Tobą. Mogę się mylić, dlatego podaję miejsce w książce.",
     close: "Zamknij",
     field: "Twoje pytanie",
     hint: "O co chcesz zapytać?",
@@ -103,6 +103,7 @@ export const GURU_COPY: Record<Lang, GuruCopy> = {
       book: "Z książki",
       beside: "Tego w książce nie ma. Bliska jej myśl z innego źródła:",
       both: "Częściowo z książki, częściowo z innego źródła:",
+      thought: "Domysł Guru, nie z książki. Opiera się na tym, co w niej jest:",
       unknown: "Tego nie wiem",
       care: "To pytanie do specjalisty",
       unplaced: "Bez wskazania miejsca w książce, więc traktuj ostrożnie",
@@ -155,7 +156,7 @@ export const GURU_COPY: Record<Lang, GuruCopy> = {
   en: {
     ask: "Ask the Guru",
     invite: "An AI chat that knows both books and tells you which chapter to open.",
-    who: "I am an AI, not Kamil. I know both books and a few sources close to them in thought. I can be wrong, so I name the place in the book.",
+    who: "I am an AI, not Kamil. I know both books and sources close to them in thought: I tell you which chapter to open, and where the book is silent I think along with you. I can be wrong, so I name the place in the book.",
     close: "Close",
     field: "Your question",
     hint: "What would you like to ask?",
@@ -188,6 +189,7 @@ export const GURU_COPY: Record<Lang, GuruCopy> = {
       book: "From the book",
       beside: "This is not in the book. A thought close to it, from another source:",
       both: "Partly from the book, partly from another source:",
+      thought: "The Guru’s own thought, not the book. It builds on what stands there:",
       unknown: "I do not know this",
       care: "This is a question for a professional",
       unplaced: "No place in the book named, so take it with care",
