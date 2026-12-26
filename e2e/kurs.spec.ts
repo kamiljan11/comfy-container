@@ -1418,18 +1418,19 @@ test.describe("phone, the robot's comment", () => {
         timeout: 8000,
       },
     );
-    const box = await say.evaluate((el) => {
-      const cs = getComputedStyle(el);
-      return {
-        font: parseFloat(cs.fontSize),
-        lines: Math.round(
-          (el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) /
-            parseFloat(cs.lineHeight),
-        ),
-      };
-    });
-    expect(box.font).toBeLessThanOrEqual(10.5);
-    expect(box.lines).toBe(1);
+    // polled: every line is a bubble of its own, and one that has just been replaced has no size any more
+    await expect
+      .poll(() =>
+        say.evaluate((el) => {
+          const cs = getComputedStyle(el);
+          const inner = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+          return {
+            small: parseFloat(cs.fontSize) <= 10.5,
+            lines: Math.round(inner / parseFloat(cs.lineHeight)),
+          };
+        }),
+      )
+      .toEqual({ small: true, lines: 1 });
   });
 });
 
