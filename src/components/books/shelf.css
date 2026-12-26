@@ -54,7 +54,7 @@ html:has(.books-page) .nav-cta,
 /* no line runs through words: on a phone the waves lie under the last text, on a wide screen beside the
    column */
 .books-page {
-  padding-bottom: 116px;
+  padding-bottom: 132px;
 }
 .books-page .flow-waves {
   top: auto;

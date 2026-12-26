@@ -58,7 +58,8 @@ test("one decides at the book: read, continue or take the file, and nothing else
   for (const size of [PHONE, { width: 1366, height: 768 }]) {
     await page.setViewportSize(size);
     await page.goto("/ksiazki?lang=pl");
-    await expect(page.locator("main section")).toHaveCount(1); // who wrote it
+    // below the books only the card "read without the internet" (ADR 0027) and the author
+    await expect(page.locator("main section")).toHaveCount(2); // who wrote it
     for (const card of await page.locator(".shelf-book").all()) {
       const read = card.getByRole("link", { name: /^Czytaj/ });
       expect((await read.boundingBox())!.height).toBeGreaterThanOrEqual(48);
