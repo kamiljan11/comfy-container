@@ -53,3 +53,21 @@ sentence by sentence, with many more charts, so a reader can navigate without re
 - How we know it worked: the site has no analytics, so success is measured on the content itself. Every
   number on the page has a row in `docs/CLAUDE-PAGE-NUMBERS.md`, the parity test stays green, and the
   next PG release changes sentences in place instead of adding an "update X.Y.Z" section.
+
+## Addition, 2026-12-26: folded on a phone
+
+On a phone the article was 53,000 px long (68 screens) and its drawings were cut at the edge.
+
+- `Fold.tsx` renders a section in one of three ways, chosen by `useFoldMode`: "server" (the HTML: a native
+  `<details>` that the CSS shows open on a wide screen), "phone" (the same `<details>`, folded) and "wide" (a plain
+  section with its heading, the markup from before). So both sizes are right without the script, a wide screen has no
+  extra stops for the keyboard, and a phone needs no script to open a section. A phone held sideways stays "phone".
+- The line under a title is taken from the section itself (`gistOf` in `src/lib/pageFold.ts`): there is no second text
+  to keep in step.
+- `phoneFigures.tsx` holds the figures that are wide drawings, as columns, with the same labels and `data-explain` ids;
+  `Figure.test.ts` fails when a label of the wide figure is missing in the narrow one.
+- Alternatives: `hidden="until-found"` with a button of our own (dead until the script is there), folds on every
+  screen (Kamil wants the desktop unchanged), one accordion at a time (closing a long section above moves the text
+  one is reading).
+- Cost: after a change in a diagram its phone version has to follow, and on a wide screen the sections are rendered a
+  second time once the script starts.

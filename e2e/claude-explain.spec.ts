@@ -29,6 +29,7 @@ test("mouse: pointing at a diagram box explains it and marks its button", async 
 test("keyboard: focusing a button explains it, Esc hides it", async ({ page }) => {
   await page.goto("/claude?lang=pl");
   await page.waitForLoadState("networkidle");
+  await expect(page.locator("details.fold")).toHaveCount(0); // the script has set the wide layout
   const chip = page.locator(".ax-wrap").first().locator(".ax-chip").nth(1);
   await chip.focus();
   await expect(chip).toHaveAttribute("aria-pressed", "true");
@@ -51,7 +52,7 @@ test.describe("phone", () => {
   test.use({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
 
   test("tap on a part explains it, no sideways scroll of the page", async ({ page }) => {
-    await page.goto("/claude?lang=pl");
+    await page.goto("/claude?lang=pl#exceptions"); // a section is folded until its link opens it
     await page.waitForLoadState("networkidle");
     const wrap = page.locator(".ax-wrap", { has: page.locator('[data-explain="level-2"]') });
     await wrap.locator('[data-explain="level-2"]').tap();

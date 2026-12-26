@@ -104,7 +104,8 @@ test("the lead form's error links are 44 px tap targets too", async ({ page }) =
 });
 
 test("the /claude page map is a set of 44 px targets", async ({ page }) => {
-  await load(page, "/claude?lang=pl");
+  // on a phone the map is folded; its own address opens it
+  await load(page, "/claude?lang=pl#page-map");
   const links = page.locator(".pm-links a, .pm-head");
   await expect(links.first()).toBeVisible();
   const heights = await links.evaluateAll((els) =>
@@ -118,7 +119,7 @@ test("the /claude release strip shows each day's release count whole above its c
   page,
 }) => {
   // at 54 days a cell is about 4 px wide on a phone, so the count stands above it (src/site.css, 560 px)
-  await load(page, "/claude?lang=pl");
+  await load(page, "/claude?lang=pl#history");
   const counts = page.locator(".vt-strip .vt-day b");
   expect(await counts.count()).toBeGreaterThan(0);
   await counts.first().scrollIntoViewIfNeeded();

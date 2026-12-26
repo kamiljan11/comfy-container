@@ -64,13 +64,19 @@ export function categoryLabel(key: string, lang: Lang): string {
 }
 
 /** Groups skills in the fixed category order; unknown categories land in "Other" at the end, never vanish. */
-export function groupSkills(skills: Skill[], lang: Lang): { label: string; skills: Skill[] }[] {
+export function groupSkills(
+  skills: Skill[],
+  lang: Lang,
+): { id: string; label: string; skills: Skill[] }[] {
   const known = CATEGORIES.map((c) => ({
+    id: `skills-${c.key.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
     label: c.label[lang],
     skills: skills.filter((s) => s.category === c.key),
   }));
   const rest = skills.filter((s) => !CATEGORIES.some((c) => c.key === s.category));
-  return [...known, { label: OTHER[lang], skills: rest }].filter((g) => g.skills.length > 0);
+  return [...known, { id: "skills-other", label: OTHER[lang], skills: rest }].filter(
+    (g) => g.skills.length > 0,
+  );
 }
 
 export function repoFileUrl(path: string): string {

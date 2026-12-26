@@ -26,6 +26,7 @@ test.describe("on a phone", () => {
   test("the new figures fold into one column and tap to explain", async ({ page }) => {
     await page.goto("/claude?lang=pl");
     await page.waitForLoadState("networkidle");
+    for (const id of ["ideas", "guarding-the-guards"]) await page.locator(`#${id}`).tap();
     const box = async (selector: string) => {
       const b = await page.locator(selector).first().boundingBox();
       expect(b, `${selector} is drawn`).not.toBeNull();
