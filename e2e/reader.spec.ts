@@ -172,7 +172,7 @@ test("contents, search and next chapter are one tap away", async ({ page }) => {
   await expect(page.locator("[data-here] h1")).toHaveText("What Is Spirituality?");
   // reading on moves the place along, although nothing was scrolled here yet
   await expect.poll(saved).toContain("what-is-spirituality");
-  expect(await page.evaluate(() => window.scrollY)).toBeLessThan(5);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
 });
 
 test("a tap on the text or a swipe never turns a page", async ({ page }) => {

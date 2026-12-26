@@ -3,6 +3,7 @@ import { type Lang } from "../i18n";
 import { ssrLangFor } from "../hooks/useLang";
 import { usePageLang } from "../hooks/usePageLang";
 import { SERVICE_GROUPS } from "../data/services";
+import { OfferCard } from "../components/OfferCard";
 import { OG_LOCALE, pageMeta } from "../lib/seo";
 
 /** Index of the service pages — "Wszystkie usługi" in the header's Usługi menu. */
@@ -71,6 +72,14 @@ function ServicesIndex() {
           <span className="svc-eyebrow">{c.eyebrow}</span>
           <h1>{c.h1}</h1>
           <p className="svc-lead">{c.lead}</p>
+          {/* a phone: the second part starts two screens down, so its name stands here */}
+          <nav className="svc-jump" aria-label={c.eyebrow}>
+            {groups.map((g) => (
+              <a key={g.id} href={`#svc-group-${g.id}`}>
+                {g.title} <span>{g.list.length}</span>
+              </a>
+            ))}
+          </nav>
         </header>
 
         {groups.map((g, gi) => {
@@ -82,18 +91,7 @@ function ServicesIndex() {
               <p>{g.lead}</p>
               <div className="svc-index-grid fill-rows">
                 {g.list.map((s, i) => (
-                  <Link
-                    key={s.slug}
-                    to="/uslugi/$slug"
-                    params={{ slug: s.slug }}
-                    className="svc-index-card"
-                  >
-                    <span className="svc-index-num">{String(before + i + 1).padStart(2, "0")}</span>
-                    <span className="svc-index-body">
-                      <span className="svc-index-title">{s.navLabel}</span>
-                      <span className="svc-index-sub">{s.h1}</span>
-                    </span>
-                  </Link>
+                  <OfferCard key={s.slug} s={s} lang={lang} n={before + i + 1} to="/uslugi/$slug" />
                 ))}
               </div>
             </section>

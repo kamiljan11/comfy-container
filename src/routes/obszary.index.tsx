@@ -3,6 +3,7 @@ import { type Lang } from "../i18n";
 import { ssrLangFor } from "../hooks/useLang";
 import { usePageLang } from "../hooks/usePageLang";
 import { AREAS } from "../data/areas";
+import { OfferCard } from "../components/OfferCard";
 import { OG_LOCALE, pageMeta } from "../lib/seo";
 
 /** Index of the area pages — where in a company the work lands. */
@@ -74,18 +75,7 @@ function AreasIndex() {
 
         <div className="svc-index-grid fill-rows">
           {list.map((a, i) => (
-            <Link
-              key={a.slug}
-              to="/obszary/$slug"
-              params={{ slug: a.slug }}
-              className="svc-index-card"
-            >
-              <span className="svc-index-num">{String(i + 1).padStart(2, "0")}</span>
-              <span className="svc-index-body">
-                <span className="svc-index-title">{a.navLabel}</span>
-                <span className="svc-index-sub">{a.h1}</span>
-              </span>
-            </Link>
+            <OfferCard key={a.slug} s={a} lang={lang} n={i + 1} to="/obszary/$slug" />
           ))}
         </div>
 

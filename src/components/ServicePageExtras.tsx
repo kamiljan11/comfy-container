@@ -28,7 +28,7 @@ export function ProofSection({ proof, lang }: { proof: Service["proof"]; lang: L
   return (
     <section className="sl-sec" id="sl-proof" aria-labelledby="sl-proof-h">
       <div className="sl-wrap">
-        <div className="sl-proof" data-sl-reveal>
+        <div className="sl-proof" data-rise>
           <span className="sl-eyebrow">{proof.eyebrow}</span>
           <h2 className="sl-h2" id="sl-proof-h">
             {proof.title}
@@ -50,14 +50,14 @@ export function NotForSection({ notFor }: { notFor: Service["notFor"] }) {
   return (
     <section className="sl-sec" id="sl-not-for" aria-labelledby="sl-not-for-h">
       <div className="sl-wrap">
-        <div className="sl-sec-head" data-sl-reveal>
+        <div className="sl-sec-head" data-rise>
           <h2 className="sl-h2" id="sl-not-for-h">
             {notFor.title}
           </h2>
         </div>
         <ul className="sl-uses sl-uses-not">
           {notFor.items.map((u) => (
-            <li key={u.title} className="sl-use" data-sl-reveal>
+            <li key={u.title} className="sl-use" data-rise>
               <h3 className="sl-use-h3">{u.title}</h3>
               <p className="sl-use-p">{u.body}</p>
             </li>

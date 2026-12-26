@@ -14,6 +14,7 @@ import { ENTRIES, getEntry } from "../../content/slowniczek";
 import { CATEGORY_IDS, type CategoryId } from "../../lib/slowniczek/entry";
 import { useDict } from "./useDict";
 import { useMapMotion } from "./useMapMotion";
+import { useMapZoom } from "./useMapZoom";
 import { hoveredSlug, indexGraph } from "../../lib/slowniczek/motion";
 import { GROWS, type Scene } from "../../lib/slowniczek/mapPaint";
 import { placeNames, type NameWish, type PlacedName } from "../../lib/slowniczek/mapNames";
@@ -163,7 +164,13 @@ export function MapView({
       <MapTools query={query} onFind={onFind} findInput={findInput} shown={shown} toggle={toggle} />
       <div className="slw-map-frame">
         <ZoomButtons zoom={zoom} setZoom={setZoom} />
-        <Drawing picked={picked} shown={shown} zoom={zoom} setPicked={setPicked} />
+        <Drawing
+          picked={picked}
+          shown={shown}
+          zoom={zoom}
+          setZoom={setZoom}
+          setPicked={setPicked}
+        />
       </div>
       {shown.size === 0 && (
         <p className="slw-hint" role="status">
@@ -235,16 +242,24 @@ function MapTools(props: {
       </div>
       <fieldset className="slw-draw">
         <legend>{mapa.categories}</legend>
-        {CATEGORY_IDS.map((c) => (
-          <label key={c} className="slw-chip">
-            <input type="checkbox" checked={props.shown.has(c)} onChange={() => props.toggle(c)} />
-            <span>{d.t.categories[c].label}</span>
-          </label>
-        ))}
+        <div className="slw-chips">
+          {CATEGORY_IDS.map((c) => (
+            <label key={c} className="slw-chip">
+              <input
+                type="checkbox"
+                checked={props.shown.has(c)}
+                onChange={() => props.toggle(c)}
+              />
+              <span>{d.t.categories[c].label}</span>
+            </label>
+          ))}
+        </div>
       </fieldset>
     </div>
   );
 }
+
+const zoomTo = (z: number) => Math.min(ZOOMS.length - 1, Math.max(0, z));
 
 function ZoomButtons({ zoom, setZoom }: { zoom: number; setZoom: (z: number) => void }) {
   const { mapa } = useDict().t;
@@ -254,7 +269,7 @@ function ZoomButtons({ zoom, setZoom }: { zoom: number; setZoom: (z: number) => 
       <button
         type="button"
         className="slw-btn slw-btn-2"
-        onClick={() => setZoom(Math.max(0, zoom - 1))}
+        onClick={() => setZoom(zoomTo(zoom - 1))}
         aria-disabled={zoom === 0}
         aria-label={mapa.zoomOut}
       >
@@ -263,7 +278,7 @@ function ZoomButtons({ zoom, setZoom }: { zoom: number; setZoom: (z: number) => 
       <button
         type="button"
         className="slw-btn slw-btn-2"
-        onClick={() => setZoom(Math.min(ZOOMS.length - 1, zoom + 1))}
+        onClick={() => setZoom(zoomTo(zoom + 1))}
         aria-disabled={zoom === ZOOMS.length - 1}
         aria-label={mapa.zoomIn}
       >
@@ -280,6 +295,7 @@ type DrawingProps = {
   picked: string | null;
   shown: Shown;
   zoom: number;
+  setZoom: (z: number) => void;
   setPicked: (slug: string | null) => void;
 };
 
@@ -372,13 +388,14 @@ function useScene(o: {
  * the opacity of the lower one, so moving the mouse stays cheap. While the points move a canvas
  * shows them (`useMapMotion`); their places here are the places at rest.
  */
-function Drawing({ picked, shown, zoom, setPicked }: DrawingProps) {
+function Drawing({ picked, shown, zoom, setZoom, setPicked }: DrawingProps) {
   const d = useDict();
   const stage = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const scroll = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const width = useWidth(stage);
+  useMapZoom({ scroll, stage }, zoom, (by) => setZoom(zoomTo(zoom + by)));
   const isShown = useCallback((slug: string) => shown.has(getEntry(slug)!.kategoria), [shown]);
   const pickedAt = picked ? INDEX_OF.get(picked)! : -1;
 

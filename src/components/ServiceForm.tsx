@@ -1,17 +1,12 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { type Lang } from "../i18n";
 import { type ChoiceField, type FormField, type ServiceFormDef } from "../data/serviceForms";
 import { useLeadSend } from "../hooks/useLeadSend";
-import { isValidEmail } from "../lib/emailShape";
+import { useRefused } from "../hooks/useRefused";
+import { contactErrors, hintId, wiring, type FieldProps } from "../lib/formFields";
 import { LEAD_FORM_COPY } from "../lib/leadFormCopy";
-import {
-  answerErrors,
-  isAsked,
-  MAX_COMPANY_CHARS,
-  type Answers,
-  type FieldError,
-} from "../lib/serviceForm";
-import { LeadAlternatives, LeadFormEnd, LeadSent } from "./LeadFormParts";
+import { answerErrors, isAsked, type Answers, type FieldError } from "../lib/serviceForm";
+import { ContactFields, ErrorLine, LeadAlternatives, LeadFormEnd, LeadSent } from "./LeadFormParts";
 
 /**
  * Draws any dedicated service form from its definition (src/data/serviceForms.ts). The answers go
@@ -27,7 +22,7 @@ type Copy = {
   many: string;
   sent: string;
   sentBody: string;
-  errors: Record<FieldError | "choose" | "name" | "email" | "short", string>;
+  errors: Record<Exclude<FieldError, "missing"> | "choose", string>;
 };
 
 const COPY: Record<Lang, Copy> = {
@@ -37,13 +32,9 @@ const COPY: Record<Lang, Copy> = {
     sent: "Dziękuję, formularz dotarł",
     sentBody: "Przeczytam odpowiedzi i odpiszę na podany e-mail.",
     errors: {
-      missing: "Uzupełnij to pole.",
       choose: "Zaznacz odpowiedź.",
-      short: "Napisz trochę więcej, choćby jedno zdanie.",
       "bad-link": "Wklej cały adres, zaczyna się od https://",
       "unknown-option": "Zaznacz odpowiedź jeszcze raz.",
-      name: "Wpisz imię.",
-      email: "Sprawdź adres e-mail, na niego odpiszę.",
     },
   },
   en: {
@@ -52,13 +43,9 @@ const COPY: Record<Lang, Copy> = {
     sent: "Thank you, the form arrived",
     sentBody: "I will read your answers and reply to the email you gave.",
     errors: {
-      missing: "Please fill this in.",
       choose: "Please choose an answer.",
-      short: "Please write a little more, one sentence is fine.",
       "bad-link": "Paste the whole address, it starts with https://",
       "unknown-option": "Please choose again.",
-      name: "Please enter your name.",
-      email: "Please check the email address, my reply goes there.",
     },
   },
 };
@@ -86,11 +73,11 @@ function readValues(form: HTMLFormElement, def: ServiceFormDef): Values {
 }
 
 /** The words under each field that does not hold, by the name of its input, in page order. */
-function errorsOf(def: ServiceFormDef, v: Values, words: Copy["errors"]): Map<string, string> {
+function errorsOf(def: ServiceFormDef, v: Values, lang: Lang): Map<string, string> {
+  const words = { ...LEAD_FORM_COPY[lang].errors, ...COPY[lang].errors };
   const wrong = answerErrors(def, v.answers);
   const rows: [string, string | undefined][] = [
-    ["name", v.name.trim() ? undefined : words.name],
-    ["email", isValidEmail(v.email.trim()) ? undefined : words.email],
+    ...contactErrors(v, lang),
     ...def.fields.map((q): [string, string | undefined] => {
       const error = wrong[q.id];
       if (error !== "missing") return [inputName(q.id), error && words[error]];
@@ -100,35 +87,6 @@ function errorsOf(def: ServiceFormDef, v: Values, words: Copy["errors"]): Map<st
     }),
   ];
   return new Map(rows.flatMap(([k, text]) => (text ? [[k, text] as const] : [])));
-}
-
-/** What a field needs besides its question: the page's language, its message, the ids that tie them. */
-type FieldProps = { lang: Lang; idPrefix: string; errors: Map<string, string> };
-
-const errorId = (idPrefix: string, name: string) => `${idPrefix}-${name}-error`;
-const hintId = (idPrefix: string, name: string) => `${idPrefix}-${name}-hint`;
-
-/** What ties an input to its message and its hint. */
-function wiring({ idPrefix, errors }: FieldProps, name: string, hint = false) {
-  const wrong = errors.has(name);
-  const ids = [wrong && errorId(idPrefix, name), hint && hintId(idPrefix, name)]
-    .filter(Boolean)
-    .join(" ");
-  return {
-    "aria-invalid": wrong || undefined,
-    "aria-describedby": ids || undefined,
-    "data-wrong": wrong || undefined,
-  };
-}
-
-function ErrorLine({ field, name }: { field: FieldProps; name: string }) {
-  const text = field.errors.get(name);
-  if (!text) return null;
-  return (
-    <span className="svf-error" id={errorId(field.idPrefix, name)}>
-      {text}
-    </span>
-  );
 }
 
 function Choice({ q, field }: { q: ChoiceField; field: FieldProps }) {
@@ -203,27 +161,19 @@ type Props = {
 
 export function ServiceForm({ def, lang, button, source, idPrefix }: Props) {
   const c = COPY[lang];
-  const shared = LEAD_FORM_COPY[lang];
   const { status, send } = useLeadSend(source);
   const formRef = useRef<HTMLFormElement>(null);
   const [values, setValues] = useState(EMPTY);
-  // counts the refused tries: errors show from the first one on, and each moves the focus once
-  const [refused, setRefused] = useState(0);
+  const { refused, refuse } = useRefused(formRef);
 
-  const errors = refused > 0 ? errorsOf(def, values, c.errors) : new Map<string, string>();
-
-  // the first field to correct gets the focus, after its message is in the page to be read out
-  useEffect(() => {
-    if (refused === 0) return;
-    formRef.current?.querySelector<HTMLElement>('[data-wrong="true"]')?.focus();
-  }, [refused]);
+  const errors = refused ? errorsOf(def, values, lang) : new Map<string, string>();
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const now = readValues(e.currentTarget, def);
     setValues(now);
-    if (errorsOf(def, now, c.errors).size > 0) {
-      setRefused((n) => n + 1);
+    if (errorsOf(def, now, lang).size > 0) {
+      refuse();
       return;
     }
     const f = new FormData(e.currentTarget);
@@ -251,33 +201,7 @@ export function ServiceForm({ def, lang, button, source, idPrefix }: Props) {
         onSubmit={onSubmit}
         onChange={(e) => setValues(readValues(e.currentTarget, def))}
       >
-        <label>
-          <span>{shared.name}</span>
-          <input
-            name="name"
-            required
-            maxLength={120}
-            autoComplete="name"
-            {...wiring(field, "name")}
-          />
-          <ErrorLine field={field} name="name" />
-        </label>
-        <label>
-          <span>{shared.email}</span>
-          <input
-            name="email"
-            type="email"
-            required
-            maxLength={160}
-            autoComplete="email"
-            {...wiring(field, "email")}
-          />
-          <ErrorLine field={field} name="email" />
-        </label>
-        <label>
-          <span>{shared.company}</span>
-          <input name="company" maxLength={MAX_COMPANY_CHARS} autoComplete="organization" />
-        </label>
+        <ContactFields field={field} />
         {def.fields
           .filter((q) => isAsked(q, values.answers))
           .map((q) => (

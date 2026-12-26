@@ -1,9 +1,12 @@
-import { Fragment, lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { Fragment, lazy, Suspense, useRef, useState, type KeyboardEvent } from "react";
+import { HOME_WORK } from "../content/homeWork";
 import { T, type Lang } from "../i18n";
 import { SERVICE_GROUPS, SERVICES, pickHomePains } from "../data/services";
+import { useMedia } from "../hooks/useMedia";
 import { langHref } from "../lib/langHref";
 import { PainIcon } from "./PainIcon";
 import { SectionHead } from "./SectionHead";
+import { SwipeRow } from "./SwipeRow";
 
 /**
  * The homepage's offer block, in the order a buyer thinks: first the problem
@@ -28,18 +31,20 @@ export function PainGrid({ lang }: { lang: Lang }) {
     <section className="pains" id="problems">
       <div className="container">
         <SectionHead station="problems" {...t} />
-        <div className="pains-grid">
-          {pains.map((p) => (
-            <a key={p.slug} className="pain-card" href={serviceHref(p.slug, lang)}>
-              <span className="pain-head">
-                <PainIcon slug={p.slug} />
-                <span className="pain-tag">{p.tag}</span>
-              </span>
-              <h3 className="pain-title">{p.title}</h3>
-              <p className="pain-body">{p.body}</p>
-            </a>
-          ))}
-        </div>
+        <SwipeRow hint={HOME_WORK[lang].tools.swipe}>
+          <div className="pains-grid">
+            {pains.map((p) => (
+              <a key={p.slug} data-card className="pain-card" href={serviceHref(p.slug, lang)}>
+                <span className="pain-head">
+                  <PainIcon slug={p.slug} />
+                  <span className="pain-tag">{p.tag}</span>
+                </span>
+                <h3 className="pain-title">{p.title}</h3>
+                <p className="pain-body">{p.body}</p>
+              </a>
+            ))}
+          </div>
+        </SwipeRow>
       </div>
     </section>
   );
@@ -51,19 +56,6 @@ const STEP: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1,
 const Illustration = lazy(() =>
   import("./illustrations").then((m) => ({ default: m.Illustration })),
 );
-
-/** Whether the window fits the query; nothing until the browser has said so (the server cannot know). */
-function useMedia(query: string): boolean | undefined {
-  const [fits, setFits] = useState<boolean>();
-  useEffect(() => {
-    const mq = window.matchMedia(query);
-    const sync = () => setFits(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, [query]);
-  return fits;
-}
 
 /** Same breakpoint as the CSS that turns the tab column into rows of chips. */
 const NARROW = "(max-width: 900px)";
@@ -150,11 +142,14 @@ export function SolutionTabs({ lang }: { lang: Lang }) {
                 </Suspense>
               </div>
             )}
-            <h3 className="sol-h">{current.h1}</h3>
-            <p className="sol-lead">{current.lead}</p>
-            <a className="btn-ghost sol-cta" href={serviceHref(current.slug, lang)}>
-              {t.more}
-            </a>
+            {/* a new key for each service: on a phone its words come in softly after the tap */}
+            <div className="sol-words" key={current.slug}>
+              <h3 className="sol-h">{current.h1}</h3>
+              <p className="sol-lead">{current.lead}</p>
+              <a className="btn-ghost sol-cta" href={serviceHref(current.slug, lang)}>
+                {t.more}
+              </a>
+            </div>
           </div>
         </div>
       </div>

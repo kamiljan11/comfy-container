@@ -386,11 +386,15 @@ test("the page of the books: header, buttons, waves, sizes", async ({ page }) =>
   const field = page.getByRole("combobox");
   await field.fill("breathing");
   await expect(page.getByText(/find a word in a book/)).toBeVisible();
-  const covered = await field.evaluate((el) => {
-    const r = el.getBoundingClientRect();
-    return document.elementFromPoint(r.left + 40, r.top + r.height / 2) !== el;
-  });
-  expect(covered).toBe(false);
+  // polled: the window is still opening on a slow machine
+  await expect
+    .poll(() =>
+      field.evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return document.elementFromPoint(r.left + 40, r.top + r.height / 2) !== el;
+      }),
+    )
+    .toBe(false);
 });
 
 test("the page takes over the server's text without a change, in any mix of languages", async ({

@@ -479,22 +479,22 @@ export function HomePage({ variant }: { variant: "offer" | "about" }) {
               </svg>
             </a>
             <div className="contact-alts">
-              {t.contact.findMe}
+              <span className="contact-find">{t.contact.findMe}</span>
               <a href={SOCIAL.linkedin} target="_blank" rel="noreferrer">
                 LinkedIn
               </a>
-              &middot;
+              <i aria-hidden="true">&middot;</i>
               <a href={SOCIAL.github} target="_blank" rel="noreferrer">
                 GitHub
               </a>
-              &middot;
+              <i aria-hidden="true">&middot;</i>
               <a href={SOCIAL.youtube} target="_blank" rel="noreferrer">
                 YouTube
               </a>
               {/* on the homepage the CV is one of the three ways above */}
               {!isOffer && (
                 <>
-                  &middot;
+                  <i aria-hidden="true">&middot;</i>
                   <a href="/cv">CV</a>
                 </>
               )}

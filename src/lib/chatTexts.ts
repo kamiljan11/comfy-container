@@ -15,6 +15,8 @@ export type ChatTexts = {
   fallback: string;
   starters: string[];
   nudge: string;
+  close: string;
+  send: string;
   thinking: string[];
   retry: string;
   wizardCta: string;
@@ -55,6 +57,8 @@ export const CHAT_TEXTS: Record<Lang, ChatTexts> = {
      */
     starters: ["Is he a fit for my role?", "What has he actually shipped?"],
     nudge: "Ask my AI anything 👋",
+    close: "Close the chat",
+    send: "Send",
     thinking: ["Thinking…", "Searching Kamil's work…"],
     retry: "Try again",
     wizardCta: "🧭 Help me find the right fit",
@@ -116,6 +120,8 @@ export const CHAT_TEXTS: Record<Lang, ChatTexts> = {
       "Chwilowo nie mam dostępu do mózgu, ale Kamil odpisuje osobiście. Napisz na hello@kamiljan.com albo na WhatsApp.",
     starters: ["Czy pasuje do mojej roli?", "Co realnie zbudował?"],
     nudge: "Zapytaj moje AI 👋",
+    close: "Zamknij czat",
+    send: "Wyślij",
     thinking: ["Myślę…", "Przeszukuję pracę Kamila…"],
     retry: "Spróbuj ponownie",
     wizardCta: "🧭 Pomóż mi wybrać",

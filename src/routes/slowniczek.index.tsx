@@ -16,6 +16,7 @@ import {
 } from "../lib/slowniczek/logic";
 import { pageMeta } from "../lib/seo";
 import { EntryMeta } from "../components/slowniczek/EntryView";
+import { SearchJump } from "../components/slowniczek/SearchJump";
 import { SuggestForm } from "../components/slowniczek/SuggestForm";
 import { InstallButton, SlowniczekPwa } from "../components/slowniczek/SlowniczekPwa";
 import { EnglishNote } from "../components/slowniczek/EnglishNote";
@@ -191,12 +192,18 @@ function SlowniczekPage() {
             </div>
             <fieldset className="slw-draw">
               <legend>{ui.drawFrom}</legend>
-              {CATEGORY_IDS.map((c) => (
-                <label key={c} className="slw-chip">
-                  <input type="checkbox" checked={drawFrom.has(c)} onChange={() => toggleDraw(c)} />
-                  <span>{CATEGORIES[c].label}</span>
-                </label>
-              ))}
+              <div className="slw-chips">
+                {CATEGORY_IDS.map((c) => (
+                  <label key={c} className="slw-chip">
+                    <input
+                      type="checkbox"
+                      checked={drawFrom.has(c)}
+                      onChange={() => toggleDraw(c)}
+                    />
+                    <span>{CATEGORIES[c].label}</span>
+                  </label>
+                ))}
+              </div>
               {drawFrom.size === 0 && <small className="slw-hint">{ui.drawNone}</small>}
             </fieldset>
           </div>
@@ -351,6 +358,7 @@ function SlowniczekPage() {
         <p>{form.lead}</p>
         <SuggestForm kind={zglos ?? "slowo"} word={reportFor} />
       </section>
+      <SearchJump inputId="slw-q" endId="zglos" label={ui.searchLabel} />
     </main>
   );
 }

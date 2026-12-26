@@ -9,6 +9,16 @@ import { faq, threadBotChangedMind } from "../src/content/kurs/pl";
 const hydrated = (page: Page) =>
   expect(page.locator("main.kurs-page")).toHaveAttribute("data-live", "");
 
+// A phone whose script is late gets the finished page instead of the intro (kursIntroGate.ts, LATE_MS;
+// e2e/reading.mobile.spec.ts). A loaded test machine is such a phone: where a test is about the intro itself,
+// that clock is put off. Call it before page.goto.
+const quickPhone = (page: Page) =>
+  page.addInitScript(() => {
+    const later = window.setTimeout.bind(window);
+    window.setTimeout = ((fn: () => void, ms?: number) =>
+      later(fn, String(fn).includes(".kurs-page") ? 60_000 : ms)) as typeof window.setTimeout;
+  });
+
 // scrollY unchanged over a few frames: smooth scrolling (scroll-behavior or a focus jump) is over
 const scrollSettled = (page: Page) =>
   page.waitForFunction(
@@ -186,6 +196,7 @@ test("a click skips the page building too", async ({ page }) => {
 test("on a phone the intro fades in place and the page is built", async ({ browser }) => {
   const ctx = await newBoundedContext(browser, { viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
+  await quickPhone(page);
   await page.goto("/kurs?lang=pl");
   const main = page.locator("main.kurs-page");
   await expect(main).toHaveAttribute("data-stage", "built", { timeout: 8000 });
@@ -766,10 +777,11 @@ test("a section shows when the line reaches it; the robot types alongside, it do
     const w = window as unknown as { typedAtShow: string | null };
     w.typedAtShow = null;
     const section = document.querySelector('.kurs-thread > [aria-labelledby="kurs-anatomy-h"]')!;
-    const say = document.querySelector(".kurs-bot-say")!;
+    // asked for each time: every line of the robot is a bubble of its own
+    const say = () => document.querySelector(".kurs-bot-say")!;
     new MutationObserver(() => {
       if (w.typedAtShow === null && section.hasAttribute("data-said")) {
-        w.typedAtShow = say.textContent ?? "";
+        w.typedAtShow = say().textContent ?? "";
       }
     }).observe(section, { attributes: true, attributeFilter: ["data-said"] });
   });
@@ -1101,6 +1113,7 @@ test.describe("phone", () => {
     page,
   }) => {
     // Kamil 2026-12-19: nobody sees the terminal type below the copy on a phone
+    await quickPhone(page);
     await page.goto("/kurs?lang=pl");
     await hydrated(page);
     await expect(page.locator("main.kurs-page")).toHaveAttribute("data-stage", "built", {
@@ -1132,6 +1145,7 @@ test.describe("phone", () => {
   });
 
   test("the intro says to swipe, not Esc, and a swipe skips it", async ({ page }) => {
+    await quickPhone(page);
     await page.goto("/kurs?lang=pl");
     await hydrated(page);
     await expect(page.locator(".kurs-intro")).toBeVisible();
@@ -1404,18 +1418,19 @@ test.describe("phone, the robot's comment", () => {
         timeout: 8000,
       },
     );
-    const box = await say.evaluate((el) => {
-      const cs = getComputedStyle(el);
-      return {
-        font: parseFloat(cs.fontSize),
-        lines: Math.round(
-          (el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) /
-            parseFloat(cs.lineHeight),
-        ),
-      };
-    });
-    expect(box.font).toBeLessThanOrEqual(10.5);
-    expect(box.lines).toBe(1);
+    // polled: every line is a bubble of its own, and one that has just been replaced has no size any more
+    await expect
+      .poll(() =>
+        say.evaluate((el) => {
+          const cs = getComputedStyle(el);
+          const inner = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+          return {
+            small: parseFloat(cs.fontSize) <= 10.5,
+            lines: Math.round(inner / parseFloat(cs.lineHeight)),
+          };
+        }),
+      )
+      .toEqual({ small: true, lines: 1 });
   });
 });
 

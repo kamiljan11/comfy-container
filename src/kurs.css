@@ -3018,3 +3018,31 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
     scroll-behavior: smooth;
   }
 }
+
+/* ── the robot out of the way of the reader (26.12.2026) ── */
+/* the place of the letters not typed yet, so the bubble does not grow (and nothing shifts) letter by letter */
+.kurs-bot-rest::after {
+  content: attr(data-rest);
+  visibility: hidden;
+}
+@media (max-width: 720px) {
+  /* nothing to say: it steps half behind the screen's edge instead of standing on the text, and leans out
+     again with its next line. Not in a mood: then it moves along the line by itself. */
+  .kurs-bot[data-shown][data-quiet]:not([data-mood]) {
+    transform: translateX(34px);
+  }
+  /* somebody is filling in the form: the field at the bottom belongs to them */
+  .kurs-page:has(.kurs-form :is(input[type="text"], input[type="email"]):focus) .kurs-bot {
+    visibility: hidden;
+  }
+  /* the dance around the button has its own room under it, not the sentence about the mail */
+  .kurs-form .kurs-dance {
+    margin-bottom: 34px;
+  }
+  .kurs-swipe-dots {
+    font-size: 0.8rem;
+  }
+  .kurs-term .kurs-intro-bar {
+    font-size: 12px;
+  }
+}

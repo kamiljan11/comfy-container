@@ -12,6 +12,8 @@ export type LeadFormCopy = {
   or: string;
   privacy: string;
   privacyLink: string;
+  /** Under a field that does not hold. */
+  errors: { name: string; email: string; missing: string; short: string };
 };
 
 export const LEAD_FORM_COPY: Record<Lang, LeadFormCopy> = {
@@ -27,6 +29,12 @@ export const LEAD_FORM_COPY: Record<Lang, LeadFormCopy> = {
     privacy:
       "Administratorem danych jest Kamil Jan Włodarczyk. Dane z formularza służą tylko do odpowiedzi na zgłoszenie.",
     privacyLink: "Polityka prywatności",
+    errors: {
+      name: "Wpisz imię.",
+      email: "Sprawdź adres e-mail, na niego odpiszę.",
+      missing: "Uzupełnij to pole.",
+      short: "Napisz trochę więcej, choćby jedno zdanie.",
+    },
   },
   en: {
     name: "Name",
@@ -41,5 +49,11 @@ export const LEAD_FORM_COPY: Record<Lang, LeadFormCopy> = {
     privacy:
       "Your data is controlled by Kamil Jan Włodarczyk and used only to reply to your request.",
     privacyLink: "Privacy policy",
+    errors: {
+      name: "Please enter your name.",
+      email: "Please check the email address, my reply goes there.",
+      missing: "Please fill this in.",
+      short: "Please write a little more, one sentence is fine.",
+    },
   },
 };

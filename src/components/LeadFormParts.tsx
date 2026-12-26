@@ -2,7 +2,9 @@ import { useCallback, type ReactNode } from "react";
 import { type Lang } from "../i18n";
 import { type LeadStatus } from "../hooks/useLeadSend";
 import { useScriptReady } from "../hooks/useScriptReady";
+import { errorId, wiring, type FieldProps } from "../lib/formFields";
 import { LEAD_FORM_COPY } from "../lib/leadFormCopy";
+import { MAX_COMPANY_CHARS } from "../lib/serviceForm";
 import { CONTACT, SOCIAL } from "../lib/social";
 
 /** The parts that the consultation form and the dedicated service forms share, so both behave alike. */
@@ -20,6 +22,59 @@ export function LeadSent({ title, body }: { title: string; body: string }) {
       <strong>{title}</strong>
       <span>{body}</span>
     </div>
+  );
+}
+
+/** Under a field: what is wrong with it. */
+export function ErrorLine({ field, name }: { field: FieldProps; name: string }) {
+  const text = field.errors.get(name);
+  if (!text) return null;
+  return (
+    <span className="svf-error" id={errorId(field.idPrefix, name)}>
+      {text}
+    </span>
+  );
+}
+
+/** Who is writing: the first three fields of every form. A phone offers to fill them in and does not
+ *  put a capital letter at the start of an address or correct it. */
+export function ContactFields({ field }: { field: FieldProps }) {
+  const c = LEAD_FORM_COPY[field.lang];
+  return (
+    <>
+      <label>
+        <span>{c.name}</span>
+        <input
+          name="name"
+          required
+          maxLength={120}
+          autoComplete="name"
+          autoCapitalize="words"
+          {...wiring(field, "name")}
+        />
+        <ErrorLine field={field} name="name" />
+      </label>
+      <label>
+        <span>{c.email}</span>
+        <input
+          name="email"
+          type="email"
+          inputMode="email"
+          required
+          maxLength={160}
+          autoComplete="email"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          {...wiring(field, "email")}
+        />
+        <ErrorLine field={field} name="email" />
+      </label>
+      <label>
+        <span>{c.company}</span>
+        <input name="company" maxLength={MAX_COMPANY_CHARS} autoComplete="organization" />
+      </label>
+    </>
   );
 }
 
@@ -79,11 +134,13 @@ export function LeadFormEnd({
 export function LeadAlternatives({ lang }: { lang: Lang }) {
   return (
     <p className="kontakt-alt">
-      {LEAD_FORM_COPY[lang].or} <a href="mailto:hello@kamiljan.com">hello@kamiljan.com</a> ·{" "}
+      <span>{LEAD_FORM_COPY[lang].or}</span>{" "}
+      <a href="mailto:hello@kamiljan.com">hello@kamiljan.com</a>
+      <i aria-hidden="true"> · </i>
       <a href={`https://${CONTACT.whatsapp}`} target="_blank" rel="noreferrer">
         WhatsApp
-      </a>{" "}
-      ·{" "}
+      </a>
+      <i aria-hidden="true"> · </i>
       <a href={SOCIAL.linkedin} target="_blank" rel="noreferrer">
         LinkedIn
       </a>

@@ -1,4 +1,7 @@
 import { type Lang } from "../../i18n";
+import type { FoldMode } from "../../hooks/useFoldMode";
+import { firstSentence } from "../../lib/pageFold";
+import { FoldSection } from "./Fold";
 import { cardText, groupSkills, loadCatalog, REPO_URL, repoFileUrl } from "../../lib/skillsCatalog";
 
 type Copy = {
@@ -59,7 +62,7 @@ const T: Record<Lang, Copy> = {
 /** Shell commands joined with && in skills.json, one per line on the page (wraps on a phone, no side scroll). */
 const asLines = (cmd: string): string => cmd.split(" && ").join("\n");
 
-export function SkillsTab({ lang }: { lang: Lang }) {
+export function SkillsTab({ lang, mode }: { lang: Lang; mode: FoldMode }) {
   const t = T[lang];
   let catalog: ReturnType<typeof loadCatalog>;
   try {
@@ -79,6 +82,7 @@ export function SkillsTab({ lang }: { lang: Lang }) {
     );
   }
   const groups = groupSkills(catalog.skills, lang);
+  const agents = { id: "skills-agents", title: t.agentsTitle };
 
   return (
     <>
@@ -96,8 +100,13 @@ export function SkillsTab({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className="cv-sec">
-        <h2>{t.installTitle}</h2>
+      <FoldSection
+        mode={mode}
+        lang={lang}
+        id="skills-install"
+        title={t.installTitle}
+        gist={t.installPlugin}
+      >
         <p>{t.installPlugin}</p>
         <pre className="hm-code">
           <code>{asLines(catalog.install.plugin)}</code>
@@ -107,11 +116,19 @@ export function SkillsTab({ lang }: { lang: Lang }) {
           <code>{asLines(catalog.install.full_pg)}</code>
         </pre>
         <p className="ai-lead">{t.installNote}</p>
-      </section>
+      </FoldSection>
 
-      {groups.map((g) => (
-        <section className="cv-sec" key={g.label}>
-          <h2>{g.label}</h2>
+      {groups.map((g, i) => (
+        <FoldSection
+          key={g.id}
+          mode={mode}
+          lang={lang}
+          id={g.id}
+          title={g.label}
+          gist={g.skills.map((s) => s.name).join(" · ")}
+          mark={<span className="fold-count">{g.skills.length}</span>}
+          next={groups[i + 1] ? { id: groups[i + 1].id, title: groups[i + 1].label } : agents}
+        >
           <ul className="hm-grid">
             {g.skills.map((s) => (
               <li className="hm-card" key={s.name}>
@@ -134,11 +151,17 @@ export function SkillsTab({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ul>
-        </section>
+        </FoldSection>
       ))}
 
-      <section className="cv-sec">
-        <h2>{t.agentsTitle}</h2>
+      <FoldSection
+        mode={mode}
+        lang={lang}
+        id={agents.id}
+        title={agents.title}
+        gist={firstSentence(t.agentsLead)}
+        mark={<span className="fold-count">{catalog.agents.length}</span>}
+      >
         <p className="ai-lead">{t.agentsLead}</p>
         <ul className="hm-grid">
           {catalog.agents.map((a) => (
@@ -171,7 +194,7 @@ export function SkillsTab({ lang }: { lang: Lang }) {
             {t.repoLink} →
           </a>
         </p>
-      </section>
+      </FoldSection>
     </>
   );
 }

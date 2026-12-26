@@ -57,6 +57,9 @@ function JobTitle({ job, linkOn }: { job: Job; linkOn: "org" | "role" }) {
   );
 }
 
+/** Between two contact links in one line; on a phone every link has its own line and needs none. */
+const Dot = () => <span className="cv-dot"> · </span>;
+
 function CVPage() {
   const [lang] = useLang("en");
 
@@ -86,19 +89,20 @@ function CVPage() {
             <p className="cv-contact">
               {cv.contact}
               <br />
-              <a href="mailto:hello@kamiljan.com">hello@kamiljan.com</a> ·{" "}
+              <a href="mailto:hello@kamiljan.com">hello@kamiljan.com</a>
+              <Dot />
               <a href="https://wa.me/3548888901" target="_blank" rel="noreferrer">
                 WhatsApp +354 8888901
               </a>
               <br />
               <a href="https://kamiljan.com" target="_blank" rel="noreferrer">
                 kamiljan.com
-              </a>{" "}
-              ·{" "}
+              </a>
+              <Dot />
               <a href="https://linkedin.com/in/kamiljan11" target="_blank" rel="noreferrer">
                 linkedin.com/in/kamiljan11
-              </a>{" "}
-              ·{" "}
+              </a>
+              <Dot />
               <a href="https://github.com/kamiljan11" target="_blank" rel="noreferrer">
                 github.com/kamiljan11
               </a>

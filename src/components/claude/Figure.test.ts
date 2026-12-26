@@ -3,6 +3,8 @@ import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { en } from "../../content/claude/en";
 import { pl } from "../../content/claude/pl";
+import { COLUMN_FIGURES } from "../../lib/pageFold";
+import { stringsIn } from "../../lib/wholeNumber";
 import { Figure } from "./Figure";
 import type { FigureKey } from "./types";
 
@@ -85,6 +87,24 @@ describe("/claude figures", () => {
         expect(f.pipe.gates).toHaveLength(f.pipe.stages.length);
         expect(f.loop.steps).toHaveLength(6);
         expect(f.review.finders).toHaveLength(4);
+      });
+
+      // A phone gets eight of the figures as a column. Same words, same parts to tap, no drawing to push sideways.
+      it("says on a phone everything the wide drawing says, with the same parts to explain", () => {
+        for (const k of KEYS) {
+          const html = renderToString(createElement(Figure, { k, f: c.figures, phone: true }));
+          const plain = html.replace(/<!-- -->/g, "");
+          for (const word of stringsIn(c.figures[k]).split("\n")) {
+            if (["a", "b", "n", "compare", "patches"].includes(word)) continue; // tones and ids
+            expect(plain, `${k}: ${word}`).toContain(escapeHtml(word));
+          }
+          for (const e of c.explain[k] ?? []) {
+            expect(html, `${k}: ${e.id}`).toContain(`data-explain="${e.id}"`);
+          }
+          expect(html, k).not.toContain("<svg");
+          const wide = renderToString(createElement(Figure, { k, f: c.figures }));
+          expect(html !== wide, `${k} has a shape of its own`).toBe(COLUMN_FIGURES.has(k));
+        }
       });
 
       it("prints the values of the review rounds for screen readers, not only as SVG text", () => {

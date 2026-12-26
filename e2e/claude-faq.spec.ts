@@ -6,6 +6,7 @@ import { test, expect } from "./fixtures";
 test("a question opens its answer with a click and with the keyboard", async ({ page }) => {
   await page.goto("/claude?lang=en");
   await page.waitForLoadState("networkidle");
+  await expect(page.locator("details.fold")).toHaveCount(0); // the script has set the wide layout
   await expect(page.locator("#in-30-seconds")).toHaveText("In 30 seconds");
   const items = page.locator(".faq-item");
   await expect(items).toHaveCount(25);
@@ -26,6 +27,7 @@ test("a question opens its answer with a click and with the keyboard", async ({ 
 test("the page map lists the new part and its sections", async ({ page }) => {
   await page.goto("/claude?lang=pl");
   await page.waitForLoadState("networkidle");
+  await expect(page.locator("details.fold")).toHaveCount(0); // the script has set the wide layout
   await expect(page.locator(".pm-card").last().locator(".pm-title")).toHaveText(
     "W skrócie i pytania",
   );
@@ -39,6 +41,7 @@ test("on paper every answer prints, and only an opened explanation panel prints"
 }) => {
   await page.goto("/claude?lang=en");
   await page.waitForLoadState("networkidle");
+  await expect(page.locator("details.fold")).toHaveCount(0); // the script has set the wide layout
   await page.locator(".ax-wrap").first().locator(".ax-chip").first().click();
   const opened = await page.locator(".faq-item[open]").count();
 

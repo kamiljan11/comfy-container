@@ -1,10 +1,11 @@
 import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
 import { hashToId, openStudy } from "../lib/caseStudyHash";
-import { useEffect } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { CASE_STUDIES, FEATURED, SECONDARY, type CaseStudy } from "../data/caseStudies";
-import { useLang } from "../hooks/useLang";
+import { usePageLang } from "../hooks/usePageLang";
 import { type Lang } from "../i18n";
 import { pageMeta } from "../lib/seo";
+import { STUDY_TOPICS, type StudyTopic } from "../lib/studyTopics";
 
 /** Approximate reading time from all prose fields (~200 wpm). */
 function readMins(cs: CaseStudy): number {
@@ -74,6 +75,10 @@ const UI: Record<
     principle: string;
     min: string;
     backTop: string;
+    close: string;
+    topics: string;
+    all: string;
+    shown: string;
     more: string;
     moreSub: string;
     footTitle: string;
@@ -100,6 +105,10 @@ const UI: Record<
     principle: "What I'd carry forward",
     min: "min",
     backTop: "↑ Back to top",
+    close: "Close this one",
+    topics: "Show only",
+    all: "All",
+    shown: "Projects on the list:",
     more: "More work",
     moreSub: "Shorter write-ups: same honesty, less depth.",
     footTitle: "Does one of these look like your company?",
@@ -125,6 +134,10 @@ const UI: Record<
     principle: "Co zabieram dalej",
     min: "min",
     backTop: "↑ Do góry",
+    close: "Zwiń ten opis",
+    topics: "Pokaż tylko",
+    all: "Wszystkie",
+    shown: "Projekty na liście:",
     more: "Więcej prac",
     moreSub: "Krótsze opisy: ta sama szczerość, mniej głębi.",
     footTitle: "Któryś z tych projektów przypomina Twoją firmę?",
@@ -188,10 +201,30 @@ function Paras({ text }: { text: string }) {
   return <>{parts.map((p, i) => linkify(p, i))}</>;
 }
 
+/** A tag without the note in brackets, and the note: a closed card on a phone has room for the name only. */
+function Tag({ text }: { text: string }) {
+  const note = / \(.*\)$/.exec(text)?.[0] ?? "";
+  return (
+    <span className="cs-tag">
+      {note ? text.slice(0, -note.length) : text}
+      {note && <span className="cs-tag-note">{note}</span>}
+    </span>
+  );
+}
+
+/** Close a study from its end and stay at it: its card, not whatever slides up into its place. */
+function closeStudy(e: MouseEvent<HTMLButtonElement>) {
+  const study = e.currentTarget.closest("details");
+  if (!study) return;
+  study.open = false;
+  study.scrollIntoView({ block: "start", behavior: "instant" });
+  study.querySelector("summary")?.focus({ preventScroll: true });
+}
+
 function CaseStudiesPage() {
-  // English slug, so the server renders English; the reader's saved choice
-  // (or the header toggle) switches the studies and the labels together.
-  const [lang] = useLang("en");
+  // English slug, so the server renders English unless the address says ?lang=pl; the reader's
+  // saved choice (or the header toggle) switches the studies and the labels together.
+  const [lang] = usePageLang();
   const t = UI[lang];
   const studies = CASE_STUDIES[lang];
 
@@ -202,10 +235,25 @@ function CaseStudiesPage() {
   // address bar).
   const hash = useRouterState({ select: (s) => s.location.hash });
 
+  // a phone: the topic chosen above the list; a link to a study shows it whatever was chosen
+  const [topic, setTopic] = useState<StudyTopic | null>(null);
+  const chosen = STUDY_TOPICS.find((x) => x.id === topic);
+  const [linked, setLinked] = useState({ id: "" });
+
+  // once the whole list is there again: a study left out by the topic could not be scrolled to
   useEffect(() => {
-    openStudy(hashToId(hash), document);
+    openStudy(linked.id, document);
+  }, [linked]);
+
+  useEffect(() => {
+    const open = (id: string) => {
+      if (!id) return;
+      setTopic(null);
+      setLinked({ id });
+    };
+    open(hashToId(hash));
     const onHashChange = () => {
-      openStudy(hashToId(window.location.hash), document);
+      open(hashToId(window.location.hash));
     };
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
@@ -223,8 +271,30 @@ function CaseStudiesPage() {
         <p className="cs-intro">{t.intro}</p>
       </header>
 
+      <div className="cs-topics" role="group" aria-label={t.topics}>
+        <button type="button" aria-pressed={!chosen} onClick={() => setTopic(null)}>
+          {t.all} <span>{studies.length}</span>
+        </button>
+        {STUDY_TOPICS.map((x) => (
+          <button
+            key={x.id}
+            type="button"
+            aria-pressed={x.id === topic}
+            onClick={() => setTopic(x.id === topic ? null : x.id)}
+          >
+            {x.label[lang]} <span>{x.slugs.size}</span>
+          </button>
+        ))}
+        <p role="status">{chosen && `${t.shown} ${String(chosen.slugs.size)}`}</p>
+      </div>
+
       {studies.map((cs, i) => (
-        <details key={cs.slug} id={cs.slug} className="cs-fold">
+        <details
+          key={cs.slug}
+          id={cs.slug}
+          className="cs-fold"
+          hidden={chosen ? !chosen.slugs.has(cs.slug) : undefined}
+        >
           {/* Collapsed, this is one card: title, preview and a few tags are
               always visible: the same info the old separate TOC cards
               showed, so twenty-seven of these scan in a screen or two without a
@@ -236,11 +306,11 @@ function CaseStudiesPage() {
               <h2>{cs.title}</h2>
               <p className="cs-fold-preview-inline">{cs.resultsPreview}</p>
               <span className="cs-fold-meta">
-                {cs.stack.slice(0, 3).map((s) => (
-                  <span key={s} className="cs-tag">
-                    {s}
-                  </span>
-                ))}
+                <span className="cs-fold-tags">
+                  {cs.stack.slice(0, 3).map((s) => (
+                    <Tag key={s} text={s} />
+                  ))}
+                </span>
                 <span className="cs-fold-time">
                   {readMins(cs)} {t.min}
                 </span>
@@ -318,6 +388,9 @@ function CaseStudiesPage() {
               <Paras text={cs.principle} />
             </section>
 
+            <button type="button" className="cs-close" onClick={closeStudy}>
+              {t.close}
+            </button>
             <a
               href="#top"
               className="cs-back-top"
