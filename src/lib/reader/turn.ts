@@ -1,4 +1,4 @@
-/** How the text of the books is read: in pages of the size of the screen, or scrolled (ADR 0024). Kept on the
+/** How the text of the books is read: in pages of the size of the screen, or scrolled (ADR 0026). Kept on the
  *  device beside the look. */
 export const TURNS = ["pages", "scroll"] as const;
 export type Turn = (typeof TURNS)[number];

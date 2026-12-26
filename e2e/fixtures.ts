@@ -110,7 +110,7 @@ export async function newBoundedContext(
 
 export const test = base.extend<{
   boundedFonts: void;
-  /** How the books are read (ADR 0024). Pages is what a visitor gets; the tests written for the text that
+  /** How the books are read (ADR 0026). Pages is what a visitor gets; the tests written for the text that
    *  scrolls ask for that. */
   turn: "pages" | "scroll";
   chosenTurn: void;
