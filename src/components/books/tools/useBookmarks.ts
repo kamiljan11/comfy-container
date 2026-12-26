@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useMemo, useState, type RefObject } from "react";
 import {
   blockTexts,
+  editNotes,
   findAgain,
   firstWords,
   newId,
-  readNotes,
-  writeNotes,
   type Bookmark,
   type Note,
 } from "../../../lib/reader/notes";
@@ -107,14 +106,11 @@ export function useBookmarks({
     const id = find();
     const gone = id && notes.find((n) => n.id === id);
     if (gone) {
-      writeNotes(
-        book,
-        notes.filter((n) => n.id !== id),
-      );
+      editNotes(book, { drop: [gone.id] });
       setHere(null);
       say({
         text: w.unkept,
-        action: { label: w.undo, run: () => void writeNotes(book, [...readNotes(book), gone]) },
+        action: { label: w.undo, run: () => void editNotes(book, { put: [gone] }) },
       });
       return;
     }
@@ -129,10 +125,10 @@ export function useBookmarks({
       ...at,
       words,
     };
-    const saved = writeNotes(book, [...notes, note]);
+    const saved = editNotes(book, { put: [note] });
     setHere(note.id);
     say({
-      text: saved ? w.kept : w.notSaved,
+      text: saved ? w.kept : w.notSaved.bookmark,
       action: { label: w.showList, run: onList },
     });
   };

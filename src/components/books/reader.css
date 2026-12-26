@@ -219,14 +219,14 @@ html:has(.rd)::view-transition-new(*) {
 .rd-top-t span + span {
   color: var(--on-night);
 }
+.rd-top-t i {
+  font-style: normal;
+}
 @media (max-width: 639px) {
-  /* a phone has room for the chapter, in two lines when the letters are set wide */
-  .rd-top-t span:first-child {
+  /* a phone has room for the number of the chapter only */
+  .rd-top-t span:first-child,
+  .rd-top-t i {
     display: none;
-  }
-  .rd-top-t span + span {
-    overflow: visible;
-    white-space: normal;
   }
 }
 .rd-top-menu svg,
@@ -1118,33 +1118,33 @@ html:has(.rd)::view-transition-new(*) {
 .rd-line input {
   position: absolute;
   /* it reaches up, not down into the buttons */
-  top: -20px;
+  top: -32px;
   left: 0;
   width: 100%;
-  height: 24px;
+  height: 32px;
   margin: 0;
   background: none;
   appearance: none;
 }
 .rd-line input::-webkit-slider-runnable-track {
-  height: 24px;
+  height: 32px;
   background: none;
 }
 .rd-line input::-moz-range-track {
-  height: 24px;
+  height: 32px;
   background: none;
 }
 .rd-line input::-webkit-slider-thumb {
   width: 14px;
   height: 14px;
-  margin-top: 14px;
+  margin-top: 26px;
   border: 2px solid var(--rd-bg);
   border-radius: 50%;
   background: var(--rd-accent);
   appearance: none;
 }
 .rd-line input::-moz-range-thumb {
-  transform: translateY(9px);
+  transform: translateY(17px);
   width: 10px;
   height: 10px;
   border: 2px solid var(--rd-bg);
@@ -1425,6 +1425,10 @@ html:has(.rd[data-paged]) {
   /* the last page of the book can stand at the top too */
   padding-bottom: 100dvh;
   touch-action: pinch-zoom;
+}
+/* enlarged with two fingers, the page is moved about with one */
+.rd[data-paged][data-zoomed] > main {
+  touch-action: auto;
 }
 /* the way on is the next page */
 .rd[data-paged] .rd-after {

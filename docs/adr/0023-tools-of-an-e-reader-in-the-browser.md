@@ -25,6 +25,11 @@ existed, but behind a small "Aa" he had not found. He also asked for calm: comfo
 - **Everything a reader makes stays in the browser** (`localStorage`): `kj-reader-notes-<book>` (bookmarks, marked words, notes), next
   to the place and the look. No account, nothing is sent. "Save to a file / load from a file" moves it to another device; loading
   only adds (`src/lib/reader/backup.ts`).
+- **An edit names what it changes** (`editNotes`: entries set by their id, ids taken away) and is applied to what is on the device at
+  that moment, never to a list held in memory: two tabs do not erase each other. An entry this version does not know stays
+  untouched, a value nobody can read is put aside (`…-damaged`), and an edit the device did not take is said to the reader.
+- **The place that comes with a file** for the book that is open is kept beside (`kj-reader-loaded-<book>`), because the next page turned
+  would write over it; the list offers it until the reader goes there or has read past it.
 - **An entry knows the words of its paragraph**, not only its number, and is looked for again in every version of the text
   (`findAgain`, `findQuote` in `src/lib/reader/notes.ts`): the same words, then the paragraph most like them, then the number.
 - **Marked words are painted by the browser** (CSS Custom Highlight API), like found words in 0019: the author's text is not touched.
@@ -34,7 +39,8 @@ existed, but behind a small "Aa" he had not found. He also asked for calm: comfo
 - **Auto-scroll goes by words a minute** (`pace.ts`), counted from the paragraphs on the screen, so larger letters do not make anybody
   read faster. It stops at a touch, a key, a wheel, an open window or a page in the background.
 - **Reading aloud uses only English voices that live on the device** (`localService`): some browsers also offer voices that send the
-  text to a server. Without one the tool is not shown.
+  text to a server. Without one the tool is not shown. An iPhone lets a page speak only after a first `speak()` inside a tap, so the tap
+  that asks for the voice says an empty sentence at once (`allowVoice`); the reading begins when its part has loaded.
 - What is not needed for the first text loads when it is used (`useLoaded`): "more", the list, auto-scroll, marking, reading aloud. Bookmarks are in the first load, because they must also work without the net.
 
 ## Alternatives considered

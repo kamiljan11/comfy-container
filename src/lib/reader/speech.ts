@@ -29,3 +29,12 @@ export function pickVoice<V extends Voice>(voices: V[]): V | null {
   const own = voices.filter((v) => v.localService && /^en([-_]|$)/i.test(v.lang));
   return own.find((v) => v.default) ?? own.find((v) => /^en[-_]GB/i.test(v.lang)) ?? own[0] ?? null;
 }
+
+/** Called in the tap that asks for the voice. An iPhone drops every speak() of a page, without a word, until
+ *  one has come inside a tap (WebKit, SpeechSynthesis::speak); the reading itself begins later, once its
+ *  part is loaded. An empty sentence is enough. */
+export function allowVoice(): void {
+  const first = new SpeechSynthesisUtterance("");
+  first.volume = 0;
+  window.speechSynthesis.speak(first);
+}

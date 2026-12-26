@@ -62,6 +62,7 @@ export function usePages({
   wanted,
   layout,
   chapters,
+  order,
   onMissing,
 }: {
   root: RefObject<HTMLElement | null>;
@@ -70,8 +71,10 @@ export function usePages({
   layout: string;
   /** The chapters on the page. */
   chapters: string;
+  /** The chapters of the book, one after another. */
+  order: string[];
   /** The chapter to turn to is not on the page yet; the page is turned as soon as it is. */
-  onMissing: () => void;
+  onMissing: (id: string) => void;
 }) {
   const [fits, setFits] = useState(true);
   const on = wanted && fits;
@@ -83,8 +86,10 @@ export function usePages({
   const missing = useRef(onMissing);
   const numbers = useRef(0);
   const waiting = useRef<1 | -1 | 0>(0);
+  const around = useRef(order);
   useEffect(() => {
     missing.current = onMissing;
+    around.current = order;
   });
 
   const leaves = useCallback((el: HTMLElement, chapter: HTMLElement): Leaf[] => {
@@ -164,8 +169,10 @@ export function usePages({
       const beside = by === 1 ? chapter.nextElementSibling : chapter.previousElementSibling;
       if (beside instanceof HTMLElement && beside.matches(".rd-chapter"))
         return show(el, beside, by === 1 ? 0 : Infinity);
+      const id = around.current[around.current.indexOf(at.current.chapter) + by];
+      if (!id) return;
       waiting.current = by;
-      missing.current();
+      missing.current(id);
     },
     [root, leaves, show],
   );
@@ -322,15 +329,19 @@ export function usePages({
     const onWheel = (e: WheelEvent) => {
       if (e.ctrlKey || el.querySelector("dialog[open]")) return;
       if (e.target instanceof Element && e.target.closest(".rd-side-list, .rd-strip")) return;
+      if (zoomed()) return;
       e.preventDefault();
       if (Math.abs(e.deltaY) < 4 || e.timeStamp - wheeled < WHEEL_MS) return;
       wheeled = e.timeStamp;
       turn(e.deltaY > 0 ? 1 : -1);
     };
     let start: { x: number; y: number } | null = null;
+    /** Enlarged with two fingers: one finger, or the wheel, moves the page about and turns nothing. */
+    const zoomed = () => (window.visualViewport?.scale ?? 1) > 1.05;
+    const onZoom = () => el.toggleAttribute("data-zoomed", zoomed());
     const onStart = (e: TouchEvent) => {
       const [t] = e.touches;
-      start = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
+      start = e.touches.length === 1 && !zoomed() ? { x: t.clientX, y: t.clientY } : null;
     };
     const onEnd = (e: TouchEvent) => {
       if (!start || window.getSelection()?.toString()) return;
@@ -383,7 +394,11 @@ export function usePages({
     window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
+    window.visualViewport?.addEventListener("resize", onZoom);
+    onZoom();
     return () => {
+      window.visualViewport?.removeEventListener("resize", onZoom);
+      el.removeAttribute("data-zoomed");
       cancelAnimationFrame(frame);
       clearTimeout(idle);
       size.disconnect();

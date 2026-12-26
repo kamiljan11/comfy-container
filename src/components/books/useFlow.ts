@@ -29,6 +29,8 @@ export function useFlow(
   page: ReaderPage,
   /** Page by page: then the chapter before stands ready too. */
   paged: boolean,
+  /** Told which chapter was asked for and did not come. */
+  lost: RefObject<(id: string) => void>,
 ) {
   const router = useRouter();
   const at = book.pages.findIndex((p) => p.id === page.id);
@@ -55,7 +57,10 @@ export function useFlow(
     (next: ReaderPage[]) => {
       const here = () => root.current?.querySelector("[data-here]")?.getBoundingClientRect().top;
       const before = here();
+      const leaf = root.current?.dataset.leaf;
       flushSync(() => setOpen(next));
+      // the chapter that was waited for is here, and its page has been turned to in the same moment
+      if (root.current?.dataset.leaf !== leaf) return;
       const after = here();
       if (before !== undefined && after !== undefined && after !== before)
         window.scrollBy({ top: after - before, behavior: "instant" });
@@ -67,12 +72,12 @@ export function useFlow(
     let frame = 0;
     let rest = 0;
     let gone = false;
-    /** The chapter being fetched; one at a time. */
-    let fetching = "";
+    /** The chapters being fetched. */
+    const fetching = new Set<string>();
 
     const fetchPage = async (id: string) => {
-      if (fetching || seen.current.has(id)) return;
-      fetching = id;
+      if (fetching.has(id) || seen.current.has(id)) return;
+      fetching.add(id);
       try {
         const matches = await router.preloadRoute({
           to: "/ksiazki/$book/$chapter",
@@ -82,11 +87,13 @@ export function useFlow(
         const data = match?.status === "success" ? match.loaderData : undefined;
         if (data) seen.current.set(id, data.page);
       } catch (err) {
-        // without the net the text simply ends here; the button below it says so when it is tapped
+        // without the net the text simply ends here; "Next" and the button below it say so when tapped
         console.warn("[reader] the next chapter did not come", err);
       }
-      fetching = "";
-      if (!gone && seen.current.has(id)) look();
+      fetching.delete(id);
+      if (gone) return;
+      if (seen.current.has(id)) look();
+      else lost.current(id);
     };
     const enter = (next: ReaderPage) => {
       // the address is there already, the page follows in a moment
@@ -122,8 +129,8 @@ export function useFlow(
         book.pages.length - 1,
       );
       const wanted = book.pages.slice(span.from, span.to + 1).map((p) => p.id);
-      const lacks = wanted.find((id) => !seen.current.has(id));
-      if (lacks) void fetchPage(lacks);
+      // the one ahead first; one that does not come must not hold up the other
+      for (const id of [...wanted].reverse()) void fetchPage(id);
       const ready = wanted.flatMap((id) => seen.current.get(id) ?? []);
       // the chapter being entered carries the text still; nothing is set anew before it does
       if (is.id !== book.pages[now.current.at].id) return;
@@ -211,7 +218,7 @@ export function useFlow(
       window.removeEventListener("online", onScroll);
       window.removeEventListener("pagehide", onLeave);
     };
-  }, [root, router, book, change]);
+  }, [root, router, book, change, lost]);
 
   // among pages the chapters on both sides are wanted at once; the text that scrolls waits for a scroll
   useEffect(() => {

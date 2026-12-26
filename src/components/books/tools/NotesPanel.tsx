@@ -14,17 +14,26 @@ import { pageName, type ReaderCopy } from "../../../lib/reader/copy";
 import { heldPage } from "../../../lib/reader/held";
 import {
   blockTexts,
+  editNotes,
   findAgain,
   inOrder,
   MAX_NOTE,
   readNotes,
-  writeNotes,
   type Highlight,
   type Note,
 } from "../../../lib/reader/notes";
 import type { ReaderPage } from "../../../lib/reader/pages";
 import type { BookInfo } from "../../../lib/reader/reader.functions";
-import { loadPlace, loadPrefs, savePlace, type Prefs } from "../../../lib/reader/storage";
+import {
+  forgetLoadedPlace,
+  loadedPlace,
+  loadPlace,
+  loadPrefs,
+  placeHash,
+  saveLoadedPlace,
+  savePlace,
+  type Prefs,
+} from "../../../lib/reader/storage";
 import type { ToolsCopy } from "../../../lib/reader/toolsCopy";
 import { NoticeLine } from "./Notice";
 import type { Notice } from "./useNotice";
@@ -49,6 +58,9 @@ const COPY = {
     fromFile: "Wczytaj z pliku",
     loaded: (n: number) =>
       n ? `Wczytane. Nowych pozycji: ${n}.` : "Wczytane. Wszystko z tego pliku już tu było.",
+    notKept:
+      "Przeglądarka nie pozwala nic zapisać, więc to, co wczytane, zniknie po zamknięciu strony.",
+    goTo: "Przejdź do wczytanego miejsca",
     notOurs: "To nie jest plik z tej strony. Wybierz plik, który powstał po „Zapisz do pliku”.",
     file: "ksiazki-kamiljan",
     words: { bookmark: "Zakładka", note: "Notatka" },
@@ -71,6 +83,9 @@ const COPY = {
     fromFile: "Load from a file",
     loaded: (n: number) =>
       n ? `Loaded. New entries: ${n}.` : "Loaded. Everything in this file was here already.",
+    notKept:
+      "The browser does not allow anything to be saved, so what was loaded is gone when the page closes.",
+    goTo: "Go to the loaded place",
     notOurs: "This is not a file from this site. Choose one made by “Save to a file”.",
     file: "books-kamiljan",
     words: { bookmark: "Bookmark", note: "Note" },
@@ -102,6 +117,7 @@ export function NotesPanel({
   /** What the last tap did. In the panel: the line above the bar would lie behind it. */
   const [said, setSaid] = useState<Notice | null>(null);
   const setMessage = (text: string) => setSaid({ text });
+  const [loaded, setLoaded] = useState(() => loadedPlace(book.key));
   const file = useRef<HTMLInputElement>(null);
   const ids = book.pages.map((p) => p.id);
   const nameOf = (id: string): string => {
@@ -117,23 +133,20 @@ export function NotesPanel({
   }
 
   const remove = (gone: Note) => {
-    writeNotes(
-      book.key,
-      notes.filter((n) => n.id !== gone.id),
-    );
+    editNotes(book.key, { drop: [gone.id] });
     setSaid({
       text: gone.kind === "bookmark" ? w.unkept : w.unmarked,
       action: {
         label: w.undo,
-        run: () => void writeNotes(book.key, [...readNotes(book.key), gone]),
+        run: () => void editNotes(book.key, { put: [gone] }),
       },
     });
   };
-  const change = (next: Highlight) =>
-    writeNotes(
-      book.key,
-      notes.map((n) => (n.id === next.id ? next : n)),
-    );
+  const change = (next: Highlight): boolean => {
+    const saved = editNotes(book.key, { put: [next] });
+    setSaid(saved ? null : { text: w.notSaved.note });
+    return saved;
+  };
   const copy = () => {
     const text = asText(`${book.title}, ${book.edition}`, notes, book.pages, nameOf, c.words);
     navigator.clipboard.writeText(text).then(
@@ -163,16 +176,23 @@ export function NotesPanel({
     const data = chosen.size > MAX_FILE ? null : fromFile(await chosen.text());
     if (!data) return setMessage(c.notOurs);
     let added = 0;
+    let kept = true;
     for (const key of BOOK_KEYS) {
       const mine = readNotes(key);
       const all = mergeNotes(mine, data.books[key].notes);
       added += all.length - mine.length;
-      if (all.length !== mine.length || all.some((n, i) => n !== mine[i])) writeNotes(key, all);
-      const place = furtherPlace(loadPlace(key), data.books[key].place);
-      if (place) savePlace(key, place);
+      const put = all.filter((n) => !mine.includes(n));
+      if (put.length && !editNotes(key, { put })) kept = false;
+      const here = loadPlace(key);
+      const place = furtherPlace(here, data.books[key].place);
+      if (!place || place === here) continue;
+      if (!savePlace(key, place)) kept = false;
+      // the next page turned here would write over it
+      if (key === book.key) saveLoadedPlace(key, place);
+      if (key === book.key) setLoaded(place);
     }
     if (data.look) onPrefs(data.look);
-    setMessage(c.loaded(added));
+    setMessage(kept ? c.loaded(added) : c.notKept);
   };
 
   return (
@@ -234,6 +254,22 @@ export function NotesPanel({
           />
         </p>
       </section>
+      {loaded && ids.includes(loaded.id) && (
+        <p className="rd-notes-do">
+          <Link
+            className="rd-to-loaded"
+            to="/ksiazki/$book/$chapter"
+            params={{ book: book.key, chapter: loaded.id }}
+            hash={placeHash(loaded)}
+            onClick={() => {
+              forgetLoadedPlace(book.key);
+              onPick();
+            }}
+          >
+            {c.goTo} <small>{nameOf(loaded.id)}</small>
+          </Link>
+        </p>
+      )}
       <NoticeLine notice={said} say={setSaid} />
     </div>
   );
@@ -254,7 +290,8 @@ function Entry({
   lang: Lang;
   onPick: () => void;
   onRemove: () => void;
-  onChange: (next: Highlight) => void;
+  /** False when it could not be kept: the form stays. */
+  onChange: (next: Highlight) => boolean;
 }) {
   const c = COPY[lang];
   const [editing, setEditing] = useState(false);
@@ -292,8 +329,7 @@ function Entry({
             e.preventDefault();
             // no name on the field: the browser itself never sends a note anywhere (forms.test.ts)
             const text = (area.current?.value ?? "").trim();
-            onChange({ ...note, note: text || undefined });
-            setEditing(false);
+            if (onChange({ ...note, note: text || undefined })) setEditing(false);
           }}
         >
           <label htmlFor={field}>{c.note}</label>

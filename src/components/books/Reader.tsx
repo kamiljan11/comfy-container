@@ -5,6 +5,7 @@ import { chapterCount, nameInBar, placeName, sentenceCase } from "../../lib/read
 import { headingsInside } from "../../lib/reader/inside";
 import type { ReaderPage } from "../../lib/reader/pages";
 import type { BookInfo } from "../../lib/reader/reader.functions";
+import { allowVoice } from "../../lib/reader/speech";
 import { TOOLS_COPY } from "../../lib/reader/toolsCopy";
 import { EARLY_SCRIPT, LOOK_SCRIPT, SIZE_STEPS } from "../../lib/reader/storage";
 import { Chapter } from "./Chapter";
@@ -28,6 +29,7 @@ import { SideContents } from "./tools/SideContents";
 import { TopLine } from "./tools/TopLine";
 import { useBookmarks } from "./tools/useBookmarks";
 import { Covers, SideArrow, StepButton } from "./pages/PageParts";
+import { useMissing } from "./pages/useMissing";
 import { usePages } from "./pages/usePages";
 import { useSteps } from "./pages/useSteps";
 import { useTurn } from "./pages/useTurn";
@@ -71,8 +73,9 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
   const wide = useWide();
   const { away: isAway, goBack, stay } = useReturn(root);
   const [turn, setTurn] = useTurn();
-  const { open, entered, lookNow, before } = useFlow(root, book, page, turn === "pages");
-  const { notice, say } = useNotice();
+  const lost = useRef((_id: string) => {});
+  const { open, entered, lookNow, before } = useFlow(root, book, page, turn === "pages", lost);
+  const { notice, say, hold } = useNotice();
   const notLoaded = () => {
     setSheet(null);
     say({ text: w.notLoaded });
@@ -118,6 +121,8 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
   useBrowserColour(prefs.theme);
   useArrival(root, current);
   useKeptBook(book.key, page, next?.id);
+  const order = useMemo(() => book.pages.map((p) => p.id), [book]);
+  const askAgain = useRef((_id: string) => {});
   const {
     on: paged,
     pages,
@@ -128,10 +133,13 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
     wanted: turn === "pages",
     layout: `${prefs.size} ${prefs.spacing} ${prefs.face} ${prefs.side} ${lang}`,
     chapters: open.map((p) => p.id).join(),
-    onMissing: () => {
-      lookNow();
-      if (!navigator.onLine) say({ text: t.noNet });
-    },
+    order,
+    onMissing: (id) => askAgain.current(id),
+  });
+  const leaf = `${page.id} ${pages?.now ?? ""}`;
+  const missing = useMissing({ leaf, look: lookNow, lost, say, t, w });
+  useEffect(() => {
+    askAgain.current = missing;
   });
   const { hint, away } = useHint(pages ? `${page.id} ${pages.now}` : null);
   const first = !previous && pages?.now === 0;
@@ -269,7 +277,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
         </div>
       )}
       {hint && !notice && !isAway && <Hint w={w} paged={paged} onAway={away} />}
-      <NoticeLine notice={notice} say={say} />
+      <NoticeLine notice={notice} say={say} hold={hold} />
       {aloud && voice && <voice.default root={root} lang={lang} onStop={stopAloud} />}
       {marker ? (
         <marker.default root={root} book={book.key} open={open} lang={lang} w={w} say={say}>
@@ -280,14 +288,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
       )}
       {auto && scroller && <scroller.default root={root} lang={lang} onStop={stopAuto} />}
       <div className="rd-bar" role="group" aria-label={t.bar} onClick={hint ? away : undefined}>
-        <ProgressLine
-          body={body}
-          line={line}
-          chapter={page.id}
-          name={w.progress}
-          pages={pages}
-          onPage={goTo}
-        />
+        <ProgressLine body={body} line={line} chapter={page.id} w={w} pages={pages} onPage={goTo} />
         <Link
           className="rd-tool rd-tool-contents"
           to="/ksiazki/$book"
@@ -405,6 +406,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
             turn={paged ? "pages" : "scroll"}
             onNotes={showNotes}
             onAloud={() => {
+              allowVoice(); // in the tap itself: an iPhone lets nobody speak first after it
               closeSheet();
               setAloud(true);
             }}

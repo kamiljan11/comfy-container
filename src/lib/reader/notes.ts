@@ -147,14 +147,44 @@ export function parseNote(raw: unknown): Note | null {
   };
 }
 
-export function parseNotes(raw: string | null): Note[] {
+/** The entries as they lie on the device, also those this version does not know; null for a damaged value. */
+function rowsOf(raw: string | null): unknown[] | null {
   if (!raw) return [];
   try {
     const all: unknown = JSON.parse(raw);
-    return Array.isArray(all) ? all.flatMap((v) => parseNote(v) ?? []) : [];
+    return Array.isArray(all) ? all : null;
   } catch {
-    return []; // a damaged value reads as "nothing kept"
+    return null;
   }
+}
+const known = (rows: unknown[]): Note[] => rows.flatMap((v) => parseNote(v) ?? []);
+
+/** What can be read of it; a damaged value reads as "nothing kept". */
+export const parseNotes = (raw: string | null): Note[] => known(rowsOf(raw) ?? []);
+
+/** What one tap changes: entries set by their id, and ids taken away. Never "the whole list": another tab
+ *  may have changed it a moment ago. */
+export interface Edit {
+  put?: Note[];
+  drop?: string[];
+}
+
+const idOf = (row: unknown): unknown =>
+  typeof row === "object" && row !== null ? (row as { id?: unknown }).id : undefined;
+
+/** The list after an edit. Every other entry stays as it is, also one written by a newer version. */
+export function applyEdit(rows: unknown[], { put = [], drop = [] }: Edit): unknown[] {
+  const gone = new Set<unknown>(drop);
+  const next = new Map(put.map((n) => [n.id as unknown, n]));
+  const out = rows.flatMap((row) => {
+    const id = idOf(row);
+    if (gone.has(id)) return [];
+    const mine = next.get(id);
+    if (!mine) return [row];
+    next.delete(id);
+    return [{ ...(row as object), ...mine }];
+  });
+  return [...out, ...next.values()];
 }
 
 /* ── on the device ── */
@@ -162,41 +192,57 @@ export function parseNotes(raw: string | null): Note[] {
 export const notesKey = (book: BookKey) => `kj-reader-notes-${book}`;
 
 const NONE: Note[] = [];
-const known = new Map<BookKey, Note[]>();
+/** The last answer for a book: the same list as long as the device holds the same. */
+const last = new Map<BookKey, { raw: string | null; held: Edit[]; notes: Note[] }>();
+/** Edits the device did not take. They hold for this visit and go along with the next write. */
+const unsaved = new Map<BookKey, Edit[]>();
+const NO_EDITS: Edit[] = [];
 const listeners = new Set<() => void>();
 const tell = () => listeners.forEach((fn) => fn());
 
-export function readNotes(book: BookKey): Note[] {
-  let notes = known.get(book);
-  if (!notes) {
-    try {
-      notes = parseNotes(localStorage.getItem(notesKey(book)));
-    } catch {
-      notes = []; // blocked storage: what is marked holds for this visit
-    }
-    known.set(book, notes);
+function stored(book: BookKey): string | null {
+  try {
+    return localStorage.getItem(notesKey(book));
+  } catch {
+    return null; // blocked storage: what is marked holds for this visit
   }
+}
+
+/** Always what is on the device now, whoever wrote it. */
+export function readNotes(book: BookKey): Note[] {
+  const raw = stored(book);
+  const held = unsaved.get(book) ?? NO_EDITS;
+  const was = last.get(book);
+  if (was && was.raw === raw && was.held === held) return was.notes;
+  const notes = known(held.reduce(applyEdit, rowsOf(raw) ?? []));
+  last.set(book, { raw, held, notes });
   return notes;
 }
 
-/** False when the device did not take it: it is there for this visit only, and the reader is told. */
-export function writeNotes(book: BookKey, notes: Note[]): boolean {
-  known.set(book, notes);
-  tell();
+/** Reads the device anew and changes only what the edit names, so two tabs never undo each other. False
+ *  when the device did not take it: it is there for this visit only, and the reader is told. */
+export function editNotes(book: BookKey, edit: Edit): boolean {
+  const held = [...(unsaved.get(book) ?? NO_EDITS), edit];
+  const raw = stored(book);
+  const rows = rowsOf(raw);
+  let saved = true;
   try {
-    localStorage.setItem(notesKey(book), JSON.stringify(notes));
-    return true;
+    // a value nobody can read is put aside before a new one takes its place
+    if (rows === null && raw !== null) localStorage.setItem(`${notesKey(book)}-damaged`, raw);
+    localStorage.setItem(notesKey(book), JSON.stringify(held.reduce(applyEdit, rows ?? [])));
+    unsaved.delete(book);
   } catch (err) {
     console.warn("[reader] could not save on this device", err);
-    return false;
+    unsaved.set(book, held);
+    saved = false;
   }
+  tell();
+  return saved;
 }
 
 /** Another tab with the same book writes into the same place. */
 function onStorage(e: StorageEvent) {
-  if (e.key !== null && !e.key.startsWith("kj-reader-notes-")) return;
-  known.clear();
-  tell();
+  if (e.key === null || e.key.startsWith("kj-reader-notes-")) tell();
 }
 
 export const notesStore = {

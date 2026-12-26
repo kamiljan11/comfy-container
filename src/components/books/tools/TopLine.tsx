@@ -25,6 +25,7 @@ export function TopLine({
   onTurn: (next: Turn) => void;
   onMenu: () => void;
 }) {
+  const word = /^\D+(?=\d)/.exec(place)?.[0] ?? "";
   return (
     <div className="rd-top">
       {/* a page of its own: moved to by the router the home page often stays at the height of the text */}
@@ -39,9 +40,14 @@ export function TopLine({
         params={{ book: book.key }}
         activeOptions={{ exact: true }}
         className="rd-top-t"
+        aria-label={`${book.title}, ${place}`}
       >
         <span lang="en">{book.title}</span>
-        <span>{place}</span>
+        <span>
+          {/* a phone has room for "3 of 18"; cut short, "Chapter 1…" could be any of ten */}
+          {word && <i>{word}</i>}
+          {place.slice(word.length)}
+        </span>
       </Link>
       <TurnSwitch turn={turn} w={w} onChange={onTurn} />
       <button type="button" className="rd-top-menu" aria-haspopup="dialog" onClick={onMenu}>

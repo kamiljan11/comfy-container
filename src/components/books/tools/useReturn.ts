@@ -36,6 +36,8 @@ export function useReturn(root: RefObject<HTMLElement | null>) {
   );
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
+      // it opens somewhere else: here nothing changes
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const link = e.target instanceof Element ? e.target.closest("a") : null;
       if (!link || !root.current?.contains(link)) return;
       if (/^(next|prev)$/.test(link.rel)) return set(null);

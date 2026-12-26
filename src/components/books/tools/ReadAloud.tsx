@@ -4,6 +4,7 @@ import { DEFAULT_SPEED, pickVoice, sentencesOf, SPEEDS } from "../../../lib/read
 import { mapText, paint, rangeOf } from "./textRanges";
 import { edgeOf } from "../pages/usePages";
 import { useAwake } from "./useAwake";
+import { useGiveBack } from "./useGiveBack";
 import { blockElement, paragraphAt } from "./paragraph";
 
 const COPY = {
@@ -86,6 +87,8 @@ export default function ReadAloud({
   const order = useRef(0);
   const rate = useRef(SPEEDS[speed] as number);
   useAwake(!paused);
+  const strip = useRef<HTMLDivElement>(null);
+  useGiveBack(root, strip, ".rd-tool-more");
 
   const quiet = useCallback(() => {
     order.current++;
@@ -201,7 +204,7 @@ export default function ReadAloud({
     if (!paused) read();
   };
   return (
-    <div className="rd-strip" role="group" aria-label={c.name}>
+    <div className="rd-strip" role="group" aria-label={c.name} ref={strip}>
       <button type="button" onClick={pause}>
         {paused ? c.goOn : c.pause}
       </button>

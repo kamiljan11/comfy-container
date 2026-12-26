@@ -4,6 +4,7 @@ import { DEFAULT_PACE, PACES, pixelsPerSecond, type Piece } from "../../../lib/r
 import { HAND } from "../arrival";
 import { Sign } from "./Tool";
 import { useAwake } from "./useAwake";
+import { useGiveBack } from "./useGiveBack";
 
 const COPY: Record<
   Lang,
@@ -87,6 +88,8 @@ export default function AutoScroll({
   const speed = useRef(PACES[pace] as number);
   useAwake();
   const stopButton = useRef<HTMLButtonElement>(null);
+  const strip = useRef<HTMLDivElement>(null);
+  useGiveBack(root, strip, ".rd-tool-auto");
   // the button that started it has made room for this strip
   useEffect(() => stopButton.current?.focus({ preventScroll: true }), []);
 
@@ -173,7 +176,7 @@ export default function AutoScroll({
 
   const change = (by: 1 | -1) => setPace((p) => Math.min(PACES.length - 1, Math.max(0, p + by)));
   return (
-    <div className="rd-strip" role="group" aria-label={c.name}>
+    <div className="rd-strip" role="group" aria-label={c.name} ref={strip}>
       <button
         type="button"
         aria-label={c.slower}

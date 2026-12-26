@@ -4,13 +4,15 @@ import short from "../../data/books/short.json";
 import type { Book } from "../books/model";
 import {
   blockTexts,
+  editNotes,
   findAgain,
   findQuote,
   firstWords,
   inOrder,
   parseNotes,
+  notesKey,
+  notesStore,
   readNotes,
-  writeNotes,
   type Bookmark,
   type Highlight,
 } from "./notes";
@@ -115,8 +117,78 @@ describe("what comes from the device or a file", () => {
         throw new Error("full");
       },
     });
-    expect(writeNotes("short", [bookmark("a", 1)])).toBe(false);
+    expect(editNotes("short", { put: [bookmark("a", 1)] })).toBe(false);
     expect(readNotes("short")).toHaveLength(1);
+    // the next one the device takes brings it along
+    const { store } = device();
+    expect(readNotes("short")).toHaveLength(1);
+    expect(editNotes("short", { put: [bookmark("b", 1)] })).toBe(true);
+    expect(parseNotes(store.get(notesKey("short"))!).map((n) => n.id)).toEqual(["a-1", "b-1"]);
+  });
+});
+
+/** The storage of a browser; `other` writes into it like another tab, without this one hearing of it. */
+function device() {
+  const store = new Map<string, string>();
+  vi.stubGlobal("localStorage", {
+    getItem: (k: string) => store.get(k) ?? null,
+    setItem: (k: string, v: string) => void store.set(k, v),
+  });
+  vi.stubGlobal("window", { addEventListener: () => {}, removeEventListener: () => {} });
+  const key = notesKey("full");
+  const rows = (): { id: string }[] => JSON.parse(store.get(key) ?? "[]");
+  return { store, key, rows, other: (next: unknown) => void store.set(key, JSON.stringify(next)) };
+}
+
+describe("two tabs with one book", () => {
+  const [a, b, c] = [bookmark("a", 1), bookmark("b", 1), bookmark("c", 1)];
+
+  it("never erase what the other one has made", () => {
+    const { rows, other } = device();
+    const leave = notesStore.subscribe(() => {});
+    editNotes("full", { put: [a] });
+    leave(); // the reader was left for another page: nobody listens
+    other([a, b]);
+    notesStore.subscribe(() => {})();
+    editNotes("full", { put: [c] });
+    expect(rows().map((n) => n.id)).toEqual(["a-1", "b-1", "c-1"]);
+    expect(readNotes("full").map((n) => n.id)).toEqual(["a-1", "b-1", "c-1"]);
+  });
+  it("never bring back what the other one has taken away", () => {
+    const { rows, other } = device();
+    editNotes("full", { put: [a, b] });
+    readNotes("full");
+    other([b]);
+    editNotes("full", { put: [c] });
+    editNotes("full", { drop: ["c-1"] });
+    expect(rows().map((n) => n.id)).toEqual(["b-1"]);
+  });
+  it("gives the same list as long as nothing has changed", () => {
+    device();
+    editNotes("full", { put: [a] });
+    expect(readNotes("full")).toBe(readNotes("full"));
+  });
+});
+
+describe("what this version does not know", () => {
+  it("stays on the device through every edit", () => {
+    const { rows, other } = device();
+    const later = { id: "x", kind: "drawing", lines: [1, 2] };
+    const more = { ...bookmark("a", 1), pinned: true };
+    other([later, more, 7]);
+    editNotes("full", { put: [bookmark("b", 1)] });
+    expect(rows()).toEqual([later, more, 7, bookmark("b", 1)]);
+    editNotes("full", { put: [{ ...bookmark("a", 1), words: "new" }], drop: ["b-1"] });
+    expect(rows()).toEqual([later, { ...more, words: "new" }, 7]);
+    expect(readNotes("full")).toHaveLength(1);
+  });
+  it("puts a damaged value aside instead of writing over it", () => {
+    const { store, key, rows } = device();
+    store.set(key, '[{"id":"half');
+    expect(readNotes("full")).toEqual([]);
+    editNotes("full", { put: [bookmark("a", 1)] });
+    expect(store.get(`${key}-damaged`)).toBe('[{"id":"half');
+    expect(rows()).toHaveLength(1);
   });
 });
 

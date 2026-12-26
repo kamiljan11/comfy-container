@@ -84,11 +84,14 @@ function read(key: string): string | null {
   }
 }
 
-function write(key: string, value: unknown): void {
+/** False when the device did not take it. */
+function write(key: string, value: unknown): boolean {
   try {
     localStorage.setItem(key, JSON.stringify(value));
+    return true;
   } catch (err) {
     console.warn("[reader] could not save on this device", err);
+    return false;
   }
 }
 
@@ -96,6 +99,23 @@ export const loadPrefs = () => parsePrefs(read(PREFS_KEY));
 export const savePrefs = (p: Prefs) => write(PREFS_KEY, p);
 export const loadPlace = (book: BookKey) => parsePlace(read(placeKey(book)));
 export const savePlace = (book: BookKey, p: Place) => write(placeKey(book), p);
+
+/** The place that came with a file while this very book was open: reading on would write over it, so it is
+ *  kept beside until the reader goes there or has read past it. */
+const loadedKey = (book: BookKey) => `kj-reader-loaded-${book}`;
+export const saveLoadedPlace = (book: BookKey, p: Place) => write(loadedKey(book), p);
+export function loadedPlace(book: BookKey): Place | null {
+  const loaded = parsePlace(read(loadedKey(book)));
+  const here = loadPlace(book);
+  return loaded && (!here || loaded.share > here.share) ? loaded : null;
+}
+export function forgetLoadedPlace(book: BookKey): void {
+  try {
+    localStorage.removeItem(loadedKey(book));
+  } catch {
+    // blocked storage never kept it
+  }
+}
 
 /** Puts the look on the reader's root element, where reader.css reads it. */
 export function applyPrefs(p: Prefs, root: HTMLElement): void {

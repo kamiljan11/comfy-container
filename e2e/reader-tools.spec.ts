@@ -430,11 +430,13 @@ test.describe("marked words and notes", () => {
 });
 
 test.describe("reading aloud", () => {
-  /** A device with these voices, which "speaks" a sentence in 150 ms and writes it down. */
+  /** A device with these voices, which "speaks" a sentence in 150 ms and writes it down. Like an iPhone it
+   *  drops every word until something was said inside a tap. */
   const voices = (page: Page, all: { lang: string; localService: boolean }[]) =>
     page.addInitScript((list) => {
       const said: { text: string; rate: number }[] = [];
       let timer = 0;
+      let allowed = false;
       class Utterance {
         rate = 1;
         voice = null;
@@ -448,6 +450,8 @@ test.describe("reading aloud", () => {
         value: {
           getVoices: () => list.map((v, i) => ({ ...v, name: `v${i}`, default: false })),
           speak(u: Utterance) {
+            allowed ||= window.event?.type === "click";
+            if (!allowed || !u.text) return;
             said.push({ text: u.text, rate: u.rate });
             timer = window.setTimeout(() => u.onend?.(), 150);
           },
@@ -489,6 +493,8 @@ test.describe("reading aloud", () => {
     await strip.getByRole("button", { name: "Zakończ" }).click();
     await expect(strip).toHaveCount(0);
     expect(await spoken(page)).toBe("");
+    // the focus goes back to where the reading was asked for
+    await expect(page.getByRole("button", { name: "Więcej narzędzi" })).toBeFocused();
   });
 
   test("goes on into the next chapter, with its title", async ({ page }) => {

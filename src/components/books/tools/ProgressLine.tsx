@@ -1,4 +1,5 @@
-import { useEffect, useRef, type RefObject } from "react";
+import { useCallback, useEffect, useRef, type RefObject } from "react";
+import type { ToolsCopy } from "../../../lib/reader/toolsCopy";
 import type { Pages } from "../pages/usePages";
 
 /** The line of progress of the chapter, at the upper edge of the bar. It can be tapped or pulled: a range
@@ -7,7 +8,7 @@ export function ProgressLine({
   body,
   line,
   chapter,
-  name,
+  w,
   pages,
   onPage,
 }: {
@@ -15,7 +16,7 @@ export function ProgressLine({
   /** Drawn by useReading.ts with every scroll. */
   line: RefObject<HTMLDivElement | null>;
   chapter: string;
-  name: string;
+  w: ToolsCopy;
   /** Reading page by page the line goes in pages. */
   pages: Pages | null;
   onPage: (index: number) => void;
@@ -23,6 +24,12 @@ export function ProgressLine({
   const input = useRef<HTMLInputElement>(null);
   /** The hand is on it: the line does not answer its own scroll. */
   const pulled = useRef(false);
+  /** The number of the line means nothing to somebody who only hears it. */
+  const said = useCallback(
+    (range: HTMLInputElement) =>
+      range.setAttribute("aria-valuetext", w.partOf(Math.round(Number(range.value) / 10))),
+    [w],
+  );
   useEffect(() => {
     let frame = 0;
     const read = () => {
@@ -33,6 +40,7 @@ export function ProgressLine({
       const r = el.getBoundingClientRect();
       const at = (window.innerHeight - r.top) / Math.max(1, r.height);
       range.value = String(Math.round(Math.min(1, Math.max(0, at)) * 1000));
+      said(range);
     };
     const later = () => {
       frame ||= requestAnimationFrame(read);
@@ -45,7 +53,7 @@ export function ProgressLine({
       window.removeEventListener("scroll", later);
       window.removeEventListener("resize", later);
     };
-  }, [body, chapter, pages]);
+  }, [body, chapter, pages, said]);
   useEffect(() => {
     if (!pages) return;
     if (input.current) input.current.value = String(pages.now);
@@ -74,7 +82,8 @@ export function ProgressLine({
         max={pages ? pages.count - 1 : 1000}
         step={pages ? 1 : 10}
         defaultValue={0}
-        aria-label={name}
+        aria-label={w.progress}
+        aria-valuetext={pages ? w.pageOf(pages.now + 1, pages.count) : undefined}
         onPointerDown={() => {
           pulled.current = true;
         }}
@@ -84,7 +93,10 @@ export function ProgressLine({
         onPointerCancel={() => {
           pulled.current = false;
         }}
-        onChange={(e) => (pages ? onPage : go)(Number(e.target.value))}
+        onChange={(e) => {
+          if (!pages) said(e.target);
+          (pages ? onPage : go)(Number(e.target.value));
+        }}
       />
     </div>
   );

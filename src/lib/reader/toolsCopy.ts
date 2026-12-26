@@ -50,7 +50,12 @@ export interface ToolsCopy {
   showList: string;
   notes: string;
   /** The device did not take it. */
-  notSaved: string;
+  notSaved: { bookmark: string; mark: string; note: string };
+  /** The next page belongs to a chapter that is still on its way. */
+  wait: string;
+  again: string;
+  /** How much of the chapter lies behind, for the line of progress. */
+  partOf: (percent: number) => string;
   auto: { word: string; name: string };
   aloud: string;
   full: string;
@@ -114,7 +119,14 @@ export const TOOLS_COPY: Record<Lang, ToolsCopy> = {
     undo: "Cofnij",
     showList: "Pokaż listę",
     notes: "Zakładki i notatki",
-    notSaved: "Przeglądarka nie pozwala nic zapisać, więc zakładka zniknie po zamknięciu strony.",
+    notSaved: {
+      bookmark: "Przeglądarka nie pozwala nic zapisać, więc zakładka zniknie po zamknięciu strony.",
+      mark: "Przeglądarka nie pozwala nic zapisać, więc zaznaczenie zniknie po zamknięciu strony.",
+      note: "Przeglądarka nie pozwala nic zapisać, więc notatka zniknie po zamknięciu strony.",
+    },
+    wait: "Chwileczkę, wczytuję rozdział…",
+    again: "Spróbuj ponownie",
+    partOf: (n) => `${n}% rozdziału`,
     auto: { word: "Przewijaj", name: "Przewijaj tekst automatycznie" },
     aloud: "Czytaj na głos od tego miejsca",
     full: "Pełny ekran",
@@ -176,8 +188,15 @@ export const TOOLS_COPY: Record<Lang, ToolsCopy> = {
     undo: "Undo",
     showList: "Show the list",
     notes: "Bookmarks and notes",
-    notSaved:
-      "The browser does not allow anything to be saved, so this is gone when the page closes.",
+    notSaved: {
+      bookmark:
+        "The browser does not allow anything to be saved, so the bookmark is gone when the page closes.",
+      mark: "The browser does not allow anything to be saved, so the marked words are gone when the page closes.",
+      note: "The browser does not allow anything to be saved, so the note is gone when the page closes.",
+    },
+    wait: "One moment, the chapter is loading…",
+    again: "Try again",
+    partOf: (n) => `${n}% of the chapter`,
     auto: { word: "Scroll", name: "Scroll the text by itself" },
     aloud: "Read aloud from here",
     full: "Full screen",

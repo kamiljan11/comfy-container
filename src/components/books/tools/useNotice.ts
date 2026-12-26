@@ -6,6 +6,8 @@ export interface Notice {
   action?: { label: string; run: () => void };
   /** Only for a screen reader: what everybody else can see anyway. */
   quiet?: boolean;
+  /** Until something else is said: it speaks of something that goes on. */
+  stays?: boolean;
 }
 
 const STAYS_MS = 6000;
@@ -14,11 +16,28 @@ const STAYS_MS = 6000;
 export function useNotice() {
   const [notice, setNotice] = useState<Notice | null>(null);
   const timer = useRef(0);
-  const say = useCallback((next: Notice | null) => {
+  const now = useRef<Notice | null>(null);
+  const start = useCallback(() => {
     clearTimeout(timer.current);
-    setNotice(next);
-    if (next) timer.current = window.setTimeout(() => setNotice(null), STAYS_MS);
+    if (now.current && !now.current.stays)
+      timer.current = window.setTimeout(() => setNotice((now.current = null)), STAYS_MS);
   }, []);
+  const say = useCallback(
+    (next: Notice | null) => {
+      now.current = next;
+      setNotice(next);
+      start();
+    },
+    [start],
+  );
+  /** Under a pointer or with the focus in it the line waits; its time begins anew afterwards. */
+  const hold = useCallback(
+    (on: boolean) => {
+      if (on) clearTimeout(timer.current);
+      else start();
+    },
+    [start],
+  );
   useEffect(() => () => clearTimeout(timer.current), []);
-  return { notice, say };
+  return { notice, say, hold };
 }

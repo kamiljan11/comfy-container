@@ -8,7 +8,7 @@ import {
   MAX_QUOTE,
   newId,
   readNotes,
-  writeNotes,
+  editNotes,
   type Colour,
   type Highlight as Marked,
 } from "../../../lib/reader/notes";
@@ -250,19 +250,16 @@ export default function Highlights({
       ...same,
       ...more,
     };
-    const saved = writeNotes(book, [...notes.filter((n) => n.id !== next.id), next]);
-    if (!saved) say({ text: w.notSaved });
+    const saved = editNotes(book, { put: [next] });
+    if (!saved) say({ text: "note" in more ? w.notSaved.note : w.notSaved.mark });
     window.getSelection()?.removeAllRanges();
     close();
   };
   const remove = (gone: Marked) => {
-    writeNotes(
-      book,
-      notes.filter((n) => n.id !== gone.id),
-    );
+    editNotes(book, { drop: [gone.id] });
     say({
       text: w.unmarked,
-      action: { label: w.undo, run: () => void writeNotes(book, [...readNotes(book), gone]) },
+      action: { label: w.undo, run: () => void editNotes(book, { put: [gone] }) },
     });
     close();
   };
