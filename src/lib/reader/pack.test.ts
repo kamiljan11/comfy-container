@@ -98,6 +98,17 @@ describe("a set of both books", () => {
     expect(state.asked).toContain("/books/web/cover-short.webp");
     expect([...all.keys()]).toEqual([`${PACK}two`]);
   });
+  it("asks again for a file when the net changes on the way", async () => {
+    device(SITE);
+    const times = new Map<string, number>();
+    vi.stubGlobal("fetch", async (url: string) => {
+      times.set(url, (times.get(url) ?? 0) + 1);
+      if (url === "/ksiazki" && times.get(url)! < 3) throw new TypeError("Failed to fetch");
+      return new Response(SITE[url as keyof typeof SITE]);
+    });
+    await expect(makePack(WANTED, () => {}, 5)).resolves.toMatchObject({ rev: "two" });
+    expect(times.get("/ksiazki")).toBe(3);
+  });
   it("tells of no more progress once it has told of the failure", async () => {
     device(SITE);
     const slow = Array.from({ length: 9 }, (_, i) => `/books/web/${i}.webp`);

@@ -106,6 +106,18 @@ async function each<T>(all: T[], work: (one: T) => Promise<void>) {
   if (failed) throw failed.reason;
 }
 
+/** A phone changes from one net to another in the middle of a hundred files: a file gets two more tries. */
+const TRY_AGAIN_MS = [300, 1200];
+async function ask(url: string, how: RequestInit): Promise<Response> {
+  for (const wait of TRY_AGAIN_MS)
+    try {
+      return await fetch(url, how);
+    } catch {
+      await new Promise((r) => setTimeout(r, wait));
+    }
+  return fetch(url, how);
+}
+
 export interface Wanted {
   rev: string;
   made: string;
@@ -154,7 +166,7 @@ export async function makePack(
     let answer = had?.type === "opaque" ? undefined : had;
     if (!answer) {
       try {
-        answer = await fetch(url, lasting ? {} : { cache: "no-cache" });
+        answer = await ask(url, lasting ? {} : { cache: "no-cache" });
       } catch (err) {
         throw new PackError("net", `${url}: ${String(err)}`);
       }
