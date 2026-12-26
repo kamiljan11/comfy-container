@@ -132,9 +132,7 @@ test("a service page swipes its cards and folds its answer, and loses no word", 
   await expect(second.locator(".sl-step-p")).toBeVisible();
 });
 
-test("a link into a service page lands at its place, though the answer above it folds", async ({
-  page,
-}) => {
+test("a link into a service page lands at its place and stays there", async ({ page }) => {
   for (const id of ["faq-5", "sl-cta"]) {
     await page.goto("about:blank");
     await open(page, `/obszary/hr-i-rekrutacja?lang=pl#${id}`);
@@ -146,6 +144,25 @@ test("a link into a service page lands at its place, though the answer above it 
   await page.goto("about:blank");
   await open(page, "/obszary/hr-i-rekrutacja?lang=pl#faq-5");
   await expect(page.locator("#faq-5")).toHaveAttribute("open", "");
+});
+
+test("a reader who is already at the answer when the script comes keeps it as it was", async ({
+  page,
+}) => {
+  // scripts as slow as on a weak line; the page itself is there and is scrolled before they run
+  await page.route(/\/assets\/.*\.js/, async (route) => {
+    await new Promise((done) => setTimeout(done, 1500));
+    await route.continue();
+  });
+  await page.goto("/uslugi/automatyzacja-procesow?lang=pl", { waitUntil: "commit" });
+  await page.locator("#sl-faq").waitFor({ state: "attached" });
+  await page.locator("#sl-answer .sl-step").last().scrollIntoViewIfNeeded();
+  const last = page.locator("#sl-answer .sl-step-p").last();
+  await expect(last).toBeVisible();
+  // the row of dots is filled by the script: now it runs
+  await expect(page.locator(".sl-grid + .kurs-swipe-dots i").first()).toBeAttached();
+  await expect(page.locator("details.sl-step-body")).toHaveCount(0);
+  await expect(last).toBeInViewport();
 });
 
 test("without script a service page shows its whole answer", async ({ browser, baseURL }) => {

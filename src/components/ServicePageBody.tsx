@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactElement } from "react";
+import { useEffect, useRef, useState, type ReactElement, type RefObject } from "react";
 import { Link } from "@tanstack/react-router";
 import { type Lang } from "../i18n";
 import { type Service, type ServiceStep } from "../data/services";
@@ -298,7 +298,7 @@ function Chevron() {
  * after answering it in place) has to open that question, not drop the reader
  * at a collapsed list. Same opener the case-study page uses.
  */
-function useFaqHash(phone: boolean) {
+function useFaqHash() {
   useEffect(() => {
     const openFromHash = () => {
       openStudy(hashToId(window.location.hash), document);
@@ -309,15 +309,20 @@ function useFaqHash(phone: boolean) {
       window.removeEventListener("hashchange", openFromHash);
     };
   }, []);
+}
 
-  // a phone folds the answer once the script runs, and everything below it moves up: go to the place again
+/**
+ * Whether the answer is folded: on a phone, decided once the script runs and only while the answer is still
+ * below the screen. Whoever has scrolled that far already, or came by a link into the page, keeps it open:
+ * folding it then would pull the text they read from under them.
+ */
+function useAnswerFold(phone: boolean, listRef: RefObject<HTMLElement | null>) {
+  const [fold, setFold] = useState(false);
   useEffect(() => {
-    const id = phone ? hashToId(window.location.hash) : "";
-    if (!id) return;
-    openStudy(id, document);
-    // at once: a smooth scroll already under way would end where the place used to be
-    document.getElementById(id)?.scrollIntoView({ block: "start", behavior: "instant" });
-  }, [phone]);
+    const top = listRef.current?.getBoundingClientRect().top ?? 0;
+    setFold(phone && !window.location.hash && top >= window.innerHeight);
+  }, [phone, listRef]);
+  return fold;
 }
 
 /** Reading progress. Decorative, so it is aria-hidden and costs one rAF. */
@@ -441,9 +446,9 @@ type Props = {
 };
 
 export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Props) {
-  // three sections change their shape on a phone; the server and a page without script have the wide one
   const phone = useIsMobile();
-  const swipe = phone ? { "data-swipe": "", tabIndex: 0 } : {};
+  // a phone swipes these rows (site.css), so a keyboard has to reach them there
+  const swipe = { "data-swipe": "", tabIndex: phone ? 0 : undefined };
   const shared = COPY[lang];
   const own = s.collab;
   const t: Copy = own ? { ...shared, ...own, ctaPrimary: own.cta, midButton: own.cta } : shared;
@@ -460,7 +465,9 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
     { from: 0, items: faq.slice(0, half) },
     { from: half, items: faq.slice(half) },
   ];
-  useFaqHash(phone);
+  const answerRef = useRef<HTMLOListElement>(null);
+  const fold = useAnswerFold(phone, answerRef);
+  useFaqHash();
 
   return (
     <div className="sl">
@@ -536,7 +543,7 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
                 </article>
               ))}
             </div>
-            {phone && <SwipeDots label={t.swipe} />}
+            <SwipeDots label={t.swipe} />
           </div>
         </section>
 
@@ -550,13 +557,13 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
               <p className="sl-sec-lead">{s.answerLead}</p>
             </div>
 
-            <ol className="sl-flow fill-rows">
+            <ol className="sl-flow fill-rows" ref={answerRef}>
               {s.points.map((p, i) => (
                 <li key={`${String(i)}-${p.title}`} className="sl-step" data-rise>
                   <span className="sl-step-badge" aria-hidden="true">
                     {pad2(i + 1)}
                   </span>
-                  <StepText title={p.title} body={p.body} fold={phone} open={i === 0} />
+                  <StepText title={p.title} body={p.body} fold={fold} open={i === 0} />
                 </li>
               ))}
             </ol>
@@ -620,7 +627,7 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
                 </li>
               ))}
             </ol>
-            {phone && <SwipeDots label={t.swipe} />}
+            <SwipeDots label={t.swipe} />
           </div>
         </section>
 
