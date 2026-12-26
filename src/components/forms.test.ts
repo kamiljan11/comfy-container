@@ -15,7 +15,7 @@ const SOURCES = readdirSync("src", { recursive: true, encoding: "utf8" })
 /** What is wrong with the forms of one file; a field without a name is never sent by the browser. */
 function problems(text: string): string[] {
   return [...text.matchAll(/<form\b[\s\S]*?<\/form>/g)].flatMap(([form]) => {
-    if (!/\sname=/.test(form)) return [];
+    if (!/\sname=|<ContactFields/.test(form)) return [];
     const tag = /^<form\b[^<]*/.exec(form)?.[0] ?? "";
     const buttons =
       form.match(/<button\b[^<]*/g)?.filter((b) => !b.includes('type="button"')) ?? [];
