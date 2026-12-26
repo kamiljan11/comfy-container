@@ -67,7 +67,11 @@ for (const path of PAGES) {
           if (!e.hadRecentInput) w.shift += e.value;
       }).observe({ type: "layout-shift", buffered: true });
     });
+    // The first visit brings the fonts. A long title of the site still takes other lines when its font
+    // comes (site.css, "Stand-ins"): measured here is what the page itself moves.
     await open(page, `${path}?lang=pl`);
+    await page.reload();
+    await page.waitForLoadState("networkidle");
     for (let i = 0; i < 12; i++) {
       await page.mouse.wheel(0, 700);
       await page.waitForTimeout(80);
