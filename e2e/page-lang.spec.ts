@@ -18,3 +18,10 @@ for (const { path, lang, why } of cases) {
     await expect(page.locator("html")).toHaveAttribute("lang", lang);
   });
 }
+
+test("a Polish link to the home page is Polish before any script runs", async ({ request }) => {
+  const html = await (await request.get("/?lang=pl")).text();
+  expect(html).toContain('<html lang="pl"');
+  expect(html).toContain("/case-studies?lang=pl#");
+  expect(html).not.toContain("/case-studies?lang=en#");
+});

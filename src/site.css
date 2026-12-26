@@ -1049,8 +1049,9 @@ section {
   transform: translateX(64px);
 }
 @media (prefers-reduced-motion: reduce) {
+  /* as strong as the two rules above, or they win and the rows still slide in */
   .work-row,
-  .work-row:not(.visible) {
+  .work-row:nth-child(n):not(.visible) {
     transform: none;
     transition: opacity 0.3s linear;
   }
