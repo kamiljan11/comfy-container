@@ -39,7 +39,9 @@ export function resolveLang(search: string, saved: string | null, browser: strin
 export function ssrLangFor(pathname: string, search?: { lang?: unknown }): Lang {
   if (
     pathname === "/" ||
-    /^\/(uslugi|obszary|kontakt|blog|o-mnie|ksiazki|polityka-prywatnosci)(\/|$)/.test(pathname)
+    /^\/(uslugi|obszary|kontakt|blog|o-mnie|ksiazki|polityka-prywatnosci|case-studies)(\/|$)/.test(
+      pathname,
+    )
   ) {
     if (search?.lang === "en" || search?.lang === "pl") return search.lang;
     if (/^\/ksiazki\/./.test(pathname)) return "en";
