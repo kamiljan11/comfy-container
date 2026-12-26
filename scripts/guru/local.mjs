@@ -142,7 +142,7 @@ createServer(async (req, res) => {
       file.text = JSON.stringify(all);
       file.version++;
     }
-    Object.assign(state, wanted);
+    for (const name of ["guru", "model", "store"]) if (name in wanted) state[name] = wanted[name];
     return json(res, state);
   }
   if (pathname === "/seen") {

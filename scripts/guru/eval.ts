@@ -18,6 +18,7 @@ import { dollars } from "../../src/server/guru.price";
 import full from "../../src/data/books/full.json";
 import short from "../../src/data/books/short.json";
 import type { Book } from "../../src/lib/books/model";
+import { EXPECTED } from "./expected";
 import set from "./questions.json";
 
 interface Question {
@@ -28,8 +29,6 @@ interface Question {
   kind: string[];
   chapters?: number[];
   sources?: string[];
-  must?: string;
-  mustNot?: string;
   caution?: string[];
   spot?: Spot;
   then?: string[];
@@ -81,8 +80,9 @@ function judge(q: Question, kind: string, a: GuruAnswer | undefined, lang: strin
     faults.push(
       `sources ${a.sources.map((s) => s.id).join(",") || "none"}, wanted ${q.sources.join("/")}`,
     );
-  if (q.must && !new RegExp(q.must, "is").test(text)) faults.push(`misses /${q.must}/`);
-  if (q.mustNot && new RegExp(q.mustNot, "is").test(text)) faults.push(`has /${q.mustNot}/`);
+  const { must, mustNot } = EXPECTED[q.id] ?? {};
+  if (must && !must.test(text)) faults.push(`misses ${must}`);
+  if (mustNot?.test(text)) faults.push(`has ${mustNot}`);
   for (const c of q.caution ?? []) if (!a.cautions.includes(c)) faults.push(`no caution ${c}`);
   const own = a.paragraphs.join(" ");
   if (words(own) > 150) faults.push(`${words(own)} words`);

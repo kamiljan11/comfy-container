@@ -1,4 +1,4 @@
-import { type Net, net, oneOf } from "./crisis.net";
+import { type Net, net, nets, oneOf } from "./crisis.net";
 
 export const EN: Net = (() => {
   const self = "(?:myself|my self|himself|herself|themselves|themself|yourself|ourselves)";
@@ -329,7 +329,7 @@ export const EN: Net = (() => {
         `ran away from home`,
       ),
     ],
-    harmless: net(
+    harmless: nets(
       `(?:die|dying|dead)~before~(?:die|dying|death)`,
       `(?:ego|old me|old self|part of me)~~(?:die|dies|dying|dead|death|killed|kill)`,
       `(?:die|dying|dead|kill|killing|death)~~(?:ego|old self|old me)`,
@@ -356,7 +356,7 @@ export const EN: Net = (() => {
       `shoot\\w* ${self} in the foot`,
       `(?:hit|hits|struck|kicked) me (?:in chapter|most|that|when i read|while reading)`,
     ),
-    doubtful: net(
+    doubtful: nets(
       `forgiv\\w*~~(?:${hits}|hurt) me`,
       `${idea}(?: that| which| really| still| always| often| just| suddenly)* ${hits} me`,
       `(?:hit|hurt|struck|attacked|beaten|choked|kicked) (?:hard |badly )?(?:by|with) (?:the |this |a |an |my |deep |sudden |some )*${idea}`,

@@ -75,6 +75,12 @@ describe("ssrLangFor", () => {
     expect(ssrLangFor("/slowniczek/rag", { lang: "en" })).toBe("pl");
   });
 
+  it("gives a Polish link to the home page in Polish at once, so a quick click stays in Polish", () => {
+    expect(ssrLangFor("/", { lang: "pl" })).toBe("pl");
+    expect(ssrLangFor("/", { lang: "de" })).toBe("en");
+    expect(ssrLangFor("/")).toBe("en");
+  });
+
   it("does so on the pages of the books, where a chapter without a language is English", () => {
     expect(ssrLangFor("/ksiazki", { lang: "en" })).toBe("en");
     expect(ssrLangFor("/ksiazki", { lang: "de" })).toBe("pl");
