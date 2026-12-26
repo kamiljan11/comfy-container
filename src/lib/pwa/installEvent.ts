@@ -63,7 +63,7 @@ export async function promptInstall(who: string): Promise<void> {
     await kept.event.prompt();
     if ((await kept.event.userChoice).outcome === "accepted") installed.add(kept.app);
   } catch (err) {
-    console.warn(`[${who}] install prompt failed`, err);
+    console.warn("[%s] install prompt failed", who, err);
   }
   deferred = null;
   notify();
