@@ -1,6 +1,7 @@
-import { Fragment, lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { Fragment, lazy, Suspense, useRef, useState, type KeyboardEvent } from "react";
 import { T, type Lang } from "../i18n";
 import { SERVICE_GROUPS, SERVICES, pickHomePains } from "../data/services";
+import { useMedia } from "../hooks/useMedia";
 import { langHref } from "../lib/langHref";
 import { PainIcon } from "./PainIcon";
 import { SectionHead } from "./SectionHead";
@@ -51,19 +52,6 @@ const STEP: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1,
 const Illustration = lazy(() =>
   import("./illustrations").then((m) => ({ default: m.Illustration })),
 );
-
-/** Whether the window fits the query; nothing until the browser has said so (the server cannot know). */
-function useMedia(query: string): boolean | undefined {
-  const [fits, setFits] = useState<boolean>();
-  useEffect(() => {
-    const mq = window.matchMedia(query);
-    const sync = () => setFits(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, [query]);
-  return fits;
-}
 
 /** Same breakpoint as the CSS that turns the tab column into rows of chips. */
 const NARROW = "(max-width: 900px)";

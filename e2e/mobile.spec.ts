@@ -171,6 +171,10 @@ test("service headings keep every word on one line on a phone", async ({ page })
 
 test("footer links are 44 px tap targets", async ({ page }) => {
   await load(page, "/uslugi");
+  // the groups are folds on a phone (e2e/shell.mobile.spec.ts)
+  await page.evaluate(() => {
+    for (const d of document.querySelectorAll<HTMLDetailsElement>(".sf-fold")) d.open = true;
+  });
   const small = await page.evaluate(() =>
     [...document.querySelectorAll<HTMLElement>(".sf-col a")]
       .map((a) => ({ t: a.textContent, h: a.getBoundingClientRect().height }))

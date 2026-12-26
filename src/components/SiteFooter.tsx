@@ -1,9 +1,11 @@
 import { SOCIAL } from "@/lib/social";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { T, type Lang } from "../i18n";
 import { SERVICES } from "../data/services";
 import { AREAS } from "../data/areas";
 import { ABOUT_ITEMS, KNOWLEDGE_ITEMS } from "../data/siteMap";
+import { useMedia } from "../hooks/useMedia";
 import { usePageLang } from "../hooks/usePageLang";
 
 /**
@@ -61,6 +63,43 @@ const COPY: Record<Lang, Copy> = {
   },
 };
 
+/** From this width the groups stand side by side; same breakpoint as `.sf-fold` in site.css. */
+const COLUMNS = "(min-width: 769px)";
+
+/**
+ * One group of links. On a phone it is a fold: with every list open the footer was two and a half
+ * screens long at the end of every page. The links are always in the HTML. From COLUMNS up the CSS
+ * shows the list whatever the fold says, so nothing jumps before the script runs; the script then
+ * opens it for browsers without ::details-content and for screen readers.
+ */
+function LinkGroup({ title, children }: { title: string; children: ReactNode }) {
+  const fold = useRef<HTMLDetailsElement>(null);
+  const columns = useMedia(COLUMNS);
+  useEffect(() => {
+    if (fold.current && columns !== undefined) fold.current.open = columns;
+  }, [columns]);
+  return (
+    <nav className="sf-col" aria-label={title}>
+      <details className="sf-fold" ref={fold}>
+        <summary tabIndex={columns ? -1 : undefined}>
+          <h2 className="sf-h">{title}</h2>
+          <svg className="sf-chev" width="12" height="12" viewBox="0 0 10 10" aria-hidden="true">
+            <path
+              d="M2 3.5 5 6.5 8 3.5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </summary>
+        <ul>{children}</ul>
+      </details>
+    </nav>
+  );
+}
+
 export function SiteFooter() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [lang] = usePageLang();
@@ -95,71 +134,59 @@ export function SiteFooter() {
           </Link>
         </div>
 
-        <nav className="sf-col" aria-label={t.services}>
-          <h2 className="sf-h">{t.services}</h2>
-          <ul>
-            {SERVICES[lang].map((s) => (
-              <li key={s.slug}>
-                <Link to="/uslugi/$slug" params={{ slug: s.slug }}>
-                  {s.navLabel}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link to="/uslugi" className="sf-all">
-                {t.allServices} →
+        <LinkGroup title={t.services}>
+          {SERVICES[lang].map((s) => (
+            <li key={s.slug}>
+              <Link to="/uslugi/$slug" params={{ slug: s.slug }}>
+                {s.navLabel}
               </Link>
             </li>
-          </ul>
-        </nav>
+          ))}
+          <li>
+            <Link to="/uslugi" className="sf-all">
+              {t.allServices} →
+            </Link>
+          </li>
+        </LinkGroup>
 
-        <nav className="sf-col" aria-label={t.areas}>
-          <h2 className="sf-h">{t.areas}</h2>
-          <ul>
-            {AREAS[lang].map((a) => (
-              <li key={a.slug}>
-                <Link to="/obszary/$slug" params={{ slug: a.slug }}>
-                  {a.navLabel}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link to="/obszary" className="sf-all">
-                {t.allAreas} →
+        <LinkGroup title={t.areas}>
+          {AREAS[lang].map((a) => (
+            <li key={a.slug}>
+              <Link to="/obszary/$slug" params={{ slug: a.slug }}>
+                {a.navLabel}
               </Link>
             </li>
-          </ul>
-        </nav>
+          ))}
+          <li>
+            <Link to="/obszary" className="sf-all">
+              {t.allAreas} →
+            </Link>
+          </li>
+        </LinkGroup>
 
-        <nav className="sf-col" aria-label={t.knowledge}>
-          <h2 className="sf-h">{t.knowledge}</h2>
-          <ul>
-            {KNOWLEDGE_ITEMS[lang].map((k) => (
-              <li key={k.to}>
-                <Link to={k.to}>{k.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <nav className="sf-col" aria-label={t.about}>
-          <h2 className="sf-h">{t.about}</h2>
-          <ul>
-            {aboutPages.map((a) => (
-              <li key={a.to}>
-                <Link to={a.to}>{a.label}</Link>
-              </li>
-            ))}
-            <li>
-              <Link to="/case-studies">{t.cases}</Link>
+        <LinkGroup title={t.knowledge}>
+          {KNOWLEDGE_ITEMS[lang].map((k) => (
+            <li key={k.to}>
+              <Link to={k.to}>{k.label}</Link>
             </li>
-            <li>
-              <Link to="/blog">{t.blog}</Link>
-            </li>
-          </ul>
-        </nav>
+          ))}
+        </LinkGroup>
 
-        <div className="sf-col">
+        <LinkGroup title={t.about}>
+          {aboutPages.map((a) => (
+            <li key={a.to}>
+              <Link to={a.to}>{a.label}</Link>
+            </li>
+          ))}
+          <li>
+            <Link to="/case-studies">{t.cases}</Link>
+          </li>
+          <li>
+            <Link to="/blog">{t.blog}</Link>
+          </li>
+        </LinkGroup>
+
+        <div className="sf-col sf-contact">
           <h2 className="sf-h">{t.contact}</h2>
           <ul>
             <li>
