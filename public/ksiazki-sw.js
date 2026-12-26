@@ -93,28 +93,32 @@ async function store(where, key, response) {
   );
 }
 
-/** What a page needs to look like itself: its scripts and styles, and the pictures of the books. */
+/** What a page needs to look like itself: its scripts and styles, and the pictures of the books. False when
+ *  one of its scripts or styles did not come. */
 async function storeFilesOf(html) {
   const files = new Set();
   for (const m of html.matchAll(/(?:src|href)="(\/(?:assets|books\/web|books\/plates)\/[^"?#]+)"/g))
     files.add(m[1]);
-  await Promise.all(
+  const here = await Promise.all(
     [...files].map(async (path) => {
-      if (await caches.match(path)) return;
+      if (await caches.match(path)) return true;
+      const code = path.startsWith("/assets/");
       try {
         const r = await fetch(path);
-        if (r.ok) await store(path.startsWith("/assets/") ? ASSETS : PICTURES, path, r);
+        if (r.ok) await store(code ? ASSETS : PICTURES, path, r);
+        return r.ok || !code;
       } catch {
-        /* the net went away: the next visit tries again */
+        return !code; // the net went away: the next visit tries again
       }
     }),
   );
+  return here.every(Boolean);
 }
 
 async function storePage(url, response) {
   const html = await response.clone().text();
-  await store(PAGES, pageKey(url), response);
-  await storeFilesOf(html);
+  // the page last: one that is kept without its scripts opens and does nothing
+  if (await storeFilesOf(html)) await store(PAGES, pageKey(url), response);
 }
 
 async function keep(urls) {
