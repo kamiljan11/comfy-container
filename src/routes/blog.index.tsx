@@ -1,9 +1,11 @@
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { type Lang } from "../i18n";
 import { ssrLangFor } from "../hooks/useLang";
 import { usePageLang } from "../hooks/usePageLang";
 import { loadPostCards } from "../lib/blog.functions";
 import { formatDate } from "../lib/formatDate";
+import { ALL, FIRST_ON_PHONE, kindsOf, ofKind, PHONE, type Kind } from "../lib/blogList";
 import { coverSrc } from "../lib/postPictures";
 import { OG_LOCALE, pageMeta } from "../lib/seo";
 import type { PostCard } from "../server/blog.server";
@@ -48,7 +50,17 @@ export const Route = createFileRoute("/blog/")({
 
 const COPY: Record<
   Lang,
-  { eyebrow: string; h1: string; lead: string; read: string; source: string }
+  {
+    eyebrow: string;
+    h1: string;
+    lead: string;
+    read: string;
+    source: string;
+    kinds: string;
+    all: string;
+    film: string;
+    more: string;
+  }
 > = {
   pl: {
     eyebrow: "BLOG",
@@ -56,6 +68,10 @@ const COPY: Record<
     lead: "Czego się uczę, nad czym pracuję i wdrożenia, którymi mogę się podzielić publicznie.",
     read: "Czytaj",
     source: "Opublikowane na",
+    kinds: "Pokaż wpisy",
+    all: "Wszystkie",
+    film: "Z filmem",
+    more: "Pokaż więcej",
   },
   en: {
     eyebrow: "BLOG",
@@ -63,6 +79,10 @@ const COPY: Record<
     lead: "What I'm learning, what I'm working on, and public implementations I can share.",
     read: "Read",
     source: "Published on",
+    kinds: "Show posts",
+    all: "All",
+    film: "With a film",
+    more: "Show more",
   },
 };
 
@@ -87,11 +107,24 @@ function Credit({ cover, lang }: { cover: PostCard["cover"]; lang: Lang }) {
   );
 }
 
-function BlogCard({ post: p, lang, eager }: { post: PostCard; lang: Lang; eager: boolean }) {
+/** Where the card stands in the list as the phone shows it; a wide screen shows every card, large first. */
+type Place = "lead" | "row" | "rest" | "off";
+
+function BlogCard({
+  post: p,
+  lang,
+  eager,
+  place,
+}: {
+  post: PostCard;
+  lang: Lang;
+  eager: boolean;
+  place: Place;
+}) {
   const c = COPY[lang];
   const b = p.body[lang];
   return (
-    <li className="blog-item">
+    <li className="blog-item" data-place={place}>
       <div className="blog-media">
         <Link
           to="/blog/$slug"
@@ -135,10 +168,78 @@ function BlogCard({ post: p, lang, eager }: { post: PostCard; lang: Lang; eager:
   );
 }
 
+/** The reader's choice outlives a visit to a post: "back" finds the list as it was left, at its length. */
+let kept: { kind: Kind; open: boolean } = { kind: ALL, open: false };
+
+/**
+ * On a phone the cards past the first few wait folded (site.css, [data-place="rest"]). The fold is an
+ * attribute set here, so without the script everything stands open; `until-found` lets the browser's own
+ * "find in page" open it (React writes the attribute as a bare `hidden`, hence by hand).
+ */
+function useFold(folded: boolean, open: () => void) {
+  const list = useRef<HTMLUListElement>(null);
+  const first = useRef(true);
+  useEffect(() => {
+    const isFirst = first.current;
+    first.current = false;
+    if (!folded) return;
+    const rest = [...(list.current?.querySelectorAll('[data-place="rest"]') ?? [])];
+    if (rest.length === 0) return;
+    const phone = window.matchMedia(PHONE);
+    // a slow phone: the reader is already at these cards, folding them would throw the page about
+    if (isFirst && phone.matches && rest[0].getBoundingClientRect().top < window.innerHeight) {
+      open();
+      return;
+    }
+    const fold = () =>
+      rest.forEach((li) =>
+        phone.matches ? li.setAttribute("hidden", "until-found") : li.removeAttribute("hidden"),
+      );
+    fold();
+    phone.addEventListener("change", fold);
+    rest.forEach((li) => li.addEventListener("beforematch", open));
+    return () => {
+      phone.removeEventListener("change", fold);
+      rest.forEach((li) => {
+        li.removeEventListener("beforematch", open);
+        li.removeAttribute("hidden");
+      });
+    };
+  }, [folded, open]);
+  return list;
+}
+
 function BlogPage() {
   const [lang] = usePageLang();
   const c = COPY[lang];
   const posts = Route.useLoaderData();
+  const [view, setView] = useState(kept);
+  const show = useCallback((next: typeof kept) => {
+    kept = next;
+    setView(next);
+  }, []);
+  const { kind, open } = view;
+  const unfold = useCallback(() => show({ kind, open: true }), [show, kind]);
+  const list = useFold(!open, unfold);
+  const shown = ofKind(posts, kind);
+  const waiting = open ? 0 : Math.max(0, shown.length - FIRST_ON_PHONE);
+  const placeOf = (p: PostCard): Place => {
+    const at = shown.indexOf(p);
+    if (at < 0) return "off";
+    if (at === 0) return "lead";
+    return open || at < FIRST_ON_PHONE ? "row" : "rest";
+  };
+  const onMore = () => {
+    const next = shown[FIRST_ON_PHONE];
+    unfold();
+    // the button goes away under the finger: a keyboard or a screen reader goes on from the first new card
+    requestAnimationFrame(() =>
+      list.current
+        ?.querySelector<HTMLElement>(`h2 a[href*="/blog/${next.slug}"]`)
+        ?.focus({ preventScroll: true }),
+    );
+  };
+  const label = (k: Kind) => (k === ALL ? c.all : k === "film" ? c.film : k);
   return (
     <div className="svc-page blog-page">
       <div className="container">
@@ -147,11 +248,29 @@ function BlogPage() {
           <h1 className="svc-h1">{c.h1}</h1>
           <p className="svc-lead">{c.lead}</p>
         </header>
-        <ul className="blog-list">
+        <div className="blog-kinds" role="group" aria-label={c.kinds}>
+          {kindsOf(posts).map((k) => (
+            <button
+              key={k}
+              type="button"
+              aria-pressed={k === kind}
+              onClick={() => show({ kind: k, open: false })}
+            >
+              {label(k)}
+              {k !== ALL && <span>{ofKind(posts, k).length}</span>}
+            </button>
+          ))}
+        </div>
+        <ul className="blog-list" ref={list}>
           {posts.map((p, i) => (
-            <BlogCard key={p.slug} post={p} lang={lang} eager={i === 0} />
+            <BlogCard key={p.slug} post={p} lang={lang} eager={i === 0} place={placeOf(p)} />
           ))}
         </ul>
+        {waiting > 0 && (
+          <button type="button" className="blog-rest" onClick={onMore}>
+            {c.more} ({waiting})
+          </button>
+        )}
       </div>
     </div>
   );

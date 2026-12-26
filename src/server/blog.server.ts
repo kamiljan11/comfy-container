@@ -24,6 +24,8 @@ export function postsOut(day: string, posts: readonly Post[] = POSTS): Post[] {
 /** What the card of a post on /blog shows. */
 export type PostCard = Pick<Post, "slug" | "date" | "external" | "cover"> & {
   body: Record<Lang, Pick<PostBody, "title" | "description">>;
+  /** the post shows a player, also before the film's premiere (the reader can ask for these on a phone) */
+  film: boolean;
 };
 
 export function postCards(day: string, posts?: readonly Post[]): PostCard[] {
@@ -34,7 +36,16 @@ export function postCards(day: string, posts?: readonly Post[]): PostCard[] {
     external,
     cover,
     body: { pl: words(body.pl), en: words(body.en) },
+    film: body.pl.blocks.some((b) => b.t === "youtube"),
   }));
+}
+
+/** The post to read after this one: the next older, and after the oldest the newest again. */
+export function nextCard(slug: string, day: string, posts?: readonly Post[]): PostCard | null {
+  const cards = postCards(day, posts);
+  const at = cards.findIndex((p) => p.slug === slug);
+  if (at < 0 || cards.length < 2) return null;
+  return cards[(at + 1) % cards.length];
 }
 
 /** The film YouTube has to be asked about: one a paragraph links, or a player that waits for its premiere. */

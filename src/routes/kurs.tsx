@@ -13,7 +13,12 @@ import { PHONE_MAX_WIDTH, builtParts } from "../lib/kursIntro";
 import { heroCommands } from "../lib/heroXray";
 import { BUGS, scoreLine } from "../lib/lensGame";
 import { HeroXray } from "../components/kurs/HeroXray";
-import { INTRO_GATE_SCRIPT, shouldSkipIntro, startsAtTop } from "../lib/kursIntroGate";
+import {
+  INTRO_GATE_SCRIPT,
+  INTRO_SKIP_ATTR,
+  shouldSkipIntro,
+  startsAtTop,
+} from "../lib/kursIntroGate";
 import {
   author,
   CTA,
@@ -363,6 +368,9 @@ function KursPage() {
     const skip = shouldSkipIntro({
       reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
       hash: window.location.hash,
+      // only on the first mount: later the attribute is a leftover of the page the visit began with
+      shownAlready:
+        !mountedBefore && document.documentElement.getAttribute(INTRO_SKIP_ATTR) === "skip",
     });
     setLive(true); // from here React decides; the head script's html[data-kurs-intro] no longer applies
     if (skip) setStage("still");

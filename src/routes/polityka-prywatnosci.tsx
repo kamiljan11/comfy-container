@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { type Lang } from "../i18n";
 import { ssrLangFor } from "../hooks/useLang";
 import { usePageLang } from "../hooks/usePageLang";
+import { PageToc } from "../components/PageToc";
 import { PRIVACY, PRIVACY_UPDATED } from "../data/privacy";
 import { formatDate } from "../lib/formatDate";
 import { OG_LOCALE, pageMeta } from "../lib/seo";
@@ -43,6 +44,9 @@ export const Route = createFileRoute("/polityka-prywatnosci")({
   component: PrivacyPage,
 });
 
+/** By number, so that a link to a section is the same in both languages. */
+const sectionId = (i: number) => `punkt-${i + 1}`;
+
 function PrivacyPage() {
   const [lang] = usePageLang();
   const d = PRIVACY[lang];
@@ -55,10 +59,13 @@ function PrivacyPage() {
           {d.updatedLabel}:{" "}
           <time dateTime={PRIVACY_UPDATED}>{formatDate(PRIVACY_UPDATED, lang)}</time>
         </p>
+        <PageToc items={d.sections.map((s, i) => ({ id: sectionId(i), text: s.h }))} lang={lang} />
         <div className="post-body">
-          {d.sections.map((s) => (
+          {d.sections.map((s, i) => (
             <section key={s.h}>
-              <h2 className="post-h2">{s.h}</h2>
+              <h2 className="post-h2" id={sectionId(i)}>
+                {s.h}
+              </h2>
               {s.p.map((para) => (
                 <p key={para}>{para}</p>
               ))}
