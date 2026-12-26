@@ -935,6 +935,10 @@
         if (piece && (b.role === "plain" || b.role === "steps")) pieces.push(i);
       }
       asks.slice(0, -1).forEach((i) => (blocks[i].prompt = true));
+      // A question inside the text, without a name of its own, when the things to do come after it.
+      for (const i of asks)
+        if (!blocks[i].title && blocks[i].items.length === 1 && pieces.some((p) => p > i))
+          blocks[i].prompt = true;
       // One short question right under the heading, with more of the section to come.
       for (const i of asks) {
         const b = blocks[i];

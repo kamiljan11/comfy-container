@@ -253,22 +253,24 @@ function SlowniczekPage() {
             </select>
           </label>
         </div>
-        <details className="slw-levels" id="poziomy">
-          <summary>{LEVELS.title}</summary>
-          <ul>
-            {([1, 2, 3] as const).map((l) => (
-              <li key={l}>{LEVELS[l]}</li>
-            ))}
-          </ul>
-          <p>{LEVELS.order}</p>
-        </details>
-        <p className="slw-map-link">
-          <Link className="slw-btn slw-btn-2" to="/slowniczek/mapa">
-            {mapa.linkFromIndex} →
-          </Link>
-        </p>
+        <div className="slw-tools">
+          <details className="slw-levels" id="poziomy">
+            <summary>{LEVELS.title}</summary>
+            <ul>
+              {([1, 2, 3] as const).map((l) => (
+                <li key={l}>{LEVELS[l]}</li>
+              ))}
+            </ul>
+            <p>{LEVELS.order}</p>
+          </details>
+          <p className="slw-map-link">
+            <Link className="slw-btn slw-btn-2" to="/slowniczek/mapa">
+              {mapa.linkFromIndex} →
+            </Link>
+          </p>
+        </div>
         {!shown ? (
-          <ul className="slw-tiles" aria-label={ui.categoriesNav}>
+          <ul className="slw-tiles fill-rows" aria-label={ui.categoriesNav}>
             {CATEGORY_IDS.map((c) => (
               <li key={c}>
                 <button type="button" className="slw-tile" onClick={() => openCategory(c)}>

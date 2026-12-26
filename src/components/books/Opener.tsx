@@ -1,7 +1,9 @@
+import { Fragment } from "react";
 import type { BookKey } from "../../lib/reader/pages";
 import { FIGURE_SIZES, figureSrc } from "../../lib/reader/figures";
 import { minutes, plateSrc, type ReaderPage } from "../../lib/reader/pages";
 import { pageName, type ReaderCopy } from "../../lib/reader/copy";
+import { titleLines } from "../../lib/reader/titleLines";
 import { BlockView } from "./BlockView";
 import { Breakable, Inline } from "./Inline";
 
@@ -55,7 +57,14 @@ export function Opener({ page, book, t }: { page: ReaderPage; book: BookKey; t: 
       {page.number !== null && <p className="rd-num">{t.chapter(page.number)}</p>}
       {page.kind === "back" && <p className="rd-num">{t.endMark}</p>}
       <h1 className="rd-title" lang={page.kind === "chapter" ? "en" : undefined}>
-        <Breakable text={pageName(page, t)} />
+        {titleLines(pageName(page, t)).map((line, i) => (
+          <Fragment key={line}>
+            {i > 0 && " "}
+            <span className="rd-title-line">
+              <Breakable text={line} />
+            </span>
+          </Fragment>
+        ))}
       </h1>
       {plate && plate.blocks.length > 0 && (
         <div className="rd-plate-words" lang="en">

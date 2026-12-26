@@ -12,7 +12,7 @@ test.use({ viewport: PHONE, hasTouch: true, locale: "pl-PL" });
 const colour = (el: Locator) => el.evaluate((e) => getComputedStyle(e).color);
 const box = async (el: Locator) => (await el.boundingBox())!;
 const openContents = async (page: Page) => {
-  await page.locator(".rd-bar a").click();
+  await page.locator(".rd-tool-contents").click();
   return page.getByRole("dialog", { name: "Spis treści" });
 };
 
@@ -81,7 +81,7 @@ for (const [lang, name, mark, title, steps] of [
 test("the disclaimer reads sentence by sentence, and the title page finds it", async ({ page }) => {
   await page.goto("/ksiazki/full?lang=pl");
   await page.getByRole("link", { name: "Zastrzeżenie (po angielsku)" }).click();
-  await expect(page).toHaveURL(/\/ksiazki\/full\/after#b1$/);
+  await expect(page).toHaveURL(/\/ksiazki\/full\/after(\?lang=pl)?#b1$/);
   const head = page.getByRole("heading", { level: 2, name: "DISCLAIMER." });
   await expect(head).toBeInViewport();
   const lengths = await page
@@ -110,7 +110,7 @@ test("the contents name the last page by what is there, and the short index has 
   ]);
   await entry.click();
   const list = page.locator("#exercises");
-  await expect(list.getByRole("heading", { name: "Practice Micro-Awareness" })).toBeVisible();
+  await expect(list.getByRole("heading", { name: "Practise Micro-Awareness" })).toBeVisible();
   await expect(list.getByRole("link", { name: /^The “Holy 5”/ })).toContainText("Questions");
   await list.getByRole("link", { name: "A Weekly Practice Flow" }).click();
   await expect(page).toHaveURL(/\/ksiazki\/short\/practice-micro-awareness(\?lang=pl)?#b18$/);
@@ -176,7 +176,9 @@ test("“DMT” in the morning practice leads to its session, and no word is cha
   await expect(page).toHaveURL(/\/ksiazki\/short\/activation-sessions#b3$/);
   const session = page.locator("#b3");
   await expect(session).toBeInViewport();
-  await expect(session.getByRole("heading").first()).toHaveText("Dynamic Meditation Practice DMT");
+  await expect(session.getByRole("heading").first()).toHaveText(
+    "Dynamic Meditation Technique (DMT)",
+  );
 });
 
 test.describe("on a laptop", () => {

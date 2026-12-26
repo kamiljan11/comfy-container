@@ -39,10 +39,13 @@ export function typographic(src: Inline): Inline {
 /** Keys of the model whose value is a name for the program and not a text to read. */
 const NAMES = new Set(["id", "kind", "role", "tone", "href", "to", "plate", "key"]);
 
-/** The same tree with every text in it set typographically. */
-export function setTypographically<T extends Book | Block | Block[]>(tree: T): T {
+/** The same tree with `change` made to every text in it. */
+export function eachText<T extends Book | Block | Block[]>(
+  tree: T,
+  change: (text: Inline) => Inline,
+): T {
   const walk = (value: unknown, key = ""): unknown => {
-    if (typeof value === "string") return NAMES.has(key) ? value : typographic(value);
+    if (typeof value === "string") return NAMES.has(key) ? value : change(value);
     if (Array.isArray(value)) return value.map((v) => walk(v, key));
     if (value && typeof value === "object")
       return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, walk(v, k)]));
@@ -50,3 +53,7 @@ export function setTypographically<T extends Book | Block | Block[]>(tree: T): T
   };
   return walk(tree) as T;
 }
+
+/** The same tree with every text in it set typographically. */
+export const setTypographically = <T extends Book | Block | Block[]>(tree: T): T =>
+  eachText(tree, typographic);

@@ -9,6 +9,7 @@ import {
   type PageInfo,
   type ReaderPage,
 } from "./pages";
+import { forScreen } from "./screen";
 
 export interface BookInfo {
   key: BookKey;
@@ -39,7 +40,7 @@ export function toPageInput(raw: unknown): { book: BookKey; id: string } | null 
 
 async function info(key: BookKey): Promise<{ info: BookInfo; pages: ReaderPage[] }> {
   const book = await loadBook(key);
-  const pages = readerPages(book, await loadPlates());
+  const pages = readerPages(book, await loadPlates()).map(forScreen);
   return {
     info: {
       key,
@@ -96,9 +97,9 @@ export const getShelf = createServerFn({ method: "GET" }).handler(async () => {
   const one = async (key: BookKey) => {
     const { pages } = await info(key);
     return {
-      chapters: pages.filter((p) => p.kind === "chapter" && p.number !== null).length,
       words: pages.reduce((sum, p) => sum + p.words, 0),
-      ids: pages.map((p) => p.id),
+      // what "continue" needs to name the next chapter; the headings inside stay out
+      pages: pages.map((p) => ({ ...pageInfo(p), sections: undefined })),
     };
   };
   return { short: await one("short"), full: await one("full") };

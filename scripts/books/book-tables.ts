@@ -386,6 +386,7 @@ export const FULL_CHAPTERS: ChapterSpec[] = [
 export const H2 = new Set([
   "Key Goals and Benefits",
   "The Simplified² Practical Spirituality",
+  "Simplified Practical Spirituality²",
   "7 WAYS OF THE PRACTICAL SPIRITUALITY",
   "GOALS AND BENEFITS",
   "How to Navigate",
@@ -923,16 +924,16 @@ export const SOURCES: Record<string, string> = {
 /** The imprint: edition, right, the other edition, address. Not the author's words. */
 const imprint = (edition: string, other: string): string[] => [
   `${edition} First book edition, December 2026. First published on the MySpiritWay website.`,
-  "© 2026 Kamil Jan. Free to read and to share. · [kamiljan.com](https://kamiljan.com)",
+  "© 2026 Kamil Jan. Free to read and to share, except the pictures: see Picture credits. · [kamiljan.com](https://kamiljan.com)",
   other,
   `Questions, or one-to-one help: [${MAIL}](mailto:${MAIL})`,
 ];
 export const EDITION = {
-  date: "2026-12-24",
+  date: "2026-12-25",
   short: {
     // the second sentence of the short book
     about:
-      '"The Simplified Practical Spirituality" offers a clear and accessible guide to accelerating the evolution of consciousness, reducing unnecessary suffering, and creating space for complete lasting life happiness.',
+      '"Simplified Practical Spirituality" offers a clear and accessible guide to accelerating the evolution of consciousness, reducing unnecessary suffering, and creating space for complete lasting life happiness.',
     imprint: imprint(
       "Short edition (²).",
       `Complete guidebook: [Simplified Practical Spirituality](${FULL_URL})`,

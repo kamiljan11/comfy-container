@@ -8,7 +8,7 @@ const CREATOR = "scripts/books/pdf";
 const PRODUCER = "Skia/PDF";
 
 /** The boxes a printer reads: the cut, and the bleed around it. */
-function setBoxes(file, bleed) {
+export function setBoxes(file, bleed) {
   for (const ref of file.pages()) {
     const page = file.get(ref);
     const [x0, y0, x1, y1] = file.get(page.get("MediaBox"));

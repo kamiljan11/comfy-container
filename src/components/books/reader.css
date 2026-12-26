@@ -54,9 +54,9 @@ html:has(.rd) body {
 }
 html:has(.rd) body::before,
 html:has(.rd) .cursor-ptr,
-html:has(.rd) body > .nav,
-html:has(.rd) body > .mobile-menu,
-html:has(.rd) body > .sf {
+html:has(.rd:not(.rd-front)) body > .nav,
+html:has(.rd:not(.rd-front)) body > .mobile-menu,
+html:has(.rd:not(.rd-front)) body > .sf {
   display: none;
 }
 html:has(.rd) body,
@@ -68,6 +68,14 @@ html:has(.rd) :is(a, button, label) * {
   cursor: pointer !important;
 }
 
+/* nothing moves by itself here (Kamil, 25.12.2026): a page, a chapter and the bar are there at once, without
+   the cross-fade of the site */
+html:has(.rd)::view-transition-group(*),
+html:has(.rd)::view-transition-old(*),
+html:has(.rd)::view-transition-new(*) {
+  animation: none !important;
+}
+
 /* ── type ── */
 .rd {
   --rd-scale: 1;
@@ -77,6 +85,13 @@ html:has(.rd) :is(a, button, label) * {
   --rd-face: var(--face-text);
   --rd-side: max(1.375rem, env(safe-area-inset-left));
   --rd-gap: calc(var(--rd-text) * 0.95);
+  /* the bar: on a phone the tools (44 px), which can be hidden, and under them the steps, which stay; plain
+     pixels, usePages.ts reads them */
+  --rd-bar: 96px;
+  --rd-steps: 52px;
+  --rd-pic: 78svh;
+  /* the contents beside the text: with large letters it must leave the text its room */
+  --rd-side-w: min(19rem, 26vw);
   /* night ground of openers: the same in every theme, like the plates in the printed book */
   --on-night: color-mix(in srgb, var(--paper) 88%, var(--night));
   --on-night-soft: color-mix(in srgb, var(--paper) 66%, var(--night));
@@ -85,6 +100,12 @@ html:has(.rd) :is(a, button, label) * {
   line-height: 1.5;
   overflow-wrap: break-word;
   font-variant-numeric: lining-nums;
+}
+@media (min-width: 640px) {
+  .rd {
+    --rd-bar: 56px;
+    --rd-steps: 56px;
+  }
 }
 .rd[data-spacing="tight"] {
   --rd-lead: 1.42;
@@ -98,7 +119,20 @@ html:has(.rd) :is(a, button, label) * {
 }
 .rd ::selection {
   background: color-mix(in srgb, var(--gold-line) 38%, transparent);
-  color: inherit;
+  /* named, not inherited: marked words inherit from the marked words of the site, which are pale */
+  color: var(--rd-fg);
+}
+.rd :is(.rd-open, .rd-top) ::selection {
+  background: color-mix(in srgb, var(--gold-night) 24%, transparent);
+  color: var(--on-night);
+}
+.rd[data-theme="night"] ::selection {
+  background: color-mix(in srgb, var(--gold-night) 24%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .rd:not([data-theme="day"], [data-theme="sepia"]) ::selection {
+    background: color-mix(in srgb, var(--gold-night) 24%, transparent);
+  }
 }
 .rd :focus-visible {
   outline: 2px solid var(--rd-link);
@@ -110,6 +144,16 @@ html:has(.rd) :is(a, button, label) * {
 }
 .rd a {
   color: var(--rd-link);
+}
+
+/* only for a screen reader */
+.rd-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ── above the chapter ── */
@@ -124,29 +168,150 @@ html:has(.rd) :is(a, button, label) * {
 .rd-skip:focus {
   top: 0.75rem;
 }
+/* a slim line of night that leaves and comes back with the bar; the text runs under it, never moved by it */
 .rd-top {
+  position: sticky;
+  z-index: 18;
+  top: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.25rem var(--rd-side);
+  gap: 0.25rem;
+  height: 48px;
+  padding: 0 0.5rem;
   background: var(--night);
-  font-size: 0.875rem;
+  font-size: min(0.875rem, 20px);
+  line-height: 1.2;
 }
-.rd-top a {
+.rd-top :is(a, button) {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: 0.5rem;
-  min-height: 3rem;
-  padding-right: 0.75rem;
+  min-width: 44px;
+  height: 100%;
+  padding: 0 0.5rem;
+  border: 0;
+  background: none;
   color: var(--gold-night);
+  font: inherit;
   text-decoration: none;
 }
-.rd-top-t {
+.rd-top-home img {
+  width: auto;
+  height: 44px;
+  filter: brightness(0) invert(0.9);
+}
+.rd .rd-top-t {
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  min-width: 0;
   color: var(--on-night-soft);
-  line-height: 1.2;
-  text-align: right;
-  text-wrap: balance;
+}
+.rd-top-t span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rd-top-t span + span {
+  color: var(--on-night);
+}
+.rd-top-t i {
+  font-style: normal;
+}
+@media (max-width: 639px) {
+  /* a phone has room for the number of the chapter only */
+  .rd-top-t span:first-child,
+  .rd-top-t i {
+    display: none;
+  }
+}
+.rd-top-menu svg,
+.rd-back-line svg,
+.rd-side-fold svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 639px) {
+  .rd-top-menu span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+/* pages or scrolling: the switch stands in the line at the top */
+.rd-switch {
+  display: flex;
+  flex: none;
+  height: 100%;
+}
+.rd-top .rd-switch button {
+  gap: 0.35rem;
+  color: var(--on-night-soft);
+}
+.rd-top .rd-switch button[aria-pressed="true"] {
+  /* a line under it too: not only another colour */
+  box-shadow: inset 0 -3px var(--gold-night);
+  color: var(--gold-night);
+}
+.rd-switch svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+@media (max-width: 899px) {
+  .rd-switch span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (max-width: 359px) {
+  /* the bar below says the chapter too */
+  .rd .rd-top-t {
+    display: none;
+  }
+  .rd-top {
+    justify-content: space-between;
+  }
+}
+/* very large letters: home, the books and the menu stay whole */
+@media (max-width: 351px) {
+  .rd-top-home img {
+    height: 36px;
+  }
+}
+@media (min-width: 900px) {
+  .rd-top {
+    padding-inline: 1rem;
+  }
+  .rd .rd-top-t {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.75rem;
+  }
+}
+@media (max-width: 899px) {
+  .rd[data-bars="off"] .rd-top:not(:has(:focus-visible)) {
+    transform: translateY(-100%);
+  }
 }
 
 /* ── opener: the only page of night in a chapter ── */
@@ -318,7 +483,8 @@ html:has(.rd) :is(a, button, label) * {
 }
 .rd-b,
 .rd [tabindex="-1"] {
-  scroll-margin-top: 1.25rem;
+  /* below the line at the top */
+  scroll-margin-top: 56px;
 }
 /* where the focus is put after a change of page: the title or the found line, not a control */
 .rd [tabindex="-1"]:focus {
@@ -646,10 +812,9 @@ html:has(.rd) :is(a, button, label) * {
 
 .rd-figure img {
   display: block;
-  width: auto;
-  max-width: 100%;
+  /* as wide as its own size, the column and the highest it may stand allow */
+  width: min(100%, var(--pic-w, 9999) * 1px, var(--rd-pic) * var(--pic-r, 1));
   height: auto;
-  max-height: 78svh;
   margin: 0 auto;
 }
 .rd-figure figcaption {
@@ -680,7 +845,7 @@ html:has(.rd) :is(a, button, label) * {
   margin-top: calc(var(--rd-gap) * 2);
 }
 .rd-back section {
-  scroll-margin-top: 1rem;
+  scroll-margin-top: 52px;
 }
 .rd-back :is(h2, h3) {
   font-family: var(--face-display);
@@ -841,29 +1006,67 @@ html:has(.rd) :is(a, button, label) * {
 
 /* ── after the chapter ── */
 .rd-after {
-  max-width: 38rem;
+  /* as wide as the text above it */
+  max-width: calc(34 * var(--rd-text) + 2 * var(--rd-side));
   margin: 0 auto;
-  padding: 0 var(--rd-side) calc(6.5rem + env(safe-area-inset-bottom));
+  padding: 0 var(--rd-side) 2.5rem;
 }
-.rd-next {
+/* the last one leaves room for the bar */
+.rd-chapter:last-child .rd-after {
+  padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+}
+/* the way on: the largest thing at the end of a page, in the colours of the reader */
+.rd .rd-next {
+  position: relative;
   display: block;
-  padding: 1.5rem 0;
-  border-block: 1px solid var(--rd-line);
+  min-height: 4.5rem;
+  padding: 1.125rem 4rem 1.25rem 1.25rem;
+  border-radius: 0.25rem;
+  background: var(--rd-accent);
+  color: var(--rd-bg);
   text-decoration: none;
 }
+/* marked words of a filled button: its two colours changed over */
+.rd .rd-next ::selection {
+  background: var(--rd-bg);
+  color: var(--rd-accent);
+}
 .rd-next span {
-  color: var(--rd-soft);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
 }
 .rd-next strong {
   display: block;
-  margin-top: 0.25rem;
-  color: var(--rd-fg);
+  margin-top: 0.125rem;
   font-family: var(--face-display);
-  font-size: 1.75rem;
+  font-size: min(1.75rem, 10.4vw);
   font-weight: 600;
   line-height: 1.12;
+  overflow-wrap: anywhere;
   text-wrap: balance;
+}
+.rd-next svg {
+  position: absolute;
+  top: 50%;
+  right: 1.125rem;
+  width: min(1.75rem, 32px);
+  height: min(1.75rem, 32px);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: translateY(-50%);
+}
+@media (hover: hover) {
+  .rd .rd-next:hover {
+    background: color-mix(in srgb, var(--rd-accent) 88%, var(--rd-fg));
+  }
+}
+@media (forced-colors: active) {
+  .rd .rd-next {
+    border: 1px solid;
+  }
 }
 .rd-after-more {
   display: flex;
@@ -892,20 +1095,19 @@ html:has(.rd) :is(a, button, label) * {
   justify-content: space-between;
   gap: 0.5rem;
   box-sizing: content-box;
-  /* about an eighth of the window at most, however large the letters are; 44 px for a thumb */
-  height: clamp(44px, 12.5dvh, 52px);
+  height: var(--rd-bar);
   padding: 0 0.5rem env(safe-area-inset-bottom);
   container: rd-bar / inline-size;
   background: var(--rd-bg);
   border-top: 1px solid var(--rd-line);
-  transition: transform 0.22s ease-out;
 }
+/* how far one is in the chapter: a thin line that can be tapped or pulled */
 .rd-line {
   position: absolute;
   top: -1px;
   right: 0;
   left: 0;
-  height: 2px;
+  height: 3px;
 }
 .rd-line > div {
   height: 100%;
@@ -913,12 +1115,78 @@ html:has(.rd) :is(a, button, label) * {
   transform: scaleX(0);
   transform-origin: left;
 }
+.rd-line input {
+  position: absolute;
+  /* it reaches up, not down into the buttons */
+  top: -32px;
+  left: 0;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  background: none;
+  appearance: none;
+}
+.rd-line input::-webkit-slider-runnable-track {
+  height: 32px;
+  background: none;
+}
+.rd-line input::-moz-range-track {
+  height: 32px;
+  background: none;
+}
+.rd-line input::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  margin-top: 26px;
+  border: 2px solid var(--rd-bg);
+  border-radius: 50%;
+  background: var(--rd-accent);
+  appearance: none;
+}
+.rd-line input::-moz-range-thumb {
+  transform: translateY(17px);
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--rd-bg);
+  border-radius: 50%;
+  background: var(--rd-accent);
+}
+/* the chapter before and after */
+.rd .rd-way {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  min-width: 44px;
+  height: 48px;
+  color: var(--rd-fg);
+  font-size: min(0.9375rem, 20px);
+  text-decoration: none;
+}
+.rd-way svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rd-way-next svg {
+  order: 1;
+}
+.rd-way-name {
+  display: none;
+}
 .rd-tool {
   display: grid;
   place-items: center;
+  align-content: center;
   flex: none;
-  width: 52px;
-  height: 100%;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
   border: 0;
   background: none;
   color: var(--rd-fg);
@@ -936,21 +1204,185 @@ html:has(.rd) :is(a, button, label) * {
   stroke-width: 1.7;
   stroke-linecap: round;
 }
-.rd-tool-look {
+.rd-tool-look,
+.rd-tool-size {
   font-family: var(--face-text);
   font-size: min(1.25rem, 30px);
+  line-height: 1.1;
+}
+.rd-tool-size {
+  font-size: min(1rem, 20px);
+}
+.rd-tool-larger {
+  font-size: min(1.25rem, 24px);
+}
+.rd-tool[aria-disabled="true"] {
+  color: var(--rd-soft);
+}
+.rd-tool .rd-sign-more {
+  stroke-width: 3.2;
+}
+/* on a computer every sign has its word under it */
+.rd-word {
+  display: none;
+  font-family: var(--face-text);
+  font-size: min(0.75rem, 15px);
+  font-weight: 400;
+  line-height: 1.2;
 }
 .rd-where {
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: center;
+  min-width: 0;
   color: var(--rd-soft);
   font-size: 0.8125rem;
   line-height: 1.35;
   text-align: center;
 }
+.rd-where span {
+  max-width: 100%;
+}
 .rd-where span:first-child {
   color: var(--rd-fg);
+}
+.rd-where i {
+  font-style: normal;
+}
+/* "Back" and "Next": in sight at every moment */
+.rd-step {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 60px;
+  height: 52px;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--rd-accent);
+  font: inherit;
+  font-size: min(1rem, 22px);
+  font-weight: 600;
+}
+.rd-step svg {
+  width: 2rem;
+  height: 2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rd-step-next svg {
+  order: 1;
+}
+/* a phone: the tools above, the steps with the place between them below */
+@media (max-width: 639px) {
+  .rd-bar {
+    flex-wrap: wrap;
+    align-content: flex-start;
+    row-gap: 0;
+    column-gap: 0;
+    padding-inline: 0;
+  }
+  .rd-bar::before {
+    content: "";
+    flex: 0 0 100%;
+    order: 9;
+    height: 0;
+  }
+  .rd-step span {
+    /* the word is for a screen reader here */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+  .rd-step-prev {
+    order: 10;
+  }
+  .rd-way-prev {
+    order: 11;
+  }
+  .rd-where {
+    order: 12;
+    justify-content: center;
+    height: 52px;
+    line-height: 1.25;
+  }
+  .rd-where i {
+    display: none;
+  }
+  .rd-way-next {
+    order: 13;
+  }
+  .rd-step-next {
+    order: 14;
+  }
+  .rd .rd-way {
+    height: 52px;
+  }
+}
+/* the search stands in the contents too; it leaves a bar that is too narrow for eight thumbs */
+@media (max-width: 351px) {
+  .rd-tool-find {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  .rd-bar:has(.rd-tool-guru) .rd-tool-find {
+    display: none;
+  }
+}
+@media (min-width: 640px) {
+  .rd-way-prev {
+    order: 1;
+  }
+  .rd-step-prev {
+    order: 2;
+  }
+  .rd-where {
+    order: 3;
+  }
+  .rd-step-next {
+    order: 4;
+  }
+  .rd-way-next {
+    order: 5;
+  }
+  .rd-bar > .rd-where ~ * {
+    order: 6;
+  }
+}
+@media (min-width: 900px) {
+  .rd-bar {
+    padding-inline: 0.75rem;
+  }
+  .rd-tool {
+    height: 100%;
+  }
+}
+@media (min-width: 1200px) {
+  .rd-tool {
+    min-width: 3.75rem;
+  }
+  .rd-tool-size {
+    min-width: 2.75rem;
+  }
+  .rd-word {
+    display: block;
+  }
+  .rd-way-name {
+    display: block;
+    max-width: 8.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 /* large letters: one line is left, how much of the book is read */
 @container rd-bar (max-width: 18rem) {
@@ -967,7 +1399,7 @@ html:has(.rd) :is(a, button, label) * {
   position: fixed;
   z-index: 19;
   right: 0;
-  bottom: calc(clamp(44px, 12.5dvh, 52px) + env(safe-area-inset-bottom));
+  bottom: calc(var(--rd-bar) + env(safe-area-inset-bottom));
   left: 0;
   max-width: 38rem;
   max-height: 40dvh;
@@ -983,6 +1415,340 @@ html:has(.rd) :is(a, button, label) * {
 .rd-early {
   display: none;
 }
+/* ── page by page (usePages.ts) ── */
+html:has(.rd[data-paged]) {
+  /* the text is moved by whole pages, never by hand */
+  overflow: hidden;
+}
+.rd[data-paged] > main {
+  position: relative;
+  /* the last page of the book can stand at the top too */
+  padding-bottom: 100dvh;
+  touch-action: pinch-zoom;
+}
+/* enlarged with two fingers, the page is moved about with one */
+.rd[data-paged][data-zoomed] > main {
+  touch-action: auto;
+}
+/* the way on is the next page */
+.rd[data-paged] .rd-after {
+  display: none;
+}
+.rd[data-paged] {
+  /* the highest picture: with room for the headings and the line that announce it, and for a caption */
+  --rd-pic: calc((100dvh - 48px - var(--rd-bar)) * 0.58);
+}
+.rd[data-paged] .rd-plate {
+  max-height: calc((100dvh - 48px - var(--rd-bar)) * 0.6);
+}
+/* what belongs to the page before and after lies under these */
+.rd-over {
+  position: fixed;
+  z-index: 15;
+  right: 0;
+  left: 0;
+  background: var(--rd-bg);
+}
+.rd-over-top {
+  top: 0;
+}
+.rd-over-end {
+  bottom: 0;
+}
+.rd-over[data-night] {
+  background: var(--night);
+}
+.rd-turn {
+  display: none;
+}
+@media (min-width: 900px) {
+  /* large, beside the text, always there */
+  .rd-turn {
+    position: fixed;
+    z-index: 16;
+    top: calc(50dvh - 4rem);
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 8rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.25rem;
+    background: none;
+    color: var(--rd-accent);
+  }
+  .rd-turn:hover {
+    background: var(--rd-tint);
+  }
+  .rd-turn svg {
+    width: 2.75rem;
+    height: 2.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .rd-turn-prev {
+    left: 0.5rem;
+  }
+  .rd-turn-next {
+    right: 0.5rem;
+  }
+}
+@media (min-width: 1100px) {
+  .rd:not([data-side="off"]) .rd-turn-prev {
+    left: calc(var(--rd-side-w) + 0.5rem);
+  }
+}
+@media print {
+  .rd-over,
+  .rd-turn {
+    display: none;
+  }
+}
+/* what runs by itself or waits for a choice (auto-scroll, marked words, reading aloud): a strip over the tools
+   on a phone, never over the steps, and above the bar on a computer */
+.rd-strip {
+  position: fixed;
+  z-index: 21;
+  right: 0;
+  bottom: calc(var(--rd-steps) + env(safe-area-inset-bottom));
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  border-top: 1px solid var(--rd-line);
+  background: var(--rd-bg);
+  color: var(--rd-fg);
+  font-size: min(0.9375rem, 24px);
+}
+.rd-strip button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.rd-strip button[aria-disabled="true"] {
+  color: var(--rd-soft);
+}
+.rd-strip svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.rd-strip output {
+  min-width: 9.5em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.rd-strip .rd-strip-stop {
+  margin-left: 0.5rem;
+  border-color: var(--rd-accent);
+}
+@media (min-width: 900px) {
+  .rd-strip {
+    right: auto;
+    bottom: calc(var(--rd-bar) + 0.75rem);
+    left: 50%;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--rd-line);
+    border-radius: 0.25rem;
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 899px) {
+  /* out of sight, not out of the page: the text must not move when it starts and stops */
+  .rd[data-auto] :is(.rd-top, .rd-tool) {
+    visibility: hidden;
+  }
+}
+/* words the reader has marked; a see-through colour, so the ink on it stays the ink of the page */
+::highlight(rd-gold) {
+  background-color: rgb(226 178 91 / 42%);
+}
+::highlight(rd-teal) {
+  background-color: rgb(52 162 160 / 36%);
+}
+::highlight(rd-rose) {
+  background-color: rgb(206 104 124 / 36%);
+}
+/* the sentence a voice is reading */
+::highlight(rd-spoken) {
+  background-color: rgb(226 178 91 / 30%);
+}
+.rd-swatch::before,
+.rd-note-entry[data-colour] > a::before {
+  content: "";
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--rd-soft);
+  border-radius: 50%;
+  background: var(--rd-mark);
+}
+.rd-note-entry[data-colour] > a::before {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.25rem;
+}
+[data-colour="gold"] {
+  --rd-mark: #e2b25b;
+}
+[data-colour="teal"] {
+  --rd-mark: #34a2a0;
+}
+[data-colour="rose"] {
+  --rd-mark: #ce687c;
+}
+/* the colour in use has a ring, not only another shade */
+.rd-swatch[aria-pressed="true"]::before {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+.rd-strip .rd-swatch {
+  padding: 0;
+}
+.rd-strip-marked > .rd-note-own {
+  flex: 1 0 100%;
+  max-height: 30dvh;
+  padding: 0.35rem 0.5rem;
+  overflow-y: auto;
+}
+.rd-note-own {
+  padding-bottom: 0.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.rd-strip-note {
+  align-items: stretch;
+  padding-block: 0.75rem;
+}
+.rd-strip-note label,
+.rd-note-entry label {
+  flex: 1 0 100%;
+  color: var(--rd-soft);
+  font-size: 0.875rem;
+}
+.rd-strip-note textarea,
+.rd-note-entry textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--rd-soft);
+  border-radius: 0.25rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: max(1rem, 16px); /* a phone zooms into a smaller field */
+  line-height: 1.4;
+}
+.rd-strip .rd-strip-main {
+  border-color: var(--rd-accent);
+}
+@media (min-width: 900px) {
+  .rd-strip-note {
+    width: 30rem;
+  }
+}
+/* after a look somewhere else: the way back to the place where one was reading */
+.rd-back-line {
+  position: fixed;
+  z-index: 18;
+  bottom: calc(var(--rd-bar) + 0.75rem + env(safe-area-inset-bottom));
+  left: 50%;
+  display: flex;
+  max-width: calc(100vw - 1.5rem);
+  border: 1px solid var(--rd-accent);
+  border-radius: 1.5rem;
+  background: var(--rd-bg);
+  color: var(--rd-fg);
+  font-size: min(0.9375rem, 24px);
+  transform: translateX(-50%);
+}
+.rd-back-line button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.25rem 0 1rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.2;
+}
+.rd-back-line button + button {
+  padding: 0 0.5rem 0 0;
+  color: var(--rd-soft);
+}
+/* what a tool did, and the hint of the first visit: a card above the bar */
+.rd-notice {
+  position: fixed;
+  z-index: 19;
+  right: 0.75rem;
+  bottom: calc(var(--rd-bar) + 0.75rem + env(safe-area-inset-bottom));
+  left: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  max-width: 34rem;
+  max-height: 60dvh;
+  margin: 0 auto;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  overflow: auto;
+  border: 1px solid var(--rd-accent);
+  border-radius: 0.25rem;
+  background: var(--rd-bg);
+  color: var(--rd-fg);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.rd-notice p {
+  padding-block: 0.25rem;
+}
+.rd-notice button {
+  flex: none;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--rd-link);
+  font: inherit;
+  font-weight: 600;
+}
+/* one above the other, never one over the other */
+.rd:has(> .rd-strip) :is(.rd-notice, .rd-back-line) {
+  bottom: calc(var(--rd-bar) + 5rem + env(safe-area-inset-bottom));
+}
+.rd-hint {
+  flex-wrap: wrap;
+}
+.rd-hint p {
+  flex: 1 1 14rem;
+}
+.rd-hint button {
+  margin-left: auto;
+}
 .rd[data-wait] .rd-early {
   display: inline;
 }
@@ -991,21 +1757,40 @@ html:has(.rd) :is(a, button, label) * {
   padding: 0;
   border: 0;
 }
-@media (max-width: 899px) {
-  /* only the progress line stays while reading; scrolling back or a tap on the text brings the bar */
-  .rd[data-bars="off"] .rd-bar:not(:focus-within) {
-    transform: translateY(calc(100% - 1px));
+@media (min-width: 900px) {
+  /* here the bar never hides */
+  .rd-hint span {
+    display: none;
+  }
+}
+/* while reading only the steps and the line of progress stay; scrolling back or a tap on the text brings the
+   tools */
+@media (max-width: 639px) {
+  .rd[data-bars="off"] .rd-bar:not(:has(.rd-tool:focus-visible)) {
+    height: var(--rd-steps);
+  }
+  .rd[data-bars="off"] .rd-bar:not(:has(.rd-tool:focus-visible)) .rd-tool {
+    display: none;
+  }
+}
+@media (min-width: 640px) and (max-width: 899px) {
+  .rd[data-bars="off"] .rd-tool:not(:focus-visible) {
+    visibility: hidden;
   }
 }
 /* a window so low that even a small bar would eat the text (page zoom of 400 %): it stands after the
    chapter instead of over it */
 @media (max-height: 300px) {
+  .rd-hint {
+    display: none;
+  }
+  .rd-top,
   .rd-bar,
   .rd-net {
     position: static;
     transform: none !important;
   }
-  .rd-after {
+  .rd-chapter:last-child .rd-after {
     padding-bottom: 1.5rem;
   }
 }
@@ -1132,6 +1917,12 @@ html:has(.rd) :is(a, button, label) * {
   color: var(--rd-accent);
   font-size: 0.875rem;
 }
+.rd-toc-read {
+  display: block;
+  color: var(--rd-soft);
+  font-size: 0.875rem;
+  font-style: normal;
+}
 .rd-toc-m {
   padding-left: 0.75rem;
   color: var(--rd-soft);
@@ -1167,6 +1958,77 @@ html:has(.rd) :is(a, button, label) * {
   .rd-toc-m {
     grid-column: 2;
     padding-left: 0;
+  }
+}
+
+/* the contents beside the text, where there is room; the room is kept free from the first paint on */
+.rd-side-toc {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .rd-reading:not([data-side="off"]) > main {
+    padding-left: var(--rd-side-w);
+  }
+  .rd-side-toc {
+    position: fixed;
+    z-index: 17;
+    top: 48px;
+    bottom: calc(var(--rd-bar) + 1px);
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    width: var(--rd-side-w);
+    border-right: 1px solid var(--rd-line);
+    background: var(--rd-bg);
+  }
+  .rd[data-side="off"] .rd-side-toc {
+    bottom: auto;
+    width: auto;
+    border-bottom: 1px solid var(--rd-line);
+  }
+  .rd[data-side="off"] .rd-side-list {
+    display: none;
+  }
+  .rd-side-fold {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 2.75rem;
+    padding: 0 1rem 0 0.75rem;
+    border: 0;
+    background: none;
+    color: var(--rd-soft);
+    font: inherit;
+    font-size: 0.875rem;
+  }
+  .rd-side-list {
+    flex: 1;
+    min-height: 0;
+    padding: 0 1rem 1.5rem 1.25rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rd-line) transparent;
+  }
+  .rd-side-list .rd-toc-m {
+    display: none;
+  }
+  .rd-side-list .rd-toc-part {
+    margin-top: 1.25rem;
+    font-size: 1.1875rem;
+  }
+  .rd-side-list .rd-toc a {
+    padding-block: 0.6rem;
+    font-size: 0.9375rem;
+  }
+  .rd-side-list .rd-toc .rd-toc-in a {
+    padding-block: 0.65rem;
+    font-size: 0.875rem;
+  }
+  .rd-side-list a[data-now] {
+    color: var(--rd-accent);
+    font-weight: 650;
   }
 }
 
@@ -1233,6 +2095,182 @@ html:has(.rd) :is(a, button, label) * {
 .rd-hits mark {
   background: color-mix(in srgb, var(--gold-line) 34%, var(--rd-bg));
   color: inherit;
+}
+
+/* more tools */
+.rd-more ul {
+  list-style: none;
+}
+.rd-more > ul {
+  margin-block: 0.25rem 1.25rem;
+}
+.rd-more > ul > li {
+  border-top: 1px solid var(--rd-line);
+}
+.rd-more > ul > li:last-child {
+  border-bottom: 1px solid var(--rd-line);
+}
+.rd-more > ul :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: var(--rd-fg);
+  font: inherit;
+  line-height: 1.35;
+  text-align: left;
+  text-decoration: none;
+}
+.rd-more-left {
+  padding-block: 0.25rem 0.5rem;
+  color: var(--rd-soft);
+}
+/* keys are for a keyboard */
+.rd-keys {
+  display: none;
+}
+@media (any-hover: hover) and (any-pointer: fine) {
+  .rd-keys {
+    display: block;
+    margin-top: 1.25rem;
+  }
+}
+.rd-keys dl > div {
+  display: flex;
+  gap: 1rem;
+  padding: 0.35rem 0;
+}
+.rd-keys dt {
+  flex: none;
+  width: 11.5rem;
+  color: var(--rd-soft);
+}
+.rd-more h3 {
+  font-family: var(--face-display);
+  font-size: min(1.25rem, 11vw);
+  font-weight: 600;
+}
+
+.rd-more button small,
+.rd-to-notes small {
+  min-width: 1.6em;
+  padding: 0 0.4em;
+  border: 1px solid var(--rd-line);
+  border-radius: 1em;
+  color: var(--rd-accent);
+  font-size: max(0.8125em, 13px);
+  line-height: 1.6;
+  text-align: center;
+}
+.rd-to-notes {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: var(--rd-link);
+  font: inherit;
+  text-align: left;
+}
+
+/* bookmarks and notes */
+.rd-tool-bookmark[aria-pressed="true"] svg {
+  fill: var(--rd-accent);
+  stroke: var(--rd-accent);
+}
+/* the ribbon at the edge of the paragraph, in the margin of the text */
+.rd-b[data-kept] {
+  position: relative;
+}
+.rd-b[data-kept]::after {
+  content: "";
+  position: absolute;
+  top: 0.35em;
+  right: calc(var(--rd-side) * -1 + 3px);
+  width: 0.8125rem;
+  height: 1.375rem;
+  background: var(--rd-accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+}
+.rd-notes ul {
+  list-style: none;
+}
+.rd-notes h3 {
+  margin-top: 1.25rem;
+  padding-bottom: 0.4rem;
+  font-family: var(--face-display);
+  font-size: min(1.25rem, 11vw);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.rd-notes > section:first-child h3 {
+  margin-top: 0.25rem;
+}
+.rd-notes-lead {
+  padding-block: 0.25rem;
+  color: var(--rd-soft);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+.rd-note-entry {
+  padding: 0.5rem 0 0.25rem;
+  border-top: 1px solid var(--rd-line);
+}
+.rd-note-entry > a {
+  display: flex;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  color: var(--rd-fg);
+  line-height: 1.4;
+  text-decoration: none;
+}
+.rd-note-entry .rd-sign {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.15rem;
+  fill: var(--rd-accent);
+}
+.rd-note-entry small {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--rd-soft);
+  font-size: 0.875rem;
+}
+.rd-notes-do {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+.rd-notes button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--rd-link);
+  font: inherit;
+  font-size: 0.9375rem;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+/* in the panel the answer stands at its lower edge */
+.rd-notes .rd-notice {
+  position: sticky;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  max-width: none;
+  margin-top: 0.5rem;
 }
 
 /* text and colours */
@@ -1348,8 +2386,46 @@ html:has(.rd) :is(a, button, label) * {
 }
 
 /* ── title page of a book ── */
-.rd-cover {
-  padding-block: 1.25rem 3rem;
+/* the header of the site stands above it (site.css: 64 px on a phone, 120 px from 769 px up) */
+.rd-front .rd-cover {
+  position: relative;
+  padding-block: calc(64px + 3.5rem) 3rem;
+}
+.rd-front .rd-shelf {
+  position: absolute;
+  top: calc(64px + 0.25rem);
+  left: var(--rd-side);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--gold-night);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+@media (min-width: 769px) {
+  .rd-front .rd-cover {
+    padding-top: calc(120px + 1.75rem);
+  }
+  .rd-front .rd-shelf {
+    top: calc(120px + 0.75rem);
+  }
+}
+html:has(.rd-front) body > .sf {
+  background: var(--night);
+}
+/* its light half runs under the header: nothing shows through */
+html:has(.rd-front) .nav:not(.nav-sheet-open) {
+  background: var(--bg);
+  backdrop-filter: none;
+}
+.rd-front [id] {
+  scroll-margin-top: calc(64px + 1rem);
+}
+@media (min-width: 769px) {
+  .rd-front [id] {
+    scroll-margin-top: calc(120px + 1rem);
+  }
 }
 .rd-cover-img {
   display: block;
@@ -1378,6 +2454,11 @@ html:has(.rd) :is(a, button, label) * {
   line-height: 1.3;
   text-decoration: none;
 }
+.rd .rd-go::selection,
+.rd .rd-go ::selection {
+  background: var(--night);
+  color: var(--gold-night);
+}
 .rd-advice {
   max-width: 26rem;
   margin: 1.25rem auto 0;
@@ -1402,6 +2483,11 @@ html:has(.rd) :is(a, button, label) * {
 .rd-contents h2:not(:first-child) {
   margin-top: 3rem;
 }
+.rd-devices {
+  margin-top: 0.5rem;
+  color: var(--rd-soft);
+  text-wrap: pretty;
+}
 .rd-files {
   margin-top: 0.5rem;
   list-style: none;
@@ -1420,19 +2506,52 @@ html:has(.rd) :is(a, button, label) * {
     --rd-base: 1.25rem;
     --rd-side: 2.5rem;
   }
+  /* low: the first lines of the text have to stand on the first screen beside the drawing */
   .rd-open {
-    padding-block: 4rem 3.5rem;
+    padding-block: 2rem 1.75rem;
+  }
+  .rd-open .rd-title {
+    font-size: 2.75rem;
+    /* full lines: a balanced one would leave the right side of the pair empty */
+    text-wrap: wrap;
+  }
+  .rd-open .rd-title::after {
+    margin-top: 1rem;
+  }
+  .rd-open .rd-time {
+    margin-top: 0.75rem;
+  }
+  .rd-open .rd-plate-words {
+    margin-top: 1rem;
+    font-size: calc(1rem * var(--rd-scale));
+    line-height: 1.45;
+  }
+  .rd-open .rd-plate-words > * + * {
+    margin-top: 0.6rem;
   }
   .rd-open-plate {
     display: grid;
-    grid-template-columns: minmax(0, 24rem) minmax(0, 32rem);
-    column-gap: 4rem;
+    --rd-plate-w: min(16rem, 24vw);
+    --rd-plate-gap: min(3rem, 4vw);
+    /* The column of the title is as wide as the title, so that it stands in the middle together with the
+       drawing. The two outer columns take what is left: without them a line across the whole width (the
+       words below, the name of a part) would make the column of the title wider than its words. */
+    grid-template-columns:
+      1fr calc(var(--rd-plate-w) + var(--rd-plate-gap)) fit-content(42rem)
+      1fr;
     align-content: center;
-    justify-content: center;
     text-align: left;
   }
   .rd-open-plate > * {
-    grid-column: 2;
+    grid-column: 3;
+  }
+  .rd-open-plate > .rd-plate-words {
+    max-width: 38rem;
+  }
+  /* A title that wraps by itself leaves its column as wide as it can be, with the air on the right. These
+     lines end where titleLines() says, so the column is as wide as the longer one. */
+  .rd-title-line {
+    display: block;
   }
   .rd-open-plate > .rd-part {
     grid-column: 1 / -1;
@@ -1440,30 +2559,69 @@ html:has(.rd) :is(a, button, label) * {
     text-align: center;
   }
   .rd-open-plate > .rd-plate {
-    grid-column: 1;
+    grid-column: 2;
     grid-row: 2 / span 5;
     /* at the top, beside the title: under a long card of words it would hang below the first screen */
     align-self: start;
-    width: 100%;
+    width: var(--rd-plate-w);
     margin: 0;
   }
   .rd-open-plate .rd-title::after {
     margin-left: 0;
   }
+  /* a list with the drawing would push the text off the first screen: it goes below, in two columns */
+  .rd-open-plate:has(.rd-plate-words .rd-list) {
+    --rd-plate-w: min(10rem, 16vw);
+  }
+  .rd-open-plate .rd-plate-words:has(.rd-list) {
+    grid-column: 1 / -1;
+    grid-row: 8;
+    max-width: 46rem;
+    margin: 1.5rem auto 0;
+    columns: 2;
+    column-gap: 3rem;
+  }
+  .rd-plate-words:has(.rd-list) li {
+    break-inside: avoid;
+  }
+  .rd-plate-words .rd-list li {
+    padding: 0.3rem 0;
+  }
   .rd-body {
-    padding-block: 3.5rem;
+    padding-block: 2.25rem 3.5rem;
   }
-  .rd-bar {
-    right: 0;
-    left: 0;
+  /* the title page: the cover and the words beside it, both together in the middle */
+  .rd-front .rd-cover {
+    display: grid;
+    grid-template-columns: auto minmax(0, max-content);
+    column-gap: clamp(3rem, 5vw, 5.5rem);
+    align-content: center;
+    align-items: start;
     justify-content: center;
-    gap: 1.5rem;
+    justify-items: start;
+    padding-bottom: 3.5rem;
+    text-align: left;
   }
-  .rd-where {
-    flex-direction: row;
-    gap: 1.25rem;
-    min-width: 24rem;
-    justify-content: center;
+  .rd-front .rd-cover > * {
+    grid-column: 2;
+    max-width: 34rem;
+  }
+  .rd-front .rd-cover-img {
+    grid-column: 1;
+    grid-row: 1 / span 9;
+    width: clamp(15rem, 19vw, 20rem);
+    margin: 0;
+  }
+  .rd-front .rd-shelf {
+    position: static;
+    margin-bottom: 0.75rem;
+  }
+  .rd-front .rd-title::after {
+    margin-left: 0;
+  }
+  .rd-front .rd-advice {
+    max-width: 30rem;
+    margin-inline: 0;
   }
   .rd-sheet {
     width: min(38rem, 92vw);
@@ -1478,11 +2636,6 @@ html:has(.rd) :is(a, button, label) * {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .rd-bar {
-    transition: none;
-  }
-}
 /* a low window: the search moves with the list, only the title and the cross stand */
 @media (max-height: 480px) {
   .rd-sheet-in:has(> .rd-search) {

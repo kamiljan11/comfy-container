@@ -3,16 +3,21 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { FULL_NOTES, READ_NOTE, SHORT_NOTES } from "../../../scripts/books/slips.ts";
+import { british } from "../../../scripts/books/british.ts";
 import { build, withNotes } from "../../../scripts/books/build-model.ts";
 import { exercises, headings } from "./matter.ts";
 import { blockStrings, bookStrings, pictureSources, plainText } from "./model.ts";
 import type { Block, Book, IdeaBlock } from "./model.ts";
 import { repeated, SAID, saidAgain, type PlateWords } from "./plate-rule.ts";
-import { setTypographically, typographic } from "./typography.ts";
+import { eachText, setTypographically, typographic } from "./typography.ts";
 
 const load = (name: string): unknown =>
   JSON.parse(readFileSync(new URL(`../../data/books/${name}.json`, import.meta.url), "utf8"));
 const books = { short: load("short") as Book, full: load("full") as Book };
+const cover = (name: string): unknown =>
+  JSON.parse(
+    readFileSync(new URL(`../../../scripts/books/cover/${name}`, import.meta.url), "utf8"),
+  );
 const plates = load("plates") as Record<string, PlateWords>;
 const chapter = (book: Book, id: string) => {
   const found = book.chapters.find((c) => c.id === id);
@@ -51,11 +56,11 @@ describe("warnings beside advice that can harm", () => {
         /pregnant or breastfeeding, under 18, underweight, have diabetes/,
         /eating disorder/,
         /medical help at once/,
+        /Charcoal can weaken medicines, birth control pills among them\./,
       ],
     ],
     ["full", "develop-conscious-healthy-lifestyle", "fasting protocols", [/pregnant/, /diabetes/]],
     ["full", "what-are-the-peak-experiences", "Psychedelics are well-documented", [/the law/]],
-    ["full", "practice-deep-reflection", "when driving a car", [/on the road/]],
     ["full", "develop-formal-spiritual-practice", "breath retention", [/water/, /driving/]],
     ["short", "develop-formal-spiritual-practice", "controlled breathing", [/water/, /driving/]],
   ];
@@ -76,7 +81,10 @@ describe("warnings beside advice that can harm", () => {
     const sessions = chapter(books[key], "activation-sessions").blocks.flatMap((b) =>
       b.kind === "practice" && notes(b.blocks).length ? [b.title] : [],
     );
-    expect(sessions).toEqual(["Dynamic Meditation Practice DMT", "Integrate Your Shattered Self"]);
+    expect(sessions).toEqual([
+      "Dynamic Meditation Technique (DMT)",
+      "Integrate Your Shattered Self",
+    ]);
   });
 
   it("stop the builder when their place is gone", () => {
@@ -119,10 +127,9 @@ describe("words of the drawings", () => {
       "Blissful State",
       "Walk the path steadily",
       "At Least Twice a Week",
-      "Chanting & Recitations",
       "What does each core quality mean to me?",
       "Deepen answers with constant questioning: Why?",
-      "Practice Mirror Gazing",
+      "Practise Mirror Gazing",
     ])
       expect(kept).toContain(line);
     expect(kept).toContain("I think, I feel, I act.");
@@ -160,9 +167,13 @@ describe("contents and exercises", () => {
         });
     }
     const at = (id: string) => exercises(books.full).find((g) => g.id === id)?.items ?? [];
-    expect(at("what-is-the-essence-of-suffering").map((e) => e.title)).toContain(
-      "Desire and Craving",
-    );
+    // chapter 1: a question in the text of the first root, the reflection after the last of the five
+    // roots, and one about all of it
+    expect(at("what-is-the-essence-of-suffering").map((e) => e.title)).toEqual([
+      "Mistaking Who We Really Are",
+      "Not Recognising Interconnectedness",
+      "The Transformative Potential of Suffering",
+    ]);
     // the only questions of a chapter do not borrow the heading they happen to stand under
     expect(at("what-are-the-levels-depth-of-the-consciousness").map((e) => e.title)).toEqual([
       "Reflection on the chapter",
@@ -180,7 +191,7 @@ describe("contents and exercises", () => {
     // the four places the reader of the evening missed
     expect(at("what-is-consciousness")).toHaveLength(1);
     expect(at("what-is-the-evolution-of-the-consciousness")[0].title).toBe(
-      "Visualizing the Cosmic Journey of Consciousness",
+      "Visualising the Cosmic Journey of Consciousness",
     );
     expect(at("practice-deep-reflection")[0].title).toBe("What to Reflect on");
     expect(at("develop-conscious-healthy-lifestyle").map((e) => e.kind)).toContain("Reflection 2");
@@ -207,6 +218,78 @@ describe("a book, not a web page", () => {
     expect(text).not.toMatch(
       /this website|newsletter|bookmark|web address|click the button|always will be|as you mentioned|A4 pages/i,
     );
+  });
+});
+
+describe("what Kamil Jan decided on 25.12.2026", () => {
+  const text = { short: "", full: "" };
+  for (const [key, book] of Object.entries(books))
+    text[key as keyof typeof books] = [...bookStrings(book), ...book.imprint, book.about].join(
+      "\n",
+    );
+  it.each(["short", "full"] as const)("%s: one title, one name for a thing", (key) => {
+    expect(text[key]).not.toMatch(/The Simplified|Simplified²/i);
+    expect(text[key]).not.toMatch(/Tune Into the Subtle|Engage in Deep Reflection/);
+    expect(text[key]).not.toMatch(/Dynamic Meditation Practice/);
+    expect(text[key]).toContain("Dynamic Meditation Technique (DMT)");
+    expect(books[key].imprint[1]).toContain(
+      "Free to read and to share, except the pictures: see Picture credits.",
+    );
+  });
+  it("the cover says the same title, and on its back words that stand in the book", () => {
+    const words = cover("words.json") as Record<string, unknown> & {
+      title: string[];
+      site: string;
+    };
+    expect(words.title.join(" ")).toBe(books.full.title.toUpperCase());
+    for (const [key, book] of Object.entries(books)) {
+      const own = words[key] as { edition: string; quote: string[] };
+      expect(own.edition).toBe(book.edition);
+      for (const sentence of own.quote) expect(text[key as keyof typeof books]).toContain(sentence);
+      const lines = (cover("letters.json") as Record<string, { text: string }[]>)[key];
+      expect(lines.map((l) => l.text)).toEqual([
+        ...words.title,
+        ...(key === "short" ? ["2"] : []),
+        book.edition,
+        "KAMIL JAN",
+      ]);
+    }
+  });
+  it("complete book: the open places of the list", () => {
+    const { full } = text;
+    expect(full).not.toMatch(/driving a car|in any way that will be helpful|nicheness/);
+    expect(full.match(/this particular root of misunderstanding/g)).toHaveLength(1);
+    expect(full.match(/really enjoyed time with people close to you/g)).toHaveLength(1);
+    expect(full).toContain("a time when you felt very stressed. How did it affect you?");
+    expect(full).toContain("If you have ever had a psychosis, talk to a doctor");
+    expect(full).toContain("two more steps: the support around you, and the activation sessions.");
+  });
+  it.each(["short", "full"] as const)("%s: every name of the seven ways without a sign", (key) => {
+    expect(books[key].front.flatMap(blockStrings).join("\n")).not.toContain("[[think]] Pract");
+  });
+  it.each([
+    ["Recognizing it, we realize", "Recognising it, we realise"],
+    ["recognizable patterns, a sizable size", "recognisable patterns, a sizable size"],
+    ["the size of a prize, analyzed", "the size of a prize, analysed"],
+    ["Center, toward the center", "Centre, towards the centre"],
+    ["How to Practice It: practice, practiced", "How to Practise It: practice, practised"],
+    [
+      "Practice Mirror Gazing. My Personal Practice",
+      "Practise Mirror Gazing. My Personal Practice",
+    ],
+    ["HOW TO PRACTICE", "HOW TO PRACTISE"],
+    [
+      "[center](https://a.b/center) https://a.b/color",
+      "[centre](https://a.b/center) https://a.b/color",
+    ],
+  ])("British spelling: %s", (typed, set) => {
+    expect(british(typed)).toBe(set);
+    expect(british(set)).toBe(set);
+  });
+  it("British spelling in every text of the books and of the drawings", () => {
+    for (const book of Object.values(books)) expect(eachText(book, british)).toEqual(book);
+    for (const [id, plate] of Object.entries(plates))
+      expect(eachText(plate.blocks ?? [], british), id).toEqual(plate.blocks ?? []);
   });
 });
 

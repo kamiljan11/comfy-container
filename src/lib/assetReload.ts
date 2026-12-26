@@ -33,6 +33,8 @@ export const RELOAD_KEY = "asset-reload";
  *   click to another page.
  * - Offline it does nothing: a reload cannot fetch the file, and it would throw away what the
  *   visitor typed (the dictionary works offline; its English entries are a lazy chunk).
+ * - Before the reload it asks whether the site answers at all. A browser can be "online" with a dead
+ *   connection; a reload then would leave an empty page where a text stood (books, 2026-12-25).
  * - Healing = one reload after the next delay. sessionStorage keeps "count:timeOfFirstFailure";
  *   after the last delay, or without storage to count in, it only logs.
  */
@@ -60,7 +62,11 @@ if(count<DELAYS.length)sessionStorage.setItem(KEY,(count+1)+":"+since);
 if(count>=DELAYS.length){console.warn("[asset-reload] "+url+" failed; giving up after "+count+" reloads");return;}
 pending=true;
 console.warn("[asset-reload] "+url+" failed; reloading in "+DELAYS[count]+" ms");
-setTimeout(function(){location.reload();},DELAYS[count]);
+setTimeout(function(){
+if(typeof fetch!=="function"){location.reload();return;}
+fetch(location.href,{method:"HEAD",cache:"no-store"}).then(function(){location.reload();},function(){
+pending=false;console.warn("[asset-reload] the site does not answer; the page stays as it is");heal(url);});
+},DELAYS[count]);
 }
 addEventListener("error",function(e){var u=assetUrl(e.target);if(u)heal(u);},true);
 function scan(){

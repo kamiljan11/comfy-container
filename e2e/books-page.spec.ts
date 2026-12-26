@@ -1,5 +1,5 @@
-// What a buyer and a publisher missed on 24.12.2026: what the books are and for whom, a look inside on a
-// phone, arrow keys that do what the page says, the printed address /#beyond, an imprint, the exercises.
+// What a buyer and a publisher missed on 24.12.2026: what the books are and for whom, the printed
+// address /#beyond, an imprint, the exercises.
 import type { Page } from "@playwright/test";
 import { expect, newBoundedContext, test } from "./fixtures";
 
@@ -33,35 +33,15 @@ for (const [lang, words] of [
   });
 }
 
-test("a phone can look inside: four pages to swipe, each opens its chapter", async ({ page }) => {
-  await page.setViewportSize(PHONE);
-  await page.goto("/ksiazki?lang=en");
-  const row = page.locator(".shelf-inside ul");
-  await row.scrollIntoViewIfNeeded();
-  const pictures = row.locator("img");
-  await expect(pictures).toHaveCount(4);
-  for (const picture of await pictures.all()) {
-    await picture.scrollIntoViewIfNeeded();
-    await expect
-      .poll(() => picture.evaluate((i: HTMLImageElement) => i.naturalWidth))
-      .toBeGreaterThan(600);
-  }
-  expect(await row.evaluate((el) => el.scrollWidth > el.clientWidth * 2)).toBe(true);
-  for (const href of await row
-    .locator("a")
-    .evaluateAll((all) => all.map((a) => a.getAttribute("href")!)))
-    expect((await page.request.get(href)).status(), href).toBe(200);
-  await row.locator("a").last().click();
-  await expect(page.locator("h1")).toHaveText("Practice Micro-Awareness");
-});
-
 for (const width of [320, 390, 900, 1280])
   test(`"continue" stands in one line at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.addInitScript(`${place("short")};${place("full")}`);
     for (const lang of ["pl", "en"]) {
       await page.goto(`/ksiazki?lang=${lang}`);
-      const go = page.getByRole("link", { name: /(Czytaj dalej|Continue reading) · 45%/ });
+      const go = page.getByRole("link", {
+        name: /(Czytaj dalej: rozdział 2 z|Continue reading: chapter 2 of) 18/,
+      });
       await expect(go).toHaveCount(2);
       for (const button of await go.all())
         expect((await button.boundingBox())!.height).toBeLessThan(62);
@@ -72,32 +52,19 @@ for (const width of [320, 390, 900, 1280])
     }
   });
 
-test("the arrow keys turn pages wherever the last click was", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/ksiazki?lang=en");
-  await page.waitForLoadState("networkidle");
-  await page.getByRole("button", { name: "Show the short version" }).click();
-  const count = page.locator(".bf-count");
-  const turns = async (act: () => Promise<unknown>) => {
-    const before = (await count.textContent())!;
-    await act();
-    await expect(count).not.toHaveText(before);
-  };
-  const press = (key: string) => turns(() => page.keyboard.press(key));
-  await expect(count).toHaveText(/^Page 1 /);
-  await press("ArrowRight");
-  await turns(() => page.getByRole("button", { name: "Next page" }).click());
-  await press("ArrowRight");
-  await press("ArrowLeft");
-  await turns(() => page.locator(".bf-book").click({ position: { x: 800, y: 300 } }));
-  await press("ArrowRight");
-  // in the search field an arrow moves the cursor, not the book
-  const at = await count.textContent();
-  await page.getByRole("button", { name: "Search the site" }).click();
-  await page.getByRole("combobox").fill("ab");
-  await page.keyboard.press("ArrowLeft");
-  await page.waitForTimeout(1500);
-  await expect(count).toHaveText(at!);
+test("one decides at the book: read, continue or take the file, and nothing else in between", async ({
+  page,
+}) => {
+  for (const size of [PHONE, { width: 1366, height: 768 }]) {
+    await page.setViewportSize(size);
+    await page.goto("/ksiazki?lang=pl");
+    await expect(page.locator("main section")).toHaveCount(1); // who wrote it
+    for (const card of await page.locator(".shelf-book").all()) {
+      const read = card.getByRole("link", { name: /^Czytaj/ });
+      expect((await read.boundingBox())!.height).toBeGreaterThanOrEqual(48);
+      await expect(card.getByRole("link", { name: /^EPUB/ })).toBeVisible();
+    }
+  }
 });
 
 test("no wave runs through words", async ({ page }) => {
@@ -158,12 +125,12 @@ test("the reader has an imprint, and leads to every exercise", async ({ page }) 
   await expect(edition).toContainText("First book edition, December 2026");
   await expect(edition).toContainText("© 2026 Kamil Jan");
 
-  await page.locator(".rd-bar a").click();
+  await page.locator(".rd-tool-contents").click();
   await page.getByRole("dialog").getByRole("link", { name: "Exercises", exact: true }).click();
   const list = page.locator("#exercises");
   await expect(list).toBeInViewport();
-  // the topic stands first, not "Reflection" five times
-  await list.getByRole("link", { name: /^Desire and Craving/ }).click();
+  // the topic stands first, and not the word "Reflection"
+  await list.getByRole("link", { name: /^Not Recognising Interconnectedness/ }).click();
   await expect(page.locator("h1")).toHaveText("What is the Essence of Suffering?");
   const seen = page.locator(":focus");
   await expect(seen).toContainText(/Reflection/);

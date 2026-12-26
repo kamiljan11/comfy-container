@@ -328,7 +328,7 @@ section {
   z-index: 1;
 }
 .container {
-  max-width: 1100px;
+  max-width: var(--page-box);
   margin: 0 auto;
   padding: 0 40px;
 }
@@ -402,7 +402,7 @@ section {
 .hero-content {
   position: relative;
   z-index: 2;
-  max-width: 1100px;
+  max-width: var(--page-box);
   margin: 0 auto;
   padding: 0 40px;
   width: 100%;
@@ -696,14 +696,10 @@ section {
 
 /* ── About ── */
 .about {
-  padding: 120px 0;
+  padding: 0 0 88px;
   background: var(--bg-alt);
   position: relative;
-  /* clip, not hidden: hidden makes .about a scroll container, and the sticky
-     .about-photo-wrap would pin to that box — which never scrolls — so the
-     photo just scrolled away. hidden stays as the fallback. */
   overflow: hidden;
-  overflow: clip;
 }
 .about::before {
   content: "";
@@ -851,7 +847,7 @@ section {
   padding: 56px 40px 28px;
 }
 .sf-grid {
-  max-width: 1200px;
+  max-width: var(--page);
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(250px, 1.4fr) repeat(5, minmax(0, 1fr));
@@ -915,7 +911,7 @@ section {
   color: var(--teal-2);
 }
 .sf-bottom {
-  max-width: 1200px;
+  max-width: var(--page);
   margin: 44px auto 0;
   padding-top: 20px;
   border-top: 1px solid var(--border);
@@ -952,16 +948,17 @@ section {
 }
 
 /* ── About internals ── */
+/* name and words on the left, the photo beside them; on a phone one under another in the order of the code */
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr 320px;
-  gap: 72px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  grid-template-rows: auto auto 1fr;
+  column-gap: 72px;
   position: relative;
   z-index: 1;
 }
-.about-inner {
-  max-width: 600px;
+.about-grid > * {
+  grid-column: 1;
 }
 .about-p {
   font-size: 18px;
@@ -985,9 +982,9 @@ section {
   font-weight: 500;
 }
 
-.about-photo-wrap {
-  position: sticky;
-  top: 132px;
+.about-grid > .about-photo {
+  grid-area: 1 / 2 / 4;
+  align-self: end;
 }
 .about-photo {
   position: relative;
@@ -1052,8 +1049,9 @@ section {
   transform: translateX(64px);
 }
 @media (prefers-reduced-motion: reduce) {
+  /* as strong as the two rules above, or they win and the rows still slide in */
   .work-row,
-  .work-row:not(.visible) {
+  .work-row:nth-child(n):not(.visible) {
     transform: none;
     transition: opacity 0.3s linear;
   }
@@ -1172,8 +1170,6 @@ section {
   display: flex;
   flex-direction: column;
   gap: 28px;
-  max-width: 940px;
-  margin: 0 auto;
   position: relative;
   z-index: 1;
 }
@@ -1753,7 +1749,14 @@ section {
 @media (max-width: 1024px) {
   .about-grid {
     grid-template-columns: 1fr 240px;
-    gap: 48px;
+    column-gap: 48px;
+  }
+  .about-grid > .omnie-head {
+    grid-column: 1 / -1;
+  }
+  .about-grid > .about-photo {
+    grid-area: 3 / 2;
+    align-self: start;
   }
   .engage-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1849,23 +1852,15 @@ section {
 
   /* ── About ── */
   .about {
-    padding: 60px 0;
+    padding: 0 0 60px;
   }
   .about-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-  .about-photo-wrap {
-    order: -1;
-    position: static;
-    width: 100%;
-    max-width: 280px;
-    margin: 0 auto;
+    display: block;
   }
   .about-photo {
-    height: auto;
-    border-radius: var(--r-lg);
-    overflow: hidden;
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto 28px;
   }
   .about-photo img {
     height: auto;
@@ -3896,7 +3891,7 @@ section {
   background: var(--bg);
   padding: 18px 0 80px;
 }
-.svc-page .container {
+.books-page .container {
   max-width: 900px;
 }
 .svc-head {
@@ -5389,37 +5384,11 @@ section {
   margin-top: 0;
 }
 
-/* ── /ksiazki reader: the books as a flipbook (BookFlip.tsx, ADR 0005) ── */
-.books-reader {
-  margin-top: 56px;
-  scroll-margin-top: calc(var(--header-h) + 16px);
-}
+/* ── /ksiazki: headings and hints of its sections (shelf.css has the rest) ── */
 .books-reader-h {
   font-family: var(--font-head);
   font-size: clamp(22px, 3vw, 28px);
   font-weight: 700;
-  color: var(--text);
-}
-.books-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
-}
-.books-tab {
-  min-height: 44px;
-  padding: 8px 16px;
-  border: 1px solid var(--border-2);
-  border-radius: 100px;
-  background: transparent;
-  color: var(--text-2);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.books-tab[aria-pressed="true"] {
-  border-color: var(--teal-2);
-  background: var(--teal-glow);
   color: var(--text);
 }
 .books-reader-hint {
@@ -5427,82 +5396,15 @@ section {
   font-size: 13.5px;
   color: var(--text-2);
 }
-.books-reader-wait {
-  display: grid;
-  place-items: center;
-  height: min(738px, 70vh);
-  border-radius: var(--r-lg);
-  background: var(--surface);
-  color: var(--text-2);
-  font-size: 14px;
-}
-.books-reader-error {
-  padding: 20px;
-  border: 1px solid var(--border-2);
-  border-radius: var(--r-lg);
-  color: var(--text-2);
-}
-.bf-stage {
-  display: flex;
-  justify-content: center;
-  padding: 12px 0;
-  border-radius: var(--r-lg);
-  outline: none;
-}
-.bf-stage:focus-visible {
-  box-shadow: 0 0 0 2px var(--teal-2);
-}
-.bf-book {
-  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 30px var(--teal-glow-2));
-}
-.bf-page {
-  background: #fff;
-  overflow: hidden;
-}
-.bf-page img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  user-select: none;
-}
-.bf-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 16px;
-}
-.bf-btn {
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--border-2);
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--text);
-  font-size: 18px;
-  cursor: pointer;
-}
-.bf-btn:hover {
-  border-color: var(--teal-2);
-}
-.bf-count {
-  min-width: 120px;
-  text-align: center;
-  font-size: 13.5px;
-  color: var(--text-2);
-  font-variant-numeric: tabular-nums;
-}
 .books-hint {
   margin-top: 14px;
   font-size: 13px;
   color: var(--text-2);
 }
 
-/* ── /o-mnie page head (the homepage opens with the hero instead) ── */
+/* ── /o-mnie: the name, first in the section about him (the homepage opens with the hero instead) ── */
 .omnie-head {
-  padding: calc(var(--header-h) + 72px) 0 24px;
-  background: var(--bg-alt);
+  padding: calc(var(--header-h) + 48px) 0 24px;
 }
 .omnie-h1 {
   font-family: var(--font-head);
@@ -5513,8 +5415,9 @@ section {
   color: var(--text);
   margin: 14px 0 28px;
 }
-.omnie-head + .about {
-  padding-top: 48px;
+.omnie-head + .section-label {
+  margin-top: 24px;
+  margin-bottom: 28px;
 }
 
 /* anchored sections land below the fixed header, not under it */
@@ -5535,7 +5438,7 @@ header[id] {
    is the plain document. */
 
 .sl {
-  --sl-max: 960px;
+  --sl-max: var(--page-box);
   --sl-pad: 40px;
   /* the colour the badge rings punch out of the connecting rails. It is the
      section background — override it if this layout is ever dropped onto a
@@ -6121,6 +6024,10 @@ header[id] {
   gap: 10px;
   margin-top: 32px;
 }
+/* one list on a phone and a tablet */
+.sl-faq-col {
+  display: contents;
+}
 .sl-faq-item {
   border: 1px solid var(--border);
   border-radius: var(--r);
@@ -6513,6 +6420,9 @@ header[id] {
   size-adjust: 102%;
 }
 :root {
+  /* the outer edges of a page, and the same with its side padding */
+  --page: 1200px;
+  --page-box: calc(var(--page) + 80px);
   --font-head: "Syne", "Syne Stand-in", system-ui, sans-serif;
   --font-body: "Inter", "Inter Stand-in", system-ui, sans-serif;
   --font-serif: "Newsreader", "Newsreader Stand-in", Georgia, "Times New Roman", serif;
@@ -6697,8 +6607,8 @@ header[id] {
   .omnie-head .hero-stats {
     padding: 8px 0 12px;
   }
-  .omnie-head + .about {
-    padding-top: 28px;
+  .omnie-head + .section-label {
+    margin-top: 36px;
   }
 }
 
@@ -8526,9 +8436,6 @@ body:has(.slw-page) .cursor-ptr.hovering .cursor-nib path:first-child {
 
 /* A laptop screen is lower than the hero wants: smaller type and gaps, so the first screen holds it all */
 @media (min-width: 1025px) and (max-height: 880px) {
-  .hero-h1 {
-    font-size: min(7vw, 4.6rem);
-  }
   .hero-eyebrow {
     margin-bottom: 18px;
   }
@@ -9158,5 +9065,330 @@ body:has(.slw-page) .cursor-ptr.hovering .cursor-nib path:first-child {
 @media (max-width: 768px) {
   .svf-group legend {
     font-size: 14px;
+  }
+}
+
+/* ── One composed page on a computer (Kamil, 25.12.2026) ────────────────────
+   Pages looked like a list stuck to the left edge. Three rules, for every page from 1001px up (a phone
+   and a tablet keep their single column):
+   1. Head, section titles, content and footer share one pair of outer edges: --page.
+   2. A title does not stand alone on the left: what explains it stands beside it, on the right.
+   3. A list fills its row to the end (.fill-rows), so no row stops halfway.
+   Running text keeps its 60-75 letters, next to something or in the middle of the page.
+   e2e/layout-balance.spec.ts measures it. */
+@media (min-width: 1001px) {
+  .nav {
+    padding-inline: max(24px, calc((100% - var(--page)) / 2));
+  }
+
+  /* titles: the words on the left, the sentence about them on the right, ending on one line */
+  .offer-head,
+  .svc-head:not(.shelf-head),
+  .svc-group,
+  .sl-sec-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: 72px;
+    align-items: end;
+  }
+  .svc-head:not(.shelf-head),
+  .svc-group {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+  .offer-head {
+    margin: 10px 0 40px;
+  }
+  .offer-head > :is(.offer-title, .offer-lead) {
+    margin: 0;
+  }
+  .svc-head:not(.shelf-head) > .svc-eyebrow,
+  .svc-group > .svc-index-grid {
+    grid-column: 1 / -1;
+  }
+  .svc-head:not(.shelf-head) > .svc-lead,
+  .sl-sec-head > .sl-sec-lead {
+    margin: 0 0 4px;
+  }
+  .svc-group > p {
+    margin: 0;
+  }
+  .svc-group > .svc-index-grid {
+    margin-top: 24px;
+  }
+  .svc-index-grid {
+    margin-bottom: 64px;
+  }
+  .sl-sec-head {
+    max-width: none;
+  }
+  .sl-sec-head > * {
+    grid-column: 1;
+    justify-self: start;
+  }
+  .sl-sec-head > .sl-sec-lead {
+    grid-column: 2;
+  }
+  .sl-sec-head > .sl-h2:last-child {
+    grid-column: 1 / -1;
+  }
+  .sl-h2,
+  .svc-head h1 {
+    text-wrap: balance;
+  }
+
+  /* a list of any length ends its last row at the right edge: three in a row, and what is left over
+     (one or two) shares the last rows in halves */
+  .fill-rows {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .fill-rows > * {
+    grid-column: span 2;
+  }
+  .fill-rows > :nth-last-child(2):nth-child(3n + 1),
+  .fill-rows > :nth-last-child(2):nth-child(3n + 1) ~ *,
+  .fill-rows > :nth-last-child(4):nth-child(3n + 1),
+  .fill-rows > :nth-last-child(4):nth-child(3n + 1) ~ * {
+    grid-column: span 3;
+  }
+
+  /* one distance between sections on every page */
+  .sl-sec,
+  .sl-sec-last {
+    padding-top: 88px;
+  }
+  .sl-mid {
+    margin-top: 88px;
+  }
+  .cap,
+  .engage {
+    padding: 88px 0;
+  }
+  .contact {
+    padding: 88px 0 120px;
+  }
+
+  /* home, first screen: two lines, the first as wide as the page: three short ones left the right half empty */
+  .hero-h1 {
+    font-size: min(5.9vw, 5.1rem);
+  }
+  .hero-h1 .line-mask:not(:last-child) {
+    display: inline-block;
+    vertical-align: top;
+  }
+  .hero-h1 .line-mask:nth-child(2) {
+    margin-left: 0.28em;
+  }
+
+  /* home, ways to help: the drawing of the chosen one, as on its own page */
+  .sol-tab {
+    padding-block: 13px;
+  }
+  .sol-wrap {
+    align-items: stretch;
+  }
+  /* as tall as the list beside it, before the drawing is there too */
+  .sol-panel {
+    position: static;
+    display: flex;
+    flex-direction: column;
+  }
+  .sol-art {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto 24px;
+    aspect-ratio: 16 / 9;
+  }
+  .sol-cta {
+    align-self: flex-start;
+    margin-top: auto;
+  }
+
+  /* the figure stands inside the same edges as the text */
+  .contact-photo {
+    right: max(3%, calc((100% - var(--page)) / 2));
+  }
+  .contact:not(.contact-home) {
+    text-align: left;
+  }
+  .contact:not(.contact-home) .contact-inner {
+    margin: 0;
+  }
+  .contact:not(.contact-home) .contact-alts {
+    justify-content: flex-start;
+  }
+  .contact-sig {
+    justify-content: flex-start;
+  }
+
+  /* a service or an area */
+  .sl-h1 {
+    max-width: none;
+    text-wrap: balance;
+  }
+  .sl-hero-art {
+    max-width: none;
+  }
+  .sl-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sl-uses,
+  .sl-faq {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* two columns of their own: an opened question moves only what stands under it */
+  .sl-faq {
+    align-items: start;
+  }
+  .sl-faq-col {
+    display: grid;
+    gap: 10px;
+  }
+  .sl-flow {
+    display: grid;
+    gap: 36px 40px;
+  }
+  .sl-step,
+  .sl-step:last-child {
+    padding-bottom: 0;
+  }
+  .sl-step:last-child::before {
+    display: block;
+  }
+  .sl-proof {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    grid-template-rows: auto 1fr auto;
+    column-gap: 56px;
+    padding: 40px;
+  }
+  .sl-proof > * {
+    grid-column: 2;
+  }
+  .sl-proof > .sl-eyebrow {
+    grid-area: 1 / 1;
+    justify-self: start;
+  }
+  .sl-proof > .sl-h2 {
+    grid-area: 2 / 1 / 4;
+  }
+  .sl-proof > .sl-sec-lead {
+    grid-row: 1 / 3;
+    margin-top: 0;
+  }
+  .sl-cta-form:not(:has(.svf)) .sl-cta-copy {
+    align-self: center;
+  }
+
+  /* the forms: name and address on one line */
+  .kontakt-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kontakt-form > * {
+    grid-column: 1 / -1;
+  }
+  .kontakt-form > label:nth-of-type(1) {
+    grid-column: 1;
+  }
+  .kontakt-form > label:nth-of-type(2) {
+    grid-column: 2;
+  }
+  .kontakt-form > .kontakt-send {
+    justify-self: start;
+  }
+  .kontakt-grid {
+    gap: 72px;
+    align-items: stretch;
+  }
+  /* the list of what you leave with ends where the form ends */
+  .kontakt-info {
+    display: flex;
+    flex-direction: column;
+  }
+  .kontakt-info .kontakt-h2 + .kontakt-steps + .kontakt-h2 {
+    margin-top: auto;
+    padding-top: 36px;
+  }
+
+  /* the way to the other pages: rows of labels of any number, in the middle under the last card */
+  .sl-more {
+    text-align: center;
+  }
+  .sl-more .sl-more-grid {
+    justify-content: center;
+  }
+
+  /* blog: the newest post across the page, the rest three in a row */
+  .blog-list {
+    max-width: none;
+    gap: 20px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .blog-item {
+    grid-column: span 2;
+  }
+  .blog-item:nth-last-child(2):nth-child(3n + 2),
+  .blog-item:nth-last-child(2):nth-child(3n + 2) ~ *,
+  .blog-item:nth-last-child(4):nth-child(3n + 2),
+  .blog-item:nth-last-child(4):nth-child(3n + 2) ~ * {
+    grid-column: span 3;
+  }
+  .blog-item:first-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+  }
+  .blog-item:first-child .blog-media {
+    margin: -26px 0 -26px -28px;
+  }
+  .blog-item:first-child .blog-thumb {
+    border-radius: var(--r-lg) 0 0 var(--r-lg);
+  }
+  .blog-item:first-child h2 {
+    font-size: 30px;
+    line-height: 1.2;
+  }
+
+  /* 404 and the error screen: the ways on in one row */
+  .msg-links {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+
+  .cs-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 56px;
+    align-items: end;
+    padding: 0;
+  }
+  .cs-head > .cs-intro {
+    margin: 0;
+  }
+}
+
+/* where both fit (the two buttons and the three figures side by side) */
+@media (min-width: 1280px) {
+  /* home, first screen: under the title the words on the left, the figures on the right */
+  .hero {
+    padding-bottom: 64px;
+  }
+  .hero-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: 72px;
+  }
+  .hero-content > * {
+    grid-column: 1;
+  }
+  .hero-content > :is(.hero-eyebrow, .hero-h1) {
+    grid-column: 1 / -1;
+  }
+  .hero-content > .hero-stats {
+    grid-area: 3 / 2 / 6;
+    align-self: end;
+    padding: 0;
   }
 }

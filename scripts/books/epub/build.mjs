@@ -1,14 +1,22 @@
 // Builds the EPUB 3 of both books from the same model as the PDF and the reader:
 //   node scripts/books/epub/build.mjs [short|full]
 //   python3 -I scripts/books/epub/check.py public/books/*.epub
+//   node scripts/books/epub/grey.mjs public/books/*.epub
+//   node scripts/books/epub/pages.mjs public/books/*.epub
 // Input: src/data/books/*.json, public/books/{plates,figures,cover-*.jpg}. Output: public/books/*.epub.
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, parse } from "node:path";
-import sharp from "sharp";
 import { MARKS, pictureSources, plainText } from "../../../src/lib/books/model.ts";
 import { CREDITS_TITLE, readerPages } from "../../../src/lib/reader/pages.ts";
 import { META } from "../pdf/meta.mjs";
+import {
+  cover as coverPicture,
+  drawing as drawingPicture,
+  isTall,
+  photo,
+  signPicture,
+} from "./pictures.mjs";
 import {
   backPage,
   chapterPage,
@@ -28,17 +36,10 @@ const BOOKS = join(ROOT, "public/books");
 const json = (name) =>
   JSON.parse(readFileSync(join(ROOT, "src/data/books", `${name}.json`), "utf8"));
 const read = (path) => readFileSync(join(BOOKS, path), "utf8");
-/** Widest picture: sharp on a tablet, small enough for a phone. */
-const PICTURE = 1200;
 
-/** One drawing hand for the signs: the SVG of the plates, without its own gold. */
+/** Where a page finds the author's signs; the files come in with the first page that shows one. */
 const signs = Object.fromEntries(
-  Object.keys(MARKS).map((name) => [
-    name,
-    read(`plates/signs/${name}.svg`)
-      .replace(/ color="[^"]*"/, "")
-      .trim(),
-  ]),
+  Object.keys(MARKS).map((name) => [name, `../images/sign-${name}.png`]),
 );
 
 const uuid = (text) => {
@@ -55,10 +56,10 @@ async function build(key) {
   const items = [];
   const add = (name, data, type, properties) =>
     items.push({ name, data, type, properties, id: name.replace(/[^a-z0-9]+/gi, "-") });
-  const svg = (id) => {
-    const name = `images/${id}.svg`;
+  const plate = async (id) => {
+    const name = `images/${id}.png`;
     if (!items.some((i) => i.name === name))
-      add(name, read(`plates/${id}-phone.svg`), "image/svg+xml");
+      add(name, await drawingPicture(read(`plates/${id}-phone.svg`)), "image/png");
     return { src: `../${name}`, alt: plates[id]?.alt ?? "" };
   };
 
@@ -73,14 +74,8 @@ async function build(key) {
       console.warn(`${key}: no picture for "${id}", caption only`);
       continue;
     }
-    const data = await sharp(join(BOOKS, "figures", file))
-      .rotate()
-      .flatten({ background: "#ffffff" })
-      .resize({ width: PICTURE, height: PICTURE * 1.4, fit: "inside", withoutEnlargement: true })
-      .jpeg({ quality: 80, mozjpeg: true })
-      .toBuffer();
-    add(`images/${id}.jpg`, data, "image/jpeg");
-    figures[id] = `../images/${id}.jpg`;
+    add(`images/${id}.jpg`, await photo(join(BOOKS, "figures", file), id), "image/jpeg");
+    figures[id] = { src: `../images/${id}.jpg`, tall: await isTall(items.at(-1).data) };
   }
 
   const ctx = { book: key, signs, figure: (id) => figures[id] };
@@ -95,20 +90,14 @@ async function build(key) {
       quiet: s.entry,
     }));
   const text = (name, title, body, type, role) => {
-    const xhtml = page(title, body, type, role);
-    add(
-      `text/${name}.xhtml`,
-      xhtml,
-      "application/xhtml+xml",
-      xhtml.includes("<svg") ? "svg" : undefined,
-    );
+    add(`text/${name}.xhtml`, page(title, body, type, role), "application/xhtml+xml");
     spine.push(items.at(-1).id);
     return `text/${name}.xhtml`;
   };
 
   add(
     "images/cover.jpg",
-    readFileSync(join(BOOKS, `cover-${key}.jpg`)),
+    await coverPicture(join(BOOKS, `cover-${key}.jpg`)),
     "image/jpeg",
     "cover-image",
   );
@@ -134,8 +123,8 @@ async function build(key) {
     if (p.opensPart) {
       const own = p.opensPart.picture;
       const drawing = own
-        ? { src: figures[own.id], alt: own.alt }
-        : svg(`part-${p.opensPart.number}`);
+        ? { ...figures[own.id], alt: own.alt }
+        : await plate(`part-${p.opensPart.number}`);
       const title = plainText(p.opensPart.title);
       const href = text(
         `part-${p.opensPart.number}`,
@@ -157,7 +146,7 @@ async function build(key) {
     if (p.kind === "chapter") {
       const drawing =
         p.plate && existsSync(join(BOOKS, `plates/${p.plate.id}-phone.svg`))
-          ? svg(p.plate.id)
+          ? await plate(p.plate.id)
           : undefined;
       const href = text(
         p.id,
@@ -195,6 +184,10 @@ async function build(key) {
       children: [],
     });
   }
+
+  for (const [name, src] of Object.entries(signs))
+    if (items.some((i) => typeof i.data === "string" && i.data.includes(src)))
+      add(src.slice(3), await signPicture(read(`plates/signs/${name}.svg`)), "image/png");
 
   // `hidden` keeps a level off the printed page of contents; the menu of the device still has it
   const entries = (nodes) =>
@@ -278,12 +271,13 @@ ${spine.map((id) => `<itemref idref="${id}"/>`).join("\n")}
 
 /** The cover is a picture of words: they are its description, and then the drawing. */
 function coverAlt(book, meta) {
+  const man =
+    "a man in a hat, drawn in white lines and seen from behind, goes with a lamp in his hand";
   const drawing = {
-    short: "a golden spiral that winds out from a light",
-    full: "a spiral of stars around a light",
+    short: `Under the title, ${man} into a dark square.`,
+    full: `Under the title, ${man} into a dark doorway.`,
   };
-  const { goals, from } = meta.coverWords;
-  return `The ${book.title}. ${book.edition}. ${goals.join(". ")}. ${meta.author}. ${from}. Under the title, ${drawing[book.key]}.`;
+  return `${book.title}. ${book.edition}. ${meta.author}. ${drawing[book.key]}`;
 }
 
 /** Contents in the old form, for e-readers from before EPUB 3. */

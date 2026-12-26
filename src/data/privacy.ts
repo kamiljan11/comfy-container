@@ -1,4 +1,5 @@
 import { type Lang } from "../i18n";
+import { GURU } from "../lib/guru/settings";
 
 /**
  * The privacy policy (/polityka-prywatnosci), as data.
@@ -14,8 +15,14 @@ import { type Lang } from "../i18n";
  * - the rate limiters of the forms and of the chat keep the IP address in server memory for 10
  *   minutes after the last request they counted, then drop it (src/server/rateLimit.ts, used by
  *   lead.server.ts, waitlist.server.ts, slowniczekSuggest.server.ts and bot.server.ts);
+ * - the guru of the books sends the question, the last turns and the place in the book to Anthropic
+ *   and stores none of it; the talk lives in the memory of the open page (src/lib/guru/talk.ts), the
+ *   ledger gets keyed hashes of the network and of a random number for a day (src/server/guru.guard.ts,
+ *   ADR 0020); the number sits in localStorage until midnight UTC (src/lib/guru/visitor.ts); the consent
+ *   is asked for before the first question and kept in localStorage (src/lib/guru/consent.ts);
  * - the language choice sits in localStorage (src/hooks/useLang.ts);
- * - the reader of the books keeps the place and the look in localStorage (src/lib/reader/storage.ts) and a
+ * - the reader of the books keeps the place and the look in localStorage (src/lib/reader/storage.ts), the
+ *   bookmarks, marked words and notes there too (src/lib/reader/notes.ts), and a
  *   copy of the book and its pages in the browser's cache (src/lib/reader/held.ts, public/ksiazki-sw.js);
  * - fonts load from Google Fonts; the site runs on Vercel;
  * - the /slowniczek form mails suggestions to Kamil; a given email is stored in Resend only after
@@ -70,6 +77,15 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
         ],
       },
       {
+        h: "Guru przy książkach",
+        p: [
+          "Przy książkach (/ksiazki) możesz zapytać Guru, czyli czat AI o ich treści. Pytanie, ostatnie wypowiedzi rozmowy i miejsce w książce, które czytasz, trafiają do modelu AI (Anthropic, USA), który przygotowuje odpowiedź. Strona nie zapisuje rozmowy, także w przeglądarce: znika po odświeżeniu albo zamknięciu karty, a logi serwera nie zawierają jej treści. Anthropic usuwa pytania i odpowiedzi do 30 dni, a dłużej trzyma tylko to, co narusza jego zasady albo czego wymaga prawo.",
+          "Pytania o wiarę, zdrowie i życie wewnętrzne mogą być danymi wrażliwymi (art. 9 RODO). Decydujesz, co piszesz; nie podawaj nazwisk ani danych, po których można rozpoznać Ciebie albo kogoś innego. Podstawa prawna: art. 6 ust. 1 lit. f RODO (odpowiedź na Twoje pytanie), a dla danych wrażliwych Twoja wyraźna zgoda, art. 9 ust. 2 lit. a RODO. Guru pyta o nią przed pierwszym pytaniem, a bez niej nic nie wysyła. To, że zgoda padła, pamięta tylko Twoja przeglądarka (localStorage). Cofniesz ją w oknie Guru przyciskiem „Cofnij zgodę”.",
+          "Pytanie, które brzmi jak kryzys, na przykład o samobójstwie albo przemocy, strona rozpoznaje jeszcze w przeglądarce. Zwykle nigdzie go nie wysyła, tylko pokazuje telefony pomocy.",
+          `Żeby jedna osoba dostawała ${GURU.visitor.day} odpowiedzi dziennie i nikt nie nadużywał Guru, serwer liczy pytania. Przy pierwszym pytaniu daje Twojej przeglądarce losowy numer i zapisuje przy nim, ile odpowiedzi zostało na dziś, o której wrócą i czy skończyły się Tobie, czy całej sieci (localStorage, kj-guru-visitor). Numer nie mówi nic o Tobie ani o pytaniach i służy tylko do liczenia. Działa do północy czasu UTC, a przy następnym wejściu do Guru przeglądarka go usuwa; wcześniej usuniesz go, czyszcząc dane tej strony w przeglądarce. Z jednej sieci (dom, biuro, telefony jednego operatora) można dostać ${GURU.network.answers} odpowiedzi dziennie. Do liczenia serwer zapisuje na Vercelu zaszyfrowane skróty numeru i adresu sieci, inne każdego dnia. Skróty tracą ważność po 24 godzinach i znikają przy następnym pytaniu, które ktokolwiek zada. Odpowiedzi na często powtarzane pytania trzyma w pamięci do 24 godzin, bez pytania i bez informacji, kto pytał.`,
+        ],
+      },
+      {
         h: "Lista oczekujących na kurs",
         p: [
           "Formularz na stronie kursu (/kurs) zbiera adres e-mail, opcjonalnie imię, odpowiedź, do czego chcesz używać Claude, i opcjonalnie, czy już go używasz. Używam ich, żeby wysłać Ci podziękowanie za zapis, dać znać, gdy kurs ruszy, i wiedzieć, dla kogo go przygotowuję.",
@@ -91,7 +107,7 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
           "Żeby chronić formularz i czat przed automatycznym zalewaniem, serwer pamięta adres IP przez 10 minut, tylko w pamięci, bez zapisu na dysk. Serwery hostingu (Vercel) prowadzą standardowe logi techniczne.",
           "Czcionki ładują się z Google Fonts, więc Twoja przeglądarka łączy się z serwerami Google, które widzą adres IP.",
           "Niektóre wpisy na blogu pokazują moje filmy z YouTube. Dopóki nie klikniesz w film, strona nie łączy się z YouTube. Po kliknięciu odtwarzacz ładuje się z youtube-nocookie.com (tryb rozszerzonej prywatności YouTube, usługa Google), który może zapisać w przeglądarce własne dane i widzi adres IP.",
-          "W przeglądarce zapisuję wybrany język strony (localStorage), a gdy czytasz tu książkę, także miejsce, w którym kończysz, wybrany wygląd tekstu i kopię książki do czytania bez internetu; nic z tego nie trafia do mnie. Strona nie używa narzędzi analitycznych ani ciasteczek reklamowych.",
+          "W przeglądarce zapisuję wybrany język strony (localStorage), a gdy czytasz tu książkę, także miejsce, w którym kończysz, przeczytane rozdziały, wybrany wygląd tekstu, Twoje zakładki, zaznaczenia i notatki oraz kopię książki do czytania bez internetu; nic z tego nie trafia do mnie. Strona nie używa narzędzi analitycznych ani ciasteczek reklamowych.",
         ],
       },
       {
@@ -145,6 +161,15 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
         ],
       },
       {
+        h: "The guru next to the books",
+        p: [
+          "Next to the books (/ksiazki) you can ask the Guru, an AI chat about what they say. Your question, the last few turns of the talk and the place in the book you are reading go to an AI model (Anthropic, USA) that writes the reply. The site does not store the talk, not even in your browser: it is gone when you reload or close the tab, and the server logs hold none of its words. Anthropic deletes questions and answers within 30 days and keeps longer only what breaks its rules or what the law requires.",
+          "Questions about faith, health and inner life can be sensitive data (Art. 9 GDPR). You decide what you write; leave out names and anything that identifies you or somebody else. Legal basis: Art. 6(1)(f) GDPR (answering your question) and, for sensitive data, your explicit consent, Art. 9(2)(a) GDPR. The Guru asks for it before the first question and sends nothing without it. That you agreed is remembered only by your browser (localStorage). You take it back in the window of the Guru with the button “Take back my consent”.",
+          "A question that sounds like a crisis, for example about suicide or violence, is recognised in your browser. As a rule it is sent nowhere, the page shows help lines instead.",
+          `So that one person gets ${GURU.visitor.day} answers a day and nobody abuses the Guru, the server counts questions. With your first question it gives your browser a random number and notes next to it how many answers are left today, when they come back, and whether it is you or your network that has run out (localStorage, kj-guru-visitor). The number says nothing about you or your questions and serves only to count. It works until midnight UTC, and your browser removes it when you next come to the Guru; to delete it earlier, clear the data of this site in your browser. One network (a home, an office, the phones of one operator) can get ${GURU.network.answers} answers a day. To count, the server stores keyed hashes of the number and of the network address on Vercel, different ones every day. The hashes expire after 24 hours and are gone with the next question that anybody asks. Answers to questions that are asked often stay in memory for up to 24 hours, without the question and without a trace of who asked.`,
+        ],
+      },
+      {
         h: "Course waitlist",
         p: [
           "The form on the course page (/kurs) collects your email address, optionally your first name, what you want to use Claude for and, optionally, whether you already use it. I use them to send you a thank-you for signing up, to tell you when the course opens, and to know who I am preparing it for.",
@@ -166,7 +191,7 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
           "To protect the form and the chat from automated floods, the server remembers the IP address for 10 minutes, in memory only, never written to disk. The hosting servers (Vercel) keep standard technical logs.",
           "Fonts load from Google Fonts, so your browser connects to Google's servers, which see your IP address.",
           "Some blog posts show my YouTube videos. Until you click a video, the page does not connect to YouTube. After the click the player loads from youtube-nocookie.com (YouTube's privacy-enhanced mode, a Google service), which may store its own data in your browser and sees your IP address.",
-          "The site saves in your browser the language you picked (localStorage) and, when you read a book here, the place where you stop, the look of the text you chose and a copy of the book for reading without a connection; none of this is sent to me. It uses no analytics tools and no advertising cookies.",
+          "The site saves in your browser the language you picked (localStorage) and, when you read a book here, the place where you stop, the chapters you have read, the look of the text you chose, your bookmarks, marked words and notes, and a copy of the book for reading without a connection; none of this is sent to me. It uses no analytics tools and no advertising cookies.",
         ],
       },
       {

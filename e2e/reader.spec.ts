@@ -1,7 +1,9 @@
 // The text reader of the books (ADR 0019): every word is in the HTML, the look and the place stay on the
 // device, nothing scrolls sideways, and every control is big enough for a thumb.
 import { readFileSync } from "node:fs";
+import type { Response } from "@playwright/test";
 import { blockStrings, plainText, type Block, type Book } from "../src/lib/books/model";
+import { withoutBareHeadings } from "../src/lib/reader/screen";
 import { expect, newBoundedContext, test } from "./fixtures";
 
 const CHAPTER = "/ksiazki/short/what-is-the-essence-of-suffering";
@@ -22,7 +24,8 @@ for (const key of ["short", "full"]) {
     const page = await context.newPage();
     const { front, chapters, back } = book(key);
     const all = [
-      { id: "opening", title: "", blocks: front },
+      // a heading with nothing under it is not shown (src/lib/reader/screen.ts)
+      { id: "opening", title: "", blocks: withoutBareHeadings(front) },
       ...chapters,
       { id: "after", title: "", blocks: back },
     ];
@@ -82,24 +85,25 @@ test("size, colours and spacing change at once, keep the paragraph, and are reme
 
 test("the books page and the title page lead back to the paragraph", async ({ page }) => {
   await page.goto(CHAPTER);
-  await page.locator("#b10").evaluate((el) => {
+  await expect(page.locator(".rd[data-ready]")).toBeVisible(); // a busy machine draws the page first
+  await page.locator("#b4").evaluate((el) => {
     window.scrollTo(0, window.scrollY + el.getBoundingClientRect().top - 20);
   });
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem("kj-reader-place-short")))
-    .toContain('"block":10');
+    .toContain('"block":4');
 
   await page.goto("/ksiazki");
   const go = page.getByRole("link", { name: /Czytaj dalej/ });
   await expect(go).toBeVisible();
   await go.click();
-  await expect(page).toHaveURL(/what-is-the-essence-of-suffering.*#b10$/);
+  await expect(page).toHaveURL(/what-is-the-essence-of-suffering.*#b4$/);
   await expect
-    .poll(() => page.locator("#b10").evaluate((el) => Math.abs(el.getBoundingClientRect().top)))
+    .poll(() => page.locator("#b4").evaluate((el) => Math.abs(el.getBoundingClientRect().top)))
     .toBeLessThan(60);
 
   await page.goto("/ksiazki/short");
-  await expect(page.getByRole("link", { name: /Czytaj dalej/ })).toHaveAttribute("href", /#b10$/);
+  await expect(page.getByRole("link", { name: /Czytaj dalej/ })).toHaveAttribute("href", /#b4$/);
   // the contents say where that was
   await expect(page.locator(".rd-toc a", { has: page.locator(".rd-toc-mark") })).toContainText(
     "What Is The Essence of Suffering?",
@@ -148,7 +152,8 @@ test("only looking into a chapter does not lose the place", async ({ page }) => 
 
 test("contents, search and next chapter are one tap away", async ({ page }) => {
   await page.goto(CHAPTER);
-  await page.locator(".rd-bar a").click();
+  await expect(page.locator(".rd[data-ready]")).toBeVisible(); // a busy machine draws the page first
+  await page.locator(".rd-tool-contents").click();
   const sheet = page.getByRole("dialog", { name: "Spis treści" });
   await expect(sheet.locator("[aria-current]")).toContainText("What Is The Essence of Suffering?");
   await sheet.getByRole("searchbox").fill("compassion");
@@ -159,11 +164,12 @@ test("contents, search and next chapter are one tap away", async ({ page }) => {
   await expect(page).not.toHaveURL(new RegExp(CHAPTER));
 
   await page.goto(CHAPTER);
+  await expect(page.locator(".rd[data-ready]")).toBeVisible(); // a busy machine draws the page first
   await page.locator(".rd-next").scrollIntoViewIfNeeded();
   const saved = () => page.evaluate(() => localStorage.getItem("kj-reader-place-short") ?? "");
   await expect.poll(saved).toContain("essence-of-suffering");
-  await page.locator(".rd-next").click();
-  await expect(page.locator("h1")).toHaveText("What Is Spirituality?");
+  await page.locator(".rd-next").first().click(); // the next chapter stands below already
+  await expect(page.locator("[data-here] h1")).toHaveText("What Is Spirituality?");
   // reading on moves the place along, although nothing was scrolled here yet
   await expect.poll(saved).toContain("what-is-spirituality");
   expect(await page.evaluate(() => window.scrollY)).toBeLessThan(5);
@@ -171,6 +177,7 @@ test("contents, search and next chapter are one tap away", async ({ page }) => {
 
 test("a tap on the text or a swipe never turns a page", async ({ page }) => {
   await page.goto(CHAPTER);
+  await expect(page.locator(".rd[data-ready]")).toBeVisible(); // a busy machine draws the page first
   const url = page.url().split("?")[0];
   await page.mouse.wheel(0, 900);
   await expect(page.locator(".rd")).toHaveAttribute("data-bars", "off");
@@ -179,7 +186,6 @@ test("a tap on the text or a swipe never turns a page", async ({ page }) => {
     .nth(3)
     .click({ position: { x: 5, y: 5 } });
   await expect(page.locator(".rd")).toHaveAttribute("data-bars", "on");
-  await page.keyboard.press("ArrowRight");
   await page.mouse.wheel(400, 0);
   expect(page.url().split("?")[0]).toBe(url);
 });
@@ -258,7 +264,7 @@ test("controls are at least 44 px", async ({ page }) => {
   await page.getByRole("button", { name: "Tekst i kolory" }).click();
   expect(await small("dialog[open] button, dialog[open] label")).toEqual([]);
   await page.keyboard.press("Escape");
-  await page.locator(".rd-bar a").click();
+  await page.locator(".rd-tool-contents").click();
   expect(await small("dialog[open] a, dialog[open] button")).toEqual([]);
 });
 
@@ -309,10 +315,25 @@ test("text stands out enough in every theme", async ({ page }) => {
         for (const el of document.querySelectorAll(".rd *")) {
           const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent?.trim());
           if (!own || !el.getClientRects().length || el.closest("script, .rd-skip")) continue;
-          const a = light(rgba(getComputedStyle(el).color));
-          const b = light(ground(el));
-          const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-          if (ratio < 4.5) out.add(`${el.className || el.tagName} ${ratio.toFixed(2)}`);
+          const under = ground(el);
+          const check = (ink: number[], paper: number[], what: string) => {
+            const [a, b] = [light(ink.slice(0, 3)), light(paper.slice(0, 3))];
+            const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+            if (ratio < 4.5)
+              out.add(
+                `${el.className || el.tagName}${what} ${ratio.toFixed(2)} [${el.textContent?.trim().slice(0, 30)}] in ${el.parentElement?.className}`,
+              );
+          };
+          check(rgba(getComputedStyle(el).color), under, "");
+          // the same words marked by a finger or a mouse
+          const marked = getComputedStyle(el, "::selection");
+          const tint = rgba(marked.backgroundColor);
+          const share = tint[3] / 255;
+          check(
+            rgba(marked.color),
+            under.map((v, i) => tint[i] * share + v * (1 - share)),
+            " marked",
+          );
         }
         return [...out];
       });
@@ -355,7 +376,7 @@ test("no error in the console, and a chapter is light", async ({ page }) => {
   // the site's own bundle and faces are not counted: they are the same on every page
   const sizes: Promise<number>[] = [];
   const answers: number[] = [];
-  page.on("response", (r) => {
+  const onResponse = (r: Response) => {
     const own = /\/ksiazki|\/books\/|_serverFn/.test(r.url());
     if (!own || !r.ok() || r.request().serviceWorker()) return;
     const size = r.body().then((b) => {
@@ -363,7 +384,8 @@ test("no error in the console, and a chapter is light", async ({ page }) => {
       return b.length;
     });
     sizes.push(size);
-  });
+  };
+  page.on("response", onResponse);
   await page.goto("/ksiazki");
   await page
     .getByRole("link", { name: /^Czytaj/ })
@@ -373,6 +395,7 @@ test("no error in the console, and a chapter is light", async ({ page }) => {
   // the text itself came with one small answer, not with the whole book
   expect(answers[0]).toBeLessThan(60_000);
   await page.waitForLoadState("networkidle");
+  page.off("response", onResponse); // a picture that comes later is not waited for
   expect(errors).toEqual([]);
   expect(foreign).toEqual([]);
   // read while the page is still open: on a busy machine a late body used to fail the test after its end
@@ -387,6 +410,7 @@ test("the files are named by what they are for, and they are there", async ({ pa
   await page.goto("/ksiazki");
   await expect(page.getByRole("link", { name: "EPUB na telefon albo czytnik" })).toHaveCount(2);
   await expect(page.getByRole("link", { name: "PDF na komputer i do druku" })).toHaveCount(2);
+  await expect(page.getByText("na Kindle wyślesz go przez Send to Kindle")).toHaveCount(1);
   for (const href of await page
     .locator(".shelf-files a")
     .evaluateAll((all) => all.map((a) => a.getAttribute("href")!))) {

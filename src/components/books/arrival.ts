@@ -1,6 +1,8 @@
 import { useRouter } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect, type RefObject } from "react";
 import { CREDITS, EDITION, EXERCISES, findPlaces } from "../../lib/reader/pages";
+import { wayToSpot } from "./spot";
+import { isStep } from "./step";
 
 declare module "@tanstack/react-router" {
   interface HistoryState {
@@ -56,20 +58,23 @@ const PLACE = new RegExp(
 /** The place an address leads to, in it the piece with the words looked for. */
 function placeOf(root: HTMLElement, hash: string, find: string | undefined): HTMLElement | null {
   const block = PLACE.test(hash) ? document.getElementById(hash) : null;
-  const ranges = find ? rangesOf(block ?? root.querySelector(".rd-open") ?? root, find) : [];
+  const ranges = find
+    ? rangesOf(block ?? root.querySelector("[data-here] .rd-open") ?? root, find)
+    : [];
   mark(ranges);
   return ranges[0]?.startContainer.parentElement?.closest<HTMLElement>(PIECE) ?? block;
 }
 
+const wayTo = (el: HTMLElement) => () => el.scrollIntoView({ block: "start", behavior: "instant" });
+
 /** The faces of the text load after the jump and move the paragraph, so it is shown once more, unless the
  *  reader has already moved. Returns what stops that. */
-function show(el: HTMLElement): () => void {
+function show(jump: () => void): () => void {
   let touched = false;
   const stop = () => {
     touched = true;
     HAND.forEach((e) => window.removeEventListener(e, stop));
   };
-  const jump = () => el.scrollIntoView({ block: "start", behavior: "instant" });
   HAND.forEach((e) => window.addEventListener(e, stop, { once: true, passive: true }));
   jump();
   document.fonts.ready
@@ -91,20 +96,30 @@ export function useArrival(
   useBrowserLayoutEffect(() => {
     let stop = () => {};
     // opened from outside or reloaded: the browser has put the focus where it belongs
-    const { hash, state } = router.state.location;
-    const first = root.current && placeOf(root.current, hash, state.find);
-    if (first) stop = show(first);
+    const { location } = router.state;
+    const first = root.current && placeOf(root.current, location.hash, location.state.find);
+    const back = root.current && wayToSpot(location, root.current);
+    const arrive = back ?? (first && wayTo(first));
+    if (arrive) stop = show(arrive);
 
     const off = router.subscribe("onRendered", ({ fromLocation, toLocation }) => {
       const el = root.current;
       const key = toLocation.state.__TSR_key;
-      if (!el || !fromLocation || fromLocation.state.__TSR_key === key) return;
+      if (!el || isStep(toLocation.state)) return;
+      if (!fromLocation || fromLocation.state.__TSR_key === key) {
+        // the router has just put a reloaded page at the height it had with other chapters above it
+        if (back && !fromLocation) stop = show(back);
+        return;
+      }
       stop();
+      const been = wayToSpot(toLocation, el);
       const place = placeOf(el, toLocation.hash, toLocation.state.find);
-      const title = el.querySelector<HTMLElement>("h1");
-      if (place && place !== title) stop = show(place);
+      const title = el.querySelector<HTMLElement>("[data-here] h1");
+      if (been) stop = show(been);
+      else if (place && place !== title) stop = show(wayTo(place));
       // without a place: the title, or, after "back" in the browser, the paragraph that is on the screen
-      const target = place ?? (window.scrollY > 40 ? current() : undefined) ?? title;
+      const target =
+        (been ? null : place) ?? (window.scrollY > 40 ? current() : undefined) ?? title;
       if (!target) return;
       target.tabIndex = -1;
       target.focus({ preventScroll: true });

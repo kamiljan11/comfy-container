@@ -37,7 +37,10 @@ export function resolveLang(search: string, saved: string | null, browser: strin
  *  /slowniczek: the course is only in Polish, the dictionary has its own rule.
  *  A chapter of the books without a language is English, like its title. */
 export function ssrLangFor(pathname: string, search?: { lang?: unknown }): Lang {
-  if (/^\/(uslugi|obszary|kontakt|blog|o-mnie|ksiazki|polityka-prywatnosci)(\/|$)/.test(pathname)) {
+  if (
+    pathname === "/" ||
+    /^\/(uslugi|obszary|kontakt|blog|o-mnie|ksiazki|polityka-prywatnosci)(\/|$)/.test(pathname)
+  ) {
     if (search?.lang === "en" || search?.lang === "pl") return search.lang;
     if (/^\/ksiazki\/./.test(pathname)) return "en";
   }

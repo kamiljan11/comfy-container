@@ -80,7 +80,7 @@ export function LookSettings({
         onPick={(face) => set({ face })}
       />
       <div className="rd-look-foot">
-        <button type="button" onClick={() => onChange(DEFAULT_PREFS)}>
+        <button type="button" onClick={() => onChange({ ...DEFAULT_PREFS, side: prefs.side })}>
           {t.reset}
         </button>
         <button type="button" onClick={onLanguage}>

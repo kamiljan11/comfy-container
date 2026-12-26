@@ -1,0 +1,320 @@
+{
+  "note": "Helper sources of the guru chat (ADR 0020). `says` is our own summary; every entry of `quotes` stands word for word in the text at `text`: node scripts/guru/check-sources.mjs.",
+  "sources": [
+    {
+      "id": "dhammapada",
+      "kind": "text",
+      "name": "The Dhammapada",
+      "author": "Buddhist canon",
+      "by": "F. Max Müller",
+      "year": 1881,
+      "free": "Public domain: published 1881, F. Max Müller died in 1900.",
+      "url": "https://www.gutenberg.org/ebooks/2017",
+      "text": "https://gutenberg.pglaf.org/2/0/1/2017/2017-0.txt",
+      "checked": "2026-12-24",
+      "near": ["F1"],
+      "says": "Old verses of the Buddha's teaching. Close to the book on craving (tanha), on impermanence and on how thoughts shape a life. The verses say that everything made passes away and that craving grows when nobody watches it.",
+      "quotes": [
+        "For hatred does not cease by hatred at any time: hatred ceases by love, this is an old rule.",
+        "The thirst of a thoughtless man grows like a creeper; he runs from life to life, like a monkey seeking fruit in the forest.",
+        "All that we are is the result of what we have thought: it is founded on our thoughts, it is made up of our thoughts."
+      ]
+    },
+    {
+      "id": "gita",
+      "kind": "text",
+      "name": "The Bhagavad Gita (The Song Celestial)",
+      "author": "Hindu scripture",
+      "by": "Edwin Arnold",
+      "year": 1885,
+      "free": "Public domain: published 1885, Edwin Arnold died in 1904.",
+      "url": "https://www.gutenberg.org/ebooks/2388",
+      "text": "https://gutenberg.pglaf.org/2/3/8/2388/2388.txt",
+      "checked": "2026-12-24",
+      "near": ["F1"],
+      "says": "A talk between the warrior Arjuna and Krishna. The book names it for its warning about uncontrolled desire (kama). The Gita describes a chain: dwelling on things, attraction, desire, passion, recklessness. It also praises acting without clinging to the result, and moderation in food and sleep.",
+      "quotes": [
+        "Never the spirit was born; the spirit shall cease to be never;",
+        "If one Ponders on objects of the sense, there springs Attraction; from attraction grows desire,"
+      ]
+    },
+    {
+      "id": "yogasutra",
+      "kind": "text",
+      "name": "The Yoga Sutras of Patanjali",
+      "author": "Patanjali",
+      "by": "Charles Johnston",
+      "year": 1912,
+      "free": "Public domain: published 1912, Charles Johnston died in 1931.",
+      "url": "https://www.gutenberg.org/ebooks/2526",
+      "text": "https://gutenberg.pglaf.org/2/5/2/2526/2526-0.txt",
+      "checked": "2026-12-24",
+      "near": ["F14", "F11"],
+      "says": "The classic text of the eight limbs of yoga, on which the author builds his morning practice: yama, niyama, asana, pranayama, pratyahara, dharana, dhyana, samadhi. Johnston translates them as Commandments, Rules, Poise, Control of the life-force, Withdrawal, Attention, Meditation, Contemplation.",
+      "quotes": [
+        "The eight means of Yoga are: the Commandments, the Rules, right Poise, right Control of the life-force, Withdrawal, Attention, Meditation, Contemplation."
+      ]
+    },
+    {
+      "id": "tao",
+      "kind": "text",
+      "name": "The Tao Teh King",
+      "author": "attributed to Lao-Tze",
+      "by": "James Legge",
+      "year": 1891,
+      "free": "Public domain: published 1891, James Legge died in 1897.",
+      "url": "https://www.gutenberg.org/ebooks/216",
+      "text": "https://gutenberg.pglaf.org/2/1/216/216.txt",
+      "checked": "2026-12-24",
+      "near": ["F1", "F18"],
+      "says": "The classic of Taoism. The book speaks of not resisting the flow of life and of Wu Wei, effortless action. The Tao Teh King says the same with water: soft, and stronger than what is hard.",
+      "quotes": [
+        "He who knows other men is discerning; he who knows himself is intelligent.",
+        "There is nothing in the world more soft and weak than water, and yet for attacking things that are firm and strong there is nothing that can take precedence of it;",
+        "The Tao in its regular course does nothing (for the sake of doing it), and so there is nothing which it does not do."
+      ]
+    },
+    {
+      "id": "epictetus",
+      "kind": "text",
+      "name": "The Enchiridion",
+      "author": "Epictetus",
+      "by": "Thomas W. Higginson",
+      "year": 1865,
+      "free": "Public domain: published 1865, Thomas W. Higginson died in 1911.",
+      "url": "https://www.gutenberg.org/ebooks/45109",
+      "text": "https://gutenberg.pglaf.org/4/5/1/0/45109/45109-0.txt",
+      "checked": "2026-12-24",
+      "near": ["F1", "F17"],
+      "says": "A short handbook of Stoicism. The book points to the Stoics twice: suffering comes from our judgement about events, and it is pointless to cling to what is beyond our control. Epictetus opens with exactly that division.",
+      "quotes": [
+        "Men are disturbed not by things, but by the views which they take of things.",
+        "There are things which are within our power, and there are things which are beyond our power.",
+        "Demand not that events should happen as you wish; but wish them to happen as they do happen, and you will go on well."
+      ]
+    },
+    {
+      "id": "aurelius",
+      "kind": "text",
+      "name": "Thoughts of Marcus Aurelius",
+      "author": "Marcus Aurelius",
+      "by": "George Long",
+      "year": 1862,
+      "free": "Public domain: published 1862, George Long died in 1879.",
+      "url": "https://www.gutenberg.org/ebooks/15877",
+      "text": "https://gutenberg.pglaf.org/1/5/8/7/15877/15877.txt",
+      "checked": "2026-12-24",
+      "near": ["F1", "F16"],
+      "says": "Private notes of a Stoic emperor: a daily examination of oneself, close to the evening reflection in the book, and a steady reminder that all things change.",
+      "quotes": [
+        "Such as are thy habitual thoughts, such also will be the character of thy mind; for the soul is dyed by the thoughts.",
+        "Observe constantly that all things take place by change,",
+        "Retire into thyself."
+      ]
+    },
+    {
+      "id": "apology",
+      "kind": "text",
+      "name": "Apology",
+      "author": "Plato",
+      "by": "Benjamin Jowett",
+      "year": 1871,
+      "free": "Public domain: published 1871, Benjamin Jowett died in 1893.",
+      "url": "https://www.gutenberg.org/ebooks/1656",
+      "text": "https://gutenberg.pglaf.org/1/6/5/1656/1656-0.txt",
+      "checked": "2026-12-24",
+      "near": ["F16"],
+      "says": "Plato's account of the defence of Socrates in court. The sentence about the unexamined life, with which the book closes its chapter on deep reflection, stands here.",
+      "quotes": ["the unexamined life is not worth living"]
+    },
+    {
+      "id": "plotinus",
+      "kind": "text",
+      "name": "An Essay on the Beautiful (Enneads I.6)",
+      "author": "Plotinus",
+      "by": "Thomas Taylor",
+      "year": 1792,
+      "free": "Public domain: published 1792, Thomas Taylor died in 1835.",
+      "url": "https://www.gutenberg.org/ebooks/29510",
+      "text": "https://gutenberg.pglaf.org/2/9/5/1/29510/29510.txt",
+      "checked": "2026-12-24",
+      "near": ["F5", "F3"],
+      "says": "Plotinus is on the book's list of systems that inspired its levels of consciousness. This essay compares inner work to a sculptor who takes away what is too much until the statue shows.",
+      "quotes": [
+        "Recall your thoughts inward,",
+        "cuts away what is superfluous, smooths and polishes what is rough,"
+      ]
+    },
+    {
+      "id": "rumi",
+      "kind": "text",
+      "name": "The Masnavi, Book I",
+      "author": "Jalaluddin Rumi",
+      "by": "E. H. Whinfield",
+      "year": 1887,
+      "free": "Public domain: published 1887, E. H. Whinfield died in 1922.",
+      "url": "https://en.wikisource.org/wiki/Masnavi_I_Ma%27navi/Book_I",
+      "text": "https://en.wikisource.org/w/index.php?title=Masnavi_I_Ma%27navi/Book_I&action=raw",
+      "checked": "2026-12-24",
+      "near": ["F1", "F4"],
+      "says": "The great poem of Sufism. It opens with a reed flute that mourns because it was cut from the reed bed: the soul that longs for its source. The book describes the same longing where it speaks of Sufism and the nafs.",
+      "quotes": [
+        "HEARKEN to the reed-flute, how it complains, Lamenting its banishment from its home:"
+      ]
+    },
+    {
+      "id": "james",
+      "kind": "text",
+      "name": "The Varieties of Religious Experience",
+      "author": "William James",
+      "by": "",
+      "year": 1902,
+      "free": "Public domain: published 1902, William James died in 1910.",
+      "url": "https://www.gutenberg.org/ebooks/621",
+      "text": "https://gutenberg.pglaf.org/6/2/621/621-0.txt",
+      "checked": "2026-12-24",
+      "near": ["F6"],
+      "says": "A psychologist's lectures on religious and mystical states, written half a century before Maslow. James gives four marks of a mystical state: it cannot be put into words, it feels like knowledge, it passes quickly, and it is received rather than made. Not named in the book.",
+      "quotes": [
+        "Mystical states cannot be sustained for long.",
+        "our normal waking consciousness, rational consciousness as we call it, is but one special type of consciousness,"
+      ]
+    },
+    {
+      "id": "underhill",
+      "kind": "text",
+      "name": "Practical Mysticism",
+      "author": "Evelyn Underhill",
+      "by": "",
+      "year": 1914,
+      "free": "Public domain: published 1914, Evelyn Underhill died in 1941.",
+      "url": "https://www.gutenberg.org/ebooks/21774",
+      "text": "https://gutenberg.pglaf.org/2/1/7/7/21774/21774.txt",
+      "checked": "2026-12-24",
+      "near": ["F9", "F2"],
+      "says": "A small book for ordinary people on training attention in daily life, a close relative of the idea of practical spirituality. Not named in the book.",
+      "quotes": ["Mysticism is the art of union with Reality."]
+    },
+    {
+      "id": "teresa",
+      "kind": "facts",
+      "name": "The Interior Castle",
+      "author": "Teresa of Ávila",
+      "url": "https://en.wikipedia.org/wiki/Teresa_of_%C3%81vila",
+      "checked": "2026-12-24",
+      "near": ["F5"],
+      "says": "Named in the book among the systems behind the levels of consciousness. Teresa wrote The Interior Castle in 1577: the soul is a castle with seven mansions, a journey of faith through seven stages that ends in union with God.",
+      "quotes": []
+    },
+    {
+      "id": "maslow",
+      "kind": "facts",
+      "name": "Peak experiences",
+      "author": "Abraham Maslow",
+      "url": "https://en.wikipedia.org/wiki/Peak_experience",
+      "checked": "2026-12-24",
+      "near": ["F6"],
+      "says": "The book takes the term peak experience from Maslow. He developed the idea in the 1940s and coined the term in 1956, for rare, exciting, deeply moving moments, often in people he called self-actualizing.",
+      "quotes": []
+    },
+    {
+      "id": "jung",
+      "kind": "facts",
+      "name": "Individuation",
+      "author": "Carl Gustav Jung",
+      "url": "https://en.wikipedia.org/wiki/Individuation",
+      "checked": "2026-12-24",
+      "near": ["F1", "F4", "F18"],
+      "says": "In Jung's analytical psychology, individuation is the process in which the individual self develops out of the undifferentiated unconscious. The book refers to Jung on the persona, the Self and dreams.",
+      "quotes": []
+    },
+    {
+      "id": "huxley",
+      "kind": "facts",
+      "name": "The Perennial Philosophy",
+      "author": "Aldous Huxley",
+      "url": "https://en.wikipedia.org/wiki/The_Perennial_Philosophy",
+      "checked": "2026-12-24",
+      "near": ["F5", "F2"],
+      "says": "A comparative study of mysticism from 1945. It looks for what mystics of East and West have in common, as the book does. The book names it on its list of systems.",
+      "quotes": []
+    },
+    {
+      "id": "wilber",
+      "kind": "facts",
+      "name": "Integral theory",
+      "author": "Ken Wilber",
+      "url": "https://en.wikipedia.org/wiki/Integral_theory",
+      "checked": "2026-12-24",
+      "near": ["F5"],
+      "says": "On the book's list. Since the 1970s Wilber has tried to join Western theories of development and Eastern meditative traditions in one model, starting from a spectrum of consciousness. It is a philosophical model, not a finding of science.",
+      "quotes": []
+    },
+    {
+      "id": "aurobindo",
+      "kind": "facts",
+      "name": "Integral Yoga",
+      "author": "Sri Aurobindo",
+      "url": "https://en.wikipedia.org/wiki/Sri_Aurobindo",
+      "checked": "2026-12-24",
+      "near": ["F5"],
+      "says": "On the book's list. Indian philosopher and yogi (1872-1950), author of The Life Divine and The Synthesis of Yoga, who formed the path of Integral Yoga.",
+      "quotes": []
+    },
+    {
+      "id": "teilhard",
+      "kind": "facts",
+      "name": "The Omega Point",
+      "author": "Pierre Teilhard de Chardin",
+      "url": "https://en.wikipedia.org/wiki/Omega_Point",
+      "checked": "2026-12-24",
+      "near": ["F5", "F4"],
+      "says": "On the book's list. A French Jesuit (1881-1955) who thought that the universe moves toward a final point of unification, which he connected with Christ.",
+      "quotes": []
+    },
+    {
+      "id": "steiner",
+      "kind": "facts",
+      "name": "Anthroposophy (Spiritual Science)",
+      "author": "Rudolf Steiner",
+      "url": "https://en.wikipedia.org/wiki/Anthroposophy",
+      "checked": "2026-12-24",
+      "near": ["F5"],
+      "says": "On the book's list. A spiritual movement of the early 20th century that assumes a spiritual world open to human experience. Critics of pseudoscience object to its claim to be a science.",
+      "quotes": []
+    },
+    {
+      "id": "gurdjieff",
+      "kind": "facts",
+      "name": "The Fourth Way",
+      "author": "George Gurdjieff",
+      "url": "https://en.wikipedia.org/wiki/Fourth_Way",
+      "checked": "2026-12-24",
+      "near": ["F5"],
+      "says": "On the book's list. Gurdjieff's approach to inner growth, also called the Work, or work on oneself. It is described in detail by his pupil P. D. Ouspensky.",
+      "quotes": []
+    },
+    {
+      "id": "campbell",
+      "kind": "facts",
+      "name": "The Hero's Journey",
+      "author": "Joseph Campbell",
+      "url": "https://en.wikipedia.org/wiki/Hero%27s_journey",
+      "checked": "2026-12-24",
+      "near": ["F5"],
+      "says": "On the book's list. The common pattern of stories in which a hero goes out, wins in a decisive crisis and comes home changed. Campbell described it in The Hero with a Thousand Faces (1949).",
+      "quotes": []
+    },
+    {
+      "id": "spiral",
+      "kind": "facts",
+      "name": "Spiral Dynamics",
+      "author": "Don Beck and Christopher Cowan, after Clare W. Graves",
+      "url": "https://en.wikipedia.org/wiki/Spiral_Dynamics",
+      "checked": "2026-12-24",
+      "near": ["F5"],
+      "says": "On the book's list. A model of stages in the development of people and societies. It has no mainstream academic support.",
+      "quotes": []
+    }
+  ]
+}

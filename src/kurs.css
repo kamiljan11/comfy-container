@@ -95,13 +95,14 @@ html:has(.kurs-page) .sf {
   overflow-x: clip;
 }
 .kurs-wrap {
-  max-width: 1120px;
+  /* the same outer edges as the header, the footer and the other pages (--page) and the side padding */
+  max-width: calc(var(--page) + 48px);
   margin: 0 auto;
   padding: 0 24px;
 }
-/* narrow sections keep the page's left edge; only the content is narrower */
-.kurs-narrow > * {
-  max-width: 760px;
+/* one column of reading (the page of the confirmation link) stands in the middle */
+.kurs-narrow {
+  max-width: 808px;
 }
 .kurs-section {
   padding: 88px 0;
@@ -693,7 +694,7 @@ html:has(.kurs-page) .sf {
 
 /* ── free start ── */
 .kurs-free-box {
-  max-width: calc(1120px - 48px);
+  max-width: min(var(--page), calc(100% - 48px));
   display: flex;
   gap: 26px;
   align-items: flex-start;
@@ -722,7 +723,6 @@ html:has(.kurs-page) .sf {
 /* ── a plain chat vs Claude set up for you ── */
 .kurs-compare {
   width: 100%;
-  max-width: 900px;
   margin-top: 30px;
   border-collapse: separate;
   border-spacing: 0;
@@ -1305,6 +1305,7 @@ html:has(.kurs-page) .sf {
 }
 @media (max-width: 720px) {
   .kurs-free-box {
+    max-width: none;
     margin-inline: 18px;
   }
   .kurs-lesson summary {

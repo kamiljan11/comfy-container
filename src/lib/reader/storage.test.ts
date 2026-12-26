@@ -1,11 +1,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   DEFAULT_PREFS,
+  forgetLoadedPlace,
+  loadedPlace,
   loadPlace,
   loadPrefs,
   LOOK_SCRIPT,
   parsePlace,
   parsePrefs,
+  saveLoadedPlace,
   savePlace,
   savePrefs,
   SIZE_STEPS,
@@ -18,6 +21,7 @@ function memory(): Storage {
   return {
     getItem: (k: string) => m.get(k) ?? null,
     setItem: (k: string, v: string) => void m.set(k, v),
+    removeItem: (k: string) => void m.delete(k),
   } as Storage;
 }
 
@@ -30,6 +34,7 @@ describe("parsePrefs", () => {
       ...DEFAULT_PREFS,
       size: SIZE_STEPS.length - 1,
       face: "plain",
+      side: "on",
     });
   });
   it("follows the device until somebody chooses", () => {
@@ -67,6 +72,21 @@ describe("saving on the device", () => {
     expect(loadPlace("full")?.id).toBe("b");
   });
 
+  it("holds the place of a file until it is reached or left behind", () => {
+    vi.stubGlobal("localStorage", memory());
+    const at = (id: string, share: number) => ({ id, title: "", block: 1, share });
+    expect(loadedPlace("short")).toBeNull();
+    saveLoadedPlace("short", at("far", 0.6));
+    savePlace("short", at("here", 0.1)); // the next page turned in the open book
+    expect(loadedPlace("short")?.id).toBe("far");
+    expect(loadedPlace("full")).toBeNull();
+    savePlace("short", at("further", 0.7));
+    expect(loadedPlace("short")).toBeNull();
+    savePlace("short", at("here", 0.1));
+    forgetLoadedPlace("short");
+    expect(loadedPlace("short")).toBeNull();
+  });
+
   it("goes on reading when storage is blocked", () => {
     const blocked = () => {
       throw new Error("SecurityError");
@@ -94,12 +114,15 @@ describe("LOOK_SCRIPT", () => {
     return { ...parentElement.dataset, ...set };
   }
   it("sets before the paint what applyPrefs sets later", () => {
-    expect(run('{"size":4,"theme":"night","spacing":"loose","face":"plain"}')).toEqual({
-      theme: "night",
-      spacing: "loose",
-      face: "plain",
-      "--rd-scale": "1.25",
-    });
+    expect(run('{"size":4,"theme":"night","spacing":"loose","face":"plain","side":"off"}')).toEqual(
+      {
+        theme: "night",
+        spacing: "loose",
+        face: "plain",
+        side: "off",
+        "--rd-scale": "1.25",
+      },
+    );
   });
   it("does nothing on a first visit or with a broken value", () => {
     expect(run(null)).toEqual({});

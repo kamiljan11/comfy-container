@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { Fragment, lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { T, type Lang } from "../i18n";
 import { SERVICE_GROUPS, SERVICES, pickHomePains } from "../data/services";
 import { langHref } from "../lib/langHref";
@@ -47,26 +47,28 @@ export function PainGrid({ lang }: { lang: Lang }) {
 
 const STEP: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
 
-/** Same breakpoint as the CSS that turns the tab column into rows of chips. */
-const NARROW = "(max-width: 900px)";
+/** The drawings of the service pages, fetched only where one is shown. */
+const Illustration = lazy(() =>
+  import("./illustrations").then((m) => ({ default: m.Illustration })),
+);
 
-/**
- * The tab list is a column on desktop and rows of chips below 900px, and
- * aria-orientation has to say which, or a screen reader announces a vertical
- * list to somebody who moves through it sideways. Starts vertical to match the server
- * render, then follows the viewport.
- */
-function useTabOrientation(): "vertical" | "horizontal" {
-  const [narrow, setNarrow] = useState(false);
+/** Whether the window fits the query; nothing until the browser has said so (the server cannot know). */
+function useMedia(query: string): boolean | undefined {
+  const [fits, setFits] = useState<boolean>();
   useEffect(() => {
-    const mq = window.matchMedia(NARROW);
-    const sync = () => setNarrow(mq.matches);
+    const mq = window.matchMedia(query);
+    const sync = () => setFits(mq.matches);
     sync();
     mq.addEventListener("change", sync);
     return () => mq.removeEventListener("change", sync);
-  }, []);
-  return narrow ? "horizontal" : "vertical";
+  }, [query]);
+  return fits;
 }
+
+/** Same breakpoint as the CSS that turns the tab column into rows of chips. */
+const NARROW = "(max-width: 900px)";
+/** Same breakpoint as the CSS of the pages on a computer ("One composed page" in site.css). */
+const WIDE = "(min-width: 1001px)";
 
 export function SolutionTabs({ lang }: { lang: Lang }) {
   const t = T[lang].solutions;
@@ -74,7 +76,11 @@ export function SolutionTabs({ lang }: { lang: Lang }) {
   const groupStart = new Map(SERVICE_GROUPS[lang].map((g) => [g.list[0]?.slug, g.title]));
   const [active, setActive] = useState(0);
   const tabs = useRef<Array<HTMLButtonElement | null>>([]);
-  const orientation = useTabOrientation();
+  // a column on desktop and rows of chips below 900px: aria-orientation has to say which, or a screen
+  // reader announces a vertical list to somebody who moves through it sideways
+  const orientation = useMedia(NARROW) ? "horizontal" : "vertical";
+  // beside ten rows the text alone left half of the panel's height empty; a phone does not fetch it
+  const withDrawing = useMedia(WIDE);
   // both languages list the same services (services.test.ts), so an index is always valid here
   const current = list[active] ?? list[0];
 
@@ -137,6 +143,13 @@ export function SolutionTabs({ lang }: { lang: Lang }) {
             id="sol-panel"
             aria-labelledby={`sol-tab-${current.slug}`}
           >
+            {withDrawing && (
+              <div className="sol-art">
+                <Suspense fallback={null}>
+                  <Illustration slug={current.slug} lang={lang} />
+                </Suspense>
+              </div>
+            )}
             <h3 className="sol-h">{current.h1}</h3>
             <p className="sol-lead">{current.lead}</p>
             <a className="btn-ghost sol-cta" href={serviceHref(current.slug, lang)}>

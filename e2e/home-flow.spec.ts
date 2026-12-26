@@ -127,6 +127,20 @@ test("the year of a system never runs into its name", async ({ page }) => {
   }
 });
 
+test("with motion switched off no row slides in from the side", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/?lang=pl");
+  const moved = await page.locator(".work-row").evaluateAll((rows) =>
+    rows.map((row) => {
+      row.classList.remove("visible"); // as it stands before one has scrolled to it
+      return getComputedStyle(row).transform;
+    }),
+  );
+  expect(moved).toHaveLength(4);
+  expect(new Set(moved)).toEqual(new Set(["none"]));
+});
+
 test("a system opens its own case study, in the language of the page", async ({ page }) => {
   await page.goto("/?lang=pl");
   await page.getByRole("link", { name: /Ekomoc CRM/ }).click();

@@ -173,6 +173,57 @@ rozmowy; limit czasu 25 s). `the prompt cannot be built` = zepsute dane strony, 
 limit pytan. `answer cut` = odpowiedz urwana (limit dlugosci albo filtr modelu; `empty: true` = zanim padlo pierwsze slowo);
 gosc dostaje dopisek z adresem. `[lead] AI brief failed` = skrot leada nie powstal (blad albo ponad 15 s), mail z leadem wychodzi bez niego.
 
+## Guru przy ksiazkach (ADR 0020)
+
+**Wlacz / wylacz bez wdrozenia:** w schowku konfiguracji Vercel (ten sam, co `chatModel`) wartosc `guru` = `"on"` wlacza, kazda
+inna albo brak wylacza. Dziala do minuty. Wylaczony Guru znika ze stron, ksiazki dzialaja jak zwykle.
+
+**Pierwsze wlaczenie:** magazyn juz jest (2026-12-25): Vercel Blob `kamiljan-guru`, dostep Private, region iad1, podlaczony tylko do
+Production, gdzie ustawia `BLOB_READ_WRITE_TOKEN` (kod przyjmuje tez `BLOB_STORE_ID`). 1) Wdrozenie z tym kodem; 2) `guru` = `"on"`; 3) dwa
+ROZNE pytania wymyslone na miejscu. Podpowiedzi z okna i pytanie zadane drugi raz nic nie sprawdzaja: odpowiedz jest gotowa, bez
+licznikow i bez modelu. W logach maja byc dwie linie `[guru] answered` z `usd`, w Storage plik `guru/counters.json`, a w nim `guru:all:<dzien>` = 2. "Nie udalo mi sie odpowiedziec" + log `[guru] no counters: ...` = magazyn nie dziala, model nie byl pytany; powod stoi po dwukropku.
+
+**Podglad (preview) nie ma Guru:** magazyn i `GLOBAL_CONFIG` sa tylko w Production, wiec na adresach podgladu przycisku nie ma i nic nie
+kosztuje (test: "has no guru on a preview"). Nie podlaczaj tam tego samego magazynu: podglad liczylby do tych samych sufitow.
+
+**Uszkodzony plik licznikow** (`no counters: the counters are no counters`, `a counter is no number` albo blad JSON): Guru stoi celowo.
+
+1. `guru` = `"off"`.
+2. Storage -> `kamiljan-guru` -> pobierz `guru/counters.json` jako kopie.
+3. Popraw plik tak, zeby zostal wpis miesiaca, np. `{"guru:money:2027-01":[3200000,1900000000000]}` (milionowe dolara i termin
+   waznosci w ms; kwote wez z konsoli Anthropic), i wgraj pod ta sama nazwa. Uwaga: kwota ujemna dziala jak kredyt, a termin w
+   sekundach zamiast milisekund kasuje wpis po cichu i miesiac rusza od zera.
+4. `guru` = `"on"`. Sam skasowany plik tez uruchomi Guru, ale z sufitem miesiaca od zera.
+
+**Limity i pieniadze:** wszystkie liczby w `src/lib/guru/settings.ts` (zmiana = wdrozenie). 5 odpowiedzi dziennie na osobe, czyli przegladarke
+(`visitor.day`, licza sie tylko udzielone; od nowa o polnocy UTC), 25 na siec (`network.answers`, przeciw czyszczeniu przegladarki;
+telefony jednego operatora licza sie razem: gdy `network-answers` czesto stoi w logu, podnies te liczbe), siec 15 pytan/h i 50/dzien, wszyscy 60/h i 200/dzien. **Plan Vercela:** liczby sa dla Pro;
+przed przejsciem na Hobby ustaw `PLAN = "hobby"` i wdroz, inaczej po 2000 zapisow magazyn jest zamkniety na 30 dni. Sufit liczy sie
+przed wywolaniem, po najwyzszej cenie; poprawka trafia do pliku z nastepnym pytaniem tego
+samego serwera, a gdy serwer zasnie, ginie. Licznik bywa wiec kilka razy wyzszy od rachunku; prawda jest w konsoli Anthropic. Zuzycie: `guru:money:<dzien>` i `guru:money:<miesiac>` w pliku `guru/counters.json` (Vercel Blob), w milionowych
+dolara. **Nie kasuj tego pliku**: liczniki, takze miesieczny sufit, rusza od zera (log `no counters yet`). Miesiac
+otwiera sie po kawalku (`monthSoFar` w `guru.guard.ts`): 1 USD od razu, reszta rowno na dni, wiec ktos zlosliwy zamknie Guru najwyzej do
+polnocy UTC. **Maile na `LEAD_TO`**, najwyzej jeden dziennie kazdego rodzaju: dzien drozszy niz `tellKamilAt`; polowa pieniedzy miesiaca (raz
+na miesiac); "Guru nie odpowiada": co najmniej trzy pytania bez odpowiedzi w ciagu 15 minut lub dluzej, z przerwami do godziny (magazyn, model albo pieniadze). Ten ostatni liczy jeden serwer w pamieci i tylko wtedy, gdy ktos pyta:
+bez pytan albo gdy kazde budzi nowy serwer, maila nie bedzie. Maile wychodza tylko, gdy w Production sa `EMAIL_PROVIDER` = `resend` i
+`RESEND_API_KEY` (sprawdzone 2026-12-25); inaczej w logu stoi `[guru] ALARM NOT SENT` i proba wraca przy pytaniu po 10 minutach, takze po
+suficie. Drugi, niezalezny bezpiecznik: limit wydatkow w konsoli Anthropic.
+
+**Logi:** `[guru] answered` (rodzaj, koszt, tokeny, ile cytatow odrzucono), `[guru] no answer` (rodzaj bledu), `[guru] refused` z
+powodem `why`: `visitor-answers` (piec odpowiedzi wykorzystane), `network-answers` (25 z tej sieci), `visitor-tries`, `visitor-minute`, `visitor-loop`, `network-hour`,
+`network-day`, `talk`, `everybody-hour`, `everybody-day`, `money-day`, `money-month`, `page-token`, `foreign-page`, `no-consent`, `empty`, `off`, `no-store`.
+`[guru] the reader left` = czytelnik przerwal, to nie awaria. Tresci pytan ani adresow nie ma nigdzie.
+
+**Sprawdzenie:** `npx playwright test -c playwright.guru.config.ts` (przegladarka, bez platnego modelu; chodzi tez w CI, `quality.yml`); `scripts/guru/attack.mjs`
+(naduzycia, tylko lokalnie); `scripts/guru/eval.ts` (76 pytan do PLATNEGO modelu, ok. 0,08 USD); `scripts/guru/check-sources.mjs`
+(cytaty zrodel). Po zmianie ksiazki albo zasad: `scripts/guru/make-ready.ts` i przeczytaj gotowe odpowiedzi.
+
+**Dwa razy w roku:** przeczytaj strony z `src/data/guru/help.ts` (telefony pomocy sie zmieniaja: Pieta ma nowy numer 1799) i popraw
+`HELP_CHECKED`. 116 123 (Polska) sprawdzamy na pacjent.gov.pl, bo strona telefonu sie nie otwierala.
+
+**Zmiana regul kryzysu** (`src/lib/guru/crisis.pl.ts`, `crisis.en.ts`): zadnych otwartych koncowek przy krotkich rdzeniach (`cia...` to
+takze cialo). Po zmianie `npx vitest run src/lib/guru/crisis.test.ts`, a uczciwy pomiar tylko na nowych zdaniach kogos innego.
+
 ## Rollback (cel: <5 min)
 
 ```bash

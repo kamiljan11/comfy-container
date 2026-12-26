@@ -128,6 +128,8 @@ export function BlockView({
               width={size[0]}
               height={size[1]}
               loading="lazy"
+              // its room is known before it comes (reader.css): nothing below it moves
+              style={{ "--pic-w": size[0], "--pic-r": size[0] / size[1] } as CSSProperties}
             />
           )}
           {(block.caption ?? block.credit) && (
