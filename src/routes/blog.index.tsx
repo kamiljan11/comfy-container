@@ -60,6 +60,7 @@ const COPY: Record<
     all: string;
     film: string;
     more: string;
+    shown: string;
   }
 > = {
   pl: {
@@ -72,6 +73,7 @@ const COPY: Record<
     all: "Wszystkie",
     film: "Z filmem",
     more: "Pokaż więcej",
+    shown: "Wpisy na liście:",
   },
   en: {
     eyebrow: "BLOG",
@@ -83,6 +85,7 @@ const COPY: Record<
     all: "All",
     film: "With a film",
     more: "Show more",
+    shown: "Posts on the list:",
   },
 };
 
@@ -260,6 +263,7 @@ function BlogPage() {
               {k !== ALL && <span>{ofKind(posts, k).length}</span>}
             </button>
           ))}
+          <p role="status">{kind !== ALL && `${c.shown} ${String(ofKind(posts, kind).length)}`}</p>
         </div>
         <ul className="blog-list" ref={list}>
           {posts.map((p, i) => (

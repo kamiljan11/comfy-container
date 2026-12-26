@@ -225,6 +225,26 @@ test.describe("chat button", () => {
     await expect(page.locator(".chatbot-panel")).toBeHidden();
     await expect(page.locator(".chatbot-fab")).toBeFocused();
   });
+
+  for (const size of [
+    { width: 844, height: 390 },
+    { width: 1366, height: 600 },
+  ])
+    test(`the open chat keeps its close button under the header at ${String(size.width)} x ${String(size.height)}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(size);
+      await load(page, "/?lang=pl");
+      await page.locator(".chatbot-fab").tap();
+      const close = page.locator(".chatbot-panel button").first();
+      await expect(close).toBeVisible();
+      await page.waitForTimeout(400);
+      const free = await close.evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+      });
+      expect(free).toBe(true);
+    });
 });
 
 test.describe("home", () => {

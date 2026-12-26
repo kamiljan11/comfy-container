@@ -93,10 +93,19 @@ export function useMapZoom(
       };
       latest.current(by);
     };
+    // at the largest or smallest zoom nothing is drawn anew, so the place of the fingers would wait
+    // for the next press on + or -
+    const onEnd = () => {
+      pinchAt.current = null;
+    };
     box.addEventListener("touchstart", onStart, { passive: true });
+    box.addEventListener("touchend", onEnd, { passive: true });
+    box.addEventListener("touchcancel", onEnd, { passive: true });
     box.addEventListener("touchmove", onMove, { passive: false });
     return () => {
       box.removeEventListener("touchstart", onStart);
+      box.removeEventListener("touchend", onEnd);
+      box.removeEventListener("touchcancel", onEnd);
       box.removeEventListener("touchmove", onMove);
     };
   }, [scroll]);

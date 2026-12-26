@@ -10,6 +10,7 @@ import { Chevron, SiteMenu } from "./SiteMenu";
 import { ABOUT_ITEMS, KNOWLEDGE_ITEMS } from "../data/siteMap";
 import { PALETTE_COPY } from "../lib/palette";
 import { useCommandPalette } from "../hooks/useCommandPalette";
+import type { MenuGroup } from "../lib/menuGroup";
 
 /**
  * The one header for every page (ADR 0003). It used to live inside the
@@ -23,8 +24,6 @@ import { useCommandPalette } from "../hooks/useCommandPalette";
  * router <Link>s, so moving between pages stays client-side.
  */
 
-type Menu = "services" | "areas" | "knowledge" | "about";
-
 export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [lang, toggleLang] = usePageLang();
@@ -35,12 +34,12 @@ export function SiteHeader() {
   const knowledgeItems = KNOWLEDGE_ITEMS[lang];
   const paletteCopy = PALETTE_COPY[lang];
 
-  const [open, setOpen] = useState<Menu | null>(null);
+  const [open, setOpen] = useState<MenuGroup | null>(null);
   const [sheet, setSheet] = useState(false);
   const palette = useCommandPalette();
   const navRef = useRef<HTMLElement>(null);
   const hamburgerRef = useRef<HTMLButtonElement>(null);
-  const buttons = useRef<Record<Menu, HTMLButtonElement | null>>({
+  const buttons = useRef<Record<MenuGroup, HTMLButtonElement | null>>({
     services: null,
     areas: null,
     knowledge: null,
@@ -78,7 +77,7 @@ export function SiteHeader() {
     setSheet(false);
   }, [palette.open]);
 
-  const toggle = (m: Menu) => setOpen((o) => (o === m ? null : m));
+  const toggle = (m: MenuGroup) => setOpen((o) => (o === m ? null : m));
   const current = (p: string) =>
     pathname === p || pathname.startsWith(`${p}/`) ? "page" : undefined;
   /** Escape hands the focus back to the button; a link takes it along to the new place. */

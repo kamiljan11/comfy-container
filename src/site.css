@@ -923,6 +923,14 @@ section {
 .sf-fold::details-content {
   content-visibility: visible;
 }
+/* a browser that cannot show a closed fold (Safari before 18.4): without the script it opens by hand */
+@supports not selector(::details-content) {
+  .sf-fold > summary,
+  .fold > .fold-sum {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+}
 .sf-bottom {
   max-width: var(--page);
   margin: 44px auto 0;
@@ -2173,7 +2181,8 @@ section {
   width: 370px;
   max-width: calc(100vw - 32px);
   height: 520px;
-  max-height: calc(100dvh - 130px);
+  /* the header lies over it: on a low window it hid the button that closes the talk */
+  max-height: calc(100dvh - var(--header-h) - 104px);
   /* opaque: at 97 % the page's headline still showed through the talk */
   background: var(--bg-alt);
   border: 1px solid var(--border-2);
@@ -5762,7 +5771,8 @@ html:has(.mobile-menu.open) {
 }
 @media (max-width: 760px) and (scripting: none) {
   .blog-kinds,
-  .blog-rest {
+  .blog-rest,
+  .cs-topics.cs-topics {
     display: none;
   }
 }
@@ -7165,7 +7175,7 @@ header[id] {
   }
   /* as wide as their words need, so the number stays on one line */
   .sf-contact li:nth-child(-n + 2) {
-    flex-basis: 40%;
+    flex-basis: auto;
     min-width: max-content;
   }
   .sf-contact a {
@@ -11611,6 +11621,7 @@ body:has(.slw-page) .cursor-ptr.hovering .cursor-nib path:first-child {
   .cs-topics button[aria-pressed="true"] span {
     color: inherit;
   }
+  .blog-kinds [role="status"],
   .cs-topics [role="status"] {
     position: absolute;
     width: 1px;

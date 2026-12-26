@@ -81,6 +81,8 @@ test.describe("/blog", () => {
       "href",
       new RegExp(films[0].slug),
     );
+    // a screen reader hears how many are left
+    await expect(kinds.getByRole("status")).toHaveText(`Wpisy na liście: ${String(films.length)}`);
     await kinds.getByRole("button", { name: /toRzeszów\.pl/ }).tap();
     await expect(page.locator('.blog-item:visible:not([data-place="rest"])')).toHaveCount(
       Math.min(FIRST_ON_PHONE, CARDS.filter((c) => c.external).length),
@@ -104,6 +106,9 @@ test.describe("/blog", () => {
     await expect(page.locator(".blog-item:visible")).toHaveCount(CARDS.length);
     await expect(page.locator(".blog-kinds")).toBeHidden();
     await expect(page.locator(".blog-rest")).toBeHidden();
+    await page.goto("/case-studies?lang=pl");
+    await expect(page.locator(".cs-fold").first()).toBeVisible();
+    await expect(page.locator(".cs-topics")).toBeHidden();
     await context.close();
   });
 
