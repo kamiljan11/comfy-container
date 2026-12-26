@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#e7dcc2"/><stop offset="1" stop-color="#d9cba9"/></linearGradient>
+    <radialGradient id="room" gradientUnits="userSpaceOnUse" cx="256" cy="304" r="230"><stop stop-color="#1c666b"/><stop offset="0.55" stop-color="#0d3239"/><stop offset="1" stop-color="#07151d"/></radialGradient>
+    <radialGradient id="lamp"><stop stop-color="#f6d078"/><stop offset="1" stop-color="#e2b25b"/></radialGradient>
+    <clipPath id="edge"><rect width="512" height="512" rx="96"/></clipPath>
+  </defs>
+  <g clip-path="url(#edge)">
+    <rect width="512" height="512" fill="url(#wall)"/>
+    <g transform="translate(256 256) scale(1) translate(-256 -256)">
+      <path d="M96 512V226C96 142 168 74 256 74S416 142 416 226V512Z" fill="url(#room)"/>
+      <path d="M256.0 215.2L256.0 170.8M290.0 222.0L301.4 194.4M318.8 241.2L345.8 214.2M338.0 270.0L363.1 259.7M344.8 304.0L386.1 304.0M338.0 338.0L367.0 350.0M318.8 366.8L344.2 392.2M290.0 386.0L300.8 412.1M256.0 392.8L256.0 437.2M222.0 386.0L210.6 413.6M193.2 366.8L166.2 393.8M174.0 338.0L148.9 348.3M167.2 304.0L125.9 304.0M174.0 270.0L145.0 258.0M193.2 241.2L167.8 215.8M222.0 222.0L211.2 195.9" stroke="#f6d078" stroke-width="11" stroke-linecap="round" fill="none"/>
+      <circle cx="256" cy="304" r="74" fill="url(#lamp)"/>
+      <g fill="none" stroke="#8c6022" stroke-opacity="0.55" stroke-width="6"><circle cx="256" cy="304" r="57.7"/><circle cx="256" cy="304" r="40.0"/><circle cx="256" cy="304" r="22.2"/></g>
+    </g>
+  </g>
+</svg>
