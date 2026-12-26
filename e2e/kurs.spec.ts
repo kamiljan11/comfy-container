@@ -9,6 +9,16 @@ import { faq, threadBotChangedMind } from "../src/content/kurs/pl";
 const hydrated = (page: Page) =>
   expect(page.locator("main.kurs-page")).toHaveAttribute("data-live", "");
 
+// A phone whose script is late gets the finished page instead of the intro (kursIntroGate.ts, LATE_MS;
+// e2e/reading.mobile.spec.ts). A loaded test machine is such a phone: where a test is about the intro itself,
+// that clock is put off. Call it before page.goto.
+const quickPhone = (page: Page) =>
+  page.addInitScript(() => {
+    const later = window.setTimeout.bind(window);
+    window.setTimeout = ((fn: () => void, ms?: number) =>
+      later(fn, String(fn).includes(".kurs-page") ? 60_000 : ms)) as typeof window.setTimeout;
+  });
+
 // scrollY unchanged over a few frames: smooth scrolling (scroll-behavior or a focus jump) is over
 const scrollSettled = (page: Page) =>
   page.waitForFunction(
@@ -186,6 +196,7 @@ test("a click skips the page building too", async ({ page }) => {
 test("on a phone the intro fades in place and the page is built", async ({ browser }) => {
   const ctx = await newBoundedContext(browser, { viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
+  await quickPhone(page);
   await page.goto("/kurs?lang=pl");
   const main = page.locator("main.kurs-page");
   await expect(main).toHaveAttribute("data-stage", "built", { timeout: 8000 });
@@ -1102,6 +1113,7 @@ test.describe("phone", () => {
     page,
   }) => {
     // Kamil 2026-12-19: nobody sees the terminal type below the copy on a phone
+    await quickPhone(page);
     await page.goto("/kurs?lang=pl");
     await hydrated(page);
     await expect(page.locator("main.kurs-page")).toHaveAttribute("data-stage", "built", {
@@ -1133,6 +1145,7 @@ test.describe("phone", () => {
   });
 
   test("the intro says to swipe, not Esc, and a swipe skips it", async ({ page }) => {
+    await quickPhone(page);
     await page.goto("/kurs?lang=pl");
     await hydrated(page);
     await expect(page.locator(".kurs-intro")).toBeVisible();
