@@ -1,5 +1,11 @@
-import { describe, expect, it } from "vitest";
-import { INTRO_GATE_SCRIPT, INTRO_SKIP_ATTR, shouldSkipIntro, startsAtTop } from "./kursIntroGate";
+import { describe, expect, it, vi } from "vitest";
+import {
+  INTRO_GATE_SCRIPT,
+  INTRO_SKIP_ATTR,
+  LATE_MS,
+  shouldSkipIntro,
+  startsAtTop,
+} from "./kursIntroGate";
 
 const fresh = { reducedMotion: false, hash: "" };
 
@@ -11,6 +17,11 @@ describe("shouldSkipIntro", () => {
   it("skips it with reduced motion or on a link to a section", () => {
     expect(shouldSkipIntro({ ...fresh, reducedMotion: true })).toBe(true);
     expect(shouldSkipIntro({ ...fresh, hash: "#zapis" })).toBe(true);
+  });
+
+  it("skips it where the finished page is already on the screen of a slow phone", () => {
+    expect(shouldSkipIntro({ ...fresh, shownAlready: true })).toBe(true);
+    expect(shouldSkipIntro({ ...fresh, shownAlready: false })).toBe(false);
   });
 });
 
@@ -36,5 +47,67 @@ describe("INTRO_GATE_SCRIPT", () => {
       'if(!location.hash&&"scrollRestoration" in history)history.scrollRestoration="manual"',
     );
     expect(INTRO_GATE_SCRIPT).not.toContain("Storage");
+  });
+
+  /** Runs the script in a small stand-in for the browser; tells whether the page was shown, and when. */
+  function run(o: {
+    phone: boolean;
+    /** the page has taken over; null: its <main> has not even arrived */
+    live: boolean | null;
+    now: number;
+    reduced?: boolean;
+    inside?: boolean;
+  }) {
+    const set = vi.fn();
+    const later: { fn: () => void; ms: number }[] = [];
+    const env = {
+      location: { hash: "" },
+      history: {},
+      performance: { now: () => o.now },
+      matchMedia: (q: string) => ({
+        matches: q.includes("max-width") ? o.phone : o.reduced === true,
+      }),
+      document: {
+        documentElement: { setAttribute: set },
+        readyState: o.inside ? "complete" : "loading",
+        querySelector: () => (o.live === null ? null : { hasAttribute: () => o.live }),
+      },
+      setTimeout: (fn: () => void, ms: number) => later.push({ fn, ms }),
+    };
+    new Function(...Object.keys(env), INTRO_GATE_SCRIPT)(...Object.values(env));
+    const atOnce = set.mock.calls.length;
+    later.forEach((t) => t.fn());
+    return { atOnce, inTheEnd: set.mock.calls.length, waits: later.map((t) => t.ms) };
+  }
+
+  it("shows the finished page to a phone whose script is late, counted from the start of the load", () => {
+    expect(run({ phone: true, live: false, now: 1200 })).toEqual({
+      atOnce: 0,
+      inTheEnd: 1,
+      waits: [LATE_MS - 1200],
+    });
+    // the head came after the clock was up, before the page itself
+    expect(run({ phone: true, live: null, now: 9000 })).toEqual({
+      atOnce: 0,
+      inTheEnd: 1,
+      waits: [0],
+    });
+  });
+
+  it("leaves the intro to a phone that took over in time, and to every computer", () => {
+    expect(run({ phone: true, live: true, now: 500 }).inTheEnd).toBe(0);
+    expect(run({ phone: false, live: false, now: 500 })).toEqual({
+      atOnce: 0,
+      inTheEnd: 0,
+      waits: [],
+    });
+  });
+
+  it("does not touch a move to the course inside the site", () => {
+    expect(run({ phone: true, live: null, now: 60_000, inside: true }).waits).toEqual([]);
+  });
+
+  it("with reduced motion shows it at once", () => {
+    expect(run({ phone: true, live: false, now: 500, reduced: true }).atOnce).toBe(1);
   });
 });

@@ -766,10 +766,11 @@ test("a section shows when the line reaches it; the robot types alongside, it do
     const w = window as unknown as { typedAtShow: string | null };
     w.typedAtShow = null;
     const section = document.querySelector('.kurs-thread > [aria-labelledby="kurs-anatomy-h"]')!;
-    const say = document.querySelector(".kurs-bot-say")!;
+    // asked for each time: every line of the robot is a bubble of its own
+    const say = () => document.querySelector(".kurs-bot-say")!;
     new MutationObserver(() => {
       if (w.typedAtShow === null && section.hasAttribute("data-said")) {
-        w.typedAtShow = say.textContent ?? "";
+        w.typedAtShow = say().textContent ?? "";
       }
     }).observe(section, { attributes: true, attributeFilter: ["data-said"] });
   });

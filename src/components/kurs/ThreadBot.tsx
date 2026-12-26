@@ -23,8 +23,12 @@ function layoutBox(el: HTMLElement) {
   };
 }
 
-/** How long a typed line stays up before the bubble folds away (the robot stays). */
+/**
+ * How long a typed line stays up before the bubble folds away (the robot stays). On a phone the bubble
+ * lies across the text being read, so it goes sooner: a line has at most ten words.
+ */
 const LINGER_MS = 3200;
+const LINGER_PHONE_MS = 1600;
 
 /** eater: red eyes and angry brows while it eats its way up; happy: blue eyes and a smile */
 export type BotMood = "eater" | "happy" | null;
@@ -174,13 +178,16 @@ export function ThreadBot({
     const start = performance.now();
     let frame = 0;
     let linger = 0;
+    const stay = window.matchMedia(`(max-width: ${PHONE_MAX_WIDTH}px)`).matches
+      ? LINGER_PHONE_MS
+      : LINGER_MS;
     setQuiet(false);
     const tick = () => {
       const n = typedLength(line, performance.now() - start, step);
       setTyped(n);
       if (n < line.length) frame = requestAnimationFrame(tick);
       // the bubble folds away a while after the line is typed: it should not sit over the page
-      else linger = window.setTimeout(() => setQuiet(true), LINGER_MS);
+      else linger = window.setTimeout(() => setQuiet(true), stay);
     };
     tick();
     return () => {
@@ -201,9 +208,12 @@ export function ThreadBot({
       data-mood={mood ?? undefined}
       aria-hidden="true"
     >
-      <p className="kurs-bot-say">
+      {/* keyed: a bubble is as wide as its line from the first letter (data-rest holds the place of what is
+          not typed yet) and a new line is a new bubble, so nothing on the screen shifts while it types */}
+      <p className="kurs-bot-say" key={text}>
         <span className="kurs-intro-gt">&gt;</span> {text.slice(0, typed)}
         <span className="kurs-intro-caret" />
+        <span className="kurs-bot-rest" data-rest={text.slice(typed)} />
       </p>
       <RobotFigure className="kurs-bot-body" />
     </div>
