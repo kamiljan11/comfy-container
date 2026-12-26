@@ -1,7 +1,6 @@
 /* The guru: a chat about the books (ADR 0020). In the reader it takes the colours the reader has chosen
    (reader.css); on the shelf, where that file is not loaded, it is the night and gold of the covers. */
-.rd-sheet-guru,
-.guru-call {
+.rd-sheet-guru {
   --g-bg: var(--rd-bg, #07151d);
   --g-fg: var(--rd-fg, #d9d6cf);
   --g-soft: var(--rd-soft, #a3a7a6);
@@ -64,50 +63,52 @@
   stroke-width: 1.3;
 }
 
-/* ── the button on the shelf and on a title page ── */
-.guru-call {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1rem;
-  margin-top: 2.5rem;
-  color: var(--g-fg);
-  font-family: var(--g-face);
+/* ── the button on the shelf and on a title page: that of the chat (site.css), in the colours of the covers, the
+   same in every theme of the reader ── */
+.guru-corner,
+.guru-corner-words {
+  /* the shelf does not load the colours of the reader */
+  --c-gold: var(--gold-night, #e2b25b);
+  --c-night: var(--night, #07151d);
+  --c-deep: var(--deep, #0d3239);
+}
+.guru-corner {
+  right: calc(24px + env(safe-area-inset-right));
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  border: 1px solid var(--c-gold);
+  background: var(--c-night);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 40%);
+  color: var(--c-gold);
+}
+.guru-corner.aside:not(:focus-visible) {
+  transform: translateY(calc(100% + 40px + env(safe-area-inset-bottom)));
+}
+.guru-corner:hover {
+  background: var(--c-deep);
+  color: var(--c-gold);
+}
+.guru-corner .guru-mark {
+  width: 2.125rem;
+  height: 2.125rem;
+  color: inherit;
+}
+.guru-corner-words {
+  right: calc(92px + env(safe-area-inset-right));
+  bottom: calc(30px + env(safe-area-inset-bottom));
+  border-color: var(--c-gold);
+  background: var(--c-night);
+  color: var(--c-gold);
   font-size: 0.9375rem;
-  line-height: 1.5;
 }
-.guru-call button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 3rem;
-  padding: 0 1.25rem 0 0.9rem;
-  border: 1px solid var(--g-gold);
-  border-radius: 0.25rem;
-  background: none;
-  color: var(--g-gold);
-  font: 600 1rem var(--g-face);
-}
-.guru-call button:hover {
-  background: var(--g-tint);
-}
-.guru-call p {
-  flex: 1 1 16rem;
-  margin: 0;
-  color: var(--g-soft);
-}
-.rd-cover .guru-call {
-  /* the cover page is night in every theme */
-  --g-gold: var(--gold-night);
-  --g-tint: var(--deep);
-  --g-soft: var(--on-night-soft);
-  flex-direction: column;
-  margin-top: 1.25rem;
-  text-align: center;
-}
-.rd-cover .guru-call p {
-  flex: none;
-  max-width: 24rem;
+@media (max-width: 768px) {
+  .guru-corner {
+    right: calc(20px + env(safe-area-inset-right));
+    bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+  .guru-corner-words {
+    right: calc(86px + env(safe-area-inset-right));
+    bottom: calc(26px + env(safe-area-inset-bottom));
+  }
 }
 
 /* ── in the reader: a tool in the bar, and an offer when something is marked ── */
@@ -553,7 +554,8 @@
   }
 }
 @media print {
-  .guru-call {
+  .guru-corner,
+  .guru-corner-words {
     display: none;
   }
 }

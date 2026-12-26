@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { CoverImage } from "../components/books/CoverImage";
 import shelfCss from "../components/books/shelf.css?url";
 import { BookApp } from "../components/books/app/BookApp";
-import { GuruCall } from "../components/books/guru/GuruCall";
+import { GuruCorner } from "../components/books/guru/GuruCorner";
 import { FlowWaves } from "../components/FlowWaves";
 import { usePageLang } from "../hooks/usePageLang";
 import { ssrLangFor } from "../hooks/useLang";
@@ -133,7 +133,6 @@ function BooksPage() {
           <p className="shelf-size shelf-devices">{c.devices}</p>
         </div>
         <BookApp lang={lang} look="shelf" />
-        <GuruCall lang={lang} />
         <section className="shelf-author" aria-labelledby="shelf-author-h">
           <h2 className="books-reader-h" id="shelf-author-h">
             {b.author}
@@ -141,6 +140,7 @@ function BooksPage() {
           <p className="svc-lead shelf-lead">{b.body}</p>
         </section>
       </main>
+      <GuruCorner lang={lang} />
     </div>
   );
 }

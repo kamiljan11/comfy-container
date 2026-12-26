@@ -4,8 +4,6 @@ import type { AnswerKind, Place, Quota } from "./types";
 /** Words of the guru's window. What it says about the books comes from the server. */
 export interface GuruCopy {
   ask: string;
-  /** Next to the button on the pages of the books. */
-  invite: string;
   who: string;
   close: string;
   field: string;
@@ -69,7 +67,6 @@ const POLISH_LEFT: Partial<Record<Intl.LDMLPluralRule, string>> & { many: string
 export const GURU_COPY: Record<Lang, GuruCopy> = {
   pl: {
     ask: "Zapytaj Guru",
-    invite: "Czat AI, który zna obie książki i mówi, który rozdział otworzyć.",
     who: "Jestem AI, nie Kamilem. Znam obie książki i źródła bliskie im myślą: powiem, który rozdział otworzyć, a gdy książka milczy, pomyślę razem z Tobą. Mogę się mylić, dlatego podaję miejsce w książce.",
     close: "Zamknij",
     field: "Twoje pytanie",
@@ -155,7 +152,6 @@ export const GURU_COPY: Record<Lang, GuruCopy> = {
   },
   en: {
     ask: "Ask the Guru",
-    invite: "An AI chat that knows both books and tells you which chapter to open.",
     who: "I am an AI, not Kamil. I know both books and sources close to them in thought: I tell you which chapter to open, and where the book is silent I think along with you. I can be wrong, so I name the place in the book.",
     close: "Close",
     field: "Your question",

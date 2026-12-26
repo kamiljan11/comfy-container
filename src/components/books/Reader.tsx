@@ -328,7 +328,6 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
             {t.ofBook(percent)}
           </span>
         </p>
-        {guru.tool}
         <button
           type="button"
           className="rd-tool rd-tool-look"
@@ -352,6 +351,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
           }}
           onMore={() => setSheet("more")}
         />
+        {guru.tool}
       </div>
       <Sheet
         name="contents"

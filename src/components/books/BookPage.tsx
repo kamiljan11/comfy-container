@@ -8,7 +8,7 @@ import { loadPlace, LOOK_SCRIPT, type Place } from "../../lib/reader/storage";
 import { Contents } from "./Contents";
 import { CoverImage } from "./CoverImage";
 import { BookApp } from "./app/BookApp";
-import { GuruCall } from "./guru/GuruCall";
+import { GuruCorner } from "./guru/GuruCorner";
 import { usePageLang } from "../../hooks/usePageLang";
 import { useBrowserColour } from "./useBrowserColour";
 import { useLook } from "./useReading";
@@ -49,7 +49,6 @@ export function BookPage({ book }: { book: BookInfo }) {
           <p className="rd-by">Kamil Jan</p>
           <p className="rd-time">{t.whole(chapterCount(book.pages), t.about(minutes(words)))}</p>
           <GoOn book={book} place={place} first={first.id} />
-          <GuruCall lang={lang} />
           <p className="rd-advice">
             {t.noAdvice}{" "}
             <Link
@@ -76,6 +75,7 @@ export function BookPage({ book }: { book: BookInfo }) {
           <BookApp lang={lang} look="front" />
         </section>
       </main>
+      <GuruCorner lang={lang} />
     </div>
   );
 }

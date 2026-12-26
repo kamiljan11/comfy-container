@@ -5,7 +5,9 @@ import { type Msg } from "./chat";
  * privacy policy says so. Storage can be missing, full or forbidden: then the chat just forgets.
  */
 const STORE_KEY = "kb_chat_v3";
-const NUDGE_KEY = "kb_nudge_seen_v1";
+/** The words beside a round button: that of the chat, and that of the guru on the pages of the books. */
+const NUDGE_KEYS = { chat: "kb_nudge_seen_v1", guru: "kj-guru-hint" } as const;
+export type Nudge = keyof typeof NUDGE_KEYS;
 
 /** The saved conversation, or null when there is none worth showing (a greeting alone is not). */
 export function loadChat(): Msg[] | null {
@@ -29,17 +31,17 @@ export function saveChat(msgs: Msg[]): void {
 }
 
 /** Whether the bubble next to the button was already seen in this tab. */
-export function nudgeSeen(): boolean {
+export function nudgeSeen(of: Nudge = "chat"): boolean {
   try {
-    return sessionStorage.getItem(NUDGE_KEY) === "1";
+    return sessionStorage.getItem(NUDGE_KEYS[of]) === "1";
   } catch {
     return false;
   }
 }
 
-export function markNudgeSeen(): void {
+export function markNudgeSeen(of: Nudge = "chat"): void {
   try {
-    sessionStorage.setItem(NUDGE_KEY, "1");
+    sessionStorage.setItem(NUDGE_KEYS[of], "1");
   } catch {
     /* see above */
   }

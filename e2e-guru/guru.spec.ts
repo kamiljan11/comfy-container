@@ -637,3 +637,96 @@ test("words of the next chapter are asked about as words of that chapter", async
   expect(asked).not.toContain("what-is-the-essence-of-suffering");
   await expect(page.locator(".guru-a-answered")).toBeVisible();
 });
+
+const corner = (page: Page) => page.locator(".guru-corner");
+const inWindow = (page: Page) =>
+  corner(page).evaluate((el) => el.getBoundingClientRect().top < window.innerHeight);
+const scrollBy = async (page: Page, by: number, times: number) => {
+  for (let i = 0; i < times; i++) {
+    await page.mouse.wheel(0, by);
+    await page.waitForTimeout(60);
+  }
+};
+/** Words, buttons and links that lie under the button. */
+const underneath = (page: Page) =>
+  page.evaluate(() => {
+    const button = document.querySelector(".guru-corner")?.getBoundingClientRect();
+    if (!button || button.top >= window.innerHeight) return [];
+    const meets = (r: DOMRect) =>
+      r.right > button.left &&
+      r.left < button.right &&
+      r.bottom > button.top &&
+      r.top < button.bottom;
+    return [...document.querySelectorAll("main *, .sf *")]
+      .filter((el) => {
+        if (!el.checkVisibility()) return false; // a list of the footer that is folded
+        if (el.matches("a, button")) return meets(el.getBoundingClientRect());
+        const words = document.createRange();
+        return [...el.childNodes].some((n) => {
+          if (n.nodeType !== Node.TEXT_NODE || !n.textContent?.trim()) return false;
+          words.selectNodeContents(n);
+          return [...words.getClientRects()].some(meets);
+        });
+      })
+      .map((el) => el.textContent?.trim().slice(0, 60));
+  });
+
+for (const path of ["/ksiazki", "/ksiazki/short", "/ksiazki/full"])
+  test.describe(`the button in the corner of ${path}`, () => {
+    test("is the round one at the bottom right, and there is no other", async ({ page }) => {
+      await page.goto(path);
+      await expect(corner(page)).toBeVisible();
+      await expect(page.getByRole("button", { name: "Zapytaj Guru" })).toHaveCount(1);
+      const box = await corner(page).boundingBox();
+      expect(box).toMatchObject({ width: 56, height: 56, x: 390 - 56 - 20, y: 844 - 56 - 20 });
+      await corner(page).tap();
+      await expect(page.getByRole("dialog", { name: "Guru" })).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(corner(page)).toBeFocused();
+    });
+
+    test("steps aside for whoever reads down, and covers nothing at the end", async ({ page }) => {
+      await page.goto(path);
+      await expect(corner(page)).toBeVisible();
+      await scrollBy(page, 200, 5);
+      await expect.poll(() => inWindow(page)).toBe(false);
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await page.waitForTimeout(700);
+      expect(await underneath(page)).toEqual([]);
+    });
+
+    test("never lies on the card that installs the books", async ({ page }) => {
+      await page.goto(path);
+      await expect(corner(page)).toBeVisible();
+      const card = page.locator(".book-app");
+      await card.evaluate((el) => {
+        const { top, height } = el.getBoundingClientRect();
+        // the middle of the card at the height of the button, reached on the way up
+        window.scrollTo(0, window.scrollY + top + height / 2 - window.innerHeight + 48 + 120);
+      });
+      await scrollBy(page, -40, 3);
+      await expect.poll(() => inWindow(page)).toBe(false);
+    });
+  });
+
+test("the words beside the button come once, on an empty place, and go", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto("/ksiazki");
+  const words = page.locator(".guru-corner-words");
+  await expect(words).toHaveClass(/\bon\b/, { timeout: 15_000 });
+  await expect(words).toHaveCount(0, { timeout: 8_000 });
+  await page.reload();
+  await expect(corner(page)).toBeVisible();
+  await page.waitForTimeout(6_000);
+  await expect(words).toHaveCount(0);
+});
+
+test("a thought of the guru's own is announced as one", async ({ page }) => {
+  await openGuru(page);
+  await set({ model: "thought" });
+  await ask(page, "Jaka jest definicja Boga?");
+  await expect(page.locator(".guru-label")).toContainText("Domysł Guru, nie z książki");
+  await expect(page.locator(".guru-refs").first()).toContainText(
+    "What is the Essence of Suffering?",
+  );
+});
