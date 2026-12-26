@@ -8,6 +8,7 @@ const panelOf = (page: Page, i = 0) => page.locator(".ax-wrap").nth(i).locator("
 test("mouse: pointing at a diagram box explains it and marks its button", async ({ page }) => {
   await page.goto("/claude?lang=en");
   await page.waitForLoadState("networkidle");
+  await expect(page.locator("details.fold")).toHaveCount(0); // the script has set the wide layout
   const wraps = page.locator(".ax-wrap");
   expect(await wraps.count()).toBeGreaterThanOrEqual(10);
   const wrap = page.locator(".ax-wrap", { has: page.locator('[data-explain="bridge"]') });
@@ -77,6 +78,7 @@ test("every chart explains its parts, and a table row, a group of squares and a 
 }) => {
   await page.goto("/claude?lang=en");
   await page.waitForLoadState("networkidle");
+  await expect(page.locator("details.fold")).toHaveCount(0); // the script has set the wide layout
   // no chart is left as the one figure a reader cannot ask about
   expect(await page.locator(".ch-fig").count()).toBe(
     await page.locator(".ax-wrap .ch-fig").count(),

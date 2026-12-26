@@ -192,7 +192,9 @@ test.describe("phone", () => {
             parseFloat(getComputedStyle(e).fontSize) < 12,
         );
         const small = [
-          ...document.querySelectorAll(".cv-paper :is(button, summary, .fold-next, .ph-paths a)"),
+          ...document.querySelectorAll(
+            ".cv-paper :is(button, summary, .fold-next, .ph-paths a, .fold-body > p > a)",
+          ),
         ].filter((e) => {
           const r = e.getBoundingClientRect();
           return r.height > 0 && (r.height < 44 || r.width < 44);

@@ -8424,7 +8424,7 @@ header[id] {
   .fold-body .cv-list code {
     font-size: 14px;
   }
-  .fold-body .cv-list + p > a {
+  .fold-body :is(.cv-list, .faq) + p > a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;

@@ -5,6 +5,7 @@ import { test, expect } from "./fixtures";
 test("skills tab: cards, one current tab, links to GitHub", async ({ page }) => {
   await page.goto("/claude?tab=skills&lang=pl");
   await page.waitForLoadState("networkidle");
+  await expect(page.locator("details.fold")).toHaveCount(0); // the script has set the wide layout
   await expect(page.locator(".hm-tab[aria-current='page']")).toHaveText("Skille i agenci");
   expect(await page.locator(".hm-card").count()).toBeGreaterThan(10);
   const link = page.locator(".hm-card a.hm-link").first();
@@ -18,6 +19,7 @@ test("skills tab: cards, one current tab, links to GitHub", async ({ page }) => 
 test("switching tabs keeps the language in the URL", async ({ page }) => {
   await page.goto("/claude?tab=skills&lang=pl");
   await page.waitForLoadState("networkidle");
+  await expect(page.locator("details.fold")).toHaveCount(0); // the script has set the wide layout
   await page.locator(".hm-tab", { hasText: "System" }).click();
   await expect(page).toHaveURL(/lang=pl/);
   await expect(page).not.toHaveURL(/tab=skills/);

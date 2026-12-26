@@ -7,6 +7,7 @@ test("the three ideas and the guards draw their parts and explain one on a click
 }) => {
   await page.goto("/claude?lang=en");
   await page.waitForLoadState("networkidle");
+  await expect(page.locator("details.fold")).toHaveCount(0); // the script has set the wide layout
   await expect(page.locator(".is-row")).toHaveCount(3);
   await expect(page.locator(".gr-guard")).toHaveCount(4);
   await expect(page.locator(".gr-core")).toContainText("THE RULES");
