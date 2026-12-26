@@ -82,6 +82,24 @@ test.describe("phone", () => {
     await expectOpened(page, "in-3-minutes");
   });
 
+  test("a shared link stands under the header also when the page above it still grows", async ({
+    page,
+  }) => {
+    // On a first visit the headings above break anew once their font is there, and the title slid up to
+    // 90 px under the header. Safari does not hold the place by itself (overflow-anchor), so neither does this.
+    await load(page, "/claude?lang=pl#review");
+    await page.addStyleTag({
+      content: "* { overflow-anchor: none !important } .ph-short { margin-top: 120px !important }",
+    });
+    await expectOpened(page, "review");
+    // the reader's own scrolling is not taken back
+    await page.mouse.wheel(0, 400);
+    await page.addStyleTag({ content: ".ph-short { margin-top: 160px !important }" });
+    await expect
+      .poll(async () => (await fold(page, "review").boundingBox())?.y ?? 0)
+      .toBeLessThan(-200);
+  });
+
   test("the short paths lead to opened sections", async ({ page }) => {
     await load(page);
     const paths = page.locator(".ph-paths a");

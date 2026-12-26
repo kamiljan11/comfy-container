@@ -15,6 +15,7 @@ import { useFoldMode, type FoldMode } from "../hooks/useFoldMode";
 import { useLang } from "../hooks/useLang";
 import { type Lang } from "../i18n";
 import { hashToId } from "../lib/caseStudyHash";
+import { holdPlace } from "../lib/holdPlace";
 import {
   asQuestions,
   COLUMN_FIGURES,
@@ -412,12 +413,15 @@ function useOpenLinked(mode: FoldMode) {
   // before the next paint: until now the CSS held the linked section open (.fold-wait in site.css)
   useLayoutEffect(() => {
     if (mode !== "phone") return;
-    revealId(hashToId(hash), document);
+    const id = hashToId(hash);
+    const title = document.getElementById(id)?.closest("summary");
+    const letGo = revealId(id, document) && title ? holdPlace(title) : undefined;
     const onHashChange = () => {
       revealId(hashToId(window.location.hash), document, { focus: true });
     };
     window.addEventListener("hashchange", onHashChange);
     return () => {
+      letGo?.();
       window.removeEventListener("hashchange", onHashChange);
     };
   }, [hash, mode]);

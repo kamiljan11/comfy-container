@@ -5,6 +5,7 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
+- /claude on a phone: a shared link to a section keeps its title under the header while fonts and pictures still arrive (it slid up to 90 px under it on a first visit); the first move of the reader ends that (`src/lib/holdPlace.ts`).
 - Footer on a phone, every page: one screen instead of two and a half (1530 -> about 640 px at 390 px). The four groups of links are rows that open, mail and WhatsApp are buttons; all links stay in the HTML. On a computer it looks as before.
 - Menu on a phone (`src/components/SiteMenu.tsx`): the rows stand near the thumb and run from edge to edge, the consultation button under them is always in sight; the sheet opens and closes softly; the page somebody is on is marked and its group open; the page behind stands still and is out of reach of Tab and screen readers.
 - Search on a phone: the window opened behind the header, so the field was not visible. It lies over it now, with a field that does not make an iPhone zoom in.
