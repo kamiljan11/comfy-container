@@ -151,7 +151,11 @@ test("the offer of the books is not used by the dictionary", async ({ page }) =>
     (window as unknown as { stays: boolean }).stays = true;
   });
   await page.getByRole("button", { name: "Menu", exact: true }).click();
-  await page.getByRole("button", { name: "Wiedza" }).click();
+  // the menu of a phone opens with the group of the page one is on
+  await expect(page.getByRole("button", { name: "Wiedza" })).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
   await page
     .getByRole("link", { name: /Słowniczek/ })
     .first()
