@@ -3649,9 +3649,11 @@ section {
   }
 }
 
-/* Gentle reveal as cards enter the viewport (scroll-driven; no-op elsewhere). */
+/* Gentle reveal as cards enter the viewport (scroll-driven; no-op elsewhere). `data-rise` on an
+   element of any page gives it the same entrance: no script, nothing hidden where it is unsupported. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
+    [data-rise],
     .cs-fold,
     .cs-card {
       animation: cs-enter 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
