@@ -5875,10 +5875,8 @@ header[id] {
    selector is prefixed sl- and every colour comes from a token (the only
    literals are rgba() overlays that have to be translucent).
 
-   Motion contract: nothing here hides content. .sl-hidden is added by
-   useReveal after mount, to elements still below the fold, and removed again
-   once they have animated in. Without JS, or with reduced motion, the page
-   is the plain document. */
+   Motion contract: nothing here hides content. Blocks come in with data-rise
+   (above), which a browser without scroll-driven animations ignores. */
 
 .sl {
   --sl-max: var(--page-box);
@@ -5923,25 +5921,6 @@ header[id] {
   transform-origin: 0 50%;
   background: linear-gradient(90deg, var(--teal), var(--teal-2));
   will-change: transform;
-}
-
-/* ── Scroll reveal ── */
-.sl-hidden {
-  opacity: 0;
-  transform: translateY(18px);
-}
-.sl-hidden.sl-in {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 0.7s var(--ease-expo) var(--sl-d, 0ms),
-    transform 0.7s var(--ease-expo) var(--sl-d, 0ms);
-}
-@media (prefers-reduced-motion: reduce) {
-  .sl-hidden {
-    opacity: 1 !important;
-    transform: none !important;
-  }
 }
 
 /* ── Shared type ── */
@@ -6472,6 +6451,8 @@ header[id] {
   display: contents;
 }
 .sl-faq-item {
+  /* a link to one question left it under the fixed menu */
+  scroll-margin-top: calc(var(--header-h) + 16px);
   border: 1px solid var(--border);
   border-radius: var(--r);
   background: var(--surface);
@@ -10157,5 +10138,568 @@ body:has(.slw-page) .cursor-ptr.hovering .cursor-nib path:first-child {
     grid-area: 3 / 2 / 6;
     align-self: end;
     padding: 0;
+  }
+}
+
+/* ── The offer on a phone (26.12.2026) ──────────────────────────────────────
+   /uslugi, /obszary and their pages, /kontakt, /case-studies. A computer keeps what it had: the parts
+   made for a phone are hidden there. e2e/offer.mobile.spec.ts measures it. */
+.ill-detail,
+.svc-jump,
+.sl-thumb,
+.sl .kurs-swipe-dots,
+.cs-topics,
+.cs-close {
+  display: none;
+}
+.cs-fold-tags {
+  display: contents;
+}
+.kontakt-alt i {
+  font-style: normal;
+}
+@media (max-width: 767px) {
+  /* a finger is answered at once */
+  .svc-index-card,
+  .svc-jump a,
+  .cs-topics button,
+  .cs-fold-sum,
+  .cs-close,
+  .sl-thumb .sl-btn,
+  .kontakt-alt a {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  /* /uslugi and /obszary on a phone: the words on the left, on the right a piece of the drawing that
+     opens the page behind the card. Ten numbered boxes looked all the same. */
+  .svc-head:not(.shelf-head):has(+ .svc-group, + .svc-index-grid) {
+    padding: 12px 0 0;
+    margin-bottom: 32px;
+    border-bottom: 0;
+  }
+  .svc-page:has(.svc-index-grid) {
+    padding-bottom: 32px;
+  }
+  .svc-index-grid {
+    margin-bottom: 40px;
+  }
+  .svc-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .svc-jump a,
+  .cs-topics button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--border-teal);
+    border-radius: 999px;
+    background: var(--teal-glow);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .svc-jump a span,
+  .cs-topics button span {
+    font-size: 13px;
+    color: var(--teal-2);
+  }
+  .svc-group > h2 {
+    scroll-margin-top: calc(var(--header-h) + 20px);
+  }
+  .svc-cta h2 {
+    font-size: min(1.3rem, 5.7vw);
+  }
+  .svc-index-card {
+    --art: 122px;
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    min-height: 124px;
+    padding: 18px calc(var(--art) + 8px) 18px 18px;
+    /* clip, not hidden: a box that could scroll would take the drawing's view() timeline */
+    overflow: clip;
+    transition:
+      border-color 0.2s,
+      scale 0.2s;
+  }
+  .svc-index-card:active {
+    scale: 0.98;
+    border-color: var(--teal-2);
+  }
+  .svc-index-num {
+    display: none;
+  }
+  .svc-index-sub {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .ill-detail {
+    display: block;
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: var(--art);
+    overflow: clip;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 30%);
+    mask-image: linear-gradient(to right, transparent, #000 30%);
+  }
+  .ill-detail .ill {
+    /* --w units of the drawing are as wide as the strip, with --x and --y in its middle */
+    --unit: calc(var(--art) / var(--w));
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(640 * var(--unit));
+    max-width: none;
+    margin: calc(-1 * var(--y) * var(--unit)) 0 0 calc(-1 * var(--x) * var(--unit));
+  }
+  /* its letters would be 6 px tall */
+  .ill-detail text {
+    display: none;
+  }
+  /* as thin as drawn, not thinner with the size */
+  .ill-detail .ill * {
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* a service or an area: rows of cards are swiped, the next one looks in from the edge */
+  .sl-grid,
+  .sl-proc-grid {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    gap: 12px;
+    margin-inline: calc(-1 * var(--sl-pad));
+    padding: 4px var(--sl-pad);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--sl-pad);
+    scrollbar-width: none;
+  }
+  .sl-grid::-webkit-scrollbar,
+  .sl-proc-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .sl-grid > *,
+  .sl-proc-grid > * {
+    scroll-snap-align: start;
+  }
+  .sl-grid {
+    margin-top: 24px;
+  }
+  .sl .kurs-swipe-dots {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 14px;
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--text-2);
+  }
+  .sl .kurs-swipe-dots i {
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--teal-2);
+    border-radius: 50%;
+    transition: background-color 0.2s;
+  }
+  .sl .kurs-swipe-dots i[data-on] {
+    background: var(--teal-2);
+  }
+  .sl .kurs-swipe-label {
+    margin-left: auto;
+  }
+  .sl .kurs-swipe-label::after {
+    content: " →";
+  }
+  .sl .kurs-swipe-dots[data-at-end] .kurs-swipe-label {
+    visibility: hidden;
+  }
+  /* below 390 px the longest words ("zautomatyzować", "automatyzacja") lost their last letters */
+  .sl-h1 {
+    font-size: min(1.7rem, 7vw);
+  }
+  .sl-h2 {
+    font-size: min(1.55rem, 5.9vw);
+  }
+  .svc-head:not(.shelf-head) h1 {
+    font-size: min(1.9rem, 7vw);
+  }
+  /* the sign, the kind and the number of a problem in one line */
+  .sl-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 12px;
+    align-items: center;
+    padding: 18px;
+  }
+  .sl-card-top {
+    display: contents;
+  }
+  .sl-card-n {
+    grid-area: 1 / 2;
+    justify-self: end;
+  }
+  .sl-tag {
+    grid-area: 1 / 2;
+  }
+  .sl-card-h3,
+  .sl-card-p {
+    grid-column: 1 / -1;
+    align-self: start;
+  }
+  .sl-card-h3 {
+    margin-top: 14px;
+  }
+  .sl-card-p,
+  .sl-step-p,
+  .sl-proc-p,
+  .sl-use-p,
+  .sl-faq-a {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* working together: four steps on one line that goes on to the right */
+  .sl-proc-grid {
+    margin-top: 26px;
+    padding-top: 6px;
+  }
+  .sl-proc,
+  .sl-proc:last-child {
+    display: flex;
+    padding-bottom: 0;
+  }
+  .sl-proc::before {
+    left: 48px;
+    right: -12px;
+    top: 21px;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+    background: var(--border-teal);
+  }
+  .sl-proc-meta {
+    margin-top: 16px;
+  }
+
+  /* the answer: titles on the rail, each opens its text */
+  .sl-flow {
+    margin-top: 26px;
+  }
+  .sl-step {
+    padding-bottom: 14px;
+  }
+  .sl-step-body summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    list-style: none;
+    cursor: pointer;
+  }
+  details.sl-step-body {
+    padding-top: 0;
+  }
+  .sl-step-body summary::-webkit-details-marker {
+    display: none;
+  }
+  .sl-step-body .sl-step-h3 {
+    margin: 0;
+  }
+  .sl-step-body .sl-step-p {
+    margin-top: 6px;
+    padding-bottom: 12px;
+  }
+  .sl-step-body[open] .sl-chev {
+    transform: rotate(180deg);
+  }
+  @supports (interpolate-size: allow-keywords) {
+    .sl-step-body,
+    .sl-faq-item {
+      interpolate-size: allow-keywords;
+    }
+    :is(.sl-step-body, .sl-faq-item)::details-content {
+      block-size: 0;
+      overflow-y: clip;
+      transition:
+        content-visibility 0.35s allow-discrete,
+        block-size 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    :is(.sl-step-body, .sl-faq-item)[open]::details-content {
+      block-size: auto;
+    }
+  }
+
+  /* the button under the thumb */
+  .sl-thumb {
+    display: block;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 90;
+    padding: 28px var(--sl-pad) calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, var(--bg) 55%, transparent);
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 16px;
+    transition:
+      opacity 0.25s,
+      translate 0.25s,
+      visibility 0s 0.25s;
+  }
+  .sl-thumb[data-shown] {
+    visibility: visible;
+    opacity: 1;
+    translate: none;
+    transition-delay: 0s;
+  }
+  .sl-thumb .sl-btn {
+    width: 100%;
+    pointer-events: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  /* the form of a service stood in a card inside a card: 260 px of a 390 px screen for the fields */
+  .sl-cta {
+    padding: 28px 18px;
+  }
+  .sl-cta-card {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .sl-cta-p {
+    margin-bottom: 0;
+  }
+
+  /* /kontakt: the form as near the top as the words above it allow */
+  .kontakt-page .svc-head {
+    padding: 8px 0 0;
+    margin-bottom: 24px;
+    border-bottom: 0;
+  }
+  .kontakt-page .svc-head h1 {
+    font-size: clamp(1.35rem, 6.3vw, 1.65rem);
+  }
+  .kontakt-page .svc-eyebrow {
+    margin-bottom: 10px;
+  }
+  .kontakt-page .svc-lead {
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .kontakt-grid {
+    padding-top: 0;
+    gap: 40px;
+  }
+  .kontakt-form textarea {
+    min-height: 104px;
+    field-sizing: content;
+    max-height: 50dvh;
+  }
+  .kontakt-form .kontakt-send {
+    align-self: stretch;
+    justify-content: center;
+  }
+  .kontakt-form .svf-error {
+    font-size: 14px;
+  }
+  .kontakt-form :is(input, textarea):focus {
+    box-shadow: 0 0 0 3px var(--teal-glow-2);
+  }
+  .kontakt-form :is(label, input, textarea) {
+    scroll-margin-block: calc(var(--header-h) + 40px) 24px;
+  }
+  .kontakt-steps span,
+  .kontakt-get li,
+  .kontakt-with {
+    font-size: 15px;
+  }
+  /* the other ways to write: three buttons, not a line that breaks after a dot */
+  .kontakt-alt {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .kontakt-alt span,
+  .kontakt-alt a[href^="mailto:"] {
+    grid-column: 1 / -1;
+  }
+  .kontakt-alt i {
+    display: none;
+  }
+  .kontakt-alt a {
+    justify-content: center;
+    padding: 0 14px;
+    border: 1px solid var(--border-2);
+    border-radius: 999px;
+    color: var(--text);
+  }
+
+  /* /case-studies: a choice by topic, and cards a third shorter */
+  .cs-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 0 20px;
+  }
+  .cs-topics button {
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .cs-topics button[aria-pressed="true"] {
+    border-color: var(--teal-btn);
+    background: var(--teal-btn);
+    color: #fff;
+  }
+  .cs-topics button[aria-pressed="true"] span {
+    color: inherit;
+  }
+  .cs-topics [role="status"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .cs-head {
+    margin-bottom: 20px;
+  }
+  .cs-fold {
+    margin-bottom: 12px;
+  }
+  .cs-fold-sum {
+    padding: 16px;
+    gap: 10px;
+  }
+  .cs-fold-sum:active {
+    background: #eef6f6;
+  }
+  .cs-fold[open] .cs-fold-sum h2 {
+    font-size: 1.3rem;
+  }
+  .cs-fold-preview-inline {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .cs-fold[open] .cs-fold-preview-inline {
+    -webkit-line-clamp: unset;
+  }
+  /* open, the whole list of tags stands right below */
+  .cs-fold[open] .cs-fold-tags {
+    visibility: hidden;
+  }
+  /* what it was built with: one quiet line of whole names (what does not fit falls into the second line,
+     which is not shown), and the time to read */
+  .cs-fold-meta {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .cs-fold-tags {
+    display: flex;
+    flex-wrap: wrap;
+    min-width: 0;
+    height: 20px;
+    overflow: hidden;
+    font-size: 13px;
+    line-height: 20px;
+  }
+  .cs-fold-tags .cs-tag {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: pre;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: inherit;
+  }
+  .cs-fold-tags .cs-tag + .cs-tag::before {
+    content: " · ";
+  }
+  .cs-fold-tags .cs-tag-note {
+    display: none;
+  }
+  .cs-fold-stack .cs-tag {
+    border-radius: 9px;
+  }
+  .cs-role,
+  .cs-d-line {
+    font-size: 15px;
+  }
+  .cs-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 28px;
+    border: 1px solid rgba(10, 125, 140, 0.35);
+    border-radius: 10px;
+    background: rgba(10, 125, 140, 0.06);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: #07616d;
+    cursor: pointer;
+  }
+  .cs-back-top {
+    display: flex;
+    justify-content: center;
+    margin-top: 6px;
+  }
+}
+@media print {
+  .cs-topics,
+  .cs-close,
+  .sl-thumb {
+    display: none;
+  }
+}
+
+/* the way through the answer lights up as it is read; the drawings on the cards move with the page, not
+   by themselves: ten of them running at once would only take the battery */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .ill-detail .ill-flow {
+    animation: none;
+  }
+  @supports (animation-timeline: view()) {
+    .ill-detail .ill-flow {
+      animation: ill-flow linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    .sl-step {
+      view-timeline: --step block;
+    }
+    .sl-step::before {
+      transform-origin: top;
+      background: var(--teal);
+      animation: sl-rail linear both;
+      animation-timeline: --step;
+      animation-range: cover 25% cover 65%;
+    }
+  }
+}
+@keyframes sl-rail {
+  from {
+    transform: scaleY(0);
   }
 }

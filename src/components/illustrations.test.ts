@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { Illustration } from "./illustrations";
+import { Illustration, IllustrationDetail } from "./illustrations";
 import { SERVICE_SLUGS } from "../data/services";
 import { AREA_SLUGS } from "../data/areas";
 
@@ -26,6 +26,13 @@ describe("hero illustrations", () => {
     const en = render("systemy-dla-firm", "en");
     expect(pl).toContain('<title id="ill-systemy-dla-firm-t">Trzy wersje');
     expect(en).toContain('<title id="ill-systemy-dla-firm-t">Three versions');
+  });
+
+  it("has a piece of each for the list pages, silent for a screen reader", () => {
+    for (const slug of [...SERVICE_SLUGS, ...AREA_SLUGS]) {
+      const html = renderToStaticMarkup(createElement(IllustrationDetail, { slug, lang: "pl" }));
+      expect(html, slug).toMatch(/^<span class="ill-detail" aria-hidden="true" style="--x:\d+;/);
+    }
   });
 
   it("renders nothing for a page without a drawing", () => {

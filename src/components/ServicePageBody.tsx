@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, type ReactElement, type RefObject } from "react";
+import { useEffect, useRef, useState, type ReactElement, type RefObject } from "react";
 import { Link } from "@tanstack/react-router";
 import { type Lang } from "../i18n";
 import { type Service, type ServiceStep } from "../data/services";
@@ -10,6 +10,9 @@ import { NotForSection, ProofSection } from "./ServicePageExtras";
 import { serviceForm } from "../data/serviceForms";
 import { normalizeText } from "../lib/text";
 import { hashToId, openStudy } from "../lib/caseStudyHash";
+import { thumbCtaShown } from "../lib/thumbCta";
+import { useIsMobile } from "../hooks/use-mobile";
+import { SwipeDots } from "./kurs/SwipeDots";
 
 /**
  * The body of one service (/uslugi/$slug) or area (/obszary/$slug) page. Both
@@ -34,10 +37,10 @@ import { hashToId, openStudy } from "../lib/caseStudyHash";
  * shared ones speak of one process and its quote), and one listed in
  * src/data/serviceForms.ts its own form.
  *
- * Motion is progressive enhancement. The markup renders fully visible; the
- * reveal hook only hides what is still below the fold, and only once it is
- * running and can be certain it will bring it back. Under
- * prefers-reduced-motion it hides nothing at all.
+ * Motion is progressive enhancement, in the stylesheet alone: `data-rise`
+ * (site.css) brings a block in as it is scrolled to, and a browser without
+ * scroll-driven animations, or a reader who asked for less motion, has the
+ * plain page.
  */
 
 type Copy = {
@@ -56,6 +59,7 @@ type Copy = {
   finalLead: string;
   finalNote: string;
   casesLink: string;
+  swipe: string;
 };
 
 const COPY: Record<Lang, Copy> = {
@@ -93,6 +97,7 @@ const COPY: Record<Lang, Copy> = {
       "Trzydzieści minut wystarczy, żeby powiedzieć, czy jest tu co automatyzować. Jeśli nie ma, usłyszysz to wprost, zanim powstanie jakakolwiek oferta.",
     finalNote: "Bez zobowiązań. Bez oferty, zanim zrozumiem proces.",
     casesLink: "Zobacz, co już zbudowałem",
+    swipe: "przesuń",
     usesEyebrow: "PRZYKŁADY",
     usesTitle: "Co da się tu zautomatyzować",
     usesLead:
@@ -134,6 +139,7 @@ const COPY: Record<Lang, Copy> = {
       "Thirty minutes is enough to tell you whether there is anything here worth automating. If there is not, you will hear it plainly, before any proposal exists.",
     finalNote: "No obligation. No proposal before I understand the process.",
     casesLink: "See what I have built",
+    swipe: "swipe",
     usesEyebrow: "EXAMPLES",
     usesTitle: "What can be automated here",
     usesLead:
@@ -287,116 +293,6 @@ function Chevron() {
   );
 }
 
-/* ── Motion ─────────────────────────────────────────────────────────────── */
-
-const REVEAL_MS = 700;
-const STAGGER_MS = 70;
-const MAX_STAGGER = 5;
-const FOLD = 0.92;
-const SAFETY_MS = 1600;
-
-/** useLayoutEffect warns when it runs on the server; the hide pass only ever
- *  matters in a browser, so fall back to useEffect where there is no window. */
-const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
-
-const clearReveal = (el: HTMLElement) => {
-  el.classList.remove("sl-hidden", "sl-in");
-  el.style.removeProperty("--sl-d");
-};
-
-/**
- * Scroll reveal, written so that the page is never worse off for having it.
- *
- * Nothing is hidden in the markup or in a stylesheet: the hook adds the
- * hidden class itself, before the first paint, and only to elements that are
- * still below the fold — so no in-view text flashes out and back, and a
- * browser without JS (or a reader with prefers-reduced-motion) gets the plain
- * document. Once an element has finished animating both classes come off
- * again, which keeps the reveal transition from overriding hover transitions.
- *
- * The stagger delay is the element's index WITHIN THE BATCH that crossed the
- * threshold together, not its position among its DOM siblings: a card that
- * scrolls into view alone animates immediately instead of sitting still for
- * 280ms because it happens to be the fifth child of its grid.
- */
-function useReveal(rootRef: RefObject<HTMLElement | null>) {
-  const nodesRef = useRef<HTMLElement[]>([]);
-
-  // Hide before paint, so a slow device never shows "visible → suddenly gone".
-  useIsoLayoutEffect(() => {
-    nodesRef.current = [];
-    const root = rootRef.current;
-    if (!root) return;
-    if (typeof IntersectionObserver === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const nodes = Array.from(root.querySelectorAll<HTMLElement>("[data-sl-reveal]")).filter(
-      (el) => el.getBoundingClientRect().top > window.innerHeight * FOLD,
-    );
-    nodes.forEach((el) => el.classList.add("sl-hidden"));
-    nodesRef.current = nodes;
-
-    return () => {
-      nodes.forEach(clearReveal);
-      nodesRef.current = [];
-    };
-  }, [rootRef]);
-
-  // Observe and reveal. Runs after the hide pass above.
-  useEffect(() => {
-    const nodes = nodesRef.current;
-    if (nodes.length === 0) return;
-
-    const timers: number[] = [];
-    const reveal = (el: HTMLElement, batchIndex: number) => {
-      if (!el.classList.contains("sl-hidden") || el.classList.contains("sl-in")) return;
-      const delay = Math.min(Math.max(batchIndex, 0), MAX_STAGGER) * STAGGER_MS;
-      el.style.setProperty("--sl-d", `${delay}ms`);
-      el.classList.add("sl-in");
-      timers.push(
-        window.setTimeout(
-          () => {
-            clearReveal(el);
-          },
-          REVEAL_MS + delay + 80,
-        ),
-      );
-    };
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        // one batch = everything that crossed in this callback, so the
-        // stagger reads as a group entrance instead of as lag
-        entries
-          .filter((entry) => entry.isIntersecting)
-          .forEach((entry, batchIndex) => {
-            io.unobserve(entry.target);
-            reveal(entry.target as HTMLElement, batchIndex);
-          });
-      },
-      { threshold: 0, rootMargin: "0px 0px -8% 0px" },
-    );
-    nodes.forEach((el) => io.observe(el));
-
-    // safety net: a missed observer must never leave copy invisible
-    timers.push(
-      window.setTimeout(() => {
-        nodes
-          .filter((el) => el.classList.contains("sl-hidden") && !el.classList.contains("sl-in"))
-          .forEach(reveal);
-      }, SAFETY_MS),
-    );
-
-    return () => {
-      io.disconnect();
-      timers.forEach((id) => {
-        window.clearTimeout(id);
-      });
-      nodes.forEach(clearReveal);
-    };
-  }, [rootRef]);
-}
-
 /**
  * A link that points at one question (the command palette sends people here
  * after answering it in place) has to open that question, not drop the reader
@@ -413,6 +309,20 @@ function useFaqHash() {
       window.removeEventListener("hashchange", openFromHash);
     };
   }, []);
+}
+
+/**
+ * Whether the answer is folded: on a phone, decided once the script runs and only while the answer is still
+ * below the screen. Whoever has scrolled that far already, or came by a link into the page, keeps it open:
+ * folding it then would pull the text they read from under them.
+ */
+function useAnswerFold(phone: boolean, listRef: RefObject<HTMLElement | null>) {
+  const [fold, setFold] = useState(false);
+  useEffect(() => {
+    const top = listRef.current?.getBoundingClientRect().top ?? 0;
+    setFold(phone && !window.location.hash && top >= window.innerHeight);
+  }, [phone, listRef]);
+  return fold;
 }
 
 /** Reading progress. Decorative, so it is aria-hidden and costs one rAF. */
@@ -447,6 +357,80 @@ function ReadingProgress() {
   );
 }
 
+/**
+ * One point of the answer. On a phone six of them were three screens of small print, so there each is its
+ * title with the text folded under it, the first one open; the browser's own search opens the rest.
+ */
+function StepText({
+  title,
+  body,
+  fold,
+  open,
+}: {
+  title: string;
+  body: string;
+  fold: boolean;
+  open: boolean;
+}) {
+  const heading = <h3 className="sl-step-h3">{title}</h3>;
+  const text = <p className="sl-step-p">{body}</p>;
+  if (!fold)
+    return (
+      <div className="sl-step-body">
+        {heading}
+        {text}
+      </div>
+    );
+  return (
+    <details className="sl-step-body" open={open}>
+      <summary>
+        {heading}
+        <Chevron />
+      </summary>
+      {text}
+    </details>
+  );
+}
+
+/**
+ * A phone: the way to the form at the bottom edge, under the thumb, while no other button to it is on the
+ * screen (src/lib/thumbCta.ts). It goes when the form comes, so it never lies over the form or the footer.
+ */
+function ThumbCta({ label }: { label: string }) {
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    const hero = document.querySelector(".sl-hero .sl-btn");
+    const mid = document.querySelector(".sl-mid");
+    const form = document.getElementById("sl-cta");
+    if (!hero || !mid || !form) {
+      console.warn("ThumbCta: the page's own ways to the form are missing", { hero, mid, form });
+      return;
+    }
+    const read = () => {
+      setShown(
+        thumbCtaShown(
+          [hero, mid, form].map((el) => el.getBoundingClientRect()) as [DOMRect, DOMRect, DOMRect],
+          window.innerHeight,
+        ),
+      );
+    };
+    const io = new IntersectionObserver(read);
+    for (const el of [hero, mid, form]) io.observe(el);
+    return () => {
+      io.disconnect();
+    };
+  }, []);
+
+  return (
+    <div className="sl-thumb" data-shown={shown || undefined}>
+      <a href="#sl-cta" className="sl-btn">
+        {label}
+      </a>
+    </div>
+  );
+}
+
 const pad2 = (n: number) => String(n).padStart(2, "0");
 
 /* ── Page ───────────────────────────────────────────────────────────────── */
@@ -462,7 +446,9 @@ type Props = {
 };
 
 export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Props) {
-  const rootRef = useRef<HTMLDivElement>(null);
+  const phone = useIsMobile();
+  // a phone swipes these rows (site.css), so a keyboard has to reach them there
+  const swipe = { "data-swipe": "", tabIndex: phone ? 0 : undefined };
   const shared = COPY[lang];
   const own = s.collab;
   const t: Copy = own ? { ...shared, ...own, ctaPrimary: own.cta, midButton: own.cta } : shared;
@@ -479,11 +465,12 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
     { from: 0, items: faq.slice(0, half) },
     { from: half, items: faq.slice(half) },
   ];
-  useReveal(rootRef);
+  const answerRef = useRef<HTMLOListElement>(null);
+  const fold = useAnswerFold(phone, answerRef);
   useFaqHash();
 
   return (
-    <div className="sl" ref={rootRef}>
+    <div className="sl">
       <ReadingProgress />
 
       {/* section, not header: see the landmark note at the top of this file */}
@@ -531,7 +518,7 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
       <main className="sl-main">
         <section className="sl-sec" id="sl-problems" aria-labelledby="sl-problems-h">
           <div className="sl-wrap">
-            <div className="sl-sec-head" data-sl-reveal>
+            <div className="sl-sec-head" data-rise>
               <span className="sl-eyebrow">{s.problemsEyebrow}</span>
               <h2 className="sl-h2" id="sl-problems-h">
                 {s.problemsTitle}
@@ -539,9 +526,9 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
               <p className="sl-sec-lead">{s.problemsLead}</p>
             </div>
 
-            <div className="sl-grid">
+            <div className="sl-grid" data-rise {...swipe}>
               {s.problems.map((p, i) => (
-                <article key={`${String(i)}-${p.tag}`} className="sl-card" data-sl-reveal>
+                <article key={`${String(i)}-${p.tag}`} className="sl-card">
                   <div className="sl-card-top">
                     <span className="sl-ico-box" aria-hidden="true">
                       <TagIcon tag={p.tag} />
@@ -556,12 +543,13 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
                 </article>
               ))}
             </div>
+            <SwipeDots label={t.swipe} />
           </div>
         </section>
 
         <section className="sl-sec" id="sl-answer" aria-labelledby="sl-answer-h">
           <div className="sl-wrap">
-            <div className="sl-sec-head" data-sl-reveal>
+            <div className="sl-sec-head" data-rise>
               <span className="sl-eyebrow">{s.answerEyebrow}</span>
               <h2 className="sl-h2" id="sl-answer-h">
                 {s.answerTitle}
@@ -569,16 +557,13 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
               <p className="sl-sec-lead">{s.answerLead}</p>
             </div>
 
-            <ol className="sl-flow fill-rows">
+            <ol className="sl-flow fill-rows" ref={answerRef}>
               {s.points.map((p, i) => (
-                <li key={`${String(i)}-${p.title}`} className="sl-step" data-sl-reveal>
+                <li key={`${String(i)}-${p.title}`} className="sl-step" data-rise>
                   <span className="sl-step-badge" aria-hidden="true">
                     {pad2(i + 1)}
                   </span>
-                  <div className="sl-step-body">
-                    <h3 className="sl-step-h3">{p.title}</h3>
-                    <p className="sl-step-p">{p.body}</p>
-                  </div>
+                  <StepText title={p.title} body={p.body} fold={fold} open={i === 0} />
                 </li>
               ))}
             </ol>
@@ -588,7 +573,7 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
         {s.uses && s.uses.length > 0 && (
           <section className="sl-sec" id="sl-uses" aria-labelledby="sl-uses-h">
             <div className="sl-wrap">
-              <div className="sl-sec-head" data-sl-reveal>
+              <div className="sl-sec-head" data-rise>
                 <span className="sl-eyebrow">{t.usesEyebrow}</span>
                 <h2 className="sl-h2" id="sl-uses-h">
                   {t.usesTitle}
@@ -597,7 +582,7 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
               </div>
               <ul className="sl-uses">
                 {s.uses.map((u) => (
-                  <li key={u.title} className="sl-use" data-sl-reveal>
+                  <li key={u.title} className="sl-use" data-rise>
                     <h3 className="sl-use-h3">{u.title}</h3>
                     <p className="sl-use-p">{u.body}</p>
                   </li>
@@ -622,7 +607,7 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
 
         <section className="sl-sec" id="sl-process" aria-labelledby="sl-process-h">
           <div className="sl-wrap">
-            <div className="sl-sec-head" data-sl-reveal>
+            <div className="sl-sec-head" data-rise>
               <span className="sl-eyebrow">{t.processEyebrow}</span>
               <h2 className="sl-h2" id="sl-process-h">
                 {t.processTitle}
@@ -630,9 +615,9 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
               <p className="sl-sec-lead">{t.processLead}</p>
             </div>
 
-            <ol className="sl-proc-grid">
+            <ol className="sl-proc-grid" data-rise {...swipe}>
               {t.steps.map((step, i) => (
-                <li key={`${String(i)}-${step.title}`} className="sl-proc" data-sl-reveal>
+                <li key={`${String(i)}-${step.title}`} className="sl-proc">
                   <span className="sl-proc-badge" aria-hidden="true">
                     {pad2(i + 1)}
                   </span>
@@ -642,6 +627,7 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
                 </li>
               ))}
             </ol>
+            <SwipeDots label={t.swipe} />
           </div>
         </section>
 
@@ -649,7 +635,7 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
 
         <section className="sl-sec" id="sl-faq" aria-labelledby="sl-faq-h">
           <div className="sl-wrap">
-            <div className="sl-sec-head" data-sl-reveal>
+            <div className="sl-sec-head" data-rise>
               <span className="sl-eyebrow">{t.faqEyebrow}</span>
               <h2 className="sl-h2" id="sl-faq-h">
                 {s.faqTitle}
@@ -665,7 +651,7 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
                       id={`faq-${String(column.from + i + 1)}`}
                       className="sl-faq-item"
                       open={column.from + i === 0}
-                      data-sl-reveal
+                      data-rise
                     >
                       {/* a real h3 so the questions show up in a screen reader's
                           heading list like every other section's subheads */}
@@ -684,7 +670,7 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
 
         <section className="sl-sec sl-sec-last" id="sl-cta" aria-labelledby="sl-cta-h">
           <div className="sl-wrap">
-            <div className="sl-cta sl-cta-form" data-sl-reveal>
+            <div className="sl-cta sl-cta-form" data-rise>
               <div className="sl-cta-copy">
                 <h2 className="sl-cta-h2" id="sl-cta-h">
                   {t.finalTitle}
@@ -708,6 +694,8 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
           </div>
         </section>
       </main>
+
+      <ThumbCta label={t.ctaPrimary} />
 
       {/* outside <main> on purpose: it is navigation between sibling pages,
           not part of this page's content */}

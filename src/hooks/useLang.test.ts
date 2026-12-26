@@ -75,6 +75,12 @@ describe("ssrLangFor", () => {
     expect(ssrLangFor("/slowniczek/rag", { lang: "en" })).toBe("pl");
   });
 
+  it("gives a Polish link to the case studies in Polish at once; without one they stay English", () => {
+    expect(ssrLangFor("/case-studies", { lang: "pl" })).toBe("pl");
+    expect(ssrLangFor("/case-studies", { lang: "de" })).toBe("en");
+    expect(ssrLangFor("/case-studies")).toBe("en");
+  });
+
   it("gives a Polish link to the home page in Polish at once, so a quick click stays in Polish", () => {
     expect(ssrLangFor("/", { lang: "pl" })).toBe("pl");
     expect(ssrLangFor("/", { lang: "de" })).toBe("en");

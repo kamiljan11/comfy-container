@@ -1,9 +1,16 @@
-import { type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { type Lang } from "../i18n";
 import { useLeadSend } from "../hooks/useLeadSend";
+import { useRefused } from "../hooks/useRefused";
 import { consultMessage } from "../lib/consult";
-import { LEAD_FORM_COPY } from "../lib/leadFormCopy";
-import { LeadAlternatives, LeadFormEnd, LeadSent } from "./LeadFormParts";
+import {
+  consultErrors,
+  hintId,
+  MIN_CONSULT_CHARS,
+  wiring,
+  type FieldProps,
+} from "../lib/formFields";
+import { ContactFields, ErrorLine, LeadAlternatives, LeadFormEnd, LeadSent } from "./LeadFormParts";
 
 /**
  * The free-consultation form, shared by /kontakt and every service and area
@@ -12,6 +19,9 @@ import { LeadAlternatives, LeadFormEnd, LeadSent } from "./LeadFormParts";
  * one known to deliver; `source` is the page it sat on and ends up in the
  * email header, so Kamil sees which service brought the request. The AI services
  * ask their own questions instead: ServiceForm.tsx.
+ *
+ * A field that is missing is said under it, in the language of the page (the
+ * browser's own bubbles speak the browser's), and gets the focus.
  *
  * Every failure is logged with its reason (useLeadSend) and shown with the
  * e-mail address as a way out (LeadFormParts), never swallowed.
@@ -52,28 +62,46 @@ type Props = {
   idPrefix: string;
 };
 
+const EMPTY = { name: "", email: "", company: "", message: "" };
+
+function readValues(form: HTMLFormElement): typeof EMPTY {
+  const f = new FormData(form);
+  const one = (k: string) => String(f.get(k) ?? "");
+  return {
+    name: one("name"),
+    email: one("email"),
+    company: one("company"),
+    message: one("message"),
+  };
+}
+
 export function ConsultForm({ lang, source, idPrefix }: Props) {
   const c = COPY[lang];
-  const shared = LEAD_FORM_COPY[lang];
   const { status, send } = useLeadSend(source);
-  const hintId = `${idPrefix}-hint`;
+  const formRef = useRef<HTMLFormElement>(null);
+  const [values, setValues] = useState(EMPTY);
+  const { refused, refuse } = useRefused(formRef);
+  const field: FieldProps = {
+    lang,
+    idPrefix,
+    errors: refused ? consultErrors(values, lang) : new Map<string, string>(),
+  };
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const field = (k: string) => String(f.get(k) ?? "");
+    const now = readValues(e.currentTarget);
+    setValues(now);
+    if (consultErrors(now, lang).size > 0) {
+      refuse();
+      return;
+    }
     void send({
-      name: field("name"),
-      email: field("email"),
-      message: consultMessage({
-        company: field("company"),
-        message: field("message"),
-        lang,
-        source,
-      }),
+      name: now.name,
+      email: now.email,
+      message: consultMessage({ company: now.company, message: now.message, lang, source }),
       transcript: [],
       source,
-      hp: field("website"),
+      hp: String(new FormData(e.currentTarget).get("website") ?? ""),
     });
   };
 
@@ -82,30 +110,27 @@ export function ConsultForm({ lang, source, idPrefix }: Props) {
   return (
     <>
       {/* post: sent before the script is ready, a plain form would put the answers into the address */}
-      <form className="kontakt-form" method="post" onSubmit={onSubmit}>
-        <label>
-          <span>{shared.name}</span>
-          <input name="name" required maxLength={120} autoComplete="name" />
-        </label>
-        <label>
-          <span>{shared.email}</span>
-          <input name="email" type="email" required maxLength={160} autoComplete="email" />
-        </label>
-        <label>
-          <span>{shared.company}</span>
-          <input name="company" maxLength={120} autoComplete="organization" />
-        </label>
+      <form
+        className="kontakt-form"
+        method="post"
+        noValidate
+        ref={formRef}
+        onSubmit={onSubmit}
+        onChange={(e) => setValues(readValues(e.currentTarget))}
+      >
+        <ContactFields field={field} />
         <label>
           <span>{c.message}</span>
           <textarea
             name="message"
             required
-            minLength={10}
+            minLength={MIN_CONSULT_CHARS}
             maxLength={3500}
             rows={5}
-            aria-describedby={hintId}
+            {...wiring(field, "message", true)}
           />
-          <small id={hintId}>{c.messageHint}</small>
+          <small id={hintId(idPrefix, "message")}>{c.messageHint}</small>
+          <ErrorLine field={field} name="message" />
         </label>
         <LeadFormEnd lang={lang} status={status}>
           {c.send}
