@@ -18,6 +18,7 @@ type Copy = {
   noFonts: string;
   failed: Record<Trouble, string>;
   again: string;
+  reload: string;
   safari: string[];
   chrome: string[];
   /** The app on an iPhone starts with an empty memory. */
@@ -39,9 +40,14 @@ const COPY: Record<Lang, Copy> = {
     failed: {
       net: "Książki nie zapisały się w całości, bo zabrakło internetu. Spróbuj jeszcze raz, gdy wróci. Dociągnę tylko to, czego brakuje.",
       room: `Na urządzeniu brakuje miejsca. Książki potrzebują około ${PACK_MB} MB.`,
+      renewed:
+        "Strona została właśnie odnowiona i nie wszystko udało się zapisać. Odśwież ją i zapisz książki jeszcze raz.",
       lost: "Przeglądarka usunęła zapisane pliki, zanim zapis się skończył. Spróbuj jeszcze raz.",
+      browser:
+        "Przeglądarka nie włączyła czytania bez internetu na tej stronie, więc nic nie zostało zapisane. Zamknij kartę, otwórz ją jeszcze raz i spróbuj ponownie.",
     },
     again: "Spróbuj jeszcze raz",
+    reload: "Odśwież stronę",
     safari: [
       "Dotknij „Udostępnij”. Jeśli nie widzisz tego przycisku, otwórz najpierw menu strony przy jej adresie.",
       "Wybierz „Do ekranu głównego”. W starszych telefonach ta pozycja nazywa się „Do ekranu początkowego”.",
@@ -69,9 +75,14 @@ const COPY: Record<Lang, Copy> = {
     failed: {
       net: "The books were not saved completely, because the connection was lost. Try again when it is back. Only what is missing will be fetched.",
       room: `There is not enough room on this device. The books need about ${PACK_MB} MB.`,
+      renewed:
+        "The site has just been renewed and not everything could be saved. Reload the page and save the books again.",
       lost: "The browser removed the saved files before all of them were here. Try again.",
+      browser:
+        "The browser did not turn on offline reading for this page, so nothing was saved. Close the tab, open it again and try once more.",
     },
     again: "Try again",
+    reload: "Reload the page",
     safari: [
       "Tap “Share”. If you do not see it, open the page menu next to the address first.",
       "Choose “Add to Home Screen”.",
@@ -107,6 +118,7 @@ export function BookApp({ lang, look }: { lang: Lang; look: "shelf" | "front" | 
   const browser = ready ? iosBrowser(navigator.userAgent) : "none";
   // a browser that offers nothing gets no button; the steps through a menu differ with every one of them
   const install = offered === "prompt" || (offered === "ios" && browser !== "none");
+  if (!install && pack.is === "off") return null;
   if (!install && pack.is === "unknown") return look === "shelf" ? <Room c={c} /> : null;
 
   return (
@@ -185,12 +197,18 @@ function Kept({
   main: boolean;
   onKeep: () => void;
 }) {
+  const renewed = pack.is === "failed" && pack.why === "renewed";
   const percent = pack.is === "saving" ? Math.floor(pack.share * 100) : 0;
   return (
     <>
       {(pack.is === "none" || pack.is === "failed") && (
-        <button type="button" className={main ? "book-app-main" : undefined} onClick={onKeep}>
-          {pack.is === "failed" ? c.again : c.keep} <small>{c.size}</small>
+        <button
+          type="button"
+          className={main ? "book-app-main" : undefined}
+          onClick={renewed ? () => window.location.reload() : onKeep}
+        >
+          {renewed ? c.reload : pack.is === "failed" ? c.again : c.keep}
+          {!renewed && <small> {c.size}</small>}
         </button>
       )}
       {pack.is === "saving" && (
@@ -200,8 +218,8 @@ function Kept({
         </p>
       )}
       <p role="status" className="book-app-status">
-        {pack.is === "kept" && c.kept(inMb(pack.pack.bytes, lang))}
-        {pack.is === "kept" && !pack.pack.fonts && ` ${c.noFonts}`}
+        {pack.is === "kept" && c.kept(inMb(pack.kept.bytes, lang))}
+        {pack.is === "kept" && !pack.kept.fonts && ` ${c.noFonts}`}
         {pack.is === "failed" && c.failed[pack.why]}
       </p>
     </>

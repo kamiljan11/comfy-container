@@ -1,30 +1,30 @@
-/** Both books kept on the device as a whole (ADR 0027): every page, picture, script and typeface of the reader
- *  in one cache of the browser. A new one is filled beside the old one and takes its place only when it is
- *  complete, so there is always a whole set. public/ksiazki-sw.js answers from it without the net. */
+/** Both books kept on the device as a whole (ADR 0027). The build writes a list of everything they need, each file
+ *  with its hash (scripts/books/offline-list.ts). A saving fetches what is on the list and not here yet, checks it,
+ *  and last of all writes one entry that names the files: that entry IS the set. public/ksiazki-sw.js reads it. */
+import type { FileList } from "../../../scripts/books/offline-list";
 
-/** The name is followed by the version. public/ksiazki-sw.js knows both of these. */
-export const PACK = "kjb-pack-";
-const META = "/ksiazki/-/pack.json";
-/** When the filling of a set began. */
-const BEGAN = "/ksiazki/-/began";
-/** Kept page by page by the worker; a new set is fresher than all of it. */
-const OLDER = /^kjb-(pages|pictures)-/;
+/** The worker knows these two names. */
+export const SET_CACHE = "kjb-set-v1";
+export const SET = "/ksiazki/-/set.json";
+const LIST = "/ksiazki-files.json";
+/** Kept page by page by the worker for whoever has no set; a set has all of it. */
+const ONE_BY_ONE = /^kjb-(pages|pictures|fonts)-/;
 /** What the button says before anybody has measured; e2e/books-app.spec.ts compares it with the real size. */
 export const PACK_MB = 10;
 
-export interface Pack {
+export interface Kept {
   rev: string;
-  /** The code of the site and the language it was made with: another one asks for a new set at once. */
-  made: string;
+  lang: string;
   bytes: number;
-  /** When it was completed or last found to be of today, ms. */
-  at: number;
-  /** False when Google Fonts did not answer: the letters are those of the device then. */
+  /** False when Google Fonts did not answer: the letters are those of the device, and are asked for again. */
   fonts: boolean;
+  /** Address -> key in SET_CACHE. A key has the hash or the version in it, so nothing is ever written over. */
+  files: Record<string, string>;
 }
 
-/** The net went away, the device is full, or the browser has taken the set away again. */
-export type Trouble = "net" | "room" | "lost";
+/** The net is gone, the device is full, the site was renewed meanwhile, the browser has cleared its room, or it has no
+ *  worker that could open the books. */
+export type Trouble = "net" | "room" | "renewed" | "lost" | "browser";
 export class PackError extends Error {
   readonly why: Trouble;
   constructor(why: Trouble, message: string) {
@@ -34,22 +34,11 @@ export class PackError extends Error {
   }
 }
 
-/** Files a page or a stylesheet of ours names. Pure. */
-export function filesIn(text: string): string[] {
-  const found = new Set<string>();
-  for (const m of text.matchAll(/["'(](\/(?:assets|books\/web|books\/plates)\/[\w./-]+)["')]/g))
-    found.add(m[1]);
-  return [...found];
-}
-
 /** Stylesheets of Google Fonts a page asks for. Pure. */
 export function fontSheetsIn(html: string): string[] {
   const all = html.matchAll(/href="(https:\/\/fonts\.googleapis\.com\/[^"]+)"/g);
-  return [
-    ...new Set(
-      [...all].map((m) => m[1].replaceAll("&amp;", "&")).filter((u) => u.includes("family=")),
-    ),
-  ];
+  const urls = [...all].map((m) => m[1].replaceAll("&amp;", "&"));
+  return [...new Set(urls.filter((u) => u.includes("family=")))];
 }
 
 /** The font files for Polish and English out of such a stylesheet, which lists every script there is. Pure. */
@@ -59,248 +48,200 @@ export function latinFontsIn(css: string): string[] {
   return [...new Set([...from.matchAll(/url\((https:\/\/[^)\s]+)\)/g)].map((m) => m[1]))];
 }
 
-const packNames = async () => (await caches.keys()).filter((n) => n.startsWith(PACK));
-
-/** Reads without opening: caches.open() of a set another tab has just deleted would make an empty one. */
-async function metaOf(name: string): Promise<Pack | null> {
-  const meta: unknown = await (await caches.match(META, { cacheName: name }))?.json();
-  return typeof meta === "object" && meta !== null && "rev" in meta ? (meta as Pack) : null;
+async function hashOf(body: Blob): Promise<string> {
+  const sum = await crypto.subtle.digest("SHA-256", await body.arrayBuffer());
+  const hex = Array.from(new Uint8Array(sum).slice(0, 8), (b) => b.toString(16).padStart(2, "0"));
+  return hex.join("");
 }
 
-/** The complete set on this device, or null; the newest when there are two for a moment. */
-export async function currentPack(): Promise<Pack | null> {
+/** The set on this device, or null. */
+export async function keptSet(): Promise<Kept | null> {
   try {
-    const all = await Promise.all((await packNames()).map(metaOf));
-    return all.reduce((a, b) => (a && (!b || !isOlder(a, b)) ? a : b), null);
+    const kept: unknown = await (await caches.match(SET, { cacheName: SET_CACHE }))?.json();
+    return typeof kept === "object" && kept !== null && "files" in kept ? (kept as Kept) : null;
   } catch (err) {
     console.warn("[reader] cannot see what is kept here", err);
     return null;
   }
 }
 
-/** Two sets never think of each other as the older one. */
-const isOlder = (a: Pack, b: Pack) => a.at < b.at || (a.at === b.at && a.rev < b.rev);
+/** Gives the room back. */
+export const dropSet = () => caches.delete(SET_CACHE);
 
-let last: Promise<unknown> = Promise.resolve();
-/** One tab at a time changes the sets. A browser without locks (Safari before 15.4) has only the order inside
- *  this tab, and takePlace() is careful enough for the rest. */
-function alone<T>(work: (locked: boolean) => Promise<T>): Promise<T> {
-  const locks = typeof navigator === "undefined" ? undefined : navigator.locks;
-  if (locks) return locks.request("kjb-pack", () => work(true)) as Promise<T>;
-  const next = last.then(() => work(false));
-  last = next.catch(() => undefined);
-  return next;
+/** Tries of one file: how long each may take, body included, and the pause before it. A silent net ends after a minute
+ *  and a half; a deploy, during which the host mixes two releases, takes up to 20 s (assetReload.ts). */
+const TRIES = [
+  { pause: 0, limit: 15_000 },
+  { pause: 3_000, limit: 25_000 },
+  { pause: 12_000, limit: 35_000 },
+];
+
+/** Brings one address past the browser's own cache, which may hold a 404 of the minute of a deploy for a year. An
+ *  answer that is not `right` is asked for again too. */
+async function ask(url: string, right: (body: Blob) => boolean | Promise<boolean>): Promise<Blob> {
+  let failed = new PackError("net", url);
+  for (const { pause, limit } of TRIES) {
+    if (pause) await new Promise((r) => setTimeout(r, pause));
+    const clock = new AbortController();
+    const timer = setTimeout(() => clock.abort(), limit);
+    try {
+      const r = await fetch(url, { cache: pause ? "reload" : "no-cache", signal: clock.signal });
+      const body = r.ok ? await r.blob() : null;
+      if (body && (await right(body))) return body;
+      failed = new PackError("renewed", `${url}: ${body ? "another content" : r.status}`);
+    } catch (err) {
+      failed = new PackError("net", `${url}: ${String(err)}`);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  throw failed;
 }
 
-async function writeMeta(cache: Cache, meta: Pack) {
-  await cache.put(META, new Response(JSON.stringify(meta)));
-}
-
-/** Notes that the set was compared with the site and is of today. Null when it is not there any more. */
-export const confirmPack = (pack: Pack, now: number): Promise<Pack | null> =>
-  alone(async () => {
-    const name = PACK + pack.rev;
-    if (!(await metaOf(name))) return null;
-    const next = { ...pack, at: now };
-    await writeMeta(await caches.open(name), next);
-    return metaOf(name);
-  });
-
-/** The version of a set. */
-export async function revOf(...parts: string[]): Promise<string> {
-  const sum = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(parts.join("\n")));
-  const hex = Array.from(new Uint8Array(sum).slice(0, 8), (b) => b.toString(16).padStart(2, "0"));
-  return hex.join("");
-}
-
-/** Without the headers that speak of the way over the net, or of who had asked. */
-function plain(body: Blob, from: Response): Response {
-  const type = from.headers.get("content-type");
-  return new Response(body, { headers: type ? { "content-type": type } : {} });
+async function askList(): Promise<FileList> {
+  const body = await ask(LIST, async (b) => (await b.text()).startsWith("{"));
+  return JSON.parse(await body.text()) as FileList;
 }
 
 const AT_ONCE = 4;
-/** Four at a time. The first failure ends it, but only once the others have finished what they had begun:
- *  nobody may go on telling of progress after the failure was told. */
+/** Four at a time. The first failure ends it, once the others have finished what they had begun. */
 async function each<T>(all: T[], work: (one: T) => Promise<void>) {
   const queue = [...all];
-  const ends = await Promise.allSettled(
-    Array.from({ length: AT_ONCE }, async () => {
-      for (let one = queue.shift(); one !== undefined; one = queue.shift())
-        try {
-          await work(one);
-        } catch (err) {
-          queue.length = 0;
-          throw err;
-        }
-    }),
-  );
+  const one = async () => {
+    for (let next = queue.shift(); next !== undefined; next = queue.shift())
+      await work(next).catch((err: unknown) => {
+        queue.length = 0;
+        throw err;
+      });
+  };
+  const ends = await Promise.allSettled(Array.from({ length: AT_ONCE }, one));
   const failed = ends.find((e) => e.status === "rejected");
   if (failed) throw failed.reason;
 }
 
-/** A phone changes from one net to another in the middle of a hundred files: a file gets two more tries. */
-const TRY_AGAIN_MS = [300, 1200];
-async function ask(url: string, how: RequestInit): Promise<Response> {
-  for (const wait of TRY_AGAIN_MS)
+/** Takes out what no set names: of a saving that was cut off, or of the set before. */
+async function sweep(cache: Cache, files: string[]) {
+  const named = new Set([SET, ...files].map((k) => new URL(k, location.href).href));
+  for (const { url } of await cache.keys()) if (!named.has(url)) await cache.delete(url);
+}
+
+/** The text of a book as data; comes from the server function of the open page. */
+export type Texts = () => Promise<Record<string, string>>;
+
+/** Fetches everything of one release that is not here, and returns the entry that names it all. */
+async function fill(
+  cache: Cache,
+  list: FileList,
+  lang: string,
+  texts: Texts,
+  told: (share: number) => void,
+): Promise<Kept> {
+  const files: Kept["files"] = {};
+  const keyOf = (url: string, mark: string) => `${url}${url.includes("?") ? "&" : "?"}kept=${mark}`;
+  let [all, done] = [Object.keys(list.files).length + list.pages.length + 12, 0];
+  const put = async (url: string, mark: string, body: Blob) => {
     try {
-      return await fetch(url, how);
-    } catch {
-      await new Promise((r) => setTimeout(r, wait));
+      await cache.put(keyOf(url, mark), new Response(body)); // the type of the body goes along
+    } catch (err) {
+      throw new PackError("room", String(err));
     }
-  return fetch(url, how);
-}
-
-export interface Wanted {
-  rev: string;
-  made: string;
-  pages: string[];
-  /** Pictures, signs and scripts that no page names in its text. */
-  files: string[];
-  /** Answers that are here already, by their address. */
-  ready: Record<string, string>;
-}
-
-/** Counts files into a share that never goes back. */
-function progress(known: number, told: (share: number) => void) {
-  let [all, done, said] = [known, 0, 0];
-  return {
-    expect: (n: number) => void (all = n),
-    step: () => {
-      done++;
-      said = Math.max(said, Math.min(0.99, done / Math.max(all, done + 1)));
-      told(said);
-    },
+    files[url] = keyOf(url, mark);
   };
+  const bring = async (
+    url: string,
+    mark: string,
+    right: (b: Blob) => boolean | Promise<boolean>,
+  ) => {
+    let body = await (await cache.match(keyOf(url, mark)))?.blob();
+    if (body) files[url] = keyOf(url, mark);
+    else await put(url, mark, (body = await ask(url, right)));
+    told(Math.min(0.99, ++done / (all = Math.max(all, done + 1))));
+    return body;
+  };
+
+  await each(Object.entries(list.files), async ([url, hash]) => {
+    await bring(url, hash, async (b) => (await hashOf(b)) === hash);
+  });
+  // a page is made anew for every visitor, with the time in it, so it has no hash of its own: it is of this release
+  // when it starts with the script of this release
+  const sheets = new Set<string>();
+  await each(list.pages, async (path) => {
+    const html = await (
+      await bring(`${path}?lang=${lang}`, list.rev, async (b) =>
+        (await b.text()).includes(list.entry),
+      )
+    ).text();
+    fontSheetsIn(html).forEach((s) => sheets.add(s));
+  });
+  const text = await texts().catch((err: unknown) => {
+    // an open tab of an older release may ask for a function that is gone; a lost net shows in saveBooks()
+    throw new PackError("renewed", `the text did not come: ${String(err)}`);
+  });
+  for (const [url, book] of Object.entries(text))
+    await put(url, list.rev, new Blob([book], { type: "application/json" }));
+
+  let fonts = true;
+  try {
+    const faces = new Set<string>();
+    const some = (b: Blob) => b.size > 0;
+    await each([...sheets], async (url) =>
+      latinFontsIn(await (await bring(url, list.rev, some)).text()).forEach((f) => faces.add(f)),
+    );
+    await each([...faces], async (url) => void (await bring(url, "face", some)));
+  } catch (err) {
+    if (err instanceof PackError && err.why === "room") throw err;
+    // the books can be read without them; the reader is told, and the next look asks again
+    console.warn("[reader] the typefaces were not kept", err);
+    fonts = false;
+  }
+  return { rev: list.rev, lang, bytes: 0, fonts, files };
 }
 
-const roomOr = async (work: Promise<unknown>) => {
+/** The last step: looks that every file is there, writes the entry, and clears up behind it. */
+async function changeOver(cache: Cache, kept: Kept): Promise<Kept> {
+  for (const key of Object.values(kept.files)) {
+    const body = await (await cache.match(key))?.blob();
+    if (!body) throw new PackError("lost", `${key} is gone`);
+    kept.bytes += body.size;
+  }
   try {
-    await work;
+    await cache.put(SET, new Response(JSON.stringify(kept)));
   } catch (err) {
     throw new PackError("room", String(err));
   }
-};
+  if ((await keptSet())?.rev !== kept.rev) throw new PackError("lost", "the set is gone");
+  await sweep(cache, Object.values(kept.files));
+  for (const name of await caches.keys()) if (ONE_BY_ONE.test(name)) await caches.delete(name);
+  return kept;
+}
 
-/** Brings files into a cache. fetch() of a script passes the worker by (public/ksiazki-sw.js), so what comes is
- *  what the site has now, never a copy out of the set before. */
-function filler(cache: Cache, step: () => void) {
-  let bytes = 0;
-  const put = async (url: string, body: Blob, from?: Response) => {
-    await roomOr(cache.put(url, from ? plain(body, from) : new Response(body)));
-    bytes += body.size;
-  };
-  const fresh = async (url: string, lasting: boolean): Promise<Response> => {
-    const answer = await ask(url, lasting ? {} : { cache: "no-cache" });
-    if (!answer.ok) throw new Error(String(answer.status));
-    return answer;
-  };
-  /** Brings one file unless it is here, and gives its text when somebody wants to look into it. */
-  const bring = async (url: string, look = false): Promise<string> => {
-    // the name of a file of ours or of Google carries its content: a copy of any age is right
-    const lasting = url.startsWith("/assets/") || url.startsWith("https://fonts.gstatic.com/");
-    const had = (await cache.match(url)) ?? (lasting ? await caches.match(url) : undefined);
-    let answer: Response;
-    let body: Blob;
-    try {
-      // an opaque copy has no size and cannot be looked into
-      answer = had && had.type !== "opaque" ? had : await fresh(url, lasting);
-      body = await answer.blob();
-    } catch (err) {
-      throw new PackError("net", `${url}: ${String(err)}`);
+/** Keeps both books as the site has them now, or finds that they are kept already. Null = switched off, and the room is
+ *  given back. Runs under the lock of usePack.ts only. Throws a PackError. */
+export async function saveBooks(
+  lang: string,
+  texts: Texts,
+  told: (share: number) => void,
+): Promise<Kept | null> {
+  let list = await askList();
+  for (let again = false; ; again = true) {
+    if (list.off) {
+      await dropSet();
+      return null;
     }
-    await put(url, body, answer);
-    step();
-    return look ? body.text() : "";
-  };
-  return { put, bring, bytes: () => bytes };
-}
-type Bring = ReturnType<typeof filler>["bring"];
-
-/** The pages, and everything they and their stylesheets name. Returns the font stylesheets they ask for. */
-async function crawl(bring: Bring, wanted: Wanted, expect: (n: number) => void): Promise<string[]> {
-  const files = new Set(wanted.files);
-  const sheets = new Set<string>();
-  await each(wanted.pages, async (path) => {
-    const html = await bring(path, true);
-    filesIn(html).forEach((f) => files.add(f));
-    fontSheetsIn(html).forEach((f) => sheets.add(f));
-  });
-  expect(wanted.pages.length + files.size + 30);
-  const inside = new Set<string>();
-  await each([...files], async (path) => {
-    const css = path.endsWith(".css");
-    const text = await bring(path, css);
-    if (css) filesIn(text).forEach((f) => files.has(f) || inside.add(f));
-  });
-  await each([...inside], async (path) => void (await bring(path)));
-  return [...sheets];
-}
-
-/** The typefaces. False when Google did not answer: the books can be read without them, and the reader is told. */
-async function bringFonts(bring: Bring, sheets: string[]): Promise<boolean> {
-  try {
-    const faces = new Set<string>();
-    await each(sheets, async (url) =>
-      latinFontsIn(await bring(url, true)).forEach((f) => faces.add(f)),
-    );
-    await each([...faces], async (url) => void (await bring(url)));
-    return true;
-  } catch (err) {
-    if (err instanceof PackError && err.why === "room") throw err;
-    console.warn("[reader] the typefaces were not kept", err);
-    return false;
+    const old = await keptSet();
+    if (old && old.rev === list.rev && old.lang === lang && old.fonts) return old;
+    let cache: Cache | undefined;
+    try {
+      cache = await caches.open(SET_CACHE);
+      return await changeOver(cache, await fill(cache, list, lang, texts, told));
+    } catch (err) {
+      const why = err instanceof PackError ? err.why : "room"; // caches.open() itself
+      if (why === "room" && cache) await sweep(cache, Object.values(old?.files ?? {}));
+      // the site may have changed in the middle, then once more by the list of now; or the net is gone, says askList()
+      const now = why === "renewed" ? await askList() : list;
+      if (again || now.rev === list.rev)
+        throw err instanceof PackError ? err : new PackError(why, String(err));
+      list = now;
+    }
   }
 }
-
-const DAY_MS = 24 * 3600 * 1000;
-/** Whether a set may go now that `pack` is complete. Without locks another tab may be at work: a set that is newer,
- *  or was begun less than a day ago and is not complete, is let be. */
-async function mayGo(name: string, pack: Pack, locked: boolean): Promise<boolean> {
-  if (name === PACK + pack.rev) return false;
-  if (locked) return true;
-  const other = await metaOf(name);
-  if (other) return isOlder(other, pack);
-  const began = Number(await (await caches.match(BEGAN, { cacheName: name }))?.text());
-  return !(pack.at - began < DAY_MS);
-}
-
-/** Puts a filled set in the place of the one before. Nothing is deleted before this one is seen to be there. */
-async function takePlace(cache: Cache, pack: Pack, locked: boolean): Promise<Pack> {
-  await roomOr(writeMeta(cache, pack));
-  const name = PACK + pack.rev;
-  if (!(await metaOf(name))) throw new PackError("lost", `${name} is gone`);
-  for (const other of await packNames())
-    if (await mayGo(other, pack, locked)) await caches.delete(other);
-  // copies from before the set would cover it, and the scripts of those pages may be gone with the old set
-  for (const old of await caches.keys()) if (OLDER.test(old)) await caches.delete(old);
-  const there = await currentPack();
-  if (!there) throw new PackError("lost", `${name} was taken away`);
-  return there;
-}
-
-/** Fills a set and puts it in the place of the old one. What an attempt that was cut off has brought stays,
- *  and is not asked for again. Throws a PackError. */
-export const makePack = (
-  wanted: Wanted,
-  told: (share: number) => void,
-  now: number,
-): Promise<Pack> =>
-  alone(async (locked) => {
-    const name = PACK + wanted.rev;
-    // another tab has made the same one while this one was waiting
-    const made = await metaOf(name);
-    if (made) return made;
-    const { expect, step } = progress(wanted.pages.length + wanted.files.length + 30, told);
-    let cache!: Cache;
-    await roomOr(caches.open(name).then((c) => (cache = c)));
-    const { put, bring, bytes } = filler(cache, step);
-    await roomOr(cache.put(BEGAN, new Response(String(now))));
-    for (const [url, text] of Object.entries(wanted.ready)) await put(url, new Blob([text]));
-    const sheets = await crawl(bring, wanted, expect);
-    const fonts = await bringFonts(bring, sheets);
-    const { rev, made: by } = wanted;
-    const pack = await takePlace(cache, { rev, made: by, bytes: bytes(), at: now, fonts }, locked);
-    told(1);
-    return pack;
-  });

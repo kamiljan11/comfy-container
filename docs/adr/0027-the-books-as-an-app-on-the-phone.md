@@ -21,25 +21,33 @@ had been opened; an installed app is expected to have the book in it.
   inside another app (Facebook, Instagram) and a browser that offers nothing get no button.
 - **One module for both apps** (`src/lib/pwa/`). An install event belongs to the manifest of the page it came to, so the offer of the books
   is never used by the dictionary.
-- **Both books are kept as one set** (`src/lib/reader/pack.ts`): every page, picture, script and typeface in a cache `kjb-pack-<version>`, about
-  10 MB. The page fills it, not the worker, so progress and failure can be said. An installed app does it by itself, everybody else with a
-  button; with data saving on only the button does. What an attempt that was cut off has brought stays.
-- **The version of a set** is made of the text of the books, the code of the site and the language. Once in twelve hours, and at once after a
-  new version of the site, the set is compared; a new one is filled beside the old one and takes its place when it is complete.
-- With the net the pages still come from the net first; the set answers only without it, or after four seconds of silence.
-- **Which copy is the newest** (review of 26.12.2026). The set is filled past the worker, from what the site has now. When it is whole, the
-  caches of single pages and pictures are emptied, so whatever lies in them later is newer than the set and is asked first. A kept page is
-  shown only when its scripts are here too, else the next one. A picture comes at once from the device and is compared with the site behind it.
-- **A picture has no version in its name**, so `scripts/books/picture-mark.mjs` writes one mark for all of them (`pictures.json`), which is part
-  of the version of a set. A test fails when it was not run after a change.
-- **One tab at a time changes the sets** (`navigator.locks`). A browser without locks deletes only sets that are older than its own, and nothing
-  is deleted before the new set is seen to be there. "Saved" is said after that look, not after the last file. A tab still running the code
-  of an older release does not replace a newer set.
+- **The build writes a list** (`scripts/books/offline-list.ts` -> `/ksiazki-files.json`): every script, style and picture of the books with its
+  hash, every page, and one version for all of it, the text included. A saving (`src/lib/reader/pack.ts`) follows this list and not the code
+  of the open tab, which may be of an older release. Every file is checked against its hash, whichever cache has answered on the way.
+- **A page has no hash of its own.** The server makes it anew for every visitor; two copies differ only in the time they were made at (tested).
+  Its key is the version of the list, which covers the text and the code it is made of, and it is taken only when it starts with the
+  script of that release. Each language is a page of its own.
+- **One cache, one entry that is the set.** Files lie in `kjb-set-v1` under address and hash and are never written over. The entry
+  `/ksiazki/-/set.json` names them and is written last, after a look that every file is there: that one write is the change from the old set
+  to the new. A renewal fetches only what is new. Files no entry names are swept out, only under the lock.
+- **A deploy in the middle** shows as a file with another hash or a 404: the saving asks for the list again and starts once more by itself.
+  When that fails too, the reader is told that the site has just been renewed, with a button that reloads it.
+- **One tab saves at a time** (`navigator.locks`, Safari from 15.4; without them the books are not offered for keeping). The other tabs show
+  the same progress and look for themselves when it ends or the tab is closed. Every request has a time limit, body included.
+- **"You can read them without the net" is said only after the worker has answered** that it can open this very set. A worker that ends itself,
+  one of an older release, or none at all gives no such answer, and then nothing is fetched either.
+- The page fills the set, not the worker, so progress and the true cause of a failure can be said. An installed app does it by itself, everybody
+  else with a button; with data saving on only the button does.
+- **The worker**: with a set, the net first and the set when the net is gone or silent for four seconds, and then the set at once for a minute;
+  nothing is kept beside it. Without a set it goes on as on the live site, with the same caches, so nobody loses a chapter he has. An answer
+  of the net always goes to the page first; keeping it may fail on a full device.
 - **In the app** the line at the top of the reader stays, because there is no "back" button. A link to the rest of the site opens in the
   browser beside the app; on an iPhone the PDF does too.
 
 ## Alternatives considered
 
+- Finding the files by reading the pages and the open tab (the first form of this decision, 26.12.2026): two reviews found case after case in which
+  an older cache, tab or release answered in the place of the newest. A list with hashes has none of them.
 - The worker fetches the set (as in the dictionary): it cannot say how far it is, and an iPhone may stop it on the way.
 - Only the data of the books and one empty page for all addresses: less to fetch, but a page made on the server for another address does not
   fit the one that is opened, and a mistake there shows only on a plane.
@@ -49,10 +57,8 @@ had been opened; an installed app is expected to have the book in it.
 ## Consequences
 
 - An app on an iPhone has storage of its own: bookmarks and notes made in Safari are not in it. The steps say so and offer the file of ADR 0023.
-- A new tool of the reader that loads on demand belongs in `tools/all.ts`, else it is missing on a plane.
 - `PACK_MB` is what the button says; `e2e/books-app.spec.ts` compares it with the real size.
-- The caches keep their names (`v1`) with the new rules, so readers of the live site lose none of the chapters they have. A new number is
-  only for another form of what is kept.
-- An open tab of the release before loses the kept copy of tools it has not used yet when a new set takes the place of its own.
-- Kill switch: as in ADR 0019; the set begins with `kjb-` too. Without the button: take `BookApp` out of the three places.
+- **Switch:** `KEEP_BOOKS = false` in `src/lib/reader/offline.ts`. The list then says "off", every opened page gives the room back, the offer is gone.
+- **Going back to a release before this one deletes the sets**: its worker removes caches it does not know. An app then has only what is opened
+  again. So switch off first and say so, then go back (docs/RUNBOOK.md).
 - Not tried on a real iPhone.

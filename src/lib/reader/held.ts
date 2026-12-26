@@ -1,4 +1,5 @@
 import type { BookKey, Hit, ReaderPage } from "./pages";
+import { keptSet } from "./pack";
 import { findInPages } from "./pages";
 import {
   getBook,
@@ -18,7 +19,7 @@ import {
 
 /** public/ksiazki-sw.js clears caches by the same beginning of the name. */
 const CACHE = "kjb-books-v1";
-export const addressOf = (key: BookKey) => `/ksiazki/-/${key}.json`;
+const addressOf = (key: BookKey) => `/ksiazki/-/${key}.json`;
 
 const held = new Map<BookKey, WholeBook>();
 const coming = new Map<BookKey, Promise<WholeBook | null>>();
@@ -41,15 +42,29 @@ async function toDevice(key: BookKey, whole: WholeBook): Promise<void> {
 
 async function fromDevice(key: BookKey): Promise<WholeBook | null> {
   try {
-    // the copy of the last visit with the net first; the whole set (pack.ts) may be a little older
+    // the copy of the last visit with the net; else the one in the whole set
+    const inSet = (await keptSet())?.files[addressOf(key)] ?? "none";
     const kept: unknown = await (
-      (await caches.match(addressOf(key), { cacheName: CACHE })) ??
-      (await caches.match(addressOf(key)))
+      (await caches.match(addressOf(key), { cacheName: CACHE })) ?? (await caches.match(inSet))
     )?.json();
     return isWhole(kept) ? kept : null;
   } catch {
     return null; // blocked or damaged storage reads as "nothing kept"
   }
+}
+
+const ANSWERS_MS = 45_000;
+/** The text of both books as the server has it now, by the address it is kept under. Throws when no answer comes. */
+export async function freshBooks(): Promise<Record<string, string>> {
+  const late = new Promise<never>((_, no) =>
+    setTimeout(() => no(new Error("no answer")), ANSWERS_MS),
+  );
+  const one = async (key: BookKey) => {
+    const whole = await Promise.race([getWhole({ data: { book: key } }), late]);
+    if (!isWhole(whole)) throw new Error("not a book");
+    return [addressOf(key), JSON.stringify(whole)] as const;
+  };
+  return Object.fromEntries(await Promise.all([one("short"), one("full")]));
 }
 
 /** Fetches the whole book once; without the net it takes the copy of an earlier visit. */

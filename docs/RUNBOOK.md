@@ -175,13 +175,20 @@ gosc dostaje dopisek z adresem. `[lead] AI brief failed` = skrot leada nie powst
 
 ## Ksiazki jako aplikacja w telefonie (ADR 0027)
 
-- **Sprawdzenie:** DevTools → Application → Manifest (na `/ksiazki`), Service workers (scope `/ksiazki`), Cache storage `kjb-pack-<wersja>`:
-  jeden komplet obu ksiazek; plik `/ksiazki/-/pack.json` w nim = komplet jest caly. Ostrzezenia w konsoli: `[reader]`, `[ksiazki-sw]`.
-- **Zmienilem obraz w `public/books/`:** `node scripts/books/picture-mark.mjs`, inaczej telefony z zapisanym kompletem go nie dostana (test przypomina).
-- **Zmienilem reguly w `public/ksiazki-sw.js`:** nic wiecej nie trzeba. `VERSION` podbij tylko, gdy zmienia sie postac zapisanych plikow, bo czytelnicy traca wtedy zapisane rozdzialy. Tekst ksiazek i nowy deploy odswiezaja komplet same, przy nastepnym otwarciu z internetem.
-- **Wylaczenie (kill switch):** zamien `public/ksiazki-sw.js` na
+- **Sprawdzenie:** DevTools → Application → Manifest (na `/ksiazki`), Service workers (scope `/ksiazki`), Cache storage `kjb-set-v1`: wpis
+  `/ksiazki/-/set.json` = komplet obu ksiazek jest caly i wymienia swoje pliki. Ostrzezenia w konsoli: `[reader]`, `[ksiazki-sw]`.
+- **Lista plikow** `/ksiazki-files.json` powstaje przy kazdym buildzie (`scripts/books/offline-list.ts`). Tekst, obraz i nowy deploy odswiezaja
+  komplet same, przy nastepnym otwarciu z internetem. Po deployu sprawdz: `curl -sI https://kamiljan.com/ksiazki-files.json` = 200,
+  `cache-control: public, max-age=0, must-revalidate`.
+- **Zmienilem reguly w `public/ksiazki-sw.js`:** nic wiecej nie trzeba. `VERSION` podbij tylko, gdy zmienia sie postac zapisanych plikow, bo
+  czytelnicy traca wtedy zapisane rozdzialy.
+- **Wylaczenie samych kompletow:** `KEEP_BOOKS = false` w `src/lib/reader/offline.ts` i deploy. Strony oddaja miejsce, przycisk znika, zwykle
+  czytanie i zapisane rozdzialy dzialaja dalej.
+- **Wylaczenie calego workera (kill switch):** zamien `public/ksiazki-sw.js` na
   `self.addEventListener("install",()=>self.skipWaiting());self.addEventListener("activate",e=>e.waitUntil((async()=>{for(const n of await caches.keys())if(n.startsWith("kjb-"))await caches.delete(n);await self.registration.unregister();})()));`
-  i wdroz. Ksiazki czytaja sie dalej, tylko z internetem.
+  i wdroz. Ksiazki czytaja sie dalej, tylko z internetem; strona widzi, ze nie ma workera, i niczego nie pobiera ani nie obiecuje.
+- **Cofniecie wydania do wersji sprzed 0027:** worker tamtej wersji po cichu kasuje komplety, a zainstalowana aplikacja zostaje z tym, co
+  ktos otworzy na nowo. Kolejnosc: najpierw `KEEP_BOOKS = false` i deploy, potem cofniecie. W pilnym przypadku cofnij od razu i licz sie z tym.
 - **Nowa ikona:** `node scripts/books/cover/icon.mjs`. Zmienil sie rozmiar kompletu: popraw `PACK_MB` w `src/lib/reader/pack.ts` (pilnuje tego e2e).
 
 ## Guru przy ksiazkach (ADR 0020)

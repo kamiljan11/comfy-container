@@ -1,4 +1,5 @@
 // The books as an app on the phone, and both of them kept for a day without the net (ADR 0027).
+import { createHash } from "node:crypto";
 import type { Page } from "@playwright/test";
 import { PACK_MB } from "../src/lib/reader/pack";
 import { expect, newBoundedContext, test } from "./fixtures";
@@ -35,16 +36,15 @@ const asApp = (page: Page) =>
     window.matchMedia = (query) =>
       query === "(display-mode: standalone)" ? real("(min-width: 1px)") : real(query);
   });
-const packs = (page: Page) =>
+/** The set on the device, and how many files lie there with or without one. */
+const onDevice = (page: Page) =>
   page.evaluate(async () => {
-    const out: { name: string; meta: { rev: string; at: number } | null; files: number }[] = [];
-    for (const name of await caches.keys()) {
-      if (!name.startsWith("kjb-pack-")) continue;
-      const cache = await caches.open(name);
-      const meta = await (await cache.match("/ksiazki/-/pack.json"))?.json();
-      out.push({ name, meta: meta ?? null, files: (await cache.keys()).length });
-    }
-    return out;
+    const cacheName = "kjb-set-v1";
+    const set = await (await caches.match("/ksiazki/-/set.json", { cacheName }))?.json();
+    const files = (await caches.has(cacheName))
+      ? (await (await caches.open(cacheName)).keys()).length
+      : 0;
+    return { rev: (set?.rev ?? null) as string | null, files };
   });
 
 test("the manifest is whole, belongs to the books and stands on no other page", async ({
@@ -87,6 +87,21 @@ test("the manifest is whole, belongs to the books and stands on no other page", 
   }
 });
 
+test("a page of the books is the same for everybody, but for the time it was made at", async ({
+  request,
+}) => {
+  const list = await (await request.get("/ksiazki-files.json")).json();
+  expect(list.pages.length).toBeGreaterThan(40);
+  const path = `${list.pages[3]}?lang=pl`;
+  const one = await (await request.get(path)).text();
+  const two = await (
+    await request.get(path, { headers: { cookie: "a=b", "accept-language": "is" } })
+  ).text();
+  const still = (html: string) => html.replace(/\bu:\d+/g, "u:0");
+  expect(still(two)).toBe(still(one));
+  expect(one).toContain(list.entry); // what a saving knows the release by
+});
+
 test("Android: the button opens the browser's own dialog, and then the books are kept", async ({
   page,
 }) => {
@@ -98,7 +113,7 @@ test("Android: the button opens the browser's own dialog, and then the books are
   await install(page).click();
   await expect(page.locator("html")).toHaveAttribute("data-asked", "1");
   await expect(install(page)).toHaveCount(0);
-  expect(await packs(page)).toEqual([]); // refused: nothing is fetched
+  expect(await onDevice(page)).toEqual({ rev: null, files: 0 }); // refused: nothing is fetched
 
   await offer(page);
   await install(page).click();
@@ -233,7 +248,8 @@ test.describe("without the net", () => {
     await context.setOffline(true);
     const broken: string[] = [];
     page.on("requestfailed", (r) => {
-      if (!/_serverFn|ksiazki-sw/.test(r.url())) broken.push(r.url());
+      // the look for something newer may fail; what a page is made of may not
+      if (!/_serverFn|ksiazki-sw|ksiazki-files/.test(r.url())) broken.push(r.url());
     });
     await page.goto("/ksiazki/full/cultivate-spiritual-sensitivity");
     await expect(page.locator(".rd[data-ready]")).toBeVisible();
@@ -280,17 +296,17 @@ test.describe("without the net", () => {
     await expect(card(page).getByRole("status")).toContainText("nie zapisały się w całości", {
       timeout: 60_000,
     });
-    const [half] = await packs(page);
-    expect(half).toMatchObject({ meta: null });
-    expect(half.files).toBeGreaterThan(40);
+    const half = await onDevice(page);
+    expect(half.rev).toBeNull();
+    expect(half.files).toBeGreaterThan(10);
+    const code: string[] = [];
     await page.context().unroute("**/books/web/*.webp");
-    const chapters: string[] = [];
     page.on("request", (r) => {
-      if (/\/ksiazki\/full\//.test(r.url())) chapters.push(r.url());
+      if (/\/assets\//.test(r.url())) code.push(r.url());
     });
     await page.getByRole("button", { name: /^Spróbuj jeszcze raz/ }).click();
     await expect(card(page).getByRole("status")).toHaveText(KEPT, { timeout: 60_000 });
-    expect(chapters).toEqual([]);
+    expect(code).toEqual([]);
   });
 
   test("a new version of the site renews what is kept, and leaves one set", async ({ page }) => {
@@ -298,23 +314,16 @@ test.describe("without the net", () => {
     await page.goto("/ksiazki?lang=pl");
     await card(page).getByRole("button", { name: SAVE }).click();
     await expect(card(page).getByRole("status")).toHaveText(KEPT, { timeout: 60_000 });
-    const [now] = await packs(page);
+    const now = await onDevice(page);
     // as if it had been made by the site of last month
-    await page.evaluate(async (name) => {
-      const cache = await caches.open(name);
-      const meta = await (await cache.match("/ksiazki/-/pack.json"))!.json();
-      const old = await caches.open("kjb-pack-old");
-      await old.put(
-        "/ksiazki/-/pack.json",
-        new Response(JSON.stringify({ ...meta, rev: "old", made: "pl /assets/old.js" })),
-      );
-      await old.put("/ksiazki/short/opening?lang=pl", new Response("<h1>old</h1>"));
-      await caches.delete(name);
-    }, now.name);
+    await page.evaluate(async () => {
+      const cache = await caches.open("kjb-set-v1");
+      const set = await (await cache.match("/ksiazki/-/set.json"))!.json();
+      await cache.put("/ksiazki/-/set.json", new Response(JSON.stringify({ ...set, rev: "old" })));
+      await cache.put("/ksiazki/short/opening?lang=pl&kept=old", new Response("<h1>old</h1>"));
+    });
     await page.reload();
-    await expect
-      .poll(async () => (await packs(page)).map((p) => p.name), { timeout: 60_000 })
-      .toEqual([now.name]);
+    await expect.poll(() => onDevice(page), { timeout: 60_000 }).toEqual(now);
   });
 });
 
@@ -330,44 +339,32 @@ test("a picture replaced under the same name reaches the reader and the next set
   await page.goto("/ksiazki?lang=pl");
   await card(page).getByRole("button", { name: SAVE }).click();
   await expect(card(page).getByRole("status")).toHaveText(KEPT, { timeout: 60_000 });
-  const [kept] = await packs(page);
+  const { files } = await onDevice(page);
+  // the next release: another picture under the old name, and the list of the build says so
+  const list = await (await page.request.get("/ksiazki-files.json")).json();
+  list.files[COVER] = createHash("sha256").update(RED).digest("hex").slice(0, 16);
+  list.rev = "next-release";
   await page
     .context()
     .route(`**${COVER}`, (route) => route.fulfill({ contentType: "image/svg+xml", body: RED }));
-  const width = () =>
-    page.locator(`img[src="${COVER}"]`).evaluate(async (img: HTMLImageElement) => {
-      await img.decode().catch(() => {});
+  await page.context().route("**/ksiazki-files.json", (route) => route.fulfill({ json: list }));
+  await page.reload();
+  const width = await page
+    .locator(`img[src="${COVER}"]`)
+    .evaluate(async (img: HTMLImageElement) => {
+      await img.decode();
       return img.naturalWidth;
     });
-  // with the net: the kept one once more at most, then the new one
+  expect(width).toBe(7);
+  // the set follows by itself, with nothing left of the one before
   await expect
-    .poll(async () => {
-      await page.reload();
-      return width();
-    })
-    .toBe(7);
-  // a new release: the set of the last one is there, and the worker that answers from it
-  await page.evaluate(async (name) => {
-    const old = await caches.open("kjb-pack-old");
-    const now = await caches.open(name);
-    for (const key of await now.keys()) await old.put(key, (await now.match(key))!);
-    const meta = await (await now.match("/ksiazki/-/pack.json"))!.json();
-    await old.put(
-      "/ksiazki/-/pack.json",
-      new Response(JSON.stringify({ ...meta, rev: "old", made: "old" })),
-    );
-    await caches.delete(name);
-  }, kept.name);
-  await page.reload();
-  await expect
-    .poll(async () => (await packs(page)).map((p) => p.name), { timeout: 60_000 })
-    .toEqual([kept.name]);
-  expect(
-    await page.evaluate(
-      async ([url, cacheName]) => (await caches.match(url, { cacheName }))!.text(),
-      [COVER, kept.name],
-    ),
-  ).toBe(RED);
+    .poll(() => onDevice(page), { timeout: 60_000 })
+    .toEqual({ rev: "next-release", files });
+  const cover = await page.evaluate(async (url) => {
+    const set = await (await caches.match("/ksiazki/-/set.json"))!.json();
+    return (await caches.match(set.files[url]))!.text();
+  }, COVER);
+  expect(cover).toBe(RED);
 });
 
 test("two tabs that save at once in two languages leave one whole set", async ({
@@ -381,15 +378,22 @@ test("two tabs that save at once in two languages leave one whole set", async ({
   const english = other.getByRole("region", { name: "Read without the internet" });
   const press = english.getByRole("button", { name: /^Save for reading offline/ });
   await expect(press).toBeVisible();
-  await Promise.all([card(page).getByRole("button", { name: SAVE }).click(), press.click()]);
+  // the one that comes second may find its button gone already: it shows the progress of the first
+  await Promise.all([
+    card(page)
+      .getByRole("button", { name: SAVE })
+      .click({ timeout: 3000 })
+      .catch(() => {}),
+    press.click({ timeout: 3000 }).catch(() => {}),
+  ]);
   await expect(card(page).getByRole("status")).toHaveText(KEPT, { timeout: 90_000 });
   await expect(english.getByRole("status")).toHaveText(/^Both books are on this device/, {
     timeout: 90_000,
   });
-  const all = await packs(page);
-  expect(all).toHaveLength(1);
-  expect(all[0].meta).not.toBeNull();
-  expect(all[0].files).toBeGreaterThan(120);
+  const both = await onDevice(page);
+  expect(both.rev).not.toBeNull();
+  expect(both.files).toBeGreaterThan(120);
+  expect(both.files).toBeLessThan(200); // one set, not two
   await context.setOffline(true);
   await page.goto("/ksiazki/full/practice-micro-awareness");
   await expect(page.locator(".rd[data-ready]")).toBeVisible();
@@ -430,7 +434,7 @@ test.describe("opened from its icon", () => {
     await page.goto("/ksiazki?lang=pl");
     await expect(card(page).getByRole("button", { name: SAVE })).toContainText(`${PACK_MB} MB`);
     await page.waitForTimeout(2500);
-    expect(await packs(page)).toEqual([]);
+    expect(await onDevice(page)).toEqual({ rev: null, files: 0 });
   });
 });
 

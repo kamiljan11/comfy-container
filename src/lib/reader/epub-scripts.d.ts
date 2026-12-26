@@ -18,6 +18,3 @@ declare module "*/epub/pictures.mjs" {
 declare module "*/epub/zip.mjs" {
   export function zip(files: { name: string; data: Buffer | string }[]): Buffer;
 }
-declare module "*/picture-mark.mjs" {
-  export function pictureMark(): string;
-}
