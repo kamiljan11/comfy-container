@@ -98,6 +98,21 @@ describe("a set of both books", () => {
     expect(state.asked).toContain("/books/web/cover-short.webp");
     expect([...all.keys()]).toEqual([`${PACK}two`]);
   });
+  it("tells of no more progress once it has told of the failure", async () => {
+    device(SITE);
+    const slow = Array.from({ length: 9 }, (_, i) => `/books/web/${i}.webp`);
+    vi.stubGlobal("fetch", async (url: string) => {
+      if (url === slow[0]) throw new TypeError("Failed to fetch");
+      if (slow.includes(url)) await new Promise((r) => setTimeout(r, 20));
+      return new Response(SITE[url as keyof typeof SITE] ?? "x");
+    });
+    const told: number[] = [];
+    const files = [...slow, "/books/web/cover-short.webp"];
+    await expect(makePack({ ...WANTED, files }, (s) => told.push(s), 5)).rejects.toThrow();
+    const then = told.length;
+    await new Promise((r) => setTimeout(r, 60));
+    expect(told).toHaveLength(then);
+  });
   it("tells a full device from a lost net", async () => {
     const { state } = device(SITE);
     state.full = true;

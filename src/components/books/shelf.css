@@ -264,8 +264,10 @@ html:has(.books-page) .nav-cta,
 .book-app .book-app-status {
   color: var(--text);
 }
+/* empty it takes no room, but stays for a screen reader to listen to */
 .book-app-status:empty {
-  display: none;
+  height: 0;
+  margin-top: -10px;
 }
 .book-app-saving {
   display: grid;

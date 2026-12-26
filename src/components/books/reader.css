@@ -2568,8 +2568,10 @@ html:has(.rd-front) .nav:not(.nav-sheet-open) {
   border: 0;
   color: inherit;
 }
+/* empty it takes no room, but stays for a screen reader to listen to */
 .book-app-status:empty {
-  display: none;
+  height: 0;
+  margin-top: -0.5rem;
 }
 .book-app-saving {
   display: grid;

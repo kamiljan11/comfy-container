@@ -87,13 +87,23 @@ function plain(body: Blob, from: Response): Response {
 }
 
 const AT_ONCE = 4;
+/** Four at a time. The first failure ends it, but only once the others have finished what they had begun:
+ *  nobody may go on telling of progress after the failure was told. */
 async function each<T>(all: T[], work: (one: T) => Promise<void>) {
   const queue = [...all];
-  await Promise.all(
+  const ends = await Promise.allSettled(
     Array.from({ length: AT_ONCE }, async () => {
-      for (let one = queue.shift(); one !== undefined; one = queue.shift()) await work(one);
+      for (let one = queue.shift(); one !== undefined; one = queue.shift())
+        try {
+          await work(one);
+        } catch (err) {
+          queue.length = 0;
+          throw err;
+        }
     }),
   );
+  const failed = ends.find((e) => e.status === "rejected");
+  if (failed) throw failed.reason;
 }
 
 export interface Wanted {
