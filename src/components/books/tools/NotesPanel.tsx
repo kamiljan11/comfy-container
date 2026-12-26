@@ -8,8 +8,8 @@ import {
   furtherPlace,
   MAX_FILE,
   mergeNotes,
-  toFile,
 } from "../../../lib/reader/backup";
+import { saveBackup } from "../../../lib/reader/backupFile";
 import { pageName, type ReaderCopy } from "../../../lib/reader/copy";
 import { heldPage } from "../../../lib/reader/held";
 import {
@@ -28,7 +28,6 @@ import {
   forgetLoadedPlace,
   loadedPlace,
   loadPlace,
-  loadPrefs,
   placeHash,
   saveLoadedPlace,
   savePlace,
@@ -154,23 +153,7 @@ export function NotesPanel({
       () => setMessage(c.copyFailed),
     );
   };
-  const save = () => {
-    const now = new Date();
-    const one = (key: (typeof BOOK_KEYS)[number]) => ({
-      place: loadPlace(key),
-      notes: readNotes(key),
-    });
-    const data = toFile(
-      { look: loadPrefs(), books: { short: one("short"), full: one("full") } },
-      now,
-    );
-    const url = URL.createObjectURL(new Blob([data], { type: "application/json" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${c.file}-${now.toISOString().slice(0, 10)}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 10_000);
-  };
+  const save = () => saveBackup(c.file);
   const load = async (chosen: File | undefined) => {
     if (!chosen) return;
     const data = chosen.size > MAX_FILE ? null : fromFile(await chosen.text());

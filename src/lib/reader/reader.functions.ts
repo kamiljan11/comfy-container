@@ -92,15 +92,15 @@ export const searchBook = createServerFn({ method: "GET" })
     data ? findInPages((await info(data.book)).pages, data.q) : [],
   );
 
+/** What the card of a book says; `pages` is what "continue" needs to name the next chapter. */
+export const shelfSize = (pages: ReaderPage[]) => ({
+  words: pages.reduce((sum, p) => sum + p.words, 0),
+  // the headings inside stay out
+  pages: pages.map((p) => ({ ...pageInfo(p), sections: undefined })),
+});
+
 /** Size of both books, for the cards on /ksiazki. */
 export const getShelf = createServerFn({ method: "GET" }).handler(async () => {
-  const one = async (key: BookKey) => {
-    const { pages } = await info(key);
-    return {
-      words: pages.reduce((sum, p) => sum + p.words, 0),
-      // what "continue" needs to name the next chapter; the headings inside stay out
-      pages: pages.map((p) => ({ ...pageInfo(p), sections: undefined })),
-    };
-  };
+  const one = async (key: BookKey) => shelfSize((await info(key)).pages);
   return { short: await one("short"), full: await one("full") };
 });

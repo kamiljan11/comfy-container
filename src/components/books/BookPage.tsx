@@ -7,6 +7,7 @@ import type { BookInfo } from "../../lib/reader/reader.functions";
 import { loadPlace, LOOK_SCRIPT, type Place } from "../../lib/reader/storage";
 import { Contents } from "./Contents";
 import { CoverImage } from "./CoverImage";
+import { BookApp } from "./app/BookApp";
 import { GuruCall } from "./guru/GuruCall";
 import { usePageLang } from "../../hooks/usePageLang";
 import { useBrowserColour } from "./useBrowserColour";
@@ -72,6 +73,7 @@ export function BookPage({ book }: { book: BookInfo }) {
           <h2 id="files">{t.files}</h2>
           <Files book={book.key} />
           <p className="rd-devices">{t.devices}</p>
+          <BookApp lang={lang} look="front" />
         </section>
       </main>
     </div>

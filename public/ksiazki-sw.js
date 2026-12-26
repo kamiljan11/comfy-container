@@ -4,11 +4,13 @@
  * Pages of the books: network first, the kept copy when the net is gone or silent.
  * /assets/*: kept copy first (file names carry a content hash).
  * Pictures of the books and Google Fonts: kept copy at once, refreshed behind it.
+ * The whole set (ADR 0027): both books with everything they need, in a cache "kjb-pack-<version>" that the page
+ * itself fills and renews (src/lib/reader/pack.ts). It is asked after the caches above and never trimmed here.
  * Everything else (PDF, EPUB, other pages, server functions) passes through untouched.
  * Kill switch: replace this file with one that calls self.registration.unregister() and deletes the
  * caches starting with "kjb-" (ADR 0019 › Consequences).
  * Bump VERSION when these rules change; old caches are deleted on activate. */
-const VERSION = "v1";
+const VERSION = "v2";
 /** Each cache and how many files it holds; the oldest go first. */
 const PAGES = { name: `kjb-pages-${VERSION}`, max: 50 };
 const ASSETS = { name: `kjb-assets-${VERSION}`, max: 80 };
@@ -16,6 +18,11 @@ const PICTURES = { name: `kjb-pictures-${VERSION}`, max: 80 };
 const FONTS = { name: `kjb-fonts-${VERSION}`, max: 40 };
 /** The books themselves, written by src/lib/reader/held.ts. */
 const BOOKS = "kjb-books-v1";
+/** The same names as in src/lib/reader/pack.ts. */
+const PACK = "kjb-pack-";
+const PACK_META = "/ksiazki/-/pack.json";
+/** Small things of ours outside the folders above that the set holds. */
+const SMALL = /^\/(signature\.webp|favicon\.svg|ksiazki\.webmanifest|ksiazki-icons\/[\w-]+\.png)$/;
 const KEEP = [PAGES.name, ASSETS.name, PICTURES.name, FONTS.name, BOOKS];
 const SCOPE_PATH = "/ksiazki";
 const NETWORK_TIMEOUT_MS = 4000;
@@ -29,7 +36,9 @@ self.addEventListener("activate", (event) => {
     (async () => {
       const names = await caches.keys();
       await Promise.all(
-        names.filter((n) => n.startsWith("kjb-") && !KEEP.includes(n)).map((n) => caches.delete(n)),
+        names
+          .filter((n) => n.startsWith("kjb-") && !n.startsWith(PACK) && !KEEP.includes(n))
+          .map((n) => caches.delete(n)),
       );
       await self.clients.claim();
     })(),
@@ -45,6 +54,34 @@ function pageKey(url) {
   const lang = url.searchParams.get("lang");
   const query = lang === "pl" || lang === "en" ? `?lang=${lang}` : "";
   return `${url.origin}${url.pathname.replace(/\/+$/, "")}${query}`;
+}
+
+/** A copy out of the set; a complete one goes before one that is being filled. */
+async function packed(key, options) {
+  const whole = [];
+  const partly = [];
+  for (const name of await caches.keys()) {
+    if (!name.startsWith(PACK)) continue;
+    const cache = await caches.open(name);
+    ((await cache.match(PACK_META)) ? whole : partly).push(cache);
+  }
+  for (const cache of [...whole, ...partly]) {
+    const hit = await cache.match(key, options);
+    if (hit) return hit;
+  }
+  return undefined;
+}
+
+/** The kept page in the other form of its address, with or without a language: the browser is sent there, so
+ *  that the page and its address speak the same language. */
+async function otherForm(url) {
+  const bare = `${url.origin}${url.pathname.replace(/\/+$/, "")}`;
+  for (const key of [bare, `${bare}?lang=pl`, `${bare}?lang=en`]) {
+    if (key === pageKey(url)) continue;
+    if ((await caches.match(key, { cacheName: PAGES.name })) || (await packed(key)))
+      return Response.redirect(key);
+  }
+  return undefined;
 }
 
 async function store(where, key, response) {
@@ -115,7 +152,8 @@ async function page(request, event) {
   });
   const kept =
     (await caches.match(pageKey(url), { cacheName: PAGES.name })) ||
-    (await caches.match(pageKey(url), { cacheName: PAGES.name, ignoreSearch: true }));
+    (await packed(pageKey(url))) ||
+    (await otherForm(url));
   // a page this device has never seen is worth any wait
   if (!kept) return fromNet;
   const silent = new Promise((resolve) => setTimeout(() => resolve(kept), NETWORK_TIMEOUT_MS));
@@ -132,11 +170,15 @@ async function keptFirst(request) {
 
 async function keptThenFresh(request, where, event) {
   const hit = await caches.match(request, { cacheName: where.name });
+  // the set renews itself; a file of it is not fetched a second time here
+  const own = await packed(request.url);
+  if (own) return own;
   const fresh = fetch(request).then(async (r) => {
     if (r.ok || r.type === "opaque") await store(where, request, r.clone());
     return r;
   });
-  if (!hit) return fresh;
+  // an answer nobody may look into is no answer to a page that asks for the text of a stylesheet
+  if (!hit || (hit.type === "opaque" && request.mode === "cors")) return fresh;
   event.waitUntil(fresh.catch(() => undefined));
   return hit;
 }
@@ -152,6 +194,10 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(keptFirst(request));
   } else if (ours && /^\/books\/(web|plates)\//.test(url.pathname)) {
     event.respondWith(keptThenFresh(request, PICTURES, event));
+  } else if (ours && SMALL.test(url.pathname)) {
+    event.respondWith(
+      fetch(request).catch(async (e) => (await packed(url.pathname)) || Promise.reject(e)),
+    );
   } else if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
     event.respondWith(keptThenFresh(request, FONTS, event));
   }

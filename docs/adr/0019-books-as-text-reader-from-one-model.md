@@ -70,4 +70,5 @@ for an easier way to read on small screens, with the author's words untouched.
 - Everything kept on the device lies in caches named `kjb-*` and in `localStorage`; the privacy page says so.
 - Kill switch of the worker: replace `public/ksiazki-sw.js` by one that calls `self.registration.unregister()` and deletes
   the caches starting with `kjb-`. The reader works without it.
+- Since 26.12.2026 the worker also answers from a whole set of both books (ADR 0027).
 - Rollback: revert the PR; the PDFs do not depend on the reader.

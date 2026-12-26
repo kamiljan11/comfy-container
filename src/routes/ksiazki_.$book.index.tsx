@@ -2,6 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import readerCss from "../components/books/reader.css?url";
 import { BookPage } from "../components/books/BookPage";
 import { Trouble } from "../components/books/Trouble";
+import { bookAppHead } from "../lib/reader/app";
 import { readerFonts } from "../lib/reader/copy";
 import { openBook } from "../lib/reader/held";
 import { pageMeta } from "../lib/seo";
@@ -20,14 +21,18 @@ export const Route = createFileRoute("/ksiazki_/$book/")({
     const url = `https://kamiljan.com/ksiazki/${params.book}`;
     return {
       meta: book
-        ? pageMeta({
-            title: `${book.title}: ${book.edition} | Kamil Jan`,
-            description: `Read “${book.title}” (${book.edition}) by Kamil Jan online, free, chapter by chapter, also on a phone.`,
-            url,
-            locale: "en_US",
-          })
+        ? [
+            ...bookAppHead.meta,
+            ...pageMeta({
+              title: `${book.title}: ${book.edition} | Kamil Jan`,
+              description: `Read “${book.title}” (${book.edition}) by Kamil Jan online, free, chapter by chapter, also on a phone.`,
+              url,
+              locale: "en_US",
+            }),
+          ]
         : [],
       links: [
+        ...bookAppHead.links,
         ...readerFonts,
         { rel: "stylesheet", href: readerCss },
         { rel: "canonical", href: url },

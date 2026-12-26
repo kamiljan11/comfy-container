@@ -4,6 +4,7 @@ import readerCss from "../components/books/reader.css?url";
 import { Reader } from "../components/books/Reader";
 import { Trouble } from "../components/books/Trouble";
 import { isStep } from "../components/books/step";
+import { bookAppHead } from "../lib/reader/app";
 import { pageName, READER_COPY, readerFonts } from "../lib/reader/copy";
 import { pageSummary } from "../lib/reader/pages";
 import { openPage } from "../lib/reader/held";
@@ -24,14 +25,18 @@ export const Route = createFileRoute("/ksiazki_/$book/$chapter")({
     const url = `https://kamiljan.com/ksiazki/${params.book}/${params.chapter}`;
     return {
       meta: loaderData
-        ? pageMeta({
-            title: `${pageName(loaderData.page, READER_COPY.en)} | ${loaderData.book.title} | Kamil Jan`,
-            description: pageSummary(loaderData.page) || loaderData.book.title,
-            url,
-            locale: "en_US",
-          })
+        ? [
+            ...bookAppHead.meta,
+            ...pageMeta({
+              title: `${pageName(loaderData.page, READER_COPY.en)} | ${loaderData.book.title} | Kamil Jan`,
+              description: pageSummary(loaderData.page) || loaderData.book.title,
+              url,
+              locale: "en_US",
+            }),
+          ]
         : [],
       links: [
+        ...bookAppHead.links,
         ...readerFonts,
         { rel: "stylesheet", href: readerCss },
         { rel: "canonical", href: url },

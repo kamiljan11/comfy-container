@@ -173,6 +173,16 @@ rozmowy; limit czasu 25 s). `the prompt cannot be built` = zepsute dane strony, 
 limit pytan. `answer cut` = odpowiedz urwana (limit dlugosci albo filtr modelu; `empty: true` = zanim padlo pierwsze slowo);
 gosc dostaje dopisek z adresem. `[lead] AI brief failed` = skrot leada nie powstal (blad albo ponad 15 s), mail z leadem wychodzi bez niego.
 
+## Ksiazki jako aplikacja w telefonie (ADR 0027)
+
+- **Sprawdzenie:** DevTools → Application → Manifest (na `/ksiazki`), Service workers (scope `/ksiazki`), Cache storage `kjb-pack-<wersja>`:
+  jeden komplet obu ksiazek; plik `/ksiazki/-/pack.json` w nim = komplet jest caly. Ostrzezenia w konsoli: `[reader]`, `[ksiazki-sw]`.
+- **Zmienilem reguly w `public/ksiazki-sw.js`:** podbij `VERSION`. Tekst ksiazek i nowy deploy odswiezaja komplet same, przy nastepnym otwarciu z internetem.
+- **Wylaczenie (kill switch):** zamien `public/ksiazki-sw.js` na
+  `self.addEventListener("install",()=>self.skipWaiting());self.addEventListener("activate",e=>e.waitUntil((async()=>{for(const n of await caches.keys())if(n.startsWith("kjb-"))await caches.delete(n);await self.registration.unregister();})()));`
+  i wdroz. Ksiazki czytaja sie dalej, tylko z internetem.
+- **Nowa ikona:** `node scripts/books/cover/icon.mjs`. Zmienil sie rozmiar kompletu: popraw `PACK_MB` w `src/lib/reader/pack.ts` (pilnuje tego e2e).
+
 ## Guru przy ksiazkach (ADR 0020)
 
 **Wlacz / wylacz bez wdrozenia:** w schowku konfiguracji Vercel (ten sam, co `chatModel`) wartosc `guru` = `"on"` wlacza, kazda

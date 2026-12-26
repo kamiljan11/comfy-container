@@ -3,9 +3,11 @@ import { findInPages } from "./pages";
 import {
   getBook,
   getPage,
+  getShelf,
   getWhole,
   isBookKey,
   searchBook,
+  shelfSize,
   type BookInfo,
   type WholeBook,
 } from "./reader.functions";
@@ -16,7 +18,7 @@ import {
 
 /** public/ksiazki-sw.js clears caches by the same beginning of the name. */
 const CACHE = "kjb-books-v1";
-const addressOf = (key: BookKey) => `/ksiazki/-/${key}.json`;
+export const addressOf = (key: BookKey) => `/ksiazki/-/${key}.json`;
 
 const held = new Map<BookKey, WholeBook>();
 const coming = new Map<BookKey, Promise<WholeBook | null>>();
@@ -102,6 +104,18 @@ export async function openBook(key: string): Promise<BookInfo | null> {
     () => getBook({ data: { book: key } }),
     (whole) => whole.book,
   );
+}
+
+/** Both books on the shelf; without the net from what the device holds. */
+export async function openShelf(): ReturnType<typeof getShelf> {
+  try {
+    return await getShelf();
+  } catch (err) {
+    if (typeof window === "undefined") throw err;
+    const [short, full] = await Promise.all([holdBook("short"), holdBook("full")]);
+    if (!short || !full) throw err;
+    return { short: shelfSize(short.pages), full: shelfSize(full.pages) };
+  }
 }
 
 export async function searchHeld(key: BookKey, q: string): Promise<Hit[]> {
