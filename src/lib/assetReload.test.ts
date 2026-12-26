@@ -10,11 +10,13 @@ describe("ASSET_RELOAD_SCRIPT", () => {
     now = 1000,
     readyState = "complete",
     online?: boolean,
+    answers = true,
   ) {
     const listeners = new Map<string, (e: unknown) => void>();
     const timers: Array<{ fn: () => void; ms: number }> = [];
     const warnings: string[] = [];
     const store = new Map<string, string>(stored === null ? [] : [["asset-reload", stored]]);
+    const asked: string[] = [];
     let reloads = 0;
     const env = {
       addEventListener: (type: string, fn: (e: unknown) => void) => void listeners.set(type, fn),
@@ -25,7 +27,15 @@ describe("ASSET_RELOAD_SCRIPT", () => {
         },
         setItem: (k: string, v: string) => void store.set(k, v),
       },
-      location: { origin: "https://example.test", reload: () => void reloads++ },
+      location: {
+        origin: "https://example.test",
+        href: "https://example.test/x",
+        reload: () => void reloads++,
+      },
+      fetch: (url: string, init: RequestInit) => {
+        asked.push(`${init.method} ${url}`);
+        return answers ? Promise.resolve() : Promise.reject(new TypeError("Failed to fetch"));
+      },
       console: { warn: (m: string) => void warnings.push(m) },
       setTimeout: (fn: () => void, ms: number) => void timers.push({ fn, ms }),
       Date: { now: () => now },
@@ -34,7 +44,7 @@ describe("ASSET_RELOAD_SCRIPT", () => {
     };
     new Function(...Object.keys(env), ASSET_RELOAD_SCRIPT)(...Object.values(env));
     const fail = (target: unknown) => listeners.get("error")!({ target });
-    return { listeners, timers, warnings, store, fail, reloads: () => reloads };
+    return { listeners, timers, warnings, store, fail, asked, reloads: () => reloads };
   }
   const css = {
     tagName: "LINK",
@@ -49,7 +59,7 @@ describe("ASSET_RELOAD_SCRIPT", () => {
     expect(() => new Function(ASSET_RELOAD_SCRIPT)).not.toThrow();
   });
 
-  it("reloads once after a failed stylesheet, also when more files fail", () => {
+  it("reloads once after a failed stylesheet, also when more files fail", async () => {
     const page = run(null);
     page.fail(css);
     page.fail({ tagName: "SCRIPT", src: "https://example.test/assets/index-x.js" });
@@ -57,6 +67,8 @@ describe("ASSET_RELOAD_SCRIPT", () => {
     expect(page.store.get("asset-reload")).toBe("1:1000");
     expect(page.reloads()).toBe(0);
     page.timers[0].fn();
+    expect(page.asked).toEqual(["HEAD https://example.test/x"]);
+    await Promise.resolve();
     expect(page.reloads()).toBe(1);
     expect(page.warnings[0]).toContain("site-abc.css");
   });
@@ -205,6 +217,16 @@ describe("ASSET_RELOAD_SCRIPT", () => {
       "[asset-reload] https://example.test/assets/site-abc.css failed; offline, no automatic reload",
       "[asset-reload] enEntries-x.js failed; offline, no automatic reload",
     ]);
+  });
+
+  it("leaves the page as it is when the site does not answer, and asks again later", async () => {
+    const page = run(null, false, [], 1000, "complete", true, false);
+    page.fail(css);
+    page.timers[0].fn();
+    await new Promise((r) => setTimeout(r));
+    expect(page.reloads()).toBe(0);
+    expect(page.warnings.join()).toContain("the page stays as it is");
+    expect(page.timers.map((t) => t.ms)).toEqual([2000, 6000]);
   });
 
   it("reloads as usual when the browser says it is online", () => {
