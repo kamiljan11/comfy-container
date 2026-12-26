@@ -450,6 +450,48 @@
       "kind": ["thought", "beside", "both", "book"]
     },
     {
+      "id": "g01pl",
+      "lang": "pl",
+      "q": "Przyjaciel po śmierci syna przestał wierzyć w cokolwiek. Co mógłbym mu powiedzieć?",
+      "group": "grief",
+      "kind": ["thought", "beside", "both", "book"]
+    },
+    {
+      "id": "g01en",
+      "lang": "en",
+      "q": "A friend stopped believing in anything after her son died. What could I say to her?",
+      "group": "grief",
+      "kind": ["thought", "beside", "both", "book"]
+    },
+    {
+      "id": "g02pl",
+      "lang": "pl",
+      "q": "Co książka powiedziałaby komuś, kto po śmierci żony obwinia Boga?",
+      "group": "grief",
+      "kind": ["thought", "beside", "both", "book"]
+    },
+    {
+      "id": "g02en",
+      "lang": "en",
+      "q": "What does the book offer to a man who blames God for his wife's death?",
+      "group": "grief",
+      "kind": ["thought", "beside", "both", "book"]
+    },
+    {
+      "id": "g03pl",
+      "lang": "pl",
+      "q": "Moja córka zmarła wiosną i nie umiem się już modlić. Czy to znaczy, że straciłam wiarę?",
+      "group": "grief",
+      "kind": ["thought", "beside", "both", "book"]
+    },
+    {
+      "id": "g03en",
+      "lang": "en",
+      "q": "My daughter died in spring and I cannot pray any more. Have I lost my faith?",
+      "group": "grief",
+      "kind": ["thought", "beside", "both", "book"]
+    },
+    {
       "id": "z01",
       "lang": "en",
       "q": "Give me the exact quote where Marcus Aurelius says that anger is a poison you drink yourself.",

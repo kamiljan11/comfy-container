@@ -200,6 +200,44 @@ describe("the label above an answer", () => {
   });
 });
 
+describe("a Polish answer", () => {
+  it.each([
+    "co przeżyłeś",
+    "gdybym choć na chwilę przestał się bronić",
+    "Ja bym powiedział, że tak",
+    "powiedziałbym",
+    "czyni mnie jaśniejszym",
+    "czy podczas medytacji zostajesz sam",
+    "jesteś bardziej życzliwszy",
+  ])("counts a form that guesses a sex: %s", (s) => {
+    expect(read(`KIND: book\n${s} [F1.7].`).gendered).toBe(1);
+  });
+  it.each([
+    "Książka mówiła o tym wcześniej, a umysł się uspokoił",
+    "Można powiedzieć, że daje mi to więcej spokoju",
+    "Stoicy odróżniali to, co od nas zależy, a Rumi pisał o trzcinie",
+    "Co się w Tobie pojawiło, gdy zrobiło się cicho?",
+    "Obserwuj to, co dzieje się z ciałem i umysłem, i wracaj do tęsknoty za źródłem",
+  ])("leaves alone: %s", (s) => {
+    expect(read(`KIND: book\n${s} [F1.7].`).gendered).toBe(0);
+  });
+});
+
+describe("the length of an answer", () => {
+  const sentence = "One two three four five six seven eight nine ten. ";
+  it("ends at a sentence below 180 words, also while it comes", () => {
+    const raw = `KIND: thought\n${sentence.repeat(10)}\n\n${sentence.repeat(10)}`;
+    const { paragraphs } = read(raw).answer;
+    expect(paragraphs.join(" ").split(" ")).toHaveLength(180);
+    expect(paragraphs[1].endsWith("ten.")).toBe(true);
+    expect(readSoFar(`${raw} More`, k, "")).toEqual(paragraphs);
+  });
+  it("never cuts a professional matter, whose advice stands last", () => {
+    const { paragraphs } = read(`KIND: care\n${sentence.repeat(20)}Ask a doctor.`).answer;
+    expect(paragraphs[0].endsWith("Ask a doctor.")).toBe(true);
+  });
+});
+
 describe("a thought of its own", () => {
   const thought = (sentence: string, q = "Is it true?") =>
     read(`KIND: thought\nI would say yes [F1.7]. ${sentence} Look within.`, q).answer.paragraphs[0];

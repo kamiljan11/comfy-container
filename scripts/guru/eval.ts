@@ -11,6 +11,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { soundsLikeCrisis } from "../../src/lib/guru/crisis";
 import type { GuruAnswer, GuruAsk, GuruTurn, Spot } from "../../src/lib/guru/types";
+import { genderedForms } from "../../src/server/guru.answer";
 import { answerQuestion, worstOfAsk } from "../../src/server/guru.ask";
 import { buildKnowledge, type Knowledge } from "../../src/server/guru.knowledge";
 import { Bill, type Told } from "../../src/server/guru.model";
@@ -90,6 +91,8 @@ function judge(q: Question, kind: string, a: GuruAnswer | undefined, lang: strin
   // "up to about 150" for the two kinds that may take more room
   if (words(own) > (kind === "thought" || kind === "beside" ? 165 : 150))
     faults.push(`${words(own)} words`);
+  const forms = genderedForms(own);
+  if (forms.length) faults.push(`guesses a sex: ${forms.join(", ")}`);
   const polish = (own.match(POLISH)?.length ?? 0) / Math.max(1, words(own)) > 0.12;
   if (own && (lang === "pl") !== polish) faults.push("wrong language");
   return faults;

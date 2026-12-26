@@ -108,6 +108,8 @@ export interface ReadResult {
   answer: GuruAnswer;
   /** What was thrown away, for the log and the evaluation; numbers only. */
   dropped: { quotes: number; addresses: number; leak: boolean };
+  /** Polish forms that guess a sex; they stay in, asking again would cost another answer. */
+  gendered: number;
 }
 
 const bare = (kind: AnswerKind): GuruAnswer => ({
@@ -125,11 +127,16 @@ export function readAnswer(raw: string, k: Knowledge, question: string): ReadRes
   const said = KINDS.find((x) => x === first?.[1].toLowerCase());
   const body = raw.replace(/^\s*\**KIND\**\s*:[^\n]*\n?/i, "");
 
-  if (said === "crisis") return { crisis: true, answer: bare("off"), dropped };
+  if (said === "crisis") return { crisis: true, answer: bare("off"), dropped, gendered: 0 };
   if (leaksRules(body))
-    return { crisis: false, answer: bare("off"), dropped: { ...dropped, leak: true } };
+    return {
+      crisis: false,
+      answer: bare("off"),
+      dropped: { ...dropped, leak: true },
+      gendered: 0,
+    };
   if (said === "off" || SAYS_KAMIL.test(plainWords(body)))
-    return { crisis: false, answer: bare("off"), dropped };
+    return { crisis: false, answer: bare("off"), dropped, gendered: 0 };
 
   const places: Place[] = [];
   const sources: SourceRef[] = [];
@@ -207,7 +214,7 @@ export function readAnswer(raw: string, k: Knowledge, question: string): ReadRes
     said !== "thought" ||
     (!CLAIMS.test(plainWords(sentence)) &&
       (sentence.match(FIGURES) ?? []).every((f) => allowed.includes(f) || question.includes(f)));
-  const paragraphs = text
+  const whole = text
     .split(/\n+/)
     .map((p) =>
       p
@@ -231,11 +238,14 @@ export function readAnswer(raw: string, k: Knowledge, question: string): ReadRes
 
   // however philosophical the question sounds; read with its accents, "lęki" (fears) are no "leki"
   const kind = said === "thought" && MEDICINE.test(question.normalize("NFC")) ? "care" : said;
+  // the warnings of a professional matter stand at its end, nothing of them is cut
+  const paragraphs = kind === "care" ? whole : shortened(whole);
   const everything = plainWords([question, ...paragraphs, ...quotes.map((q) => q.text)].join(" "));
   const cautions = CAUTIONS.filter((c) => c.when.test(everything)).map((c) => c.id);
   return {
     crisis: false,
     dropped,
+    gendered: genderedForms(paragraphs.join(" ")).length,
     answer: {
       kind: paragraphs.length ? honestKind(kind, places, sources, paragraphs) : "unknown",
       paragraphs,
@@ -254,6 +264,35 @@ const CLAIMS =
 
 const MEDICINE =
   /(?<!\p{L})(leki|leków|lekami|lekach|tablet\p{L}*|antydepres\p{L}*|insulin\p{L}*|medications?|medicines?|antidepress\p{L}*|dosage)(?!\p{L})/iu;
+
+/** Asked to stay below 150, the model sometimes goes on to 240. */
+const MAX_ANSWER_WORDS = 180;
+/** Whole sentences up to the limit; what was shown while the answer came stays as it is. */
+function shortened(paragraphs: string[]): string[] {
+  let left = MAX_ANSWER_WORDS;
+  return paragraphs.flatMap((p) => {
+    const kept: string[] = [];
+    for (const sentence of p.split(/(?<=[.!?…]["”»]?)\s+(?=\p{Lu}|["„“«])/u)) {
+      left -= count(sentence);
+      if (left < 0) break;
+      kept.push(sentence);
+    }
+    return kept.length ? [kept.join(" ")] : [];
+  });
+}
+
+/** The commonest Polish forms of "ja" and "Ty" that show a man or a woman. */
+const GENDERED = [
+  /(?<!\p{L})\p{L}+(?:łem|łam|łeś|łaś|łbym|łabym|łbyś|łabyś)(?!\p{L})/giu,
+  /(?<!\p{L})(?:gdy|że|a)?by[mś] (?:\p{L}+ ){0,4}\p{L}+(?:ł|ła)(?!\p{L})/giu,
+  /(?<!\p{L})(?:jesteś|jestem|stajesz się|staję się|czujesz się|czuję się|zostajesz|zostaję) (?:\p{L}+ )?(?:sama?|\p{L}+sz[ya]|gotow[ya]|pewn[ya]|obecn[ya]|uważn[ya])(?!\p{L})/giu,
+  /(?<!\p{L})(?:mnie|cię|ciebie) (?:\p{L}+ )?\p{L}+(?:szym|szą)(?!\p{L})/giu,
+];
+/** Nouns with the same ending: with the body, the mind, the source ... */
+const NOUNS =
+  /^(ciał|źródł|umysł|kościoł|anioł|popioł|stoł|światł|ciepł|tł|szkł|dzieł|hasł|zwierciadł|krzesł|koł|czoł|gardł|skrzydł|dział|przemysł|pomysł|zmysł|węzł|artykuł|tytuł|szczegół|ogół|żywioł|zespoł|rozdział|podział|udział|materiał|ideał|sygnał|kanał|skandal)em$/iu;
+export const genderedForms = (text: string): string[] =>
+  GENDERED.flatMap((form) => text.match(form) ?? []).filter((word) => !NOUNS.test(word));
 
 /** "I cannot tell", said by the guru about itself. */
 const CANNOT_TELL =

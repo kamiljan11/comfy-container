@@ -28,6 +28,8 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
   living people are not in it. `unknown` is left for hard facts. Code (`guru.answer.ts`) takes out of a thought every year,
   percentage, "studies show" and word put into the author's mouth, calls it `unplaced` when it names the book without a
   place, and turns it into `care` when the question names a medicine. The rules for crisis, care and off are the same.
+  A question about somebody else's loss is answered in the third person; condolence is for who tells of their own. An answer
+  ends at a sentence below 180 words, and Polish forms that guess a sex are counted in the log (`gendered`).
 - **Helper sources** (`src/data/guru/sources.json`): from the names and traditions of the book; quotations only from texts in
   the public domain, checked by `scripts/guru/check-sources.mjs`; short facts for the rest.
 - **Crisis first.** `crisis.ts` runs in the browser before anything is sent, again on the server before every limit, and the
@@ -119,8 +121,8 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
   price, and one call a step means that a reader who leaves is billed once and never counts as a failure of the model.
 - Somebody with many addresses can use up the questions of a day; the bill stays under the ceiling, the book stays open.
 - Attacked from outside with `scripts/guru/attack.mjs` against a stand-in of the store that refuses old versions as the
-  real one does (2026-12-25, with five answers a day): 600 callers from 600 networks at once got 43 questions
-  through (0.27 USD at the dearest price), one network at most 15 (0.15 USD); without our page nobody got one. The worst day is 1 USD, the worst month
+  real one does (2026-12-26, with the longer prompt): 600 callers from 600 networks at once got 36 questions
+  through (0.47 USD at the dearest price), one network at most 15 (0.19 USD); without our page nobody got one. The worst day is 1 USD, the worst month
   10 USD, by `settings.ts`.
 - A private window or a cleared browser gets five more, up to the 25 of the network. The phones of one mobile operator can
   share a network, so on a busy day the 25 can be gone before somebody's five: one number in `settings.ts`, to be looked at

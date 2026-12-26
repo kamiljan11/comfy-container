@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import { useChatHint } from "../../../hooks/useChatHint";
-import { useOver } from "../../../hooks/useOver";
-import { useStepAside } from "../../../hooks/useStepAside";
+import { useCorner } from "../../../hooks/useCorner";
 import type { Lang } from "../../../i18n";
 import { GURU_COPY } from "../../../lib/guru/copy";
 import { readerFonts } from "../../../lib/reader/copy";
@@ -23,9 +22,7 @@ function Corner({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const words = useRef<HTMLButtonElement>(null);
-  const down = useStepAside();
-  const over = useOver(button, FREE);
-  const aside = down || over;
+  const aside = useCorner(button, FREE);
   const hint = useChatHint(words, { open, aside, of: "guru" });
   const t = GURU_COPY[lang];
   const show = () => setOpen(true);

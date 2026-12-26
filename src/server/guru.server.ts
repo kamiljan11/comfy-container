@@ -158,7 +158,7 @@ async function paidReply(
   now: number,
 ): Promise<{ reply: PaidReply; broke?: boolean }> {
   try {
-    const { crisis, answer, dropped, cut, filtered, tokens } = await answerQuestion(
+    const { crisis, answer, dropped, gendered, cut, filtered, tokens } = await answerQuestion(
       ask,
       k,
       {
@@ -177,6 +177,7 @@ async function paidReply(
       usd: dollars(bill.total),
       ...tokens,
       ...dropped,
+      gendered,
     });
     if (crisis) return { reply: { ok: true, crisis: true } };
     if (filtered) return { reply: { ok: false, error: "filtered" } };
