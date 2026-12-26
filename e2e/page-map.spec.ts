@@ -7,6 +7,7 @@ import { test, expect } from "./fixtures";
 test("the page map links every section and jumps to one", async ({ page }) => {
   await page.goto("/claude?lang=pl");
   await page.waitForLoadState("networkidle");
+  await expect(page.locator("details.fold")).toHaveCount(0); // the script has set the wide layout
 
   const map = page.locator(".pm-grid");
   await expect(map).toBeVisible();

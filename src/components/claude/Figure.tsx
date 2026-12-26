@@ -23,20 +23,39 @@ import {
   VersionTimeline,
   Waffle,
 } from "./charts";
+import {
+  PhoneArch,
+  PhoneCalib,
+  PhoneLoop,
+  PhoneMind,
+  PhonePipe,
+  PhoneReview,
+  PhoneRounds,
+  PhoneVault,
+} from "./phoneFigures";
 import type { FigureKey, Figures } from "./types";
 
 /**
  * One switch from a figure key to its component. Exhaustive over `FigureKey`: a key added to the
- * content types without a component here fails the type check instead of rendering nothing.
+ * content types without a component here fails the type check instead of rendering nothing. With `phone`
+ * the wide drawings come as a column (phoneFigures.tsx).
  */
-export function Figure({ k, f }: { k: FigureKey; f: Figures }): ReactNode {
+export function Figure({
+  k,
+  f,
+  phone = false,
+}: {
+  k: FigureKey;
+  f: Figures;
+  phone?: boolean;
+}): ReactNode {
   switch (k) {
     case "arch":
-      return <AiArch t={f.arch} />;
+      return phone ? <PhoneArch t={f.arch} /> : <AiArch t={f.arch} />;
     case "mind":
-      return <AiMindMap t={f.mind} />;
+      return phone ? <PhoneMind t={f.mind} /> : <AiMindMap t={f.mind} />;
     case "pipe":
-      return <AiPipeline t={f.pipe} />;
+      return phone ? <PhonePipe t={f.pipe} /> : <AiPipeline t={f.pipe} />;
     case "tiers":
       return <TierLadder t={f.tiers} />;
     case "exceptions":
@@ -44,11 +63,11 @@ export function Figure({ k, f }: { k: FigureKey; f: Figures }): ReactNode {
     case "merge":
       return <MergeFlow t={f.merge} />;
     case "review":
-      return <AiReview t={f.review} />;
+      return phone ? <PhoneReview t={f.review} /> : <AiReview t={f.review} />;
     case "rounds":
-      return <RoundsChart t={f.rounds} />;
+      return phone ? <PhoneRounds t={f.rounds} /> : <RoundsChart t={f.rounds} />;
     case "loop":
-      return <AiLoop t={f.loop} />;
+      return phone ? <PhoneLoop t={f.loop} /> : <AiLoop t={f.loop} />;
     case "matrix":
       return <StackBars t={f.matrix} />;
     case "release":
@@ -56,11 +75,11 @@ export function Figure({ k, f }: { k: FigureKey; f: Figures }): ReactNode {
     case "context":
       return <BeforeAfter t={f.context} />;
     case "calib":
-      return <CalibTable t={f.calib} />;
+      return phone ? <PhoneCalib t={f.calib} /> : <CalibTable t={f.calib} />;
     case "limits":
       return <LimitsBoard t={f.limits} />;
     case "vault":
-      return <AiVaultFlow t={f.vault} />;
+      return phone ? <PhoneVault t={f.vault} /> : <AiVaultFlow t={f.vault} />;
     case "cadence":
       return <AiCadence t={f.cadence} />;
     case "waffle":

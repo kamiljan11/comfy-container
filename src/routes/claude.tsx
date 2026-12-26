@@ -1,16 +1,28 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Fragment } from "react";
+import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
+import { Fragment, useLayoutEffect, type MouseEvent } from "react";
+import { ContentsBar } from "../components/claude/ContentsBar";
 import { SkillsTab } from "../components/claude/SkillsTab";
 import { ExplainedFigure } from "../components/claude/Explain";
 import { Faq } from "../components/claude/Faq";
 import { Figure } from "../components/claude/Figure";
+import { FoldSection } from "../components/claude/Fold";
 import type { Content, Item, Section } from "../components/claude/types";
 import { en } from "../content/claude/en";
 import { pl } from "../content/claude/pl";
 import { RELEASE } from "../content/claude/release";
 import { REPO_URL } from "../lib/skillsCatalog";
+import { useFoldMode, type FoldMode } from "../hooks/useFoldMode";
 import { useLang } from "../hooks/useLang";
 import { type Lang } from "../i18n";
+import { hashToId } from "../lib/caseStudyHash";
+import {
+  asQuestions,
+  COLUMN_FIGURES,
+  firstSentence,
+  gistOf,
+  isLongList,
+  revealId,
+} from "../lib/pageFold";
 import { pageMeta } from "../lib/seo";
 
 export const Route = createFileRoute("/claude")({
@@ -49,6 +61,11 @@ type Ui = {
   shortLabel: string;
   /** the sections a reader with little time wants, by id (content/claude/tell.*.ts) */
   short: Array<{ id: string; label: string }>;
+  /** on a phone the 30 seconds stand on the first screens, and these are the ways on from there */
+  longerLabel: string;
+  longer: Array<{ id: string; label: string }>;
+  /** title of the fold that holds the introduction on a phone */
+  today: string;
 };
 
 const TABS: Record<Lang, Ui> = {
@@ -67,6 +84,14 @@ const TABS: Record<Lang, Ui> = {
       { id: "faq-clients", label: "Questions from clients" },
       { id: "faq-recruiters", label: "Questions from recruiters" },
     ],
+    longerLabel: "Have more time?",
+    longer: [
+      { id: "in-3-minutes", label: "In 3 minutes" },
+      { id: "in-15-minutes", label: "In 15 minutes" },
+      { id: "faq-clients", label: "Questions from clients" },
+      { id: "faq-recruiters", label: "Questions from recruiters" },
+    ],
+    today: "What runs today, and what does not yet",
   },
   pl: {
     system: "System",
@@ -83,6 +108,14 @@ const TABS: Record<Lang, Ui> = {
       { id: "faq-clients", label: "Pytania klientów" },
       { id: "faq-recruiters", label: "Pytania rekruterów" },
     ],
+    longerLabel: "Masz więcej czasu?",
+    longer: [
+      { id: "in-3-minutes", label: "W 3 minuty" },
+      { id: "in-15-minutes", label: "W 15 minut" },
+      { id: "faq-clients", label: "Pytania klientów" },
+      { id: "faq-recruiters", label: "Pytania rekruterów" },
+    ],
+    today: "Co działa dziś, a co jeszcze nie",
   },
 };
 
@@ -138,14 +171,29 @@ function ItemList({ items }: { items: Item[] }) {
   );
 }
 
-/**
- * The page map: every part as a card, every section in it as a link. It is the table of contents
- * and the overview in one, so a reader on a phone sees the whole shape before the first long section.
- */
-function PageMap({ c, lang }: { c: Content; lang: Lang }) {
+/** The small square that marks a section with a chart, in the page map and beside a folded title. */
+function ChartMark({ lang }: { lang: Lang }) {
   return (
-    <section className="cv-sec" aria-labelledby="page-map">
-      <h2 id="page-map">{c.mapTitle}</h2>
+    <span className="pm-fig" title={TABS[lang].withChart}>
+      <span className="sr-only">{TABS[lang].chartSr}</span>
+    </span>
+  );
+}
+
+/**
+ * The page map: every part as a card, every section in it as a link. On a wide screen it is the table of
+ * contents and the overview in one. On a phone the folded article shows that shape by itself, so the map
+ * folds too.
+ */
+function PageMap({ c, lang, mode }: { c: Content; lang: Lang; mode: FoldMode }) {
+  return (
+    <FoldSection
+      mode={mode}
+      lang={lang}
+      id="page-map"
+      title={c.mapTitle}
+      gist={firstSentence(c.mapLead)}
+    >
       <p className="ai-lead">{c.mapLead}</p>
       <nav aria-label={c.tocLabel}>
         <ol className="pm-grid">
@@ -164,11 +212,7 @@ function PageMap({ c, lang }: { c: Content; lang: Lang }) {
                   {secs.map((s) => (
                     <li key={s.id}>
                       <a href={`#${s.id}`}>{s.title}</a>
-                      {s.figure && (
-                        <span className="pm-fig" title={TABS[lang].withChart}>
-                          <span className="sr-only">{TABS[lang].chartSr}</span>
-                        </span>
-                      )}
+                      {s.figure && <ChartMark lang={lang} />}
                     </li>
                   ))}
                 </ol>
@@ -177,18 +221,27 @@ function PageMap({ c, lang }: { c: Content; lang: Lang }) {
           })}
         </ol>
       </nav>
-    </section>
+    </FoldSection>
   );
 }
 
-function PartDivider({ c, i, lang }: { c: Content; i: number; lang: Lang }) {
+function PartDivider({ c, i, lang, mode }: { c: Content; i: number; lang: Lang; mode: FoldMode }) {
   const t = TABS[lang];
+  // the words of the band come in as it does; the band itself stays, so no hole shows behind it
+  const rise = mode === "phone" ? "" : undefined;
   return (
     <div className="pm-divider" id={`part-${i + 1}`}>
       <span className="pm-divider-n">
         {t.part} {i + 1} / {c.parts.length}
       </span>
-      <h2 className="pm-divider-t">{c.parts[i].title}</h2>
+      <h2 className="pm-divider-t" data-rise={rise}>
+        {c.parts[i].title}
+      </h2>
+      {mode !== "wide" && (
+        <p className="pm-divider-b" data-rise={rise}>
+          {c.parts[i].blurb}
+        </p>
+      )}
       <a className="pm-divider-up" href="#page-map" aria-label={t.toMap}>
         ↑
       </a>
@@ -196,20 +249,54 @@ function PartDivider({ c, i, lang }: { c: Content; i: number; lang: Lang }) {
   );
 }
 
-function SectionBlock({ s, c }: { s: Section; c: Content }) {
+function SectionBlock({
+  s,
+  next,
+  c,
+  lang,
+  mode,
+}: {
+  s: Section;
+  next?: Section;
+  c: Content;
+  lang: Lang;
+  mode: FoldMode;
+}) {
   const explained = s.figure ? c.explain[s.figure] : undefined;
-  return (
-    <section className="cv-sec ai-sec" aria-labelledby={s.id}>
-      <h2 id={s.id}>{s.title}</h2>
-      {s.lead && <p className="ai-lead">{s.lead}</p>}
-      {s.figure &&
-        (explained?.length ? (
-          <ExplainedFigure items={explained} ui={c.explainUi}>
-            <Figure k={s.figure} f={c.figures} />
-          </ExplainedFigure>
-        ) : (
+  // the HTML before the script carries both shapes of a wide drawing and the CSS shows the right one
+  const figure =
+    s.figure &&
+    (mode === "server" && COLUMN_FIGURES.has(s.figure) ? (
+      <>
+        <div className="fold-wide">
           <Figure k={s.figure} f={c.figures} />
-        ))}
+        </div>
+        <div className="fold-narrow">
+          <Figure k={s.figure} f={c.figures} phone />
+        </div>
+      </>
+    ) : (
+      <Figure k={s.figure} f={c.figures} phone={mode === "phone"} />
+    ));
+  return (
+    <FoldSection
+      mode={mode}
+      lang={lang}
+      id={s.id}
+      title={s.title}
+      gist={gistOf(s, s.figure && c.figures[s.figure].caption)}
+      mark={s.figure && <ChartMark lang={lang} />}
+      next={next}
+      className="cv-sec ai-sec"
+    >
+      {s.lead && <p className="ai-lead">{s.lead}</p>}
+      {explained?.length ? (
+        <ExplainedFigure items={explained} ui={c.explainUi}>
+          {figure}
+        </ExplainedFigure>
+      ) : (
+        figure
+      )}
       {s.paragraphs?.map((p, i) => (
         // static copy, never reordered: the position is a stable key
         <p key={`${s.id}-${String(i)}`}>{p}</p>
@@ -223,7 +310,12 @@ function SectionBlock({ s, c }: { s: Section; c: Content }) {
           ))}
         </ul>
       )}
-      {s.items && <ItemList items={s.items} />}
+      {s.items &&
+        (mode === "phone" && isLongList(s.items) ? (
+          <Faq items={asQuestions(s.items)} />
+        ) : (
+          <ItemList items={s.items} />
+        ))}
       {s.faq && <Faq items={s.faq} />}
       {s.link && (
         <p>
@@ -232,71 +324,164 @@ function SectionBlock({ s, c }: { s: Section; c: Content }) {
           </a>
         </p>
       )}
-    </section>
+    </FoldSection>
   );
 }
 
+/** What the page is about, with the counts. On a phone the long text folds and the counts stay. */
+function Intro({ c, lang, mode }: { c: Content; lang: Lang; mode: FoldMode }) {
+  const rest = (
+    <>
+      <p>
+        <a className="ai-repo" href={REPO_URL} target="_blank" rel="noopener noreferrer">
+          {c.repoCta}
+        </a>
+      </p>
+      <div className="ai-stats ai-stats-8" role="group" aria-label={TABS[lang].counts}>
+        {c.stats.map((s) => (
+          <div key={s.label} className="ai-stat" data-rise={mode === "phone" ? "" : undefined}>
+            <span className="ai-stat-n">{s.n}</span>
+            <span className="ai-stat-l">{s.label}</span>
+          </div>
+        ))}
+      </div>
+      <p className="ai-stats-note">{c.statsNote}</p>
+    </>
+  );
+  if (mode === "wide") {
+    return (
+      <>
+        <p className="ai-lead">{c.versionLine}</p>
+        <section className="cv-sec ai-sec">
+          <p>{c.intro}</p>
+          {rest}
+        </section>
+      </>
+    );
+  }
+  return (
+    <>
+      <FoldSection
+        mode={mode}
+        lang={lang}
+        id="what-runs-today"
+        title={TABS[lang].today}
+        gist={firstSentence(c.intro)}
+        className="fold-quiet"
+      >
+        <p className="ai-lead">{c.versionLine}</p>
+        <p>{c.intro}</p>
+      </FoldSection>
+      <section className="cv-sec ai-sec">{rest}</section>
+    </>
+  );
+}
+
+/** Phone only: the whole system in 30 seconds on the first two screens, then the longer ways to tell it. */
+function PhoneStart({ c, lang }: { c: Content; lang: Lang }) {
+  const t = TABS[lang];
+  const short = c.sections.find((s) => s.id === "in-30-seconds");
+  return (
+    <div className="ph-start">
+      {short && (
+        <section className="ph-short" aria-labelledby="short-title">
+          <h2 id="short-title">{short.title}</h2>
+          {short.paragraphs?.map((p) => (
+            <p key={p.slice(0, 24)}>{p}</p>
+          ))}
+        </section>
+      )}
+      <nav className="ph-paths" aria-label={t.longerLabel}>
+        <span>{t.longerLabel}</span>
+        {t.longer.map((x) => (
+          <a key={x.id} href={`#${x.id}`}>
+            {x.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+  );
+}
+
+/**
+ * A link into a folded section opens it: a shared address, the page map, the contents, the command palette.
+ * The router's hash is read as well, because its navigation fires no hashchange (as on /case-studies).
+ */
+function useOpenLinked(mode: FoldMode) {
+  const hash = useRouterState({ select: (s) => s.location.hash });
+  // before the next paint: until now the CSS held the linked section open (.fold-wait in site.css)
+  useLayoutEffect(() => {
+    if (mode !== "phone") return;
+    revealId(hashToId(hash), document);
+    const onHashChange = () => {
+      revealId(hashToId(window.location.hash), document, { focus: true });
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => {
+      window.removeEventListener("hashchange", onHashChange);
+    };
+  }, [hash, mode]);
+
+  // the same link a second time changes no address, so nothing above hears it
+  return (e: MouseEvent) => {
+    const link = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+    const to = link?.getAttribute("href");
+    if (mode === "phone" && to && to === window.location.hash) {
+      revealId(hashToId(to), document, { focus: true });
+    }
+  };
+}
+
 function ClaudePage() {
-  const [lang] = useLang("en");
-  const { tab } = Route.useSearch();
+  const { tab, lang: asked } = Route.useSearch();
+  // a language in the address counts on the server already: its text does not change under the reader
+  const [lang] = useLang(asked ?? "en");
+  const mode = useFoldMode();
+  const onLink = useOpenLinked(mode);
   const c = CONTENT[lang];
 
   if (tab === "skills") {
     return (
-      <main className="cv-page">
-        <article className="cv-paper">
+      <main className="cv-page" lang={lang}>
+        <article className="cv-paper" onClick={onLink}>
           <ClaudeHead title={c.title} role={c.role} lang={lang} />
-          <SkillsTab lang={lang} />
+          <SkillsTab lang={lang} mode={mode} />
         </article>
       </main>
     );
   }
 
   return (
-    <main className="cv-page">
+    <main className="cv-page" lang={lang}>
       <div className="read-progress" aria-hidden="true" />
-      <article className="cv-paper">
+      <article className="cv-paper" onClick={onLink}>
         <ClaudeHead title={c.title} role={c.role} lang={lang} />
-        <nav className="ai-short" aria-label={TABS[lang].shortLabel}>
-          <span>{TABS[lang].shortLabel}</span>
-          {TABS[lang].short.map((x) => (
-            <a key={x.id} href={`#${x.id}`}>
-              {x.label}
-            </a>
-          ))}
-        </nav>
-        <p className="ai-lead">{c.versionLine}</p>
-
-        <section className="cv-sec ai-sec">
-          <p>{c.intro}</p>
-          <p>
-            <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
-              {c.repoCta}
-            </a>
-          </p>
-          <div className="ai-stats ai-stats-8" role="group" aria-label={TABS[lang].counts}>
-            {c.stats.map((s) => (
-              <div key={s.label} className="ai-stat">
-                <span className="ai-stat-n">{s.n}</span>
-                <span className="ai-stat-l">{s.label}</span>
-              </div>
+        {mode !== "wide" && <PhoneStart c={c} lang={lang} />}
+        {mode !== "phone" && (
+          <nav className="ai-short" aria-label={TABS[lang].shortLabel}>
+            <span>{TABS[lang].shortLabel}</span>
+            {TABS[lang].short.map((x) => (
+              <a key={x.id} href={`#${x.id}`}>
+                {x.label}
+              </a>
             ))}
-          </div>
-          <p className="ai-stats-note">{c.statsNote}</p>
-        </section>
+          </nav>
+        )}
+        <Intro c={c} lang={lang} mode={mode} />
 
-        <PageMap c={c} lang={lang} />
+        <PageMap c={c} lang={lang} mode={mode} />
 
         {c.sections.map((s, idx) => (
           <Fragment key={s.id}>
             {(idx === 0 || c.sections[idx - 1].part !== s.part) && (
-              <PartDivider c={c} i={s.part} lang={lang} />
+              <PartDivider c={c} i={s.part} lang={lang} mode={mode} />
             )}
-            <SectionBlock s={s} c={c} />
+            <SectionBlock s={s} next={c.sections[idx + 1]} c={c} lang={lang} mode={mode} />
           </Fragment>
         ))}
 
         <p className="ai-colophon">{c.colophon}</p>
+        <ContentsBar c={c} lang={lang} mode={mode} />
       </article>
     </main>
   );
