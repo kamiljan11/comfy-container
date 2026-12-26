@@ -15,9 +15,11 @@ import {
   premiereLabel,
 } from "../lib/freeFilm";
 import { inlineSegments } from "../lib/inline";
-import { shareImage } from "../lib/postPictures";
+import { coverSrc, shareImage } from "../lib/postPictures";
 import { OG_LOCALE, pageMeta } from "../lib/seo";
+import { PageToc } from "../components/PageToc";
 import { YouTubeFacade } from "../components/YouTubeFacade";
+import type { PostCard } from "../server/blog.server";
 
 /**
  * One blog post. The server hands it over when its day has come (src/server/blog.server.ts) and
@@ -83,6 +85,7 @@ const COPY: Record<
     readOn: string;
     readNote: string;
     enlarge: string;
+    next: string;
   }
 > = {
   pl: {
@@ -93,6 +96,7 @@ const COPY: Record<
     readOn: "Czytaj cały artykuł na",
     readNote: "Otworzy się w nowej karcie.",
     enlarge: "Otwórz obrazek w pełnym rozmiarze",
+    next: "Następny wpis",
   },
   en: {
     back: "All posts",
@@ -102,6 +106,7 @@ const COPY: Record<
     readOn: "Read the full article (in Polish) on",
     readNote: "Opens in a new tab.",
     enlarge: "Open the picture at full size",
+    next: "Next post",
   },
 };
 
@@ -234,6 +239,26 @@ function PostBlock({ b, lang }: { b: Block; lang: Lang }) {
   }
 }
 
+/** The way on at the end of a post, on a phone (site.css .post-next): a thumb is there, the menu is not. */
+function NextPost({ post, lang }: { post: PostCard; lang: Lang }) {
+  return (
+    <Link to="/blog/$slug" params={{ slug: post.slug }} className="post-next">
+      <img
+        src={coverSrc(post, lang)}
+        alt=""
+        width={post.cover.width}
+        height={post.cover.height}
+        loading="lazy"
+        decoding="async"
+      />
+      <span>
+        <small>{COPY[lang].next} →</small>
+        <strong>{post.body[lang].title}</strong>
+      </span>
+    </Link>
+  );
+}
+
 function PostPage() {
   const { post, filmOut: outAtLoad } = Route.useLoaderData();
   const filmOut = useFreeFilmOut(outAtLoad);
@@ -244,7 +269,9 @@ function PostPage() {
   return (
     <FilmOut value={filmOut}>
       <div className="svc-page post-page">
-        <article className="post">
+        <div className="read-progress" aria-hidden="true" />
+        {/* a new article per post: the way on goes from post to post, and a film started in one must not start in the next */}
+        <article className="post" key={post.slug}>
           <Link to="/blog" className="post-back">
             ← {c.back}
           </Link>
@@ -267,6 +294,7 @@ function PostPage() {
             </a>
           )}
           {post.external && <ExternalRead {...post.external} lang={lang} />}
+          <PageToc items={b.blocks.filter((x) => x.t === "h2")} lang={lang} />
           <div className="post-body">
             {b.blocks.map((x, i) => (
               <PostBlock key={i} b={x} lang={lang} />
@@ -279,6 +307,7 @@ function PostPage() {
               {c.ctaLink}
             </Link>
           </aside>
+          {post.next && <NextPost post={post.next} lang={lang} />}
         </article>
       </div>
     </FilmOut>

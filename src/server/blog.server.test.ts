@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { POSTS, type Block, type Post } from "../data/posts";
-import { postCards, postsOut, readPost, today } from "./blog.server";
+import { nextCard, postCards, postsOut, readPost, today } from "./blog.server";
 
 const post = (slug: string, date: string, blocks: Block[] = [], more: Partial<Post> = {}): Post => {
   const body = { title: `Title ${slug}`, description: `About ${slug}`, lead: "Lead", blocks };
@@ -88,7 +88,33 @@ describe("postCards", () => {
         pl: { title: "Title a", description: "About a" },
         en: { title: "Title a", description: "About a" },
       },
+      film: false,
     });
+  });
+
+  it("says which posts show a film, also one that waits for its premiere", () => {
+    const film: Block = { t: "youtube", id: "x", title: "X", poster: "/x.webp" };
+    const cards = postCards("2027-01-01", [
+      post("out", "2026-01-03", [film]),
+      post("waits", "2026-01-02", [{ ...film, premiere: "2027-06-01T10:00:00Z" }]),
+      post("none", "2026-01-01"),
+    ]);
+    expect(cards.map((c) => c.film)).toEqual([true, true, false]);
+  });
+});
+
+describe("nextCard", () => {
+  const posts = [post("a", "2026-01-01"), post("c", "2026-01-03"), post("b", "2026-01-02")];
+  const next = (slug: string, day = "2027-01-01") => nextCard(slug, day, posts)?.slug ?? null;
+
+  it("goes to the next older post, and from the oldest to the newest", () => {
+    expect(["c", "b", "a"].map((s) => next(s))).toEqual(["b", "a", "c"]);
+  });
+
+  it("never names a post whose day has not come, nor the post itself", () => {
+    expect(next("a", "2026-01-02")).toBe("b");
+    expect(next("a", "2026-01-01")).toBeNull();
+    expect(next("no-such-post")).toBeNull();
   });
 });
 
