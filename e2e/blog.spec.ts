@@ -184,8 +184,13 @@ test.describe("on a touch screen", () => {
     const sign = link.locator(".post-zoom");
     await sign.scrollIntoViewIfNeeded();
     await expect(sign).toBeVisible();
-    const img = await link.locator("img").boundingBox();
-    const box = await sign.boundingBox();
-    expect(box && img && box.y >= img.y + img.height - 1).toBe(true);
+    // polled: on a slow machine a picture above still arrives between the two measurements
+    await expect
+      .poll(async () => {
+        const img = await link.locator("img").boundingBox();
+        const box = await sign.boundingBox();
+        return Boolean(box && img && box.y >= img.y + img.height - 1);
+      })
+      .toBe(true);
   });
 });

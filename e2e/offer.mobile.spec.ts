@@ -99,7 +99,7 @@ for (const { path, cards } of [
     const box = await card.boundingBox();
     if (!box) throw new Error("the card has no box");
     await page.touchscreen.tap(box.x + box.width - 20, box.y + box.height / 2);
-    await expect(page).toHaveURL(new RegExp(href.split("?")[0]));
+    await expect.poll(() => new URL(page.url()).pathname).toBe(href.split("?")[0]);
   });
 }
 
