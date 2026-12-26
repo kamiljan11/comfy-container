@@ -151,7 +151,7 @@ test("the offer of the books is not used by the dictionary", async ({ page }) =>
     (window as unknown as { stays: boolean }).stays = true;
   });
   await page.getByRole("button", { name: "Menu", exact: true }).click();
-  await page.getByRole("button", { name: "Wiedza" }).click();
+  // the menu opens the group of the page somebody is on: a click on "Wiedza" would fold it
   await page
     .getByRole("link", { name: /Słowniczek/ })
     .first()
