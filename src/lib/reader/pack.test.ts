@@ -1,12 +1,15 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { fakeCaches } from "./fakeBrowser";
 import {
+  confirmPack,
   currentPack,
   filesIn,
   fontSheetsIn,
   latinFontsIn,
   makePack,
   PACK,
+  revOf,
   type Wanted,
 } from "./pack";
 
@@ -17,35 +20,16 @@ afterEach(() => {
 
 /** The caches of a browser, and a site that answers with these texts. */
 function device(site: Record<string, string>) {
-  const all = new Map<string, Map<string, Response>>();
-  const state = { full: false, asked: [] as string[] };
-  const open = async (name: string) => {
-    const files = all.get(name) ?? new Map<string, Response>();
-    all.set(name, files);
-    return {
-      match: async (url: string) => files.get(url)?.clone(),
-      put: async (url: string, r: Response) => {
-        if (state.full) throw new DOMException("full", "QuotaExceededError");
-        files.set(url, r);
-      },
-    };
-  };
-  vi.stubGlobal("caches", {
-    open,
-    keys: async () => [...all.keys()],
-    delete: async (name: string) => all.delete(name),
-    match: async (url: string) =>
-      [...all.values()]
-        .find((f) => f.has(url))
-        ?.get(url)
-        ?.clone(),
-  });
+  const box = fakeCaches();
+  const asked: string[] = [];
+  vi.stubGlobal("caches", box.caches);
+  vi.stubGlobal("navigator", {});
   vi.stubGlobal("fetch", async (url: string) => {
-    state.asked.push(url);
+    asked.push(url);
     const text = site[url];
     return text === undefined ? new Response("", { status: 404 }) : new Response(text);
   });
-  return { all, state };
+  return { ...box, asked };
 }
 
 const SHEET = "https://fonts.googleapis.com/css2?family=Literata";
@@ -69,13 +53,17 @@ const WANTED: Wanted = {
 
 describe("a set of both books", () => {
   it("holds all that the pages, their styles and the typefaces name, and takes the old one's place", async () => {
-    const { all } = device(SITE);
-    all.set(`${PACK}one`, new Map());
+    const { names, inside, put } = device(SITE);
+    put(`${PACK}one`, "/ksiazki/-/pack.json", '{"rev":"one","at":1}');
     const shares: number[] = [];
     const pack = await makePack(WANTED, (s) => shares.push(s), 5);
-    expect([...all.keys()]).toEqual([`${PACK}two`]);
-    expect([...all.get(`${PACK}two`)!.keys()].sort()).toEqual(
-      [...Object.keys(SITE), "/ksiazki/-/short.json", "/ksiazki/-/pack.json"].sort(),
+    expect(names()).toEqual([`${PACK}two`]);
+    expect(inside(`${PACK}two`).sort()).toEqual(
+      [
+        ...Object.keys(SITE),
+        ...["short", "pack"].map((n) => `/ksiazki/-/${n}.json`),
+        "/ksiazki/-/began",
+      ].sort(),
     );
     expect(pack).toMatchObject({ rev: "two", at: 5, fonts: true });
     expect(pack.bytes).toBe(Object.values(SITE).join("").length + 2);
@@ -84,19 +72,19 @@ describe("a set of both books", () => {
     expect(shares.at(-1)).toBe(1);
   });
   it("leaves the old one alone when something does not come, and goes on from there", async () => {
-    const { all, state } = device({ ...SITE, "/books/web/cover-short.webp": undefined! });
-    all.set(`${PACK}one`, new Map([["/ksiazki/-/pack.json", new Response('{"rev":"one"}')]]));
+    const { names, put, asked } = device({ ...SITE, "/books/web/cover-short.webp": undefined! });
+    put(`${PACK}one`, "/ksiazki/-/pack.json", '{"rev":"one","at":1}');
     await expect(makePack(WANTED, () => {}, 5)).rejects.toMatchObject({ why: "net" });
-    expect(await currentPack()).toEqual({ rev: "one" });
-    state.asked = [];
+    expect(await currentPack()).toEqual({ rev: "one", at: 1 });
+    asked.length = 0;
     vi.stubGlobal("fetch", async (url: string) => {
-      state.asked.push(url);
+      asked.push(url);
       return new Response(SITE[url as keyof typeof SITE]);
     });
     await makePack(WANTED, () => {}, 6);
-    expect(state.asked).not.toContain("/ksiazki");
-    expect(state.asked).toContain("/books/web/cover-short.webp");
-    expect([...all.keys()]).toEqual([`${PACK}two`]);
+    expect(asked).not.toContain("/ksiazki");
+    expect(asked).toContain("/books/web/cover-short.webp");
+    expect(names()).toEqual([`${PACK}two`]);
   });
   it("asks again for a file when the net changes on the way", async () => {
     device(SITE);
@@ -133,6 +121,22 @@ describe("a set of both books", () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
     device({ ...SITE, [SHEET]: undefined! });
     expect(await makePack(WANTED, () => {}, 5)).toMatchObject({ fonts: false });
+  });
+});
+
+describe("the version and the day of a set", () => {
+  it("another picture, text or code is another version", async () => {
+    const one = await revOf("pl index-1", "pictures-1", "text");
+    expect(await revOf("pl index-1", "pictures-1", "text")).toBe(one);
+    expect(await revOf("pl index-1", "pictures-2", "text")).not.toBe(one);
+  });
+  it("a set that was taken away meanwhile is not called to life by its date alone", async () => {
+    const { names, caches } = device(SITE);
+    const pack = await makePack(WANTED, () => {}, 5);
+    expect(await confirmPack(pack, 9)).toMatchObject({ rev: "two", at: 9 });
+    await caches.delete(`${PACK}two`);
+    expect(await confirmPack(pack, 10)).toBeNull();
+    expect(names()).toEqual([]);
   });
 });
 

@@ -177,7 +177,8 @@ gosc dostaje dopisek z adresem. `[lead] AI brief failed` = skrot leada nie powst
 
 - **Sprawdzenie:** DevTools → Application → Manifest (na `/ksiazki`), Service workers (scope `/ksiazki`), Cache storage `kjb-pack-<wersja>`:
   jeden komplet obu ksiazek; plik `/ksiazki/-/pack.json` w nim = komplet jest caly. Ostrzezenia w konsoli: `[reader]`, `[ksiazki-sw]`.
-- **Zmienilem reguly w `public/ksiazki-sw.js`:** podbij `VERSION`. Tekst ksiazek i nowy deploy odswiezaja komplet same, przy nastepnym otwarciu z internetem.
+- **Zmienilem obraz w `public/books/`:** `node scripts/books/picture-mark.mjs`, inaczej telefony z zapisanym kompletem go nie dostana (test przypomina).
+- **Zmienilem reguly w `public/ksiazki-sw.js`:** nic wiecej nie trzeba. `VERSION` podbij tylko, gdy zmienia sie postac zapisanych plikow, bo czytelnicy traca wtedy zapisane rozdzialy. Tekst ksiazek i nowy deploy odswiezaja komplet same, przy nastepnym otwarciu z internetem.
 - **Wylaczenie (kill switch):** zamien `public/ksiazki-sw.js` na
   `self.addEventListener("install",()=>self.skipWaiting());self.addEventListener("activate",e=>e.waitUntil((async()=>{for(const n of await caches.keys())if(n.startsWith("kjb-"))await caches.delete(n);await self.registration.unregister();})()));`
   i wdroz. Ksiazki czytaja sie dalej, tylko z internetem.

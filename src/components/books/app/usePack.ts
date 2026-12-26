@@ -9,13 +9,15 @@ import {
   currentPack,
   makePack,
   PackError,
+  revOf,
   type Pack,
   type Trouble,
   type Wanted,
 } from "../../../lib/reader/pack";
 import { plateSrc, type BookKey } from "../../../lib/reader/pages";
+import pictures from "../../../lib/reader/pictures.json";
 import { loadAllTools } from "../tools/all";
-import { registerWorker } from "../useKeptBook";
+import { newestWorker } from "../useKeptBook";
 
 export type PackState =
   /** Not looked yet, or a browser that can keep nothing. */
@@ -55,20 +57,21 @@ const can = () => "serviceWorker" in navigator && "caches" in window;
 const savesData = () =>
   !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
 
-async function digest(text: string): Promise<string> {
-  const sum = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return Array.from(new Uint8Array(sum).slice(0, 8), (b) => b.toString(16).padStart(2, "0")).join(
-    "",
-  );
-}
-
 /** The script a page starts with. Its name changes with every part of the site's code. */
 const entry = () =>
   [...document.scripts].map((s) => s.src).find((s) => s.includes("/assets/")) ?? "";
 
+/** Whether this tab still runs the code the site has now. A tab left open since before a release must not put its
+ *  older set in the place of a newer one. */
+async function isOfToday(): Promise<boolean> {
+  const html = await (await fetch(SHELF, { cache: "no-cache" })).text();
+  return html.includes(new URL(entry(), window.location.href).pathname);
+}
+
 const madeWith = (lang: Lang) => `${lang} ${entry()}`;
 
-/** What belongs to a set, and its version: the text of the books, the code of the site and the language. */
+/** What belongs to a set, and its version: the text of the books, their pictures, the code of the site and the
+ *  language. */
 async function wantedNow(router: AnyRouter, lang: Lang): Promise<Wanted> {
   const books = await Promise.all(KEYS.map(holdBook));
   const ready: Record<string, string> = {};
@@ -80,7 +83,7 @@ async function wantedNow(router: AnyRouter, lang: Lang): Promise<Wanted> {
     pages.push(`${SHELF}/${KEYS[i]}`, ...whole.pages.map((p) => `${SHELF}/${KEYS[i]}/${p.id}`));
     for (const p of whole.pages) if (p.plate) files.push(plateSrc(p.plate.id));
   }
-  const rev = await digest([madeWith(lang), ...Object.values(ready)].join("\n"));
+  const rev = await revOf(madeWith(lang), pictures.mark, ...Object.values(ready));
   return {
     rev,
     made: madeWith(lang),
@@ -112,6 +115,16 @@ async function codeNow(router: AnyRouter): Promise<string[]> {
     .map((u) => u.pathname);
 }
 
+/** An app may ask the system not to clear its room; a page in Firefox would ask the person. */
+async function askForRoom() {
+  try {
+    if ((await navigator.storage?.persist?.()) === false)
+      console.warn("[reader] the system may clear the kept books when room is short");
+  } catch (err) {
+    console.warn("[reader] could not ask for lasting room", err);
+  }
+}
+
 let busy: Promise<void> | null = null;
 
 /** Keeps both books, or brings the kept ones up to the site of today. `ask` = somebody pressed the button. */
@@ -126,14 +139,14 @@ async function run(router: AnyRouter, lang: Lang, ask: boolean) {
   const old = await currentPack();
   if (!old || ask) set({ is: "saving", share: 0 });
   try {
-    await registerWorker();
+    await newestWorker();
     const wanted = await wantedNow(router, lang);
-    if (old && old.rev === wanted.rev)
-      return set({ is: "kept", pack: await confirmPack(old, Date.now()) });
+    const same = old?.rev === wanted.rev && (await confirmPack(old, Date.now()));
+    if (same) return set({ is: "kept", pack: same });
+    if (old && !(await isOfToday())) return set({ is: "kept", pack: old });
     const code = await codeNow(router);
     wanted.files = [...new Set([...wanted.files, ...code])];
-    // an app may ask the system not to clear its room; a page in Firefox would ask the person
-    if (isStandalone()) await navigator.storage?.persist?.().catch(() => false);
+    if (isStandalone()) await askForRoom();
     const pack = await makePack(
       wanted,
       (share) => {
@@ -144,8 +157,9 @@ async function run(router: AnyRouter, lang: Lang, ask: boolean) {
     set({ is: "kept", pack });
   } catch (err) {
     console.warn("[reader] the books were not kept", err);
-    // the older set is whole and goes on serving
-    if (old && !ask) return set({ is: "kept", pack: old });
+    // the older set is whole and goes on serving, unless the browser has taken it away meanwhile
+    const there = await currentPack();
+    if (there && !ask) return set({ is: "kept", pack: there });
     set({ is: "failed", why: err instanceof PackError ? err.why : "net" });
   }
 }

@@ -5,12 +5,16 @@
  * /assets/*: kept copy first (file names carry a content hash).
  * Pictures of the books and Google Fonts: kept copy at once, refreshed behind it.
  * The whole set (ADR 0027): both books with everything they need, in a cache "kjb-pack-<version>" that the page
- * itself fills and renews (src/lib/reader/pack.ts). It is asked after the caches above and never trimmed here.
+ * itself fills and renews (src/lib/reader/pack.ts). A new set empties the caches of pages and pictures, so what
+ * lies in them is always newer than the set and is asked first; the set is never trimmed here.
+ * fetch() called by a script of the page passes through untouched: the set is filled that way and must get what the
+ * site has now.
  * Everything else (PDF, EPUB, other pages, server functions) passes through untouched.
  * Kill switch: replace this file with one that calls self.registration.unregister() and deletes the
  * caches starting with "kjb-" (ADR 0019 › Consequences).
- * Bump VERSION when these rules change; old caches are deleted on activate. */
-const VERSION = "v2";
+ * Bump VERSION only when the FORM of what is kept changes: old caches are deleted on activate, and readers lose the
+ * chapters they had. New rules alone need no new version. */
+const VERSION = "v1";
 /** Each cache and how many files it holds; the oldest go first. */
 const PAGES = { name: `kjb-pages-${VERSION}`, max: 50 };
 const ASSETS = { name: `kjb-assets-${VERSION}`, max: 80 };
@@ -56,20 +60,47 @@ function pageKey(url) {
   return `${url.origin}${url.pathname.replace(/\/+$/, "")}${query}`;
 }
 
-/** A copy out of the set; a complete one goes before one that is being filled. */
-async function packed(key, options) {
-  const whole = [];
-  const partly = [];
-  for (const name of await caches.keys()) {
-    if (!name.startsWith(PACK)) continue;
-    const cache = await caches.open(name);
-    ((await cache.match(PACK_META)) ? whole : partly).push(cache);
-  }
-  for (const cache of [...whole, ...partly]) {
-    const hit = await cache.match(key, options);
+/** A copy out of a cache, without making the cache when another tab has just deleted it. */
+const from = (name, key) => caches.match(key, { cacheName: name, ignoreVary: true });
+
+/** The sets, complete ones first and the newest of them first of all. */
+async function sets() {
+  const names = (await caches.keys()).filter((n) => n.startsWith(PACK));
+  const all = await Promise.all(
+    names.map(async (name) => {
+      const meta = await from(name, PACK_META);
+      return { name, at: meta ? ((await meta.json()).at ?? 0) : -1 };
+    }),
+  );
+  return all.sort((a, b) => b.at - a.at).map((s) => s.name);
+}
+
+/** A copy out of the set. */
+async function packed(key) {
+  for (const name of await sets()) {
+    const hit = await from(name, key);
     if (hit) return hit;
   }
   return undefined;
+}
+
+/** Whether the scripts and styles of a kept page are here: without them it opens and does nothing. */
+async function works(html) {
+  const code = [...html.matchAll(/(?:src|href)="(\/assets\/[^"?#]+)"/g)].map((m) => m[1]);
+  const here = await Promise.all(code.map((path) => caches.match(path, { ignoreVary: true })));
+  return here.every(Boolean);
+}
+
+/** The kept page for an address: the newest one that works, else any, whose text can at least be read. */
+async function keptPage(url) {
+  let lame;
+  for (const name of [PAGES.name, ...(await sets())]) {
+    const hit = await from(name, pageKey(url));
+    if (!hit) continue;
+    if (await works(await hit.clone().text())) return hit;
+    lame ??= hit;
+  }
+  return lame || otherForm(url);
 }
 
 /** The kept page in the other form of its address, with or without a language: the browser is sent there, so
@@ -78,8 +109,7 @@ async function otherForm(url) {
   const bare = `${url.origin}${url.pathname.replace(/\/+$/, "")}`;
   for (const key of [bare, `${bare}?lang=pl`, `${bare}?lang=en`]) {
     if (key === pageKey(url)) continue;
-    if ((await caches.match(key, { cacheName: PAGES.name })) || (await packed(key)))
-      return Response.redirect(key);
+    if ((await from(PAGES.name, key)) || (await packed(key))) return Response.redirect(key);
   }
   return undefined;
 }
@@ -154,14 +184,11 @@ async function page(request, event) {
     }
     return r;
   });
-  const kept =
-    (await caches.match(pageKey(url), { cacheName: PAGES.name })) ||
-    (await packed(pageKey(url))) ||
-    (await otherForm(url));
+  const silent = new Promise((resolve) => setTimeout(resolve, NETWORK_TIMEOUT_MS));
   // a page this device has never seen is worth any wait
-  if (!kept) return fromNet;
-  const silent = new Promise((resolve) => setTimeout(() => resolve(kept), NETWORK_TIMEOUT_MS));
-  return Promise.race([fromNet.catch(() => kept), silent]);
+  const patient = silent.then(async () => (await keptPage(url)) || fromNet);
+  const offline = async (e) => (await keptPage(url)) || Promise.reject(e);
+  return Promise.race([fromNet.catch(offline), patient]);
 }
 
 async function keptFirst(request) {
@@ -172,17 +199,41 @@ async function keptFirst(request) {
   return r;
 }
 
-async function keptThenFresh(request, where, event) {
-  const hit = await caches.match(request, { cacheName: where.name });
-  // the set renews itself; a file of it is not fetched a second time here
+async function same(a, b) {
+  const [x, y] = await Promise.all([a.arrayBuffer(), b.arrayBuffer()]);
+  if (x.byteLength !== y.byteLength) return false;
+  const [p, q] = [new Uint8Array(x), new Uint8Array(y)];
+  return p.every((v, i) => v === q[i]);
+}
+
+/** The kept picture at once, and the one the site has now behind it, for the next time. */
+async function picture(request, event) {
   const own = await packed(request.url);
-  if (own) return own;
+  const hit = (await from(PICTURES.name, request)) || own;
   const fresh = fetch(request).then(async (r) => {
-    if (r.ok || r.type === "opaque") await store(where, request, r.clone());
+    if (!r.ok) return r;
+    // what the set has already is not kept a second time, and a copy between the two is out of date
+    if (own && (await same(r.clone(), own.clone())))
+      await (await caches.open(PICTURES.name)).delete(request);
+    else await store(PICTURES, request, r.clone());
     return r;
   });
-  // an answer nobody may look into is no answer to a page that asks for the text of a stylesheet
-  if (!hit || (hit.type === "opaque" && request.mode === "cors")) return fresh;
+  if (!hit) return fresh;
+  event.waitUntil(fresh.catch(() => undefined));
+  return hit.clone();
+}
+
+/** Typefaces: a file of Google never changes under its name, and a stylesheet of any age names files that are
+ *  there. The set has the two together, so it goes first. */
+async function font(request, event) {
+  const own = await packed(request.url);
+  if (own) return own;
+  const hit = await from(FONTS.name, request);
+  const fresh = fetch(request).then(async (r) => {
+    if (r.ok || r.type === "opaque") await store(FONTS, request, r.clone());
+    return r;
+  });
+  if (!hit) return fresh;
   event.waitUntil(fresh.catch(() => undefined));
   return hit;
 }
@@ -194,15 +245,17 @@ self.addEventListener("fetch", (event) => {
   const ours = url.origin === self.location.origin;
   if (request.mode === "navigate") {
     if (inScope(url)) event.respondWith(page(request, event));
+  } else if (request.destination === "") {
+    return; // fetch() of a script, see above
   } else if (ours && url.pathname.startsWith("/assets/")) {
     event.respondWith(keptFirst(request));
   } else if (ours && /^\/books\/(web|plates)\//.test(url.pathname)) {
-    event.respondWith(keptThenFresh(request, PICTURES, event));
+    event.respondWith(picture(request, event));
   } else if (ours && SMALL.test(url.pathname)) {
     event.respondWith(
       fetch(request).catch(async (e) => (await packed(url.pathname)) || Promise.reject(e)),
     );
   } else if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
-    event.respondWith(keptThenFresh(request, FONTS, event));
+    event.respondWith(font(request, event));
   }
 });

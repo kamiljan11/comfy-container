@@ -3,7 +3,7 @@ import type { Lang } from "../../../i18n";
 import { iosBrowser, type InstallMode } from "../../../lib/pwa/install";
 import { currentInstallMode, onInstallChange, promptInstall } from "../../../lib/pwa/installEvent";
 import { hasOwnThings, saveBackup } from "../../../lib/reader/backupFile";
-import { PACK_MB } from "../../../lib/reader/pack";
+import { PACK_MB, type Trouble } from "../../../lib/reader/pack";
 import { useAppLinks } from "./useAppLinks";
 import { usePack, type PackState } from "./usePack";
 
@@ -16,7 +16,7 @@ type Copy = {
   saving: (percent: number) => string;
   kept: (mb: string) => string;
   noFonts: string;
-  failed: { net: string; room: string };
+  failed: Record<Trouble, string>;
   again: string;
   safari: string[];
   chrome: string[];
@@ -39,6 +39,7 @@ const COPY: Record<Lang, Copy> = {
     failed: {
       net: "Książki nie zapisały się w całości, bo zabrakło internetu. Spróbuj jeszcze raz, gdy wróci. Dociągnę tylko to, czego brakuje.",
       room: `Na urządzeniu brakuje miejsca. Książki potrzebują około ${PACK_MB} MB.`,
+      lost: "Przeglądarka usunęła zapisane pliki, zanim zapis się skończył. Spróbuj jeszcze raz.",
     },
     again: "Spróbuj jeszcze raz",
     safari: [
@@ -68,6 +69,7 @@ const COPY: Record<Lang, Copy> = {
     failed: {
       net: "The books were not saved completely, because the connection was lost. Try again when it is back. Only what is missing will be fetched.",
       room: `There is not enough room on this device. The books need about ${PACK_MB} MB.`,
+      lost: "The browser removed the saved files before all of them were here. Try again.",
     },
     again: "Try again",
     safari: [

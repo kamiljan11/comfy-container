@@ -41,7 +41,11 @@ async function toDevice(key: BookKey, whole: WholeBook): Promise<void> {
 
 async function fromDevice(key: BookKey): Promise<WholeBook | null> {
   try {
-    const kept: unknown = await (await caches.match(addressOf(key)))?.json();
+    // the copy of the last visit with the net first; the whole set (pack.ts) may be a little older
+    const kept: unknown = await (
+      (await caches.match(addressOf(key), { cacheName: CACHE })) ??
+      (await caches.match(addressOf(key)))
+    )?.json();
     return isWhole(kept) ? kept : null;
   } catch {
     return null; // blocked or damaged storage reads as "nothing kept"

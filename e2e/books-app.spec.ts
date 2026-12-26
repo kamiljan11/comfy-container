@@ -318,6 +318,83 @@ test.describe("without the net", () => {
   });
 });
 
+/** Another picture under the name of the cover: a red field, 7 by 9. */
+const RED =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="7" height="9"><path fill="red" d="M0 0h7v9H0z"/></svg>';
+const COVER = "/books/web/cover-short.webp";
+
+test("a picture replaced under the same name reaches the reader and the next set", async ({
+  page,
+}) => {
+  test.slow();
+  await page.goto("/ksiazki?lang=pl");
+  await card(page).getByRole("button", { name: SAVE }).click();
+  await expect(card(page).getByRole("status")).toHaveText(KEPT, { timeout: 60_000 });
+  const [kept] = await packs(page);
+  await page
+    .context()
+    .route(`**${COVER}`, (route) => route.fulfill({ contentType: "image/svg+xml", body: RED }));
+  const width = () =>
+    page.locator(`img[src="${COVER}"]`).evaluate(async (img: HTMLImageElement) => {
+      await img.decode().catch(() => {});
+      return img.naturalWidth;
+    });
+  // with the net: the kept one once more at most, then the new one
+  await expect
+    .poll(async () => {
+      await page.reload();
+      return width();
+    })
+    .toBe(7);
+  // a new release: the set of the last one is there, and the worker that answers from it
+  await page.evaluate(async (name) => {
+    const old = await caches.open("kjb-pack-old");
+    const now = await caches.open(name);
+    for (const key of await now.keys()) await old.put(key, (await now.match(key))!);
+    const meta = await (await now.match("/ksiazki/-/pack.json"))!.json();
+    await old.put(
+      "/ksiazki/-/pack.json",
+      new Response(JSON.stringify({ ...meta, rev: "old", made: "old" })),
+    );
+    await caches.delete(name);
+  }, kept.name);
+  await page.reload();
+  await expect
+    .poll(async () => (await packs(page)).map((p) => p.name), { timeout: 60_000 })
+    .toEqual([kept.name]);
+  expect(
+    await page.evaluate(
+      async ([url, cacheName]) => (await caches.match(url, { cacheName }))!.text(),
+      [COVER, kept.name],
+    ),
+  ).toBe(RED);
+});
+
+test("two tabs that save at once in two languages leave one whole set", async ({
+  page,
+  context,
+}) => {
+  test.slow();
+  const other = await context.newPage();
+  await page.goto("/ksiazki?lang=pl");
+  await other.goto("/ksiazki?lang=en");
+  const english = other.getByRole("region", { name: "Read without the internet" });
+  const press = english.getByRole("button", { name: /^Save for reading offline/ });
+  await expect(press).toBeVisible();
+  await Promise.all([card(page).getByRole("button", { name: SAVE }).click(), press.click()]);
+  await expect(card(page).getByRole("status")).toHaveText(KEPT, { timeout: 90_000 });
+  await expect(english.getByRole("status")).toHaveText(/^Both books are on this device/, {
+    timeout: 90_000,
+  });
+  const all = await packs(page);
+  expect(all).toHaveLength(1);
+  expect(all[0].meta).not.toBeNull();
+  expect(all[0].files).toBeGreaterThan(120);
+  await context.setOffline(true);
+  await page.goto("/ksiazki/full/practice-micro-awareness");
+  await expect(page.locator(".rd[data-ready]")).toBeVisible();
+});
+
 test.describe("opened from its icon", () => {
   test("nothing to install, both books come by themselves, links out open beside it", async ({
     page,
