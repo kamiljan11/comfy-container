@@ -251,6 +251,65 @@ test.describe("the whole book on the page", () => {
     await expect.poll(async () => Math.abs((await chapterTop(page)) - 48)).toBeLessThanOrEqual(1);
   });
 
+  test("a chapter entered late does not throw the text about", async ({ page }) => {
+    test.setTimeout(120_000);
+    await open(page, LOWEST);
+    await expect.poll(() => chapters(page), { timeout: 30_000 }).toBe(22);
+    await expect.poll(() => drawn(page)).toBeLessThanOrEqual(4);
+    // a slow phone: the router puts the next chapter on the page two thirds of a second after it was asked to
+    await page.evaluate(() => {
+      type Start = (...args: unknown[]) => Promise<unknown>;
+      const router = (window as unknown as { __TSR_ROUTER__: { startTransition: Start } })
+        .__TSR_ROUTER__;
+      let start = router.startTransition;
+      Object.defineProperty(router, "startTransition", {
+        get:
+          () =>
+          async (...args: unknown[]) => {
+            await new Promise((r) => setTimeout(r, 650));
+            return start(...args);
+          },
+        set: (next: Start) => (start = next),
+      });
+      const here = document.querySelector("[data-here]")!.getBoundingClientRect();
+      window.scrollBy({ top: here.bottom - innerHeight * 0.6, behavior: "instant" });
+    });
+    await page.waitForTimeout(500);
+    const cdp = await page.context().newCDPSession(page);
+    await swipe("one move", 250, 600, 0).move(page, cdp, 1);
+    // it rests in the next chapter, which is not entered yet
+    let last = NaN;
+    const rests = async () => {
+      const y = await page.evaluate(() => scrollY);
+      const same = y === last;
+      last = y;
+      return same;
+    };
+    await expect.poll(rests, { intervals: [120] }).toBe(true);
+    expect(at(page)).toBe(LOWEST);
+    const most = page.evaluate(async () => {
+      const middle = innerHeight / 2;
+      const all = [...document.querySelectorAll(".rd-open, .rd-body > .rd-b")];
+      const probe = all.filter((b) => b.getBoundingClientRect().top <= middle).at(-1)!;
+      const from = probe.getBoundingClientRect().top;
+      let most = 0;
+      const until = performance.now() + 5000;
+      let faces = 0;
+      while (performance.now() < until) {
+        await new Promise(requestAnimationFrame);
+        most = Math.max(most, Math.abs(probe.getBoundingClientRect().top - from));
+        // faces that come late: the heights are measured again, before the chapter is entered and after
+        if (performance.now() - faces > 400) {
+          faces = performance.now();
+          document.fonts.dispatchEvent(new Event("loadingdone"));
+        }
+      }
+      return most;
+    });
+    await expect.poll(() => at(page)).not.toBe(LOWEST);
+    expect(await most).toBeLessThanOrEqual(2);
+  });
+
   test("no rule of the reader restyles the page with every chapter", async ({ page }) => {
     await open(page, LOWEST);
     const costly = await page.evaluate(() => {

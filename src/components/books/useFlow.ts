@@ -99,13 +99,14 @@ export function useFlow({
   /** Changes the chapters on the page and leaves the text where it is on the screen. */
   const change = useCallback(
     (next: ReaderPage[]) => {
-      const here = () => root.current?.querySelector("[data-here]")?.getBoundingClientRect().top;
-      const before = here();
+      // the same element before and after, whichever chapter is being read by then
+      const here = root.current?.querySelector("[data-here]");
+      const before = here?.getBoundingClientRect().top;
       const leaf = root.current?.dataset.leaf;
       flushSync(() => setOpen(next));
       // the chapter that was waited for is here, and its page has been turned to in the same moment
       if (root.current?.dataset.leaf !== leaf) return;
-      const after = here();
+      const after = here?.isConnected ? here.getBoundingClientRect().top : undefined;
       if (before !== undefined && after !== undefined && after !== before)
         window.scrollBy({ top: after - before, behavior: "instant" });
     },
@@ -123,8 +124,9 @@ export function useFlow({
     /** The scroll a chapter set above has brought: no hand has moved the text. */
     let placed = -1;
     /** Where the text stood when it came to rest. The scroll goes by whole pixels: without this each of twenty
-     *  chapters could leave the text half a pixel off, and all of them together three. */
-    let stood: number | null = null;
+     *  chapters could leave the text half a pixel off, and all of them together three. With its chapter: another
+     *  one may be entered in between, without a scroll. */
+    let stood: { el: Element; top: number } | null = null;
     let movedAt = 0;
     const moving = () => touched.current || performance.now() - movedAt < RESTS_MS;
     /** The address, and all that hangs on it, goes over to the next chapter when a finger rests: it takes a slow
@@ -264,8 +266,9 @@ export function useFlow({
       const loaded = wanted.length && seen.current.get(wanted[0].id);
       if (wanted.length && !loaded) void fetchAll(wanted);
       const began = performance.now();
-      const top = () => el.querySelector("[data-here]")?.getBoundingClientRect().top ?? 0;
-      stood ??= top();
+      const here = el.querySelector("[data-here]");
+      if (!here) return;
+      if (stood?.el !== here) stood = { el: here, top: here.getBoundingClientRect().top };
       const stale = unmeasured(chaptersIn(el), edition.current);
       if (!stale) {
         if (!loaded) return;
@@ -277,7 +280,7 @@ export function useFlow({
         measureTall(chapter, edition.current);
         hold();
       }
-      const off = top() - stood;
+      const off = here.getBoundingClientRect().top - stood.top;
       if (Math.abs(off) > 0.5) window.scrollBy({ top: off, behavior: "instant" });
       placed = window.scrollY;
       later(Math.max(NEXT_MS, 2 * (performance.now() - began)));
