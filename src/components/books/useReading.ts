@@ -107,7 +107,7 @@ export function useReading(
     if (!el) return;
     let frame = 0;
     let timer = 0;
-    let last = passed(el);
+    let last = NaN;
     let begun = false;
     const hand = (e: Event) => {
       // a hand on the bar itself (the line of progress) must not send the bar away
@@ -146,6 +146,7 @@ export function useReading(
       );
 
       const y = passed(el);
+      if (Number.isNaN(last)) turn.current = last = y;
       if (Math.sign(y - last) !== Math.sign(last - turn.current)) turn.current = last;
       last = y;
       const how = el.closest<HTMLElement>(".rd")?.dataset;
@@ -169,9 +170,9 @@ export function useReading(
       const share = bookShare(pages, page.id, 0);
       savePlace(book, { id: page.id, title: page.title, block: 0, share });
     }
-    turn.current = last;
     byHand.current = false;
-    update();
+    // in the frame to come: to ask for heights now, in the middle of a change of chapter, would hold the finger
+    frame = requestAnimationFrame(update);
     HAND.forEach((e) => window.addEventListener(e, hand, { passive: true }));
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);

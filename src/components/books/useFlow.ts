@@ -22,15 +22,17 @@ const NEXT_MS = 50;
 const AGAIN_MS = 4000;
 /** The router says when it has opened a page; if it does not, the reader goes on after this. */
 const SETTLES_MS = 1500;
-/** Text that stands ready below at any moment, in windows. At rest the whole book comes, above first: a hand
- *  that goes up without a pause gives no moment to set anything there. What is on the page stays. */
+/** Text that is to stand ready below, in windows. At rest the whole book comes, after this the chapters above
+ *  first: a hand that goes up without a pause gives no moment to set anything there. What is on the page stays. */
 const ROOM = 20;
-/** With less than this left the next chapter is asked for by itself, not with the whole book. */
+/** With less than this left the next chapter comes at once, also under the finger. */
 const HURRY = 4;
 /** Chapters that are fetched at the same time. */
 const AT_ONCE = 3;
 
 const TOUCH = ["touchstart", "touchend", "touchcancel"] as const;
+
+const OTHER = ["wheel", "keydown"] as const;
 
 const chaptersIn = (root: HTMLElement) => [
   ...root.querySelectorAll<HTMLElement>("main > .rd-chapter"),
@@ -73,8 +75,9 @@ export function useFlow({
   /** The look of the text its chapters are measured in, and what to do when it changes (tall.ts). */
   const edition = useRef(0);
   const restyled = useRef(() => {});
-  /** A finger is on the glass. */
+  /** A finger is on the glass; and what moves the text now was a finger, also while it runs on by itself. */
   const touched = useRef(false);
+  const byFinger = useRef(false);
   /** Sets the chapter before above the text, without moving it; false when there is none. */
   const openBefore = useRef(async () => false);
   const before = useCallback(() => openBefore.current(), []);
@@ -119,6 +122,18 @@ export function useFlow({
     const missed = new Map<string, number>();
     /** The scroll a chapter set above has brought: no hand has moved the text. */
     let placed = -1;
+    /** Where the text stood when it came to rest. The scroll goes by whole pixels: without this each of twenty
+     *  chapters could leave the text half a pixel off, and all of them together three. */
+    let stood: number | null = null;
+    let movedAt = 0;
+    const moving = () => touched.current || performance.now() - movedAt < RESTS_MS;
+    /** The address, and all that hangs on it, goes over to the next chapter when a finger rests: it takes a slow
+     *  phone a tenth of a second or more, and that would hold the finger. */
+    let waits = false;
+    const mayEnter = (el: HTMLElement) => {
+      waits = byFinger.current && el.dataset.auto === undefined && moving();
+      return !waits;
+    };
     /** The line being read, to come back to it when the text above gets another height. */
     let line: Line | null = null;
 
@@ -210,10 +225,11 @@ export function useFlow({
         height,
         was,
       );
-      if (is !== was) enter(shown[is]);
+      if (is === was) waits = false;
+      else if (mayEnter(el)) enter(shown[is]);
       const next = beside(shown[shown.length - 1], 1);
       const left = boxes[boxes.length - 1].bottom / height - 1;
-      if (!next || !settled.current || left > ROOM) return;
+      if (!next || !settled.current || left > (moving() ? HURRY : ROOM)) return;
       const loaded = seen.current.get(next.id);
       if (!loaded) return void (left < HURRY ? fetchPage(next.id) : fetchAll([next]));
       // below the text nothing moves, so this may happen while it scrolls
@@ -222,29 +238,38 @@ export function useFlow({
     };
     const beside = (page: ReaderPage, by: 1 | -1) =>
       book.pages[book.pages.findIndex((p) => p.id === page.id) + by];
-    /** The text rests: one chapter is measured, or the one before is set above, or, when the first one is
-     *  there, the next one below. */
+    /** The text rests: the address goes over, one chapter is measured, or set below while there is too little,
+     *  or above, or, when the first one is there, below again. */
     const fill = () => {
       const el = root.current;
       if (!el || gone || !settled.current || touched.current || el.dataset.paged !== undefined)
         return;
+      if (waits) {
+        look();
+        return later(NEXT_MS);
+      }
       const { open: shown } = now.current;
       const first = book.pages.findIndex((p) => p.id === shown[0].id);
       const last = first + shown.length;
-      const above = -(chaptersIn(el)[0]?.getBoundingClientRect().top ?? 0);
-      const enough = savesData() && (first < 1 || above > window.innerHeight * ROOM);
+      const boxes = chaptersIn(el).map((c) => c.getBoundingClientRect());
+      const room = window.innerHeight * ROOM;
+      const below = boxes[boxes.length - 1].bottom < room && last < book.pages.length;
+      const upward = first > 0 && !below;
+      const enough = savesData() && !below && (first < 1 || -boxes[0].top > room);
       const wanted = enough
         ? []
-        : first > 0
+        : upward
           ? book.pages.slice(Math.max(0, first - AT_ONCE), first).reverse()
           : book.pages.slice(last, last + AT_ONCE);
       const loaded = wanted.length && seen.current.get(wanted[0].id);
       if (wanted.length && !loaded) void fetchAll(wanted);
       const began = performance.now();
+      const top = () => el.querySelector("[data-here]")?.getBoundingClientRect().top ?? 0;
+      stood ??= top();
       const stale = unmeasured(chaptersIn(el), edition.current);
       if (!stale) {
         if (!loaded) return;
-        change(first > 0 ? [loaded, ...shown] : [...shown, loaded]);
+        change(upward ? [loaded, ...shown] : [...shown, loaded]);
       }
       const chapter = stale ?? unmeasured(chaptersIn(el), edition.current);
       if (chapter) {
@@ -252,6 +277,8 @@ export function useFlow({
         measureTall(chapter, edition.current);
         hold();
       }
+      const off = top() - stood;
+      if (Math.abs(off) > 0.5) window.scrollBy({ top: off, behavior: "instant" });
       placed = window.scrollY;
       later(Math.max(NEXT_MS, 2 * (performance.now() - began)));
     };
@@ -261,11 +288,18 @@ export function useFlow({
     }
     const onScroll = () => {
       frame ||= requestAnimationFrame(look);
-      if (window.scrollY !== placed) later();
+      if (window.scrollY === placed) return;
+      movedAt = performance.now();
+      stood = null;
+      later();
     };
     const onTouch = (e: TouchEvent) => {
       touched.current = e.touches.length > 0;
+      byFinger.current = true;
       if (!touched.current) later();
+    };
+    const onOther = () => {
+      byFinger.current = false;
     };
     // Faces that come late, a phone that is turned: what stands above has another height. Most browsers keep
     // the text in its place themselves, Safari only from version 27 on.
@@ -289,7 +323,8 @@ export function useFlow({
     const onFaces = () => restyled.current();
     const askAgain = () => {
       missed.clear();
-      look();
+      if (root.current?.dataset.paged !== undefined) return look();
+      frame ||= requestAnimationFrame(look);
     };
     const onLeave = () => {
       if (root.current) keepSpot(router.latestLocation, root.current);
@@ -325,6 +360,7 @@ export function useFlow({
     window.addEventListener("online", askAgain);
     window.addEventListener("pagehide", onLeave);
     TOUCH.forEach((e) => window.addEventListener(e, onTouch, { passive: true }));
+    OTHER.forEach((e) => window.addEventListener(e, onOther, { passive: true }));
     return () => {
       gone = true;
       cancelAnimationFrame(frame);
@@ -333,6 +369,7 @@ export function useFlow({
       offs.forEach((off) => off());
       size.disconnect();
       TOUCH.forEach((e) => window.removeEventListener(e, onTouch));
+      OTHER.forEach((e) => window.removeEventListener(e, onOther));
       window.removeEventListener("scroll", onScroll);
       document.fonts.removeEventListener("loadingdone", onFaces);
       window.removeEventListener("resize", onResize);

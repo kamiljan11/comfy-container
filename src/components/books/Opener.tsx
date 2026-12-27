@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, memo } from "react";
 import type { BookKey } from "../../lib/reader/pages";
 import { FIGURE_SIZES, figureSrc } from "../../lib/reader/figures";
 import { minutes, plateSrc, type ReaderPage } from "../../lib/reader/pages";
@@ -8,7 +8,7 @@ import { BlockView } from "./BlockView";
 import { Breakable, Inline } from "./Inline";
 
 /** First screen of a chapter: drawing, number, title and the words of the old slide, on night. */
-export function Opener({
+export const Opener = memo(function Opener({
   page,
   book,
   t,
@@ -89,4 +89,4 @@ export function Opener({
       <p className="rd-time">{t.minutes(minutes(page.words))}</p>
     </header>
   );
-}
+});

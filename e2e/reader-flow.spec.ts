@@ -130,9 +130,7 @@ test("from a chapter in the middle the book goes up to its first page, and nobod
   await expectAtItsStart(page);
   await expect(page.locator("[data-here] h1")).toHaveText("Activation Sessions");
   // no end is seen between two chapters
-  const between = page.locator(".rd-chapter:not(:last-child) .rd-after");
-  expect(await between.count()).toBeGreaterThan(5);
-  for (const end of await between.all()) await expect(end).toBeHidden();
+  await expect(page.locator(".rd-chapter:not(:last-child) .rd-after")).toHaveCount(0);
 });
 
 test("while the next chapter is on its way a large button stands there, and goes when it is here", async ({
@@ -159,7 +157,7 @@ test("while the next chapter is on its way a large button stands there, and goes
   await expect(page.locator("[data-here] h1")).toHaveText("What Is The Essence of Suffering?");
   await expect(page.locator("[data-here] h1")).toBeFocused();
   await expectAtItsStart(page);
-  await expect(page.locator(".rd-chapter").first().locator(".rd-after")).toBeHidden();
+  await expect(page.locator(".rd-chapter").first().locator(".rd-after")).toHaveCount(0);
 });
 
 test('after a finished page "continue" opens the start of the next one', async ({ page }) => {

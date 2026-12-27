@@ -3,6 +3,7 @@
 // What the eye sees is recorded on every frame: how far a paragraph in the window has moved since the last one.
 import type { CDPSession, Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
+import { chapterTop } from "./readerPlace";
 
 const BOOK = "/ksiazki/short";
 /** Four chapters lie between the highest and the lowest one. */
@@ -150,16 +151,27 @@ async function go(page: Page, hand: Hand, by: 1 | -1, to: string): Promise<Seen>
   await page.mouse.move(width / 2, height / 2);
   const stop = await record(page, by, hand.notch);
   const until = Date.now() + 240_000; // a busy machine moves the finger slower, never the text otherwise
-  while (at(page) !== to) {
+  // the address follows when the finger rests: which chapter is in the window is asked of the page
+  const inSight = (share = 0.4) =>
+    page.evaluate((share) => {
+      const all = [...document.querySelectorAll<HTMLElement>("main > .rd-chapter")];
+      const line = innerHeight * share;
+      return all.filter((c) => c.getBoundingClientRect().top <= line).at(-1)?.dataset.chapter;
+    }, share);
+  while ((await inSight()) !== to) {
     if (Date.now() > until) {
       const seen = await stop();
-      throw new Error(`never came to ${to}, stands at ${at(page)}: ${JSON.stringify(seen)}`);
+      throw new Error(`never came to ${to}, stands at ${await inSight()}: ${JSON.stringify(seen)}`);
     }
     await hand.move(page, cdp, by);
   }
   // what still comes after the hand has gone: the last of the fling, the chapters set above at rest
   await page.waitForTimeout(1500);
-  return stop();
+  const seen = await stop();
+  // between the two heights it keeps the chapter it had (chapterAt in src/lib/reader/flow.ts)
+  const around = [await inSight(), await inSight(0.6)];
+  await expect.poll(() => around.includes(at(page))).toBe(true);
+  return seen;
 }
 
 const SLOW_FINGER = swipe("a slow finger", 480, 500, 120);
@@ -235,7 +247,8 @@ test.describe("the whole book on the page", () => {
     );
     expect(shifted).toBeLessThan(0.1);
     await expect.poll(() => at(page)).toBe(LOWEST);
-    await expect(page.locator("[data-here] h1")).toBeInViewport();
+    // twenty chapters came around it, and it stands where it stood
+    await expect.poll(async () => Math.abs((await chapterTop(page)) - 48)).toBeLessThanOrEqual(1);
   });
 
   test("no rule of the reader restyles the page with every chapter", async ({ page }) => {

@@ -46,7 +46,9 @@ import { Way } from "./tools/Way";
 
 /** The book to read: chapters that follow each other while one scrolls, tools at the thumb, nothing that
  *  turns by accident. Without JavaScript the text, the contents link and next/previous still work. */
-export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
+export function Reader({ book: latest, page }: { book: BookInfo; page: ReaderPage }) {
+  // every chapter brings the same book as another object: kept, or all of them would be drawn anew with each
+  const [book] = useState(latest);
   const [lang, toggleLang] = usePageLang();
   const t = READER_COPY[lang];
   const w = TOOLS_COPY[lang];
@@ -257,8 +259,16 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
       {side}
       <main onClick={onTap}>
         {paged && <Covers />}
-        {open.map((p) => (
-          <Chapter key={p.id} book={book} page={p} t={t} here={p.id === page.id} body={body} />
+        {open.map((p, i) => (
+          <Chapter
+            key={p.id}
+            book={book}
+            page={p}
+            t={t}
+            here={p.id === page.id}
+            last={i === open.length - 1}
+            body={body}
+          />
         ))}
       </main>
       {paged && <SideArrow to="prev" onStep={step} />}

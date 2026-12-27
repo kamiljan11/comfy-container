@@ -1029,10 +1029,6 @@ html:has(.rd)::view-transition-new(*) {
   content-visibility: auto;
   contain-intrinsic-block-size: var(--rd-tall);
 }
-/* the next chapter stands right below: the text goes on without an end */
-.rd-chapter:not(:last-child) .rd-after:not(:focus-within) {
-  display: none;
-}
 /* the last one leaves room for the bar */
 .rd-chapter:last-child .rd-after {
   padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
@@ -2715,10 +2711,10 @@ html:has(.rd-front) .nav:not(.nav-sheet-open) {
     margin-left: 0;
   }
   /* a list with the drawing would push the text off the first screen: it goes below, in two columns */
-  .rd-open-listed {
+  .rd-open-plate.rd-open-listed {
     --rd-plate-w: min(10rem, 16vw);
   }
-  .rd-open-listed .rd-plate-words {
+  .rd-open-plate.rd-open-listed .rd-plate-words {
     grid-column: 1 / -1;
     grid-row: 8;
     max-width: 46rem;

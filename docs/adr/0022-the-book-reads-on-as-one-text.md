@@ -18,6 +18,9 @@ the chapter", and "Continue" led back to the last lines of what he had read.
   the window the address, the title, the contents mark, the progress and the kept place go over to it. This is an ordinary
   navigation of the router with `replace`, marked with a `step`, so everything that depends on the open chapter follows by itself; a
   link or "back" opens a page of its own.
+- **Under a finger as little as possible happens.** The address goes over when the finger is up and nothing has moved for 250 ms; with a
+  wheel or a key at once. A chapter is set below while the text moves only when less than four windows are left. The paragraphs of a
+  chapter are drawn once; when it becomes the one being read, only their addresses change (`Chapter.tsx`).
 - One reading is one entry in the browser's history: "back" leaves the book, it does not go through its chapters.
 - **What is on the page stays there, and at rest the whole book comes** (27.12.2026; before that at most four chapters stood there, the
   others were taken out at rest, and nothing was set above the chapter somebody had opened). Below, 20 windows of text are ready at any
