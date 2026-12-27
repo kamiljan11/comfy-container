@@ -51,7 +51,7 @@ node scripts/check-higher-mind.mjs  # does /claude name the release the public r
 What the chat knows comes from the data of the pages (`src/server/bot.facts.ts`, ADR 0016). How to
 correct a fact: `docs/RUNBOOK.md`, section "Fakty czatu".
 
-End-to-end tests (Playwright). The required CI check "E2E smoke (Playwright)" runs the same thing:
+End-to-end tests (Playwright). The required CI check "E2E smoke (Playwright)" runs the same thing, in parts side by side:
 
 ```bash
 npx playwright install chromium   # once

@@ -5,6 +5,7 @@ Kazdy PR dopisuje zmiany do [Unreleased]; przy release przenosimy pod numer wers
 
 ## [Unreleased]
 
+- CI: the browser tests run in four parts side by side; one job had reached its limit of 30 minutes and the tests of the Guru were cut off. The required check keeps its name and is green only when every part is.
 - Every page, on a phone: nothing in the background holds the finger any more (ADR 0028). Loops and endless animations wait while nobody sees them and while the page is being moved (`src/lib/atRest.ts`, `src/lib/unseenMotion.ts`); the glass of the header, the grain, the glow and the 3D net on the home page are still pictures there (three.js is no longer loaded); the word map no longer swings and lets one finger scroll past at once; the thread down /kurs is uncovered instead of drawn anew at every step. On a computer it looks as before. `e2e/finger.mobile.spec.ts` checks every page of the sitemap.
 - Every page: an element that comes or goes no longer makes the browser work out the style of the whole page anew (885 elements at each new word in the title of the home page, 1065 at each line of the robot on /kurs; now 5 and 2). The classes of four ready parts no page uses are no longer built.
 - /kurs on a slow phone: somebody who had scrolled before the script came was thrown back to the top, and the intro started over what they read. They now stay where they are.

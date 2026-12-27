@@ -44,6 +44,9 @@
 
 - CI: job `E2E smoke (Playwright)` w `.github/workflows/quality.yml` (wymagany check) -> `npx playwright test`
   z `playwright.config.ts`. Do 2026-09-15 w repo nie bylo configu, wiec job przechodzil bez uruchomienia testu.
+- Od 2026-12-27 zestaw idzie w czterech czesciach naraz (`E2E part 1-3 of 3` i `guru`), bo w jednym jobie
+  696 testow zajelo 27 min i limit 30 min ucial czesc guru. `E2E smoke (Playwright)` jest zielony tylko, gdy zielone
+  sa wszystkie czesci. Slady porazki: artefakt `playwright-test-results-<czesc>`.
 - Serwer testowy: `webServer` buduje z `NITRO_PRESET=node-server` i startuje `node .output/server/index.mjs`
   na porcie 4173. `vite preview` NIE dziala dla tego builda (plugin TanStack szuka `dist/server/server.js`,
   nitro pisze `.output/`).
