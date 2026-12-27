@@ -114,9 +114,10 @@ export function WorkDay({ lang }: { lang: Lang }) {
     setPlaying(true);
   }, []);
 
-  // The clock runs while the chart is on the screen and the page stands still, and goes on from where it was.
+  // The clock runs while the section is on the screen (the figures beside the button run with the chart below it) and
+  // the page stands still, and goes on from where it was.
   useEffect(() => {
-    const el = chartRef.current;
+    const el = chartRef.current?.closest("section");
     if (!playing || !el) return;
     return whileSeen(el, () => {
       const { from, to } = clip.current;
