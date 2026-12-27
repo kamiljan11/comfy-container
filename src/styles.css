@@ -1,8 +1,11 @@
 @import "tailwindcss" source(none);
 @source "../src";
-/* The kit of ready parts that no page uses. Its classes brought rules with :has([attribute]) into every page, and one
-   such rule makes the browser work out the style of the whole page anew each time an element comes or goes. */
-@source not "../src/components/ui";
+/* Four ready parts that no page uses. Their classes brought rules with :has([attribute]) into every page, and one such
+   rule makes the browser work out the style of the whole page anew each time an element comes or goes (ADR 0028). */
+@source not "../src/components/ui/calendar.tsx";
+@source not "../src/components/ui/input-otp.tsx";
+@source not "../src/components/ui/sidebar.tsx";
+@source not "../src/components/ui/table.tsx";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
