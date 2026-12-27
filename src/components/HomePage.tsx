@@ -11,6 +11,8 @@ import { NetworkPortrait } from "./NetworkPortrait";
 import { HomeWork } from "./HomeWork";
 import { SectionHead } from "./SectionHead";
 import { WorkDay, WorkDayTeaser } from "./WorkDay";
+import { ReadingLine } from "./ReadingLine";
+import { whileSeen } from "../lib/atRest";
 
 /* ── Rotating colored hero word ── */
 const HERO_ROT: Record<Lang, string[]> = {
@@ -22,18 +24,18 @@ const HERO_ROT: Record<Lang, string[]> = {
 function RotatingWord({ lang }: { lang: Lang }) {
   const words = HERO_ROT[lang];
   const [i, setI] = useState(0);
+  const place = useRef<HTMLElement>(null);
+  const count = words.length;
   useEffect(() => {
     setI(0);
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
-    const id = setInterval(() => setI((p) => (p + 1) % words.length), 2400);
-    return () => clearInterval(id);
-  }, [lang]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (!place.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    return whileSeen(place.current, () => {
+      const id = setInterval(() => setI((p) => (p + 1) % count), 2400);
+      return () => clearInterval(id);
+    });
+  }, [lang, count]);
   return (
-    <em className="hero-rot">
+    <em className="hero-rot" ref={place}>
       <span key={i} className="hero-rot-in">
         {words[i]}
       </span>
@@ -84,22 +86,6 @@ function StatCounter({ value, suffix, label }: { value: number; suffix: string; 
       <div className="hero-stat-lbl">{label}</div>
     </div>
   );
-}
-
-/* ── Scroll progress ── */
-function ScrollProg() {
-  const barRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const update = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
-      if (barRef.current) barRef.current.style.width = `${pct}%`;
-    };
-    window.addEventListener("scroll", update, { passive: true });
-    update();
-    return () => window.removeEventListener("scroll", update);
-  }, []);
-  return <div ref={barRef} className="scroll-prog" />;
 }
 
 /** What the systems are built with; one line in the "difference" section. */
@@ -215,7 +201,7 @@ export function HomePage({ variant }: { variant: "offer" | "about" }) {
 
   return (
     <div>
-      <ScrollProg />
+      <ReadingLine bare />
 
       {isOffer && (
         <>

@@ -41,7 +41,6 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .scroll-prog,
   .work-swipe-hint {
     animation: none !important;
   }
@@ -140,19 +139,6 @@ body::before {
   opacity: 0.45;
   pointer-events: none;
   z-index: 0;
-}
-
-/* ── Scroll progress bar ── */
-.scroll-prog {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 2px;
-  width: 0%;
-  background: linear-gradient(90deg, var(--teal), var(--teal-2));
-  z-index: 200;
-  transition: width 0.07s linear;
-  pointer-events: none;
 }
 
 /* ── Custom cursor ── */
@@ -2104,9 +2090,6 @@ section {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-  }
-  .scroll-prog {
-    height: 2px;
   }
 }
 
@@ -5922,6 +5905,9 @@ header[id] {
   z-index: 210;
   pointer-events: none;
   background: rgba(255, 255, 255, 0.05);
+}
+.sl-prog.is-bare {
+  background: none;
 }
 .sl-prog-bar {
   display: block;
@@ -11741,18 +11727,9 @@ body:has(.slw-page) .cursor-ptr.hovering .cursor-nib path:first-child {
   }
 }
 
-/* the way through the answer lights up as it is read; the drawings on the cards move with the page, not
-   by themselves: ten of them running at once would only take the battery */
+/* the way through the answer lights up as it is read */
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
-  .ill-detail .ill-flow {
-    animation: none;
-  }
   @supports (animation-timeline: view()) {
-    .ill-detail .ill-flow {
-      animation: ill-flow linear both;
-      animation-timeline: view();
-      animation-range: cover;
-    }
     .sl-step {
       view-timeline: --step block;
     }
@@ -11768,5 +11745,92 @@ body:has(.slw-page) .cursor-ptr.hovering .cursor-nib path:first-child {
 @keyframes sl-rail {
   from {
     transform: scaleY(0);
+  }
+}
+
+/* ── The finger first (docs/adr/0028) ──
+   Motion without an end waits while nobody sees it (lib/unseenMotion.ts sets the mark). */
+[data-unseen],
+[data-unseen]::before,
+[data-unseen]::after,
+svg[data-unseen] * {
+  animation-play-state: paused !important;
+}
+/* A touch screen (TOUCH_SCREEN in lib/atRest.ts): the page follows the finger, so nothing here is drawn anew while
+   it scrolls. What only costs is gone, the rest is one still picture that at most moves as a whole. */
+@media (pointer: coarse) {
+  /* the glass of the bar was worked out again from the page under it at every step of the scroll */
+  .nav:not(.nav-sheet-open) {
+    background: #06101a;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  /* a grain of 1 % over the whole window, mixed with every picture of the page below it */
+  body::before {
+    display: none;
+  }
+  /* the glow behind the title: the same light as a plain gradient, without the blur of 90 px */
+  .aurora {
+    mix-blend-mode: normal;
+  }
+  .aurora::before,
+  .aurora::after {
+    --glow: 34 211 238;
+    width: 124vw;
+    height: 124vw;
+    margin: -32vw;
+    filter: none;
+    animation: none;
+    background: radial-gradient(
+      circle closest-side,
+      rgb(var(--glow) / 0.068),
+      rgb(var(--glow) / 0.056) 25%,
+      rgb(var(--glow) / 0.032) 50%,
+      rgb(var(--glow) / 0.012) 75%,
+      transparent
+    );
+  }
+  .aurora::after {
+    --glow: 8 145 178;
+  }
+  /* the net is a still drawing (lib/heroNet.ts), wider than the window by the way it sways */
+  #hero-canvas {
+    position: absolute;
+    inset: -20px -44px;
+    width: calc(100% + 88px);
+    height: calc(100% + 40px);
+  }
+  .hero-canvas-wrap {
+    overflow: hidden;
+  }
+  .hero-rot-in {
+    animation-name: rot-in-plain;
+    will-change: auto;
+  }
+  /* a drawing whose lines run is painted anew sixty times a second: here the lines stand */
+  .ill-flow {
+    animation: none;
+  }
+  .chatbot-fab-ring {
+    animation-iteration-count: 4;
+  }
+}
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  #hero-canvas {
+    animation: hero-sway 15s ease-in-out infinite alternate;
+  }
+}
+@keyframes hero-sway {
+  from {
+    transform: translate3d(-38px, 12px, 0);
+  }
+  to {
+    transform: translate3d(38px, -12px, 0);
+  }
+}
+@keyframes rot-in-plain {
+  from {
+    transform: translateY(0.4em);
+    opacity: 0;
   }
 }

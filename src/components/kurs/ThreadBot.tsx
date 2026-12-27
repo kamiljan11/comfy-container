@@ -9,6 +9,35 @@ import {
   typedLength,
 } from "../../lib/threadBot";
 import { PHONE_MAX_WIDTH } from "../../lib/kursIntro";
+import { whileSeen } from "../../lib/atRest";
+
+/** While the line runs back up it moves without a scroll, so the robot looks after it this often. */
+const REWIND_LOOK_MS = 300;
+/** So many frames with nothing to follow, and the robot stops asking for more. */
+const IDLE_FRAMES = 20;
+
+/** Calls `look` when the page's thread turns, and again and again while it runs back up. */
+function whileRewinding(look: () => void): () => void {
+  const thread = document.querySelector(".kurs-thread");
+  let tick = 0;
+  const turn = () => {
+    window.clearInterval(tick);
+    if (thread?.hasAttribute("data-rewind")) tick = window.setInterval(look, REWIND_LOOK_MS);
+    look();
+  };
+  const turns = new MutationObserver(turn);
+  if (thread) turns.observe(thread, { attributes: true, attributeFilter: ["data-rewind"] });
+  turn();
+  return () => {
+    turns.disconnect();
+    window.clearInterval(tick);
+  };
+}
+
+/** Writes a CSS variable only when it changes: each write works out the style of the robot anew. */
+function setVar(el: HTMLElement, name: string, value: string) {
+  if (el.style.getPropertyValue(name) !== value) el.style.setProperty(name, value);
+}
 
 /** An element's box on screen from layout (pageOffset), so a CSS transform on it does not count. */
 function layoutBox(el: HTMLElement) {
@@ -88,8 +117,8 @@ export function ThreadBot({
       if (el) {
         const cx = r.left + r.width / 2;
         const cy = Math.min(Math.max(r.top + r.height / 2, -40), window.innerHeight);
-        el.style.setProperty("--jump-x", `${Math.round(cx - (window.innerWidth - 52))}px`);
-        el.style.setProperty("--jump-y", `${Math.round(cy - (window.innerHeight - 52))}px`);
+        setVar(el, "--jump-x", `${Math.round(cx - (window.innerWidth - 52))}px`);
+        setVar(el, "--jump-y", `${Math.round(cy - (window.innerHeight - 52))}px`);
       }
     };
     const soon = () => {
@@ -97,11 +126,15 @@ export function ThreadBot({
       if (!frame) frame = requestAnimationFrame(check);
     };
     check();
-    const tick = window.setInterval(soon, 300);
+    const forget = whileRewinding(soon);
+    // the terminal grows line by line, and what stands above it grows too
+    const grown = new ResizeObserver(soon);
+    for (const part of [term, term.closest("section")]) if (part) grown.observe(part);
     window.addEventListener("scroll", soon, { passive: true });
     window.addEventListener("resize", soon);
     return () => {
-      window.clearInterval(tick);
+      forget();
+      grown.disconnect();
       window.removeEventListener("scroll", soon);
       window.removeEventListener("resize", soon);
       cancelAnimationFrame(frame);
@@ -120,6 +153,7 @@ export function ThreadBot({
     let last = 0;
     let cur = { x: 0, y: 0 };
     let sayLeft = false;
+    let idle = 0;
     const step = (now: number) => {
       frame = 0;
       const dt = last ? now - last : 16;
@@ -145,27 +179,33 @@ export function ThreadBot({
           target = { x: x - cx, y: y - cy };
         }
       }
+      const was = cur;
       cur = followStep(cur, target, dt);
-      el.style.translate = `${cur.x.toFixed(1)}px ${cur.y.toFixed(1)}px`;
+      const translate = `${cur.x.toFixed(1)}px ${cur.y.toFixed(1)}px`;
+      if (el.style.translate !== translate) el.style.translate = translate;
       const at = cx + cur.x;
       sayLeft = eating && bubbleOnLeft(sayLeft, at, viewW);
       if (el.hasAttribute("data-say-left") !== sayLeft)
         el.toggleAttribute("data-say-left", sayLeft);
       // the room for its bubble on that side: 12 px from the screen's edge
       const room = sayLeft ? at - half - 22 : viewW - at - half - 22;
-      el.style.setProperty("--say-room", `${Math.max(Math.round(room), 120)}px`);
+      setVar(el, "--say-room", `${Math.max(Math.round(room), 120)}px`);
       const settled = Math.hypot(target.x - cur.x, target.y - cur.y) < 0.5;
-      if (eating || !settled) frame = requestAnimationFrame(step);
+      idle = settled && Math.hypot(cur.x - was.x, cur.y - was.y) < 0.5 ? idle + 1 : 0;
+      if (!settled || (eating && idle < IDLE_FRAMES)) frame = requestAnimationFrame(step);
       else last = 0;
     };
     const kick = () => {
+      idle = 0;
       if (!frame) frame = requestAnimationFrame(step);
     };
-    kick();
-    const tick = window.setInterval(kick, 300);
+    // looked after now and then only: a robot that has settled asks for no frames of its own
+    const forget = whileRewinding(() => {
+      if (!frame) frame = requestAnimationFrame(step);
+    });
     window.addEventListener("scroll", kick, { passive: true });
     return () => {
-      window.clearInterval(tick);
+      forget();
       window.removeEventListener("scroll", kick);
       cancelAnimationFrame(frame);
     };
@@ -173,31 +213,45 @@ export function ThreadBot({
 
   // type each new line from its start
   useEffect(() => {
-    if (!line) return;
+    const el = bot.current;
+    if (!line || !el) return;
     const step = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : MS_PER_CHAR;
-    const start = performance.now();
-    let frame = 0;
+    let n = 0;
     let linger = 0;
     const stay = window.matchMedia(`(max-width: ${PHONE_MAX_WIDTH}px)`).matches
       ? LINGER_PHONE_MS
       : LINGER_MS;
     setQuiet(false);
-    const tick = () => {
-      const n = typedLength(line, performance.now() - start, step);
-      setTyped(n);
-      if (n < line.length) frame = requestAnimationFrame(tick);
-      // the bubble folds away a while after the line is typed: it should not sit over the page
-      else linger = window.setTimeout(() => setQuiet(true), stay);
-    };
-    tick();
+    setTyped(0);
+    // under a finger that moves the page it stops in the middle of the line and goes on after
+    const end = whileSeen(el, () => {
+      const start = performance.now() - n * step;
+      let frame = 0;
+      const tick = () => {
+        n = typedLength(line, performance.now() - start, step);
+        setTyped(n);
+        if (n < line.length) frame = requestAnimationFrame(tick);
+        // the bubble folds away a while after the line is typed: it should not sit over the page
+        else linger ||= window.setTimeout(() => setQuiet(true), stay);
+      };
+      if (n < line.length || step === 0) tick();
+      return () => {
+        cancelAnimationFrame(frame);
+      };
+    });
     return () => {
-      cancelAnimationFrame(frame);
+      end();
       window.clearTimeout(linger);
     };
   }, [line]);
 
   const shown = terminalGone && line !== null;
   const text = line ?? "";
+  // one robot: while this one is out and eats, the one that dances at the button is gone (kurs.css)
+  const eats = shown && mood === "eater";
+  useEffect(() => {
+    bot.current?.closest(".kurs-page")?.toggleAttribute("data-eater", eats);
+  }, [eats]);
   return (
     <div
       ref={bot}

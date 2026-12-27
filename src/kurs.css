@@ -407,6 +407,13 @@ html:has(.kurs-page) .sf {
   margin-top: 36px;
   padding-left: 30px;
 }
+/* The progress is written on every frame of a scroll. Not inherited: else each of those frames works out the style of
+   the whole page anew. What draws with it asks for it by name (--p: inherit). */
+@property --p {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
 /* the drawn path along the program */
 .kurs-levels::before {
   content: "";
@@ -429,12 +436,14 @@ html:has(.kurs-page) .sf {
   width: 3px;
   border-radius: 2px;
   background: repeating-linear-gradient(var(--k-accent) 0 10px, transparent 10px 16px);
+  --p: inherit;
   clip-path: inset(0 0 calc((1 - var(--p, 1)) * 100%) 0);
 }
 .kurs-path-dot {
   position: absolute;
   z-index: 2;
   left: 3px;
+  --p: inherit;
   top: calc(10px + var(--p, 1) * (100% - 20px) - 7px);
   width: 15px;
   height: 15px;
@@ -450,7 +459,7 @@ html:has(.kurs-page) .sf {
     background-color 0.3s,
     transform 0.3s var(--ease-expo, ease-out);
 }
-.kurs-levels[style*="--p"] .kurs-level:not([data-reached]) .kurs-level-step {
+.kurs-levels[data-followed] .kurs-level:not([data-reached]) .kurs-level-step {
   background: var(--k-paper);
   transform: scale(0.9);
 }
@@ -1008,17 +1017,17 @@ html:has(.kurs-page) .sf {
 .kurs-dancer-body {
   overflow: visible;
 }
-.kurs-dance:has(> [data-lit]) .kurs-dancer {
+.kurs-page[data-end-lit] .kurs-dance .kurs-dancer {
   opacity: 1;
   transform: none;
   /* an ellipse around the button: x and y swing a quarter turn apart */
   /* a dance, not a loop: 8 swings (about 15 s), then it stands by the button (WCAG 2.2.2) */
   animation: kurs-orbit-x 1.8s ease-in-out 8 alternate;
 }
-.kurs-dance:has(> [data-lit]) .kurs-dancer-y {
+.kurs-page[data-end-lit] .kurs-dance .kurs-dancer-y {
   animation: kurs-orbit-y 1.8s ease-in-out -0.9s 8 alternate;
 }
-.kurs-dance:has(> [data-lit]) .kurs-dancer-body {
+.kurs-page[data-end-lit] .kurs-dance .kurs-dancer-body {
   animation: kurs-dance-wiggle 0.45s ease-in-out 32 alternate;
 }
 .kurs-bot-arm {
@@ -1035,12 +1044,12 @@ html:has(.kurs-page) .sf {
 .kurs-bot-arm.is-right {
   transform-origin: 0 100%;
 }
-.kurs-dance:has(> [data-lit]) .kurs-bot-arm {
+.kurs-page[data-end-lit] .kurs-dance .kurs-bot-arm {
   animation:
     kurs-arm-grow 0.5s 0.3s var(--ease-expo, ease-out) forwards,
     kurs-arm-wave 0.45s 0.8s ease-in-out 32 alternate;
 }
-.kurs-dance:has(> [data-lit]) .kurs-bot-mouth {
+.kurs-page[data-end-lit] .kurs-dance .kurs-bot-mouth {
   animation: kurs-bot-talk 0.36s steps(1) 40;
 }
 @keyframes kurs-orbit-x {
@@ -1083,28 +1092,28 @@ html:has(.kurs-page) .sf {
 /* the corner robot has jumped onto the button; once the reader turns back (eater) it is out again
    at once, though the button stays lit until the line is eaten up to it (Kamil 2026-12-19: going
    back from the very end, it was gone as if stuck) */
-.kurs-page:has([data-thread="end"][data-lit]) .kurs-bot:not([data-mood="eater"]) {
+.kurs-page[data-end-lit] .kurs-bot:not([data-mood="eater"]) {
   opacity: 0;
   transform: translate(-30vw, -25vh) scale(0.3) rotate(-30deg);
 }
 /* and the other way: it is one robot, so while it is out in its corner again (eater) the dancer
    leaves the button, though the button is still lit (Kamil 2026-12-20: two robots at once) */
-.kurs-page:has(.kurs-bot[data-shown][data-mood="eater"]) .kurs-dancer {
+.kurs-page[data-eater] .kurs-dance .kurs-dancer {
   opacity: 0;
   transform: scale(0.2);
   animation: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .kurs-dance:has(> [data-lit]) .kurs-dancer,
-  .kurs-dance:has(> [data-lit]) .kurs-dancer-y,
-  .kurs-dance:has(> [data-lit]) .kurs-dancer-body,
-  .kurs-dance:has(> [data-lit]) .kurs-bot-mouth {
+  .kurs-page[data-end-lit] .kurs-dance .kurs-dancer,
+  .kurs-page[data-end-lit] .kurs-dance .kurs-dancer-y,
+  .kurs-page[data-end-lit] .kurs-dance .kurs-dancer-body,
+  .kurs-page[data-end-lit] .kurs-dance .kurs-bot-mouth {
     animation: none;
   }
-  .kurs-dance:has(> [data-lit]) .kurs-dancer {
+  .kurs-page[data-end-lit] .kurs-dance .kurs-dancer {
     transform: translateX(calc(var(--orbit-x) * -1));
   }
-  .kurs-dance:has(> [data-lit]) .kurs-bot-arm {
+  .kurs-page[data-end-lit] .kurs-dance .kurs-bot-arm {
     animation: none;
     transform: none;
   }
@@ -1981,6 +1990,11 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
   animation:
     kurs-bug-wander 7s ease-in-out infinite,
     kurs-bug-crawl 0.5s ease-in-out infinite alternate;
+  /* outside the lens nobody sees them: they wait where they are */
+  animation-play-state: paused;
+}
+.kurs-hero:is([data-xray], [data-portal]) .kurs-xray-bug:not([data-caught]) {
+  animation-play-state: running;
 }
 .kurs-xray-bug:nth-of-type(2n) {
   animation-duration: 9s, 0.45s;
@@ -2198,6 +2212,9 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
   }
 }
 
+/* No :has() here for what changes while the page scrolls (data-lit, data-rewind, data-mood, :target): each such change
+   made the browser work out the style of the whole page anew. PageThread and ThreadBot mark the page and the robot
+   instead: data-end-lit (the thread is at the signup button), data-eater, data-riding. */
 /* ── the thread: one line down the page under the hero (PageThread, lib/threadRoute) ──
    It goes through the page's elements (data-thread in the markup): behind each card of a row, down
    through the program's level circles, into the author photo and back, and ends in the signup
@@ -2253,6 +2270,39 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
   stroke-width: 3;
   filter: drop-shadow(0 0 6px color-mix(in srgb, var(--k-accent) 70%, transparent));
 }
+/* a touch screen: the frame that uncovers the line, and the line's tip (PageThread) */
+.kurs-thread-cover {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: transform;
+}
+.kurs-thread-cover svg {
+  position: absolute;
+  left: 0;
+  overflow: visible;
+  will-change: transform;
+}
+.kurs-thread-dot {
+  position: absolute;
+  z-index: 1;
+  top: -7px;
+  left: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--k-accent);
+  border: 2px solid var(--k-paper);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--k-accent) 70%, transparent);
+  pointer-events: none;
+  will-change: transform;
+}
+.kurs-thread[data-rewind] .kurs-thread-dot {
+  background: var(--k-rewind);
+}
 /* once the thread is drawn (data-drawn) it replaces the program's own path: it runs through the level
    circles itself. Without JS, before the first measure and on paper the program keeps its own path. */
 @media screen {
@@ -2279,7 +2329,7 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
 .kurs-thread [data-thread][data-lit] .kurs-card-icon {
   color: var(--k-accent);
 }
-/* beats the program's own "not reached yet" look (.kurs-levels[style*="--p"] .kurs-level:not(...)):
+/* beats the program's own "not reached yet" look (.kurs-levels[data-followed] .kurs-level:not(...)):
    the thread decides when a circle lights up */
 .kurs-thread .kurs-levels .kurs-level .kurs-level-step[data-lit][data-lit] {
   background: var(--k-accent);
@@ -2302,7 +2352,7 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
     opacity 0.2s ease-out,
     transform 0.25s var(--ease-expo, ease-out);
 }
-.kurs-thread[style*="--p"] > .kurs-section:not([data-reached]) > .kurs-wrap {
+.kurs-thread[data-followed] > .kurs-section:not([data-reached]) > .kurs-wrap {
   opacity: 0;
   transform: translateY(28px);
 }
@@ -2370,27 +2420,28 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
   border-radius: 999px;
 }
 /* a reached section waits for the thread (data-said, set by the page when the thread's tip gets
-   there); the robot types its line alongside. Screen only and only with motion; never for focus. */
+   there, and for the section a #link leads into); the robot types its line alongside. Screen only and only
+   with motion; never for focus. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  .kurs-thread[data-sync][style*="--p"]
-    > .kurs-section[data-reached]:not([data-said]):not(:focus-within):not(:target):not(
-      :has(:target)
-    )
+  .kurs-thread[data-sync][data-followed]
+    > .kurs-section[data-reached]:not([data-said]):not(:focus-within):not(:target)
     > .kurs-wrap {
     opacity: 0;
     transform: translateY(28px);
   }
 }
 /* never hide what the keyboard is on, nor anything on paper */
-.kurs-thread[style*="--p"] > .kurs-section:focus-within > .kurs-wrap {
+.kurs-thread[data-followed] > .kurs-section:focus-within > .kurs-wrap {
   opacity: 1;
   transform: none;
 }
 @media print {
-  .kurs-thread-svg {
+  .kurs-thread-svg,
+  .kurs-thread-cover,
+  .kurs-thread-dot {
     display: none;
   }
-  .kurs-thread[style*="--p"] > .kurs-section > .kurs-wrap {
+  .kurs-thread[data-followed] > .kurs-section > .kurs-wrap {
     opacity: 1;
     transform: none;
   }
@@ -2500,6 +2551,12 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
   transform-origin: center;
   animation: kurs-bot-blink 4.5s infinite;
 }
+/* a phone: it blinks while it speaks. A part of a drawing that moves keeps the whole page drawing. */
+@media (pointer: coarse) {
+  .kurs-bot:not([data-typing]) .kurs-bot-eyes {
+    animation: none;
+  }
+}
 .kurs-bot[data-typing] .kurs-bot-light {
   animation: kurs-bot-pulse 0.5s ease-in-out infinite alternate;
 }
@@ -2512,7 +2569,7 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
    bubble goes to its right, or to its left once it is on the right of the screen (data-say-left, with
    some slack so it does not swap at every turn of the line), in the room on that side (--say-room). */
 @media screen and (prefers-reduced-motion: no-preference) {
-  .kurs-page:has(.kurs-thread[data-rewind]) .kurs-bot[data-shown] .kurs-bot-say {
+  .kurs-bot[data-riding][data-shown] .kurs-bot-say {
     right: auto;
     left: calc(100% + var(--say-gap));
     bottom: auto;
@@ -2520,7 +2577,7 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
     translate: 0 -50%;
     max-width: min(320px, var(--say-room, 320px));
   }
-  .kurs-page:has(.kurs-thread[data-rewind]) .kurs-bot[data-shown][data-say-left] .kurs-bot-say {
+  .kurs-bot[data-riding][data-shown][data-say-left] .kurs-bot-say {
     left: auto;
     right: calc(100% + var(--say-gap));
   }

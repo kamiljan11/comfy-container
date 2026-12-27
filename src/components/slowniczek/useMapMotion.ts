@@ -10,6 +10,7 @@ import {
 } from "../../lib/slowniczek/motion";
 import { createLoop, type Loop } from "../../lib/slowniczek/motionLoop";
 import { paintMap, type Scene } from "../../lib/slowniczek/mapPaint";
+import { isTouchScreen } from "../../lib/atRest";
 
 /** Speed of the first breath of the map and of the pull of a picked entry, map units per second. */
 const WAKE_SPEED = 70;
@@ -190,7 +191,8 @@ function whenInView(el: Element, start: () => void): () => void {
  * Wires the motion of the word map (`lib/slowniczek/motion`, `motionLoop`, `mapPaint`) to the page:
  * the first breath when the reader reaches the map, the pull of a picked entry, dragging a point
  * with the mouse, and which point the mouse rests on. With "reduce motion" switched on nothing
- * moves. On a slow device the web of links goes first, then the map's own motion (`createLoop`).
+ * moves, and nothing on a touch screen: there nobody can take a point by the mouse, and the first breath,
+ * hundreds of points and their links drawn anew sixty times a second, came just as the finger scrolled to the map. On a slow device the web of links goes first, then the map's own motion (`createLoop`).
  * The point under the mouse is reported either way. See ADR 0015 and 0017.
  */
 export function useMapMotion({ stage, svg, scroll, canvas }: Refs, options: Options) {
@@ -209,7 +211,7 @@ export function useMapMotion({ stage, svg, scroll, canvas }: Refs, options: Opti
     if (!el || !stage.current || !scroll.current || !canvas.current) return;
     const { points, links, size } = latest.current.options;
     const motion = createMotion(points, links);
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const calm = isTouchScreen() || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const paint = calm
       ? null
       : createPainter(

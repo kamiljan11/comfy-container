@@ -13,6 +13,7 @@ import { hashToId, openStudy } from "../lib/caseStudyHash";
 import { thumbCtaShown } from "../lib/thumbCta";
 import { useIsMobile } from "../hooks/use-mobile";
 import { SwipeDots } from "./kurs/SwipeDots";
+import { ReadingLine } from "./ReadingLine";
 
 /**
  * The body of one service (/uslugi/$slug) or area (/obszary/$slug) page. Both
@@ -325,38 +326,6 @@ function useAnswerFold(phone: boolean, listRef: RefObject<HTMLElement | null>) {
   return fold;
 }
 
-/** Reading progress. Decorative, so it is aria-hidden and costs one rAF. */
-function ReadingProgress() {
-  const barRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    let frame = 0;
-    const paint = () => {
-      frame = 0;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
-      if (barRef.current) barRef.current.style.transform = `scaleX(${ratio})`;
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(paint);
-    };
-    paint();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      cancelAnimationFrame(frame);
-    };
-  }, []);
-
-  return (
-    <div className="sl-prog" aria-hidden="true">
-      <span ref={barRef} className="sl-prog-bar" />
-    </div>
-  );
-}
-
 /**
  * One point of the answer. On a phone six of them were three screens of small print, so there each is its
  * title with the text folded under it, the first one open; the browser's own search opens the rest.
@@ -471,7 +440,7 @@ export function ServicePageBody({ s, lang, others, othersTitle, othersTo }: Prop
 
   return (
     <div className="sl">
-      <ReadingProgress />
+      <ReadingLine />
 
       {/* section, not header: see the landmark note at the top of this file */}
       <section className="sl-hero" aria-labelledby="sl-hero-h">

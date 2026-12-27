@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { SAME_AS } from "@/lib/social";
 import {
   Outlet,
@@ -15,6 +16,7 @@ import { wantsEnglish } from "../lib/slowniczek/dictStore";
 import { SiteHeader } from "../components/SiteHeader";
 import { NotFoundPage } from "../components/NotFoundPage";
 import { SiteFooter } from "../components/SiteFooter";
+import { pauseUnseen } from "../lib/unseenMotion";
 import appCss from "../styles.css?url";
 import siteCss from "../site.css?url";
 
@@ -184,6 +186,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
+  useEffect(() => pauseUnseen(), []);
   // one header and one footer for every route; both used to live inside the homepage only
   return (
     <>

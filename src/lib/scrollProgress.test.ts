@@ -77,6 +77,7 @@ function setup({ reduced = false, top = 0, height = 1000, viewportH = 1000 } = {
       return box.height;
     },
     style: { setProperty: (n: string, v: string) => void props.set(n, v) },
+    toggleAttribute: (n: string) => props.set(n, "").has(n),
     addEventListener: (type: string, cb: Listener) => {
       if (type === "transitionend") listeners.transitionend.push(cb);
     },

@@ -19,6 +19,7 @@ import {
   type ThreadSource,
 } from "../../lib/threadRoute";
 import { pageOffset } from "../../lib/pageOffset";
+import { isTouchScreen } from "../../lib/atRest";
 
 /** Where the reading line sits: 80 % down the viewport. */
 const ANCHOR = 0.8;
@@ -26,6 +27,8 @@ const ANCHOR = 0.8;
 const LANE_GAP = 24;
 /** How fast the drawn line flows towards the reading line, px per second. */
 const FLOW_SPEED = 2600;
+/** Room for the thickness of the line at its two ends. */
+const LINE_ROOM = 4;
 const SECTION = ":scope > .kurs-section";
 const KINDS: readonly StopKind[] = ["cross", "pass", "tap", "end"];
 
@@ -38,6 +41,10 @@ interface Geometry {
   /** each section's top and the id of its heading (what the robot types about) */
   sectionTops: number[];
   sectionIds: (string | null)[];
+  /** the top of the line: above the thread, inside the terminal it comes out of */
+  top: number;
+  /** a touch screen uncovers the drawn line (the frame below) instead of drawing it further */
+  uncovered: boolean;
 }
 
 /**
@@ -124,8 +131,16 @@ function measure(host: HTMLElement, source: HTMLElement | null): Geometry {
     stops: els.map((el, i) => ({ el, at: path.vertexLengths[route.arrivals[i]] ?? 0 })),
     sectionTops: sections.map((s) => s.offsetTop),
     sectionIds: sections.map((s) => s.getAttribute("aria-labelledby")),
+    top: Math.floor(pointAtLength(path, 0).y) - LINE_ROOM,
+    uncovered: isTouchScreen(),
   };
 }
+
+const sizeOf = ({ width, height }: Geometry) => ({
+  width,
+  height,
+  viewBox: `0 0 ${width} ${height}`,
+});
 
 /**
  * The thread down /kurs under the hero: one line that goes through the page's elements (routed by
@@ -161,6 +176,8 @@ export function PageThread({
   const [geo, setGeo] = useState<Geometry | null>(null);
   const fill = useRef<SVGPathElement>(null);
   const tip = useRef<SVGCircleElement>(null);
+  const cover = useRef<HTMLDivElement>(null);
+  const dot = useRef<HTMLDivElement>(null);
   const geoRef = useRef<Geometry | null>(null);
   /** set up by the effect below: re-aim after a new shape */
   const reshape = useRef<(() => void) | null>(null);
@@ -184,6 +201,9 @@ export function PageThread({
     let reader: Direction = { rewinding: false, extreme: 0 };
     let turnedBack = false;
     let target: number | null = null;
+    const page = el.closest(".kurs-page");
+    // the robot (ThreadBot) rides the tip running back up: looked up once, not every scroll frame
+    const bot = page?.querySelector<HTMLElement>(".kurs-bot") ?? null;
     const syncEating = () => {
       // turning down again, the robot leaves the line at once, though the line waits for the
       // reading line to reach its tip
@@ -191,25 +211,36 @@ export function PageThread({
       if (back === rewinding) return;
       rewinding = back;
       el.toggleAttribute("data-rewind", back);
+      bot?.toggleAttribute("data-riding", back);
     };
-    // the robot (ThreadBot) rides the tip running back up: looked up once, not every scroll frame
-    const bot = el.closest(".kurs-page")?.querySelector<HTMLElement>(".kurs-bot") ?? null;
     const paint = (len: number) => {
       const g = geoRef.current;
       if (!g) return;
-      if (fill.current) fill.current.style.strokeDashoffset = `${g.path.total - len}`;
       const at = pointAtLength(g.path, len);
-      tip.current?.setAttribute("transform", `translate(${at.x.toFixed(1)} ${at.y.toFixed(1)})`);
+      // measured before anything is written: this runs on every frame of a scroll
+      const box = el.getBoundingClientRect();
+      const drawn = fill.current;
+      if (g.uncovered && drawn?.ownerSVGElement) {
+        const hidden = g.height + LINE_ROOM - Math.round(at.y);
+        if (cover.current) cover.current.style.transform = `translate3d(0, ${-hidden}px, 0)`;
+        drawn.ownerSVGElement.style.transform = `translate3d(0, ${hidden}px, 0)`;
+        if (dot.current) dot.current.style.transform = `translate3d(${at.x}px, ${at.y}px, 0)`;
+      } else if (drawn) {
+        drawn.style.strokeDashoffset = `${g.path.total - len}`;
+        tip.current?.setAttribute("transform", `translate(${at.x.toFixed(1)} ${at.y.toFixed(1)})`);
+      }
+      // reduced motion draws the whole line, then sets it at the reader: that is no turn back
+      dir = still ? { rewinding: false, extreme: len } : nextDirection(dir, len);
+      syncEating();
       // where the tip is on screen: running back up, the robot rides it (kurs.css, .kurs-bot). Set
       // on the robot itself: it is the thread's sibling, so a value on the thread never reached it
       // and it ate its way up off screen (Kamil 2026-12-19); on the page root every scroll frame
       // would restyle the whole page
-      const box = el.getBoundingClientRect();
-      bot?.style.setProperty("--tip-x", `${Math.round(box.left + at.x)}px`);
-      bot?.style.setProperty("--tip-y", `${Math.round(box.top + at.y)}px`);
-      // reduced motion draws the whole line, then sets it at the reader: that is no turn back
-      dir = still ? { rewinding: false, extreme: len } : nextDirection(dir, len);
-      syncEating();
+      if (rewinding) {
+        bot?.style.setProperty("--tip-x", `${Math.round(box.left + at.x)}px`);
+        bot?.style.setProperty("--tip-y", `${Math.round(box.top + at.y)}px`);
+      }
+      let endLit = false;
       for (const s of g.stops) {
         const prev = { lit: s.el.hasAttribute("data-lit"), eaten: s.el.hasAttribute("data-eaten") };
         // a nudge back (under REWIND_PX) keeps what was reached lit; only a real turn eats
@@ -218,7 +249,9 @@ export function PageThread({
         // reached going down for real, not rebuilt after the robot ate it on the way up
         if (next.lit && !prev.lit && !prev.eaten && !rewinding) onLightRef.current?.(s.el);
         if (prev.eaten !== next.eaten) s.el.toggleAttribute("data-eaten", next.eaten);
+        if (s.el.dataset.thread === "end") endLit = next.lit;
       }
+      page?.toggleAttribute("data-end-lit", endLit);
       const i = sectionAt(g.sectionTops, at.y);
       const id = len > 0 && i >= 0 ? g.sectionIds[i] : null;
       if (id !== drawing) {
@@ -331,15 +364,30 @@ export function PageThread({
   }, [geo, host]);
 
   if (!geo) return null;
+  if (geo.uncovered)
+    return (
+      <>
+        <svg className="kurs-thread-svg" aria-hidden="true" focusable="false" {...sizeOf(geo)}>
+          <path className="kurs-thread-track" d={geo.path.d} />
+        </svg>
+        {/* The whole line is drawn once, in a frame that moves down over it while the line moves up by as much inside:
+            the line stands still and more of it shows. The graphics card moves both; drawing a line as long as the
+            page further, on every frame, held the finger. */}
+        <div
+          ref={cover}
+          className="kurs-thread-cover"
+          aria-hidden="true"
+          style={{ top: geo.top, height: geo.height + LINE_ROOM - geo.top }}
+        >
+          <svg focusable="false" {...sizeOf(geo)} style={{ top: -geo.top }}>
+            <path className="kurs-thread-fill" d={geo.path.d} ref={fill} />
+          </svg>
+        </div>
+        <div ref={dot} className="kurs-thread-dot" aria-hidden="true" />
+      </>
+    );
   return (
-    <svg
-      className="kurs-thread-svg"
-      aria-hidden="true"
-      focusable="false"
-      width={geo.width}
-      height={geo.height}
-      viewBox={`0 0 ${geo.width} ${geo.height}`}
-    >
+    <svg className="kurs-thread-svg" aria-hidden="true" focusable="false" {...sizeOf(geo)}>
       <path className="kurs-thread-track" d={geo.path.d} />
       <path
         className="kurs-thread-fill"

@@ -1,6 +1,15 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
-import { installMode, isIos, PRECACHE_MAX, precacheUrls } from "./pwa";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  FIRST_PART_MS,
+  installMode,
+  isIos,
+  keepInParts,
+  NEXT_PART_MS,
+  PART,
+  PRECACHE_MAX,
+  precacheUrls,
+} from "./pwa";
 
 describe("precacheUrls", () => {
   it("keeps the start page, the map and every entry while the dictionary is small", () => {
@@ -14,6 +23,36 @@ describe("precacheUrls", () => {
   it("keeps only the start page and the map once there are too many entries", () => {
     const many = Array.from({ length: PRECACHE_MAX + 1 }, (_, i) => `s${i}`);
     expect(precacheUrls(many)).toEqual(["/slowniczek", "/slowniczek/mapa"]);
+  });
+});
+
+describe("keepInParts", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+  const urls = Array.from({ length: PART * 2 + 5 }, (_, i) => `/slowniczek/s${i}`);
+
+  it("hands over everything once, in parts, and waits while the reader moves the page", () => {
+    vi.useFakeTimers();
+    let moving = true;
+    const parts: string[][] = [];
+    keepInParts(urls, (part) => parts.push(part), { moving: () => moving });
+    vi.advanceTimersByTime(FIRST_PART_MS + 5 * NEXT_PART_MS);
+    expect(parts).toEqual([]);
+    moving = false;
+    vi.advanceTimersByTime(60_000);
+    expect(parts.map((part) => part.length)).toEqual([PART, PART, 5]);
+    expect(parts.flat()).toEqual(urls);
+  });
+
+  it("stops when the reader leaves the page", () => {
+    vi.useFakeTimers();
+    const keep = vi.fn();
+    const end = keepInParts(urls, keep, { moving: () => false });
+    vi.advanceTimersByTime(FIRST_PART_MS);
+    end();
+    vi.advanceTimersByTime(60_000);
+    expect(keep).toHaveBeenCalledTimes(1);
   });
 });
 

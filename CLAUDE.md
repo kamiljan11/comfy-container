@@ -11,6 +11,7 @@
 4. **Male atomowe zmiany.** Jedna logiczna zmiana naraz. Nie mieszaj refaktoru z feature. Nie przepisuj plikow spoza zadania.
 5. **Testy sa czescia zadania.** Nowa logika = testy w tej samej zmianie (happy path + najgrozniejsze edge case'y).
 6. Bezpieczenstwo zawsze: parametryzowane zapytania, walidacja kazdego inputu, authz na poziomie rekordu, zadnych sekretow w kodzie — tylko env.
+   **Ruch na stronie (ADR 0028):** petla albo interval tylko przez `whileSeen` / `framesWhileSeen` (`src/lib/atRest.ts`), sluchacze dotyku i kolka `passive`, animacja bez konca tylko na `transform`/`opacity`. Pilnuje `e2e/finger.mobile.spec.ts`.
 7. Nie wylaczaj lintera i nie uzywaj `any` / `@ts-ignore` / `eslint-disable` zeby "przeszlo". Napraw przyczyne.
 
 ## Zanim powiesz "gotowe" (Definition of Done)

@@ -1,25 +1,28 @@
 import { useEffect, useRef } from "react";
 import type * as THREE from "three";
+import { framesWhileSeen, isTouchScreen } from "../lib/atRest";
+import { drawHeroNet } from "../lib/heroNet";
 
+/** The net behind the title: moving on a computer, one still drawing on a touch screen (lib/heroNet.ts). */
 export default function Hero3D() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (!canvasRef.current) return;
-    // Respect reduced-motion, but otherwise run everywhere — including mobile.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    const canvas = canvasRef.current;
+    if (isTouchScreen()) return drawHeroNet(canvas);
+
+    // a narrow window of a computer
     const isMobile = window.matchMedia("(max-width: 820px)").matches;
 
-    const canvas = canvasRef.current;
-    let animId = 0;
     let renderer: THREE.WebGLRenderer | null = null;
     let mouseX = 0;
     let mouseY = 0;
-    let inView = true;
     let resizeCleanup: (() => void) | null = null;
-    let io: IntersectionObserver | null = null;
+    let stopFrames: (() => void) | null = null;
     let mounted = true;
 
     const onMouseMove = (e: MouseEvent) => {
@@ -110,10 +113,7 @@ export default function Hero3D() {
       let t = 0;
 
       const tick = () => {
-        if (!mounted || !renderer) return;
-        animId = requestAnimationFrame(tick);
-        // Skip all heavy work + render while the hero is scrolled off-screen (saves battery, esp. mobile).
-        if (!inView) return;
+        if (!renderer) return;
         t += 0.013;
 
         // On mobile there is no cursor — drive the camera with a slow automatic sway so it still feels alive.
@@ -162,15 +162,7 @@ export default function Hero3D() {
       };
 
       tick();
-
-      // Pause the render loop when the hero is not on screen.
-      io = new IntersectionObserver(
-        (entries) => {
-          inView = entries[0]?.isIntersecting ?? true;
-        },
-        { threshold: 0 },
-      );
-      io.observe(canvas);
+      stopFrames = framesWhileSeen(canvas, tick);
 
       const onResize = () => {
         if (!canvasRef.current || !renderer) return;
@@ -186,9 +178,8 @@ export default function Hero3D() {
 
     return () => {
       mounted = false;
-      cancelAnimationFrame(animId);
       window.removeEventListener("mousemove", onMouseMove);
-      io?.disconnect();
+      stopFrames?.();
       resizeCleanup?.();
       if (renderer) {
         renderer.dispose();

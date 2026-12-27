@@ -75,8 +75,13 @@ export function useMapZoom(
     let from = 0;
     const apart = (t: TouchList) =>
       Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    // Heard only while two fingers are down: a browser that has to ask a page before each move of a finger waits
+    // for everything else the page does, and the map held the finger that only wanted to scroll past it.
+    const blocking = { passive: false } as const;
     const onStart = (ev: TouchEvent) => {
       from = ev.touches.length === 2 ? apart(ev.touches) : 0;
+      if (from > 0) box.addEventListener("touchmove", onMove, blocking);
+      else box.removeEventListener("touchmove", onMove);
     };
     const onMove = (ev: TouchEvent) => {
       if (ev.touches.length !== 2 || from === 0) return;
@@ -97,11 +102,11 @@ export function useMapZoom(
     // for the next press on + or -
     const onEnd = () => {
       pinchAt.current = null;
+      box.removeEventListener("touchmove", onMove);
     };
     box.addEventListener("touchstart", onStart, { passive: true });
     box.addEventListener("touchend", onEnd, { passive: true });
     box.addEventListener("touchcancel", onEnd, { passive: true });
-    box.addEventListener("touchmove", onMove, { passive: false });
     return () => {
       box.removeEventListener("touchstart", onStart);
       box.removeEventListener("touchend", onEnd);
