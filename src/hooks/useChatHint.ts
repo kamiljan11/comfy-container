@@ -1,5 +1,5 @@
 import { useEffect, useState, type RefObject } from "react";
-import { markNudgeSeen, nudgeSeen } from "../lib/chatStore";
+import { markNudgeSeen, nudgeSeen, type Nudge } from "../lib/chatStore";
 import { isFree } from "../lib/freeSpot";
 
 type Hint = "waiting" | "shown" | "over";
@@ -23,24 +23,24 @@ function hasRoom(el: Element): boolean {
 }
 
 /**
- * The few words beside the chat button: once in a tab, for a few seconds, and only where they cover
+ * The few words beside a round button (the chat, the guru): once in a tab, for a few seconds, and only where they cover
  * nothing. They used to stand on the text of every screen until somebody closed them.
  */
 export function useChatHint(
   ref: RefObject<HTMLElement | null>,
-  { open, aside }: { open: boolean; aside: boolean },
+  { open, aside, of = "chat" }: { open: boolean; aside: boolean; of?: Nudge },
 ): Hint {
   const [hint, setHint] = useState<Hint>("over");
 
   useEffect(() => {
-    if (!nudgeSeen()) setHint("waiting");
-  }, []);
+    if (!nudgeSeen(of)) setHint("waiting");
+  }, [of]);
 
   useEffect(() => {
     if (!open || hint === "over") return;
-    markNudgeSeen();
+    markNudgeSeen(of);
     setHint("over");
-  }, [open, hint]);
+  }, [open, hint, of]);
 
   useEffect(() => {
     if (hint !== "waiting" || aside) return;
@@ -50,14 +50,14 @@ export function useChatHint(
       const still = Math.abs(window.scrollY - y) < 1;
       y = window.scrollY;
       if (el && still && hasRoom(el)) {
-        markNudgeSeen();
+        markNudgeSeen(of);
         setHint("shown");
       } else timer = window.setTimeout(look, AGAIN_MS);
     }, FIRST_MS);
     return () => {
       window.clearTimeout(timer);
     };
-  }, [hint, ref, aside]);
+  }, [hint, ref, aside, of]);
 
   useEffect(() => {
     if (hint !== "shown") return;

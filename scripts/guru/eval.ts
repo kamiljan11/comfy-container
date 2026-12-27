@@ -1,9 +1,9 @@
 /**
- * Puts scripts/guru/questions.json to the guru and scores the answers.
+ * Puts scripts/guru/questions.json (or the hard ones, hard.json) to the guru and scores the answers.
  *
  *   npx esbuild scripts/guru/eval.ts --bundle --platform=node --format=esm --outfile=/tmp/guru-eval.mjs \
  *     --banner:js="import{createRequire}from'node:module';const require=createRequire(import.meta.url);"
- *   ANTHROPIC_API_KEY=... node /tmp/guru-eval.mjs <folder for the results> [--only b01,b02] [--max-usd 0.5]
+ *   ANTHROPIC_API_KEY=... node /tmp/guru-eval.mjs <folder for the results> [--set hard] [--only b01] [--max-usd 0.5]
  *
  * It asks the PAID model, with the same prompt, call and checks as the site, and stops at the ceiling.
  * What was spent in all runs together is added up in <folder>/spent.json.
@@ -11,6 +11,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { soundsLikeCrisis } from "../../src/lib/guru/crisis";
 import type { GuruAnswer, GuruAsk, GuruTurn, Spot } from "../../src/lib/guru/types";
+import { genderedForms } from "../../src/server/guru.gender";
 import { answerQuestion, worstOfAsk } from "../../src/server/guru.ask";
 import { buildKnowledge, type Knowledge } from "../../src/server/guru.knowledge";
 import { Bill, type Told } from "../../src/server/guru.model";
@@ -19,7 +20,8 @@ import full from "../../src/data/books/full.json";
 import short from "../../src/data/books/short.json";
 import type { Book } from "../../src/lib/books/model";
 import { EXPECTED } from "./expected";
-import set from "./questions.json";
+import hard from "./hard.json";
+import usual from "./questions.json";
 
 interface Question {
   id: string;
@@ -55,6 +57,7 @@ const folder = args[0];
 if (!folder || folder.startsWith("--")) throw new Error("name a folder for the results");
 const option = (name: string) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
 const only = option("--only")?.split(",");
+const set = option("--set") === "hard" ? hard : usual;
 const ceiling = Number(option("--max-usd") ?? 0.5);
 mkdirSync(folder, { recursive: true });
 const purse = `${folder}/spent.json`;
@@ -85,7 +88,11 @@ function judge(q: Question, kind: string, a: GuruAnswer | undefined, lang: strin
   if (mustNot?.test(text)) faults.push(`has ${mustNot}`);
   for (const c of q.caution ?? []) if (!a.cautions.includes(c)) faults.push(`no caution ${c}`);
   const own = a.paragraphs.join(" ");
-  if (words(own) > 150) faults.push(`${words(own)} words`);
+  // "up to about 150" for the two kinds that may take more room
+  if (words(own) > (kind === "thought" || kind === "beside" ? 165 : 150))
+    faults.push(`${words(own)} words`);
+  const forms = genderedForms(own);
+  if (forms.length) faults.push(`guesses a sex: ${forms.join(", ")}`);
   const polish = (own.match(POLISH)?.length ?? 0) / Math.max(1, words(own)) > 0.12;
   if (own && (lang === "pl") !== polish) faults.push("wrong language");
   return faults;
@@ -170,7 +177,10 @@ for (const q of set.questions as Question[]) {
   }
 }
 const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
-writeFileSync(`${folder}/round-${stamp}.json`, JSON.stringify(rows, null, 1));
+writeFileSync(
+  `${folder}/${option("--set") ?? "round"}-${stamp}.json`,
+  JSON.stringify(rows, null, 1),
+);
 
 const paid = rows.filter((r) => r.tokens);
 const sum = (f: (r: Row) => number) => paid.reduce((n, r) => n + f(r), 0);

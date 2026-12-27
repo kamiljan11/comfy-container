@@ -10,7 +10,7 @@
  *
  * Steering while it runs: POST /set {"guru":"off"} or {"model":"slow"} or {"store":"down"}, or {"full":"guru:na:"}
  * to fill the counters that begin like this;
- * model: good, slow, hang, cut, refuse, garbage, filter. GET /seen tells what the model was asked and how many calls were left by the client.
+ * model: good, slow, hang, cut, refuse, garbage, filter, thought. GET /seen tells what the model was asked and how many calls were left by the client.
  */
 import { createServer } from "node:http";
 
@@ -62,6 +62,11 @@ Suffering, the book says, grows out of a misunderstanding of who we are [F1.7]. 
 
 QUOTE [F1.36]: From a spiritual perspective, suffering is not simply a negative force to be avoided, but a doorway to growth, insight, and inner transformation.`;
 
+const THOUGHT = `KIND: thought
+I would call God the source that all of life comes from, whatever name we give it [F1.20]. Advaita Vedanta says that the deepest Self and this source are one [Q:upanishads].
+
+Where in your life do you meet it?`;
+
 async function model(req, res) {
   const asked = await body(req);
   seen.calls++;
@@ -105,7 +110,9 @@ async function model(req, res) {
       ? "KIND: book\nThe book says “money is the root of all evil and always was” [F99.1]."
       : where
         ? "PICK: F1, F14"
-        : ANSWER;
+        : state.model === "thought"
+          ? THOUGHT
+          : ANSWER;
   for (const part of text.match(/[\s\S]{1,24}/g)) {
     if (res.destroyed) return;
     event("content_block_delta", { index: 0, delta: { type: "text_delta", text: part } });

@@ -18,13 +18,19 @@ function hasWordsIn(el: Element, area: Box): boolean {
   });
 }
 
-/** Whether this part of the window holds no words, pictures or controls, apart from those in `except`. */
-export function isFree(area: Box, except: Element): boolean {
+/** Everything that lies in this part of the window, apart from `except`. */
+function lyingIn(area: Box, except: Element): Element[] {
   const seen = new Set<Element>();
   for (let y = area.top + 1; y < area.bottom; y += STEP)
     for (let x = area.left + 1; x < area.right; x += STEP)
       for (const el of document.elementsFromPoint(x, y)) seen.add(el);
-  return [...seen].every(
-    (el) => except.contains(el) || (!el.matches(SOLID) && !hasWordsIn(el, area)),
-  );
+  return [...seen].filter((el) => !except.contains(el));
 }
+
+/** Whether this part of the window holds no words, pictures or controls, apart from those in `except`. */
+export const isFree = (area: Box, except: Element): boolean =>
+  lyingIn(area, except).every((el) => !el.matches(SOLID) && !hasWordsIn(el, area));
+
+/** What has words in it, the label of a control among them. A picture or the empty edge of a tile have none. */
+export const wordsIn = (area: Box, except: Element): Element[] =>
+  lyingIn(area, except).filter((el) => hasWordsIn(el, area));

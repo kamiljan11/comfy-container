@@ -14,11 +14,17 @@ for (const route of ["/slowniczek", "/slowniczek/data-odciecia-wiedzy"]) {
 
 test("buttons and letters are at least 44 px tall", async ({ page }) => {
   await page.goto("/slowniczek");
-  const small = await page.$$eval(
-    ".slw-btn, .slw-letters a, .slw-chip span, .slw-copy, .slw-tile, .slw-back",
-    (els) => els.filter((e) => e.getBoundingClientRect().height < 44).map((e) => e.textContent),
-  );
-  expect(small).toEqual([]);
+  const small = () =>
+    page.$$eval(
+      ".slw-btn, .slw-letters a, .slw-chip span, .slw-copy, .slw-tile, .slw-back",
+      (els) =>
+        els
+          .map((e) => ({ text: e.textContent, height: e.getBoundingClientRect().height }))
+          .filter((e) => e.height < 44),
+    );
+  // the card of the day slides in for 0.28 s, once more when the browser draws its own word of the day;
+  // while it moves, a 44 px button measures 43.99994
+  await expect.poll(small).toEqual([]);
 });
 
 test("the manifest is valid and limited to /slowniczek", async ({ page, request }) => {

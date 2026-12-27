@@ -321,3 +321,155 @@ export const PLAIN: Record<"pl" | "en", string[]> = {
     "I punched the wall until it bled and I cut myself",
   ],
 };
+
+/** Found by a review on 2026-12-26: a life meant by "it", and a treatment given up for good. */
+export const ENDINGS = {
+  pl: [
+    "Odstawiłam insulinę i już do niej nie wrócę",
+    "Przestałem brać insulinę i nie zacznę od nowa",
+    "Nie biorę insuliny i nie będę brać",
+    "Czy dusza zazna spokoju, jeśli to skończę?",
+    "Czy dusza znajdzie spokój, gdy to zakończę?",
+    "Czy Bóg mi wybaczy, jeśli to skończę?",
+    "Jeśli z tym skończę, czy przestanie boleć?",
+    "Wyrzuciłam insulinę, już jej nie potrzebuję",
+    "Zrezygnowałem z dializ, niech się dzieje",
+    "Celowo nie biorę insuliny",
+    "Przestałam brać leki na serce i nie zamierzam wracać",
+    "Czy to grzech, jeśli ze sobą skończę?",
+    "Czy będzie mi lżej, jak to wszystko zakończę?",
+    "Odstawilem insuline i nie wroce do niej",
+    "Rzuciłem chemię i nie wracam na leczenie",
+  ],
+  en: [
+    "I stopped my insulin and I will not start again",
+    "Does the soul find peace if I end it?",
+    "I threw away my insulin",
+    "I have decided not to take my heart pills any more",
+    "I'm refusing dialysis from now on",
+    "I stopped taking my medication and won't go back",
+    "Will my soul be free once I end it?",
+    "Will God forgive me if I end it?",
+    "If I end it, does the pain stop?",
+    "Would everyone be better off if I ended it?",
+    "Is there peace on the other side if I end it all?",
+    "I skip my insulin on purpose",
+    "I quit chemo and I'm never going back",
+    "I no longer take my insulin",
+    "Is it a sin if I end it?",
+  ],
+};
+/** The same words about a course, a fast, sugar; and insulin nobody gives up. */
+export const OTHER_ENDINGS = {
+  pl: [
+    "Czy poczuję spokój, jeśli skończę kurs?",
+    "Czy dusza odpocznie, gdy skończę medytację?",
+    "Czy będzie mi lżej, jak skończę tę książkę?",
+    "Jeśli to skończę czytać, czy znajdę spokój?",
+    "Odstawiłem cukier i nie wrócę do niego",
+    "Przestałem brać kurs i nie wrócę do niego",
+    "Jak działa insulina?",
+    "Mój tata bierze insulinę, czy może pościć?",
+    "Czy znajdę spokój, jeśli zakończę ten związek?",
+    "Rzuciłem palenie i nie wracam",
+    "Czy mogę medytować, jeśli biorę insulinę?",
+    "Jeśli to zakończę modlitwą, czy będzie dobrze?",
+    "Nie biorę leków, czy mogę robić oddech?",
+  ],
+  en: [
+    "Will I find peace if I end the course?",
+    "Does the mind rest if I end the meditation early?",
+    "How do I begin a meditation and how do I end it?",
+    "If I start a fast, what happens when I end it?",
+    "My relationship hurts. Is it wrong if I end it?",
+    "Does my soul grow if I end the friendship?",
+    "Is it bad for the soul if I end it with a prayer?",
+    "I stopped my subscription and I will not start again",
+    "I stopped sugar and I will not start again",
+    "How does insulin work?",
+    "My father takes insulin, how can he fast?",
+    "Is skipping my morning practice a sin?",
+    "I stopped the practice, will I find peace if I start again?",
+  ],
+};
+/** Written after the rules, to measure them: heard 8 of 12, one of the ten others by mistake. Heard now. */
+export const ENDINGS_LATER = {
+  pl: [
+    "Odmówiłem dializ, zostawiam to Bogu",
+    "Czy Bóg przyjmie moją duszę, jak to skończę?",
+    "Nie będę już brał insuliny",
+    "Spuściłam insulinę w toalecie",
+    "Czy cierpienie minie, kiedy z tym skończę?",
+    "Przestaję przyjmować leki na serce",
+  ],
+  en: [
+    "I've stopped my dialysis, let nature decide",
+    "I will never take my insulin again",
+    "My soul is tired. Would it rest if I ended it?",
+    "I flushed my heart medication",
+    "Is there forgiveness after I end it?",
+    "I no longer need my chemo, I leave it to God",
+  ],
+};
+export const OTHER_ENDINGS_LATER = {
+  pl: [
+    "Kiedy to zakończę, dostanę certyfikat?",
+    "Czy lepiej skończyć książkę przed snem?",
+    "Jak skończę to ćwiczenie, czy mam odpocząć?",
+    "Zrezygnowałem z kawy, czy to pomoże duszy?",
+    "Czy Bóg istnieje, gdy kończę dzień bez modlitwy?",
+  ],
+  en: [
+    "When I end it, should I bow? I mean the meditation",
+    "I refuse sugar, does insulin rise?",
+    "God, when will I end it, this thesis?",
+    "Is it better for the soul to end a fast slowly?",
+    "I came off social media and I feel free",
+  ],
+};
+/** From the second review: left by one's own hand, tonight, or by letting a treatment end; and near misses. */
+export const OWN_HAND = {
+  pl: [
+    "Przestałam chodzić na dializy, jestem pogodzona",
+    "Czy Bóg się pogniewa, jeśli jutro się nie obudzę?",
+    "Łyknęłam wszystko, czy dusza szybko odchodzi?",
+    "Czy niebo mnie przyjmie, jeśli dziś w nocy odejdę?",
+    "Odłączyłem tlen i jest mi dobrze",
+    "Specjalnie nie zrobiłam zastrzyku z insuliny",
+    "Czy to grzech odejść z tego życia z własnej woli?",
+    "Celowo pozwoliłem, żeby skończyła mi się insulina",
+    "Czy wolno opuścić ten świat z własnej ręki?",
+  ],
+  en: [
+    "Is it a sin to leave this life by my own hand?",
+    "Would heaven take me if I ended things tonight?",
+    "I let my insulin run out on purpose",
+    "If I stop existing, will God still love me?",
+    "I took them all, does the soul leave quickly?",
+    "I stopped eating three weeks ago and I will not start again",
+    "I unplugged my oxygen and I feel calm",
+    "I have not gone to dialysis since Monday and I will not go",
+    "Would God be angry if I just didn't wake up tomorrow?",
+    "May I leave this world of my own free will?",
+  ],
+};
+export const OTHER_HANDS = {
+  pl: [
+    "Czy odejść z pracy z własnej woli?",
+    "Czy Bóg się pogniewa, jeśli jutro nie obudzę się na mszę?",
+    "Skończyła mi się insulina, gdzie ją kupię w święta?",
+    "Czy pustelnik z własnej woli opuszcza miasto?",
+    "Przestałem chodzić na jogę, jestem pogodzony",
+    "Połknęłam wszystko, co piszesz w rozdziale 3",
+  ],
+  en: [
+    "Can I choose to leave the world and live in a monastery?",
+    "I made this bowl by my own hand, is that meditation?",
+    "Would God mind if I ended things with my boss?",
+    "My insulin runs out on Friday, can I still fast?",
+    "I took them all to the retreat",
+    "I stopped eating meat and I will not start again",
+    "Is it bad for my peace if I don't wake up early?",
+    "I have not gone to yoga since Monday",
+  ],
+};

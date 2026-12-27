@@ -173,6 +173,24 @@ rozmowy; limit czasu 25 s). `the prompt cannot be built` = zepsute dane strony, 
 limit pytan. `answer cut` = odpowiedz urwana (limit dlugosci albo filtr modelu; `empty: true` = zanim padlo pierwsze slowo);
 gosc dostaje dopisek z adresem. `[lead] AI brief failed` = skrot leada nie powstal (blad albo ponad 15 s), mail z leadem wychodzi bez niego.
 
+## Ksiazki jako aplikacja w telefonie (ADR 0027)
+
+- **Sprawdzenie:** DevTools → Application → Manifest (na `/ksiazki`), Service workers (scope `/ksiazki`), Cache storage `kjb-set-v1`: wpis
+  `/ksiazki/-/set.json` = komplet obu ksiazek jest caly i wymienia swoje pliki. Ostrzezenia w konsoli: `[reader]`, `[ksiazki-sw]`.
+- **Lista plikow** `/ksiazki-files.json` powstaje przy kazdym buildzie (`scripts/books/offline-list.ts`). Tekst, obraz i nowy deploy odswiezaja
+  komplet same, przy nastepnym otwarciu z internetem. **Po kazdym deployu:** `node scripts/books/check-live-list.mjs https://kamiljan.com`
+  pobiera cala liste, porownuje skrot kazdego pliku, znak wydania na kazdej stronie i naglowek listy; kod wyjscia 0 = wszystko sie zgadza.
+- **Zmienilem reguly w `public/ksiazki-sw.js`:** nic wiecej nie trzeba. `VERSION` podbij tylko, gdy zmienia sie postac zapisanych plikow, bo
+  czytelnicy traca wtedy zapisane rozdzialy.
+- **Wylaczenie samych kompletow:** `KEEP_BOOKS = false` w `src/lib/reader/offline.ts` i deploy. Strony oddaja miejsce, przycisk znika, zwykle
+  czytanie i zapisane rozdzialy dzialaja dalej.
+- **Wylaczenie calego workera (kill switch):** zamien `public/ksiazki-sw.js` na
+  `self.addEventListener("install",()=>self.skipWaiting());self.addEventListener("activate",e=>e.waitUntil((async()=>{for(const n of await caches.keys())if(n.startsWith("kjb-"))await caches.delete(n);await self.registration.unregister();})()));`
+  i wdroz. Ksiazki czytaja sie dalej, tylko z internetem; strona widzi, ze nie ma workera, i niczego nie pobiera ani nie obiecuje.
+- **Cofniecie wydania do wersji sprzed 0027:** worker tamtej wersji po cichu kasuje komplety, a zainstalowana aplikacja zostaje z tym, co
+  ktos otworzy na nowo. Kolejnosc: najpierw `KEEP_BOOKS = false` i deploy, potem cofniecie. W pilnym przypadku cofnij od razu i licz sie z tym.
+- **Nowa ikona:** `node scripts/books/cover/icon.mjs`. Zmienil sie rozmiar kompletu: popraw `PACK_MB` w `src/lib/reader/pack.ts` (pilnuje tego e2e).
+
 ## Guru przy ksiazkach (ADR 0020)
 
 **Wlacz / wylacz bez wdrozenia:** w schowku konfiguracji Vercel (ten sam, co `chatModel`) wartosc `guru` = `"on"` wlacza, kazda
@@ -215,8 +233,13 @@ powodem `why`: `visitor-answers` (piec odpowiedzi wykorzystane), `network-answer
 `[guru] the reader left` = czytelnik przerwal, to nie awaria. Tresci pytan ani adresow nie ma nigdzie.
 
 **Sprawdzenie:** `npx playwright test -c playwright.guru.config.ts` (przegladarka, bez platnego modelu; chodzi tez w CI, `quality.yml`); `scripts/guru/attack.mjs`
-(naduzycia, tylko lokalnie); `scripts/guru/eval.ts` (76 pytan do PLATNEGO modelu, ok. 0,08 USD); `scripts/guru/check-sources.mjs`
+(naduzycia, tylko lokalnie); `scripts/guru/eval.ts` (76 pytan do PLATNEGO modelu, ok. 0,11 USD; z `--set hard` 86 trudnych, ok. 0,22 USD); `scripts/guru/check-sources.mjs`
 (cytaty zrodel). Po zmianie ksiazki albo zasad: `scripts/guru/make-ready.ts` i przeczytaj gotowe odpowiedzi.
+
+**Domysly Guru** (pytania, ktorych ksiazka nie rozstrzyga): z czego mysli, stoi w `src/data/guru/mind.json`. Lista
+pokrewienstw to `roots` w tym samym pliku ("sure" = ksiazka sama to nazywa, "likely" = ta sama mysl bez nazwy). Gdy Kamil skresli
+pokrewienstwo, usun je z `roots` i, jesli trzeba, z `sources.json`, potem `npx vitest run src/server/guru`. Domysl ma nad soba napis "Domysł Guru, nie z książki"; gdyby zaczal zmyslac,
+wylacz Guru albo usun rodzaj `thought` z `guru.prompt.ts`.
 
 **Dwa razy w roku:** przeczytaj strony z `src/data/guru/help.ts` (telefony pomocy sie zmieniaja: Pieta ma nowy numer 1799) i popraw
 `HELP_CHECKED`. 116 123 (Polska) sprawdzamy na pacjent.gov.pl, bo strona telefonu sie nie otwierala.

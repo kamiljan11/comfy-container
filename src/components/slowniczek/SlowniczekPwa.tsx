@@ -1,14 +1,9 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { ENTRIES } from "../../content/slowniczek";
 import { useDict } from "./useDict";
-import {
-  installMode,
-  isIos,
-  precacheUrls,
-  SW_SCOPE,
-  SW_URL,
-  type InstallMode,
-} from "../../lib/slowniczek/pwa";
+import type { InstallMode } from "../../lib/pwa/install";
+import { currentInstallMode, onInstallChange, promptInstall } from "../../lib/pwa/installEvent";
+import { precacheUrls, SW_SCOPE, SW_URL } from "../../lib/slowniczek/pwa";
 
 /**
  * The /slowniczek PWA (ADR 0013): manifest + a service worker whose scope is /slowniczek only, so the
@@ -55,71 +50,21 @@ export function SlowniczekPwa() {
   );
 }
 
-/** The browser's install event (Chrome, Edge, Android); not in the DOM typings. */
-type InstallEvent = Event & {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: string }>;
-};
-
-// The event can fire before React mounts, so it is caught at module load and kept here.
-let deferred: InstallEvent | null = null;
-let installed = false;
-const listeners = new Set<() => void>();
-const notify = () => listeners.forEach((l) => l());
-if (typeof window !== "undefined") {
-  window.addEventListener("beforeinstallprompt", (e) => {
-    e.preventDefault(); // keep it for our button instead of the browser's mini bar
-    deferred = e as InstallEvent;
-    notify();
-  });
-  window.addEventListener("appinstalled", () => {
-    installed = true;
-    deferred = null;
-    notify();
-  });
-}
-
-function currentMode(): InstallMode {
-  if (typeof window === "undefined") return "none";
-  const nav = navigator as Navigator & { standalone?: boolean };
-  return installMode({
-    standalone:
-      installed ||
-      window.matchMedia?.("(display-mode: standalone)").matches ||
-      nav.standalone === true,
-    hasPrompt: deferred !== null,
-    ios: isIos(nav.userAgent, nav.platform, nav.maxTouchPoints),
-  });
-}
-const subscribe = (l: () => void) => {
-  listeners.add(l);
-  return () => listeners.delete(l);
-};
-
 /** "Zainstaluj słowniczek": the browser's install dialog, or the steps to do it by hand. */
 export function InstallButton({ compact = false }: { compact?: boolean }) {
   const { ui } = useDict().t;
-  const mode = useSyncExternalStore(subscribe, currentMode, () => "menu" as InstallMode);
+  const mode = useSyncExternalStore(
+    onInstallChange,
+    currentInstallMode,
+    () => "menu" as InstallMode,
+  );
   const [showSteps, setShowSteps] = useState(false);
   if (mode === "none") return null;
 
-  async function onClick() {
-    if (mode !== "prompt") {
-      setShowSteps((v) => !v);
-      return;
-    }
-    const ev = deferred;
-    if (!ev) return;
-    try {
-      await ev.prompt();
-      // the browser fires the event only once: accepted -> nothing left to install, refused -> the
-      // button stays and shows the steps
-      if ((await ev.userChoice).outcome === "accepted") installed = true;
-    } catch (err) {
-      console.warn("[slowniczek] install prompt failed", err);
-    }
-    deferred = null;
-    notify();
+  function onClick() {
+    // refused: the button stays and shows the steps
+    if (mode === "prompt") void promptInstall("slowniczek");
+    else setShowSteps((v) => !v);
   }
 
   return (

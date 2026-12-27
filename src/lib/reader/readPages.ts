@@ -4,7 +4,13 @@ import type { BookKey } from "./pages";
 
 const keyOf = (book: BookKey) => `kj-reader-read-${book}`;
 const NONE: ReadonlySet<string> = new Set();
-const known = new Map<BookKey, ReadonlySet<string>>();
+/** The last answer for a book: the same set as long as the device holds the same. */
+const last = new Map<
+  BookKey,
+  { raw: string | null; held: ReadonlySet<string>; all: ReadonlySet<string> }
+>();
+/** Marks the device did not take. They hold for this visit and go along with the next write. */
+const unsaved = new Map<BookKey, ReadonlySet<string>>();
 const listeners = new Set<() => void>();
 
 export function parseRead(raw: string | null): string[] {
@@ -18,30 +24,37 @@ export function parseRead(raw: string | null): string[] {
   }
 }
 
-export function readPages(book: BookKey): ReadonlySet<string> {
-  let set = known.get(book);
-  if (!set) {
-    try {
-      set = new Set(parseRead(localStorage.getItem(keyOf(book))));
-    } catch {
-      set = NONE; // blocked storage
-    }
-    known.set(book, set);
+function stored(book: BookKey): string | null {
+  try {
+    return localStorage.getItem(keyOf(book));
+  } catch {
+    return null; // blocked storage
   }
-  return set;
+}
+
+/** Always what is on the device now, whichever tab wrote it. */
+export function readPages(book: BookKey): ReadonlySet<string> {
+  const raw = stored(book);
+  const held = unsaved.get(book) ?? NONE;
+  const was = last.get(book);
+  if (was && was.raw === raw && was.held === held) return was.all;
+  const all = new Set([...parseRead(raw), ...held]);
+  last.set(book, { raw, held, all });
+  return all;
 }
 
 export function markRead(book: BookKey, ids: string[]): void {
   const before = readPages(book);
   if (ids.every((id) => before.has(id))) return;
-  const next = new Set([...before, ...ids]);
-  known.set(book, next);
-  listeners.forEach((fn) => fn());
+  const all = [...new Set([...before, ...ids])];
   try {
-    localStorage.setItem(keyOf(book), JSON.stringify([...next]));
+    localStorage.setItem(keyOf(book), JSON.stringify(all));
+    unsaved.delete(book);
   } catch (err) {
     console.warn("[reader] could not save on this device", err);
+    unsaved.set(book, new Set([...(unsaved.get(book) ?? NONE), ...ids]));
   }
+  listeners.forEach((fn) => fn());
 }
 
 export const readStore = {

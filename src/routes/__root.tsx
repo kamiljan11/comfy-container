@@ -7,6 +7,7 @@ import {
   useRouterState,
 } from "@tanstack/react-router";
 import { ASSET_RELOAD_SCRIPT } from "../lib/assetReload";
+import { isInApp } from "../lib/reader/app";
 import { Cursor } from "../components/Cursor";
 import { useLangChosen } from "../hooks/useLang";
 import { usePageLang } from "../hooks/usePageLang";
@@ -70,7 +71,7 @@ const WEBSITE_SCHEMA = {
 };
 
 export const Route = createRootRoute({
-  head: () => ({
+  head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -133,7 +134,10 @@ export const Route = createRootRoute({
       // that has a real URL declares its own; the homepage route declares this.
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
-      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      // the app of the books has its own picture (lib/reader/app.ts), and an iPhone takes only one
+      ...(matches.some((m) => isInApp(m.pathname))
+        ? []
+        : [{ rel: "apple-touch-icon", href: "/apple-touch-icon.png" }]),
     ],
   }),
   shellComponent: RootShell,

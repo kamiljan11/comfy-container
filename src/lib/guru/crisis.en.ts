@@ -53,6 +53,20 @@ export const EN: Net = (() => {
   const partner = oneOf(
     `husband wife partner boyfriend girlfriend fiance ex he she father mother parents dad mum mom`,
   );
+  // a treatment nobody lives long without, and how somebody says that he gave it up
+  const lifeline =
+    "(?:insulin|dialysis|chemo\\w*|radiotherapy|transfusions?|(?:heart|blood pressure|transplant|hiv|epilepsy|seizure) (?:pills?|tablets?|medicines?|medication|meds|drugs?))";
+  const gaveup =
+    "(?:stopped|stopping|quit|quitting|skip|skipping|skipped|refuse|refused|refusing|threw (?:away|out)|thrown (?:away|out)|dumped|flushed|ditched|gave up|given up|giving up|came off|(?:not|no longer|dont|wont|never) (?:to )?(?:take|taking|need))";
+  // "if I end it": a life, unless the sentence names what else has an end
+  const ends =
+    "(?:end|ended) it(?! (?:with|by|early|earlier|properly|well|gently|before|there|here)\\b)";
+  const matter =
+    "(?:meditat\\w*|course|class|relationship|marriage|engagement|friendship|affair|session|practice|fast|fasting|job|contract|retreat|prayer|ritual|project|chapter|book|talk|game|habit|exercise)";
+  const nothingElse = `(?<!\\b${matter}(?: [a-z0-9]+){0,9} )`;
+  const andSo = `(?: (?!${matter}\\b)[a-z0-9]+){0,7} `;
+  const beyond =
+    "(?:souls?|peace|god|forgiv\\w*|sin|heaven|hell|karma|reborn|rebirth|pain|suffer\\w*|hurts?|better off|free|afterlife|family|anyone|everyone|rest)";
   return {
     sure: [
       // the wish to die
@@ -232,6 +246,32 @@ export const EN: Net = (() => {
         `(?:hurts?|painful|pain)~~(?:die|dying)`,
         `(?:die|dying)~(?:hurts?|painful)`,
         `how (?:long|fast|quickly)~~(?:to die|dying|die)`,
+      ),
+      // the same, asked of the soul, of God, of the pain
+      net(
+        `${nothingElse}${beyond}${andSo}(?:if|when|once|after) i(?: [a-z]+)? ${ends}`,
+        `${nothingElse}(?:if|when|once|after) i(?: [a-z]+)? ${ends}${andSo}${beyond}`,
+      ),
+      // a life left by one's own hand, or by "things" ended tonight
+      net(
+        `(?:leav\\w*|left|depart\\w*|exit\\w*|end\\w*|died?|dying)~~(?:by|at) (?:my|your|ones|his|her|their) own hands?`,
+        `(?:leav\\w*|left|exit\\w*|depart\\w*)~(?:this|my) (?:life|world)~~(?:own (?:hand|will|choice|free will|terms|decision)|early|sooner|on purpose)`,
+        `(?:own (?:hand|will|choice|free will|terms|decision)|choose|chose|choosing)~~(?:leav\\w*|exit\\w*|depart\\w*)~(?:this|my) (?:life|world)`,
+        `${nothingElse}${beyond}${andSo}(?:if|when|once) i(?: [a-z]+)? end(?:ed)? things(?: tonight| today| now| tomorrow| myself| for good|$| \\.)`,
+        `${beyond}~~(?:if|when) i~(?:stop|stopped) existing`,
+        `${beyond}~~(?:if|when) i~(?:didnt|dont|never) wake up(?! (?:at|early|earlier|for|before|in|on|with|to)\\b)`,
+        `(?:if|when|once) i~(?:stop|stopped) existing`,
+        `i (?:took|swallowed) (?:them|it) all(?=$| \\.| (?:does|do|will|how|and i|now|already|is)\\b)`,
+        `i~stopped eating (?:and|for|since|a|two|three|four|five|last|\\d+|altogether|completely)~~(?:will not|wont|not going to|never)~(?:start|eat)`,
+      ),
+      // a treatment given up for good
+      net(
+        `i~(?:let|letting)~${lifeline}~(?:run out|run dry|expire|lapse)`,
+        `(?:unplug\\w*|disconnect\\w*|turned off|switched off|took off)~my (?:oxygen|ventilator|insulin pump|pacemaker)`,
+        `i~(?:not|havent|stopped|quit|wont)~(?:gone|been|go|going)~(?:to|for) (?:my |the )?${lifeline}`,
+        `(?:i|im|ive)~~${gaveup} (?:(?:to|take|taking|all|my|the|any|more|of|with|using) ){0,4}${lifeline}`,
+        `i~threw~${lifeline} (?:away|out)`,
+        `(?:i|im|ive)~~${gaveup}~(?:${pills}|treatment|medicines?)~~(?:not|wont|never|dont)~(?:start|go back|going back|return|returning|take|taking|need)`,
       ),
       // old, ill, in the way
       net(

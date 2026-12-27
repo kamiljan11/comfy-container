@@ -96,7 +96,8 @@ test("a reload, and the way back from another chapter, return to the same paragr
     .getByRole("link", { name: /Activation Sessions/ })
     .click();
   await expect(page.locator("[data-here] h1")).toHaveText("Activation Sessions");
-  expect(await page.evaluate(() => window.scrollY)).toBeLessThan(5);
+  // the router goes to the top after the chapter is drawn: on a slow machine a moment later
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
   await page.goBack();
   await expect(page).toHaveURL(new RegExp(SECOND));
   await same();
@@ -142,7 +143,7 @@ test("the way on is a large button, for whoever reads page by page", async ({ pa
   await expect(page).toHaveURL(new RegExp(FIRST));
   await expect(page.locator("[data-here] h1")).toHaveText("What Is The Essence of Suffering?");
   await expect(page.locator("[data-here] h1")).toBeFocused();
-  expect(await page.evaluate(() => window.scrollY)).toBeLessThan(5);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
 });
 
 test('after a finished page "continue" opens the start of the next one', async ({ page }) => {

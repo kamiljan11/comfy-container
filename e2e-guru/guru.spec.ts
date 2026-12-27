@@ -37,10 +37,16 @@ const agreedBefore = (page: Page) =>
     CONSENT_KEY,
     CONSENT_WORDS,
   ] as const);
+const toEnd = async (page: Page) => {
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(700);
+};
 async function openGuru(page: Page, path = CHAPTER, agreed = true) {
   if (agreed) await agreedBefore(page);
   await page.goto(path);
-  await page.getByRole("button", { name: "Zapytaj Guru" }).click();
+  const button = page.getByRole("button", { name: "Zapytaj Guru" });
+  await expect(button).toBeVisible();
+  await button.click();
   await expect(page.getByRole("dialog", { name: "Guru" })).toBeVisible();
   await page.waitForTimeout(GURU.page.minAgeMs); // the server takes no question from a page this young
 }
@@ -465,6 +471,29 @@ test("a slow answer can be stopped, and the question comes back into the field",
   await expect.poll(async () => (await seen()).left).toBeGreaterThan(left);
 });
 
+for (const path of ["/ksiazki?lang=pl", "/ksiazki/short?lang=pl", `${CHAPTER}?lang=pl`])
+  test(`the page stays on the screen while the guru joins it: ${path}`, async ({ page }) => {
+    await page.route(/guru[^/]*\.css/, async (route) => {
+      await new Promise((r) => setTimeout(r, 900));
+      await route.continue();
+    });
+    await page.addInitScript(() => {
+      const w = window as unknown as { gone: number };
+      w.gone = 0;
+      let stood = false;
+      const look = () => {
+        const high = document.querySelector("main")?.getBoundingClientRect().height ?? 0;
+        if (high > 100) stood = true;
+        else if (stood) w.gone++;
+        requestAnimationFrame(look);
+      };
+      look();
+    });
+    await page.goto(path);
+    await expect(page.getByRole("button", { name: "Zapytaj Guru" }).first()).toBeVisible();
+    expect(await page.evaluate(() => (window as unknown as { gone: number }).gone)).toBe(0);
+  });
+
 test("two visitors at once get their own answers", async ({ browser }) => {
   const pages = await Promise.all(
     ["172.16.1.1", "172.16.2.1"].map(async (ip) => {
@@ -613,4 +642,162 @@ test("words of the next chapter are asked about as words of that chapter", async
   expect(asked).toContain("what-is-spirituality");
   expect(asked).not.toContain("what-is-the-essence-of-suffering");
   await expect(page.locator(".guru-a-answered")).toBeVisible();
+});
+
+const corner = (page: Page) => page.locator(".guru-corner");
+const inWindow = (page: Page) =>
+  corner(page).evaluate((el) => el.getBoundingClientRect().top < window.innerHeight);
+const scrollBy = async (page: Page, by: number, times: number) => {
+  for (let i = 0; i < times; i++) {
+    await page.mouse.wheel(0, by);
+    await page.waitForTimeout(60);
+  }
+};
+/** Words at the place of the button on a phone, whether it is there or stands aside; labels of buttons and links
+ *  among them. `around`: so many pixels more on every side. */
+const wordsAtItsPlace = (page: Page, around = 0, within = "main *, .sf *") =>
+  page.evaluate(
+    ([more, where]) => {
+      const right = document.documentElement.clientWidth - 20 + more;
+      const bottom = window.innerHeight - 20 + more;
+      const size = 56 + 2 * more;
+      const meets = (r: DOMRect) =>
+        r.right > right - size && r.left < right && r.bottom > bottom - size && r.top < bottom;
+      return [...document.querySelectorAll(where)]
+        .filter((el) => {
+          if (!el.checkVisibility()) return false; // a list of the footer that is folded
+          if (el.getBoundingClientRect().width <= 1) return false; // words for a screen reader only
+          const words = document.createRange();
+          return [...el.childNodes].some((n) => {
+            if (n.nodeType !== Node.TEXT_NODE || !n.textContent?.trim()) return false;
+            words.selectNodeContents(n);
+            return [...words.getClientRects()].some(meets);
+          });
+        })
+        .map((el) => el.textContent?.trim().slice(0, 60));
+    },
+    [around, within] as const,
+  );
+/** At a rest the button is there and covers no word, or a word is what keeps it away. */
+async function standsRight(page: Page, when: string, within?: string): Promise<boolean> {
+  const there = await inWindow(page);
+  if (there) expect(await wordsAtItsPlace(page, 0, within), when).toEqual([]);
+  // the page asks every 12 pixels, so a word this near may or may not count
+  else expect((await wordsAtItsPlace(page, 12, within)).length, when).toBeGreaterThan(0);
+  return there;
+}
+
+for (const path of ["/ksiazki", "/ksiazki/short", "/ksiazki/full"])
+  test.describe(`the button in the corner of ${path}`, () => {
+    test("is the round one at the bottom right, and there is no other", async ({ page }) => {
+      await page.goto(path);
+      await expect(corner(page)).toBeVisible();
+      await expect(page.getByRole("button", { name: "Zapytaj Guru" })).toHaveCount(1);
+      const box = await corner(page).boundingBox();
+      expect(box).toMatchObject({ width: 56, height: 56, x: 390 - 56 - 20, y: 844 - 56 - 20 });
+      await corner(page).tap();
+      await expect(page.getByRole("dialog", { name: "Guru" })).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(corner(page)).toBeFocused();
+    });
+
+    for (const [width, height] of [
+      [360, 640],
+      [390, 844],
+      [430, 932],
+      [360, 740],
+      [375, 667],
+      [412, 915],
+    ])
+      for (const lang of ["pl", "en"])
+        test(`is there at once and covers no word: ${width} x ${height}, ${lang}`, async ({
+          page,
+        }) => {
+          await page.setViewportSize({ width, height });
+          await page.goto(`${path}?lang=${lang}`);
+          // it joins with the server's word that the guru is on; from then on it has no reason to wait
+          await corner(page).waitFor({ state: "attached" });
+          await expect(corner(page)).toBeInViewport({ ratio: 1, timeout: 1_000 });
+          await page.evaluate(() => document.fonts.ready);
+          await page.waitForTimeout(600);
+          await expect(corner(page)).toBeInViewport({ ratio: 1 });
+          expect(await wordsAtItsPlace(page)).toEqual([]);
+        });
+
+    test("covers no word at a rest while reading down, or at the end", async ({ page }) => {
+      await page.goto(path);
+      await expect(corner(page)).toBeVisible();
+      let there = 0;
+      for (let stop = 0; stop < 8; stop++) {
+        await scrollBy(page, 130, 3);
+        await page.waitForTimeout(900);
+        if (await standsRight(page, `rest ${stop}`)) there++;
+      }
+      expect(there).toBeGreaterThan(0);
+      await toEnd(page);
+      expect(await inWindow(page)).toBe(true);
+      expect(await wordsAtItsPlace(page)).toEqual([]);
+    });
+
+    test("is back when the window closes, though the screen was turned meanwhile", async ({
+      page,
+    }) => {
+      await page.goto(path);
+      await corner(page).tap();
+      const dialog = page.getByRole("dialog", { name: "Guru" });
+      await expect(dialog).toBeVisible();
+      await page.setViewportSize({ width: 430, height: 932 });
+      await page.waitForTimeout(500);
+      await dialog.getByRole("button", { name: "Zamknij" }).first().tap();
+      await expect(dialog).toBeHidden();
+      await expect(corner(page)).toBeInViewport({ ratio: 1, timeout: 1_000 });
+    });
+
+    test("comes back for whoever scrolls up", async ({ page }) => {
+      await page.goto(path);
+      await expect(corner(page)).toBeVisible();
+      await scrollBy(page, 200, 6);
+      await scrollBy(page, -30, 2);
+      await expect.poll(() => inWindow(page)).toBe(true);
+    });
+
+    test("never lies on the words of the card that installs the books", async ({ page }) => {
+      await page.goto(path);
+      await expect(corner(page)).toBeVisible();
+      const card = page.locator(".book-app");
+      let kept = 0;
+      for (const part of [0.2, 0.35, 0.5, 0.65, 0.8]) {
+        await card.evaluate((el, at) => {
+          const { top, height } = el.getBoundingClientRect();
+          // this part of the card at the height of the button, reached on the way up
+          window.scrollTo(0, window.scrollY + top + height * at - window.innerHeight + 48 + 60);
+        }, part);
+        await scrollBy(page, -30, 2);
+        await page.waitForTimeout(700);
+        if (!(await standsRight(page, `at ${part}`, ".book-app *"))) kept++;
+      }
+      expect(kept).toBeGreaterThan(0);
+    });
+  });
+
+test("the words beside the button come once, on an empty place, and go", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto("/ksiazki");
+  const words = page.locator(".guru-corner-words");
+  await expect(words).toHaveClass(/\bon\b/, { timeout: 15_000 });
+  await expect(words).toHaveCount(0, { timeout: 8_000 });
+  await page.reload();
+  await expect(corner(page)).toBeVisible();
+  await page.waitForTimeout(6_000);
+  await expect(words).toHaveCount(0);
+});
+
+test("a thought of the guru's own is announced as one", async ({ page }) => {
+  await openGuru(page);
+  await set({ model: "thought" });
+  await ask(page, "Jaka jest definicja Boga?");
+  await expect(page.locator(".guru-label")).toContainText("Domysł Guru, nie z książki");
+  await expect(page.locator(".guru-refs").first()).toContainText(
+    "What is the Essence of Suffering?",
+  );
 });

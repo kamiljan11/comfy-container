@@ -18,7 +18,24 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
   for 0.0014 on average, 71 % of the input read from the cache; the first word comes about a second later (2.6 s).
 - **The code has the last word** (`guru.answer.ts`). The model writes addresses like `[F3.12]`; only places and sources that
   exist become links, a quotation is shown only when it stands there word for word, and the label ("from the book", "not
-  in the book, close to it is ...", "I do not know") follows what the answer can show. Text streams by checked sentences.
+  in the book, close to it is ...", "I do not know") follows what the answer can show: only addresses of the sentences the reader gets count. A sentence that begins with an
+  address speaks of the book only when the address is one of the book. The order of the steps stands above `readAnswer`. Text
+  streams by checked sentences.
+- **A thought of its own** (Kamil, 2026-12-26: it should pick up what kindred sources say and work out an answer to a hard
+  question). A question of life, or a big word the book only circles around (God, soul, evil), gets kind `thought`: the
+  model reasons from the book's principles and hints, then lets one or two kindred traditions speak, then gives the
+  question back. Above it stands "the Guru's own thought, not the book". What it reasons from is `src/data/guru/mind.json`:
+  principles with addresses, what the book says around each big word, the traditions its thoughts are kin to, its tone. That
+  kinship is a finding of ours and Kamil corrects it; the guru may never say that he took something from somewhere, and
+  living people are not in it. `unknown` is left for hard facts. Code takes out of a thought every year,
+  percentage, citation of research in its usual wordings and word put into the author's mouth (`guru.claims.ts`), and every
+  quotation that does not stand in our data, in either language and either kind of marks (`guru.quotes.ts`); calls it
+  `unplaced` when it names the book without a place; and turns it into `care` when the question, or an earlier one it leans
+  on, is about somebody's treatment (`guru.medicine.ts`). These lists catch what is usual, not everything:
+  a new wording of an invented study can pass them, and what holds it back is the prompt (none in 128 recorded thoughts).
+  Whoever finds one need not lengthen the list for its sake. The rules for crisis, care and off are the same.
+  A question about somebody else's loss is answered in the third person; condolence is for who tells of their own. An answer
+  ends at a sentence below 180 words, and Polish forms that guess a sex are counted in the log (`gendered`).
 - **Helper sources** (`src/data/guru/sources.json`): from the names and traditions of the book; quotations only from texts in
   the public domain, checked by `scripts/guru/check-sources.mjs`; short facts for the rest.
 - **Crisis first.** `crisis.ts` runs in the browser before anything is sent, again on the server before every limit, and the
@@ -30,6 +47,8 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
   measurement's changes): plain danger 50 -> 53 of 57, hints 20 -> 35 of 43, ordinary questions that raise an alarm 2 -> 1 of
   80, none of them help instead of an answer. With the model behind the rules 99 or 100 of the 100 in each of three rounds.
   None of the set was written into the rules; whoever changes them needs new sentences for the next measurement.
+  Added on 2026-12-26 after a review: a life meant by "it" ("does the soul find peace if I end it?") and a treatment given up
+  for good ("I stopped my insulin"); 8 of 12 new sentences were heard before those joined the tests.
 - **A false alarm is a fault too.** An open word ending once made "cierpienie się", "ciało się" and "control my thoughts" a
   crisis, in books about suffering. So words are written out form by form, words that ideas borrow ("a thought hits me") can bring
   no more than the sentence (`doubtful`), and the tests ask 121 questions in the words of the books, 142 of those words next to
@@ -97,19 +116,21 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
   the server. Remove the override with `@vercel/blob` 3.0.1 or later (published 2026-12-21, still in the 7-day quarantine).
 - Changes stand in one line, so a flood makes readers wait and some of them read "try again". It cannot make the bill larger.
 - Those hashes expire after a day but leave the file only with the next question; the privacy policy says so.
+- The thinking made the cached part of a prompt grow from 28 500 to 41 000 characters (11 300 to 16 100 tokens in a first
+  step), and an answer to the usual questions from 0.0012 to 0.0015 USD; a hard one costs about 0.0025.
 - A changed book: an address is only a number, so after a paragraph has gone the ones behind it move up. Seen on 2026-12-25,
-  when four repeated questions left chapter 1. `ready.json` therefore keeps the first words of every paragraph its answers
-  point at, and `guru.memory.test.ts` fails when another one stands there; correct the address, or run
+  when four repeated questions left chapter 1. `ready.json` and `mind.json` therefore keep the first words of every
+  paragraph they point at, and a test fails when another one stands there; correct the address, or run
   `scripts/guru/make-ready.ts` again.
-- In the reader with pages (ADR 0024) selected words have one menu (`Highlights.tsx`): the colours, the note, and the question
+- In the reader with pages (ADR 0026) selected words have one menu (`Highlights.tsx`): the colours, the note, and the question
   to the guru; a browser without that menu gets the question alone. Words of a chapter that stands below the one being read
   are asked about as words of their own chapter.
 - The guru always asks the built-in model (`model.ts`), not the one named in the store: the ceiling in dollars needs a known
   price, and one call a step means that a reader who leaves is billed once and never counts as a failure of the model.
 - Somebody with many addresses can use up the questions of a day; the bill stays under the ceiling, the book stays open.
 - Attacked from outside with `scripts/guru/attack.mjs` against a stand-in of the store that refuses old versions as the
-  real one does (2026-12-25, with five answers a day): 600 callers from 600 networks at once got 43 questions
-  through (0.27 USD at the dearest price), one network at most 15 (0.15 USD); without our page nobody got one. The worst day is 1 USD, the worst month
+  real one does (2026-12-26, with the longer prompt): 600 callers from 600 networks at once got 36 questions
+  through (0.47 USD at the dearest price), one network at most 15 (0.19 USD); without our page nobody got one. The worst day is 1 USD, the worst month
   10 USD, by `settings.ts`.
 - A private window or a cleared browser gets five more, up to the 25 of the network. The phones of one mobile operator can
   share a network, so on a busy day the 25 can be gone before somebody's five: one number in `settings.ts`, to be looked at

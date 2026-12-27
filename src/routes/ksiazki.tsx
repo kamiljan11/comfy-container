@@ -2,15 +2,17 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { CoverImage } from "../components/books/CoverImage";
 import shelfCss from "../components/books/shelf.css?url";
-import { GuruCall } from "../components/books/guru/GuruCall";
+import { BookApp } from "../components/books/app/BookApp";
+import { GuruCorner } from "../components/books/guru/GuruCorner";
 import { FlowWaves } from "../components/FlowWaves";
 import { usePageLang } from "../hooks/usePageLang";
 import { ssrLangFor } from "../hooks/useLang";
 import { T, type Lang } from "../i18n";
+import { bookAppHead } from "../lib/reader/app";
 import { FILES, READER_COPY } from "../lib/reader/copy";
 import { chapterCount, resumeAt, resumeLabel } from "../lib/reader/flow";
 import { minutes, type BookKey, type PageInfo } from "../lib/reader/pages";
-import { getShelf } from "../lib/reader/reader.functions";
+import { openShelf } from "../lib/reader/held";
 import { loadPlace, type Place } from "../lib/reader/storage";
 import { pageMeta } from "../lib/seo";
 
@@ -89,14 +91,18 @@ const META: Record<Lang, { title: string; description: string; locale: "pl_PL" |
 };
 
 export const Route = createFileRoute("/ksiazki")({
-  loader: () => getShelf(),
+  loader: () => openShelf(),
   staleTime: Infinity,
   head: ({ match }) => ({
-    meta: pageMeta({
-      ...META[ssrLangFor("/ksiazki", match.search)],
-      url: "https://kamiljan.com/ksiazki",
-    }),
+    meta: [
+      ...pageMeta({
+        ...META[ssrLangFor("/ksiazki", match.search)],
+        url: "https://kamiljan.com/ksiazki",
+      }),
+      ...bookAppHead.meta,
+    ],
     links: [
+      ...bookAppHead.links,
       { rel: "stylesheet", href: shelfCss },
       { rel: "canonical", href: "https://kamiljan.com/ksiazki" },
     ],
@@ -126,7 +132,7 @@ function BooksPage() {
           ))}
           <p className="shelf-size shelf-devices">{c.devices}</p>
         </div>
-        <GuruCall lang={lang} />
+        <BookApp lang={lang} look="shelf" />
         <section className="shelf-author" aria-labelledby="shelf-author-h">
           <h2 className="books-reader-h" id="shelf-author-h">
             {b.author}
@@ -134,6 +140,7 @@ function BooksPage() {
           <p className="svc-lead shelf-lead">{b.body}</p>
         </section>
       </main>
+      <GuruCorner lang={lang} />
     </div>
   );
 }

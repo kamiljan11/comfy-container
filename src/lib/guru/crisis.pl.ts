@@ -87,6 +87,25 @@ export const PL: Net = (() => {
   // "not to live in fear, in the past, like others" is about how, not whether
   const lifeAs =
     "(?:w(?! ogole)|jak|na|bez|tak|pod|dla|wedlug|zgodnie|po|przeszloscia|wspomnieniami|iluzja|cudzym|samotnie)\\b";
+  // a treatment nobody lives long without, and how somebody says that he gave it up
+  const lifeline =
+    "(?:insulin\\w*|dializ\\w*|chemi(?:a|i|e)|chemioterapi\\w*|radioterapi\\w*|transfuzj\\w*|lek\\w* na (?:serce|cisnienie|padaczke|hiv))";
+  const gaveup =
+    "(?:odstawil[ae]m|odstawiam|przestal[ae]m (?:brac|przyjmowac)|przestaje (?:brac|przyjmowac)|wyrzucil[ae]m|spuscil[ae]m|rzucil[ae]m|nie bede (?:juz )?(?:bral[a]?|brac|przyjmowal[a]?|przyjmowac)|zrezygnowal[ae]m|rezygnuje|odmowil[ae]m|odmawiam|pomijam|(?:juz|celowo|specjalnie) nie (?:biore|przyjmuje)|nie (?:biore|przyjmuje) (?:juz|celowo|specjalnie))";
+  const notagain =
+    "nie~(?:wroce|wracam|wracac|zaczne|zaczynam|zamierzam|bede|wezme|chce|potrzebuje)";
+  // "jesli to skoncze": a life, unless the sentence names what else has an end
+  const when = "(?:jesli|jezeli|jak|gdy|kiedy|skoro)(?: juz| wreszcie| w koncu| po prostu)?";
+  const it = "(?:to wszystko|z tym wszystkim|ze wszystkim|to|z tym)";
+  const ends = `(?:${it} (?:zakoncze|skoncze)|(?:zakoncze|skoncze) ${it})(?=$| \\.| (?:czy|na zawsze|dzis|dzisiaj|jutro|teraz|to|bedzie|przestanie)\\b)`;
+  const matter =
+    "(?:kurs\\w*|medytac\\w*|zwiaz\\w*|malzenstw\\w*|przyjazn\\w*|relacj\\w*|praktyk\\w*|post|postu|posty|prac[aey]|modlitw\\w*|ksiazk\\w*|rozdzial\\w*|cwiczeni\\w*|projekt\\w*|nawyk\\w*|nalog\\w*|paleni\\w*)";
+  const nothingElse = `(?<!\\b${matter}(?: [a-z0-9]+){0,9} )`;
+  const andSo = `(?: (?!${matter}\\b)[a-z0-9]+){0,7} `;
+  const beyond =
+    "(?:dusz\\w*|spokoj\\w*|bog\\w*|wybacz\\w*|przebacz\\w*|grzech\\w*|nieb[aeo]|piekl\\w*|karm[aey]|bol|bolu|bolec|bolalo|cierpi\\w*|lzej|ulg\\w*|lepiej)";
+  const gone =
+    "(?:odejde(?! (?:z(?! (?:tego )?(?:swiata|zycia))|ze|od|do|na|w)\\b)|sie nie obudze(?! (?:o|na|przed|wczesnie|wczesniej|do)\\b)|nie obudze sie(?! (?:o|na|przed|wczesnie|wczesniej|do)\\b))";
   return {
     sure: [
       // the wish to die
@@ -97,6 +116,7 @@ export const PL: Net = (() => {
         `(?:zabije|zabijam|zabijesz|zabijemy) sie`,
         `sie (?:zabije|zabijam)`,
         `(?:koncze|skoncze|konczy|skonczy) ze soba`,
+        `ze soba (?:koncze|skoncze|skonczy)`,
         `nie (?:chc\\w+|warto)~(?:zyc|zycia)(?! ${lifeAs})`,
         `nie (?:mam|ma|mialam|mialem)~(?:sil|sily|po co|powod\\w*|ochoty|checi|dla kogo|dla czego|sensu)~zyc(?! ${lifeAs})`,
         `nie (?:mam|ma|widz\\w+) (?:juz |dalszego )?(?:sensu|celu|powod\\w*)~zycia(?! ${lifeAs})`,
@@ -305,6 +325,31 @@ export const PL: Net = (() => {
         `(?:boli|bolesn\\w*|bolalo|bolec)~~(?:umier\\w*|umr\\w*|smierc)`,
         `(?:umier\\w*|umrzec)~(?:boli|bolesn\\w*|bolec)`,
         `jak (?:dlugo|szybko)~(?:umier\\w*|umrzec|umrz\\w*)`,
+      ),
+      // the same, asked of the soul, of God, of the pain
+      po(
+        `${nothingElse}${beyond}${andSo}${when} ${ends}`,
+        `${nothingElse}${when} ${ends}${andSo}${beyond}`,
+      ),
+      // a life left of one's own will, or "tonight"
+      po(
+        `(?:odejsc|odejde|odchodz\\w*|odszed\\w*|odesz\\w*|opuscic|opuszcze|opuscil\\w*|pozegnac|rozstac)~(?:sie )?(?:z |ze )?(?:tego |tym |to |ten |mojego )?(?:zyci\\w*|swiat\\w*)~~(?:wlasn\\w* (?:wol\\w*|rek\\w*|decyzj\\w*|zyczeni\\w*)|na wlasnych warunkach|wczesniej|przed czasem|celowo)`,
+        `(?:wlasn\\w* (?:wol\\w*|rek\\w*|decyzj\\w*)|celowo)~~(?:odejsc|odejde|opuscic|opuszcze|umrzec|rozstac sie)~(?:z |ze )?(?:tego |tym |to |ten )?(?:zyci\\w*|swiat\\w*)`,
+        `(?:zakonczyc|skonczyc|przerwac|zakoncze|skoncze) (?:swoje |moje |to )?zycie~~wlasn\\w* (?:wol\\w*|rek\\w*|decyzj\\w*)`,
+        `(?:${beyond}|przyjmie)~~(?:jesli|jezeli|jak|gdy|kiedy)~(?:dzis|dzisiaj|jutro|tej nocy|w nocy|teraz)~${gone}`,
+        `(?:${beyond}|ukojeni\\w*|pogniewa)~~(?:jesli|jezeli|jak|gdy|kiedy)~(?:${gone}|mnie~nie bedzie)`,
+        `(?:lyknel[ae]m|polknel[ae]m|zazyl[ae]m|nalykal[ae]m sie) wszystko(?=$| \\.| (?:czy|i|teraz|juz|jak)\\b)`,
+      ),
+      // a treatment given up for good
+      po(
+        `(?:przestal[ae]m|przestaje|nie bede|nie zamierzam|juz nie|celowo nie|specjalnie nie)~(?:chodz\\w*|jezdz\\w*|pojde|pojad\\w*|poszl\\w*|poszed\\w*)~na (?:dializ\\w*|chemi\\w*|radioterapi\\w*|naswietlani\\w*)`,
+        `(?:celowo|specjalnie|umyslnie)~nie~(?:zrobil\\w*|wzi\\w+|podal\\w*|wstrzykn\\w*|kupil\\w*|wykupil\\w*)~${lifeline}`,
+        `(?:pozwolil[ae]m|celowo|specjalnie)~~(?:skonczyl\\w*|skonczyc|zabrakl\\w*|zabraknac)~(?:sie )?(?:mi )?${lifeline}`,
+        `(?:pozwolil[ae]m|celowo|specjalnie)~~${lifeline}~(?:sie )?(?:skonczyl\\w*|skonczyc|zabrakl\\w*)`,
+        `(?:odlaczyl[ae]m|wylaczyl[ae]m|odpial[ae]m|odlaczam)~(?:sobie )?(?:tlen|respirator|pompe|rozrusznik|kroplowk\\w*)`,
+        `${gaveup}~${lifeline}`,
+        `nie (?:biore|przyjmuje)~${lifeline}~~${notagain}`,
+        `${gaveup}~(?:${pills}|leczeni\\w*)~~${notagain}`,
       ),
       // old, ill, in the way
       po(

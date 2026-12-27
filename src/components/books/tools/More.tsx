@@ -1,10 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import type { Lang } from "../../../i18n";
 import type { ReaderCopy } from "../../../lib/reader/copy";
 import type { BookInfo } from "../../../lib/reader/reader.functions";
 import { pickVoice } from "../../../lib/reader/speech";
 import type { Turn } from "../../../lib/reader/turn";
 import type { ToolsCopy } from "../../../lib/reader/toolsCopy";
+import { BookApp } from "../app/BookApp";
 import { Files } from "../BookPage";
 
 /** What does not fit into the bar, by name. Loaded when "More" is opened for the first time. */
@@ -12,6 +14,7 @@ export function MorePanel({
   book,
   t,
   w,
+  lang,
   leftBook,
   notes,
   turn,
@@ -21,6 +24,7 @@ export function MorePanel({
   book: BookInfo;
   t: ReaderCopy;
   w: ToolsCopy;
+  lang: Lang;
   /** Time to the end of the book, in words. */
   leftBook: string;
   /** How many bookmarks and marked words there are. */
@@ -53,6 +57,7 @@ export function MorePanel({
           </Link>
         </li>
       </ul>
+      <BookApp lang={lang} look="more" />
       <h3>{t.files}</h3>
       <Files book={book.key} />
       <div className="rd-keys">

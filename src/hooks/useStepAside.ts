@@ -11,10 +11,11 @@ export function useStepAside(): boolean {
     const phone = window.matchMedia(PHONE);
     let from = window.scrollY;
     const onScroll = () => {
-      const to = window.scrollY;
-      const left = document.documentElement.scrollHeight - window.innerHeight - to;
-      setAside((now) => phone.matches && stepsAside({ from, to, left, now }));
-      from = to;
+      const move = { from, to: window.scrollY };
+      from = move.to;
+      const left = document.documentElement.scrollHeight - window.innerHeight - move.to;
+      // React may ask this later, when `from` is already that of the next move
+      setAside((now) => phone.matches && stepsAside({ ...move, left, now }));
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {

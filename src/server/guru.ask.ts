@@ -66,6 +66,7 @@ export async function answerQuestion(
 ): Promise<Outcome> {
   const system = guruSystem(k);
   const question = askText(ask, k);
+  const before = ask.earlier.map((turn) => turn.question);
   const silent = { start: () => {}, text: () => {} };
   const findChapters = async () => {
     const told = await askModel(whereOf(system, question), silent, gone, bill);
@@ -81,7 +82,7 @@ export async function answerQuestion(
   });
   const filtered = (told: Told) => told.finishReason === "content-filter";
   const nothing = (raw: string) => ({
-    ...readAnswer(raw, k, ask.question),
+    ...readAnswer(raw, k, ask.question, before),
     cut: false,
     filtered: filtered(first),
     raw,
@@ -100,7 +101,7 @@ export async function answerQuestion(
     {
       start: on.start,
       text: (soFar) => {
-        const paragraphs = readSoFar(soFar, k, ask.question);
+        const paragraphs = readSoFar(soFar, k, ask.question, before);
         const length = paragraphs.join("").length;
         if (length !== shown) on.text(paragraphs);
         shown = length;
@@ -111,7 +112,7 @@ export async function answerQuestion(
   );
   const add = (key: keyof Told["tokens"]) => first.tokens[key] + told.tokens[key];
   return {
-    ...readAnswer(told.text, k, ask.question),
+    ...readAnswer(told.text, k, ask.question, before),
     cut: told.finishReason !== "stop", // the limit, the filter, or a stream that ended early
     filtered: filtered(told),
     raw: told.text,

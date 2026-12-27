@@ -143,7 +143,7 @@ test("a change of page puts the focus where the reading goes on, and marks the f
   await page.locator(".rd-next").click();
   await expect(page.locator("h1")).toHaveText("What Is Consciousness?");
   await expect(page.locator("h1")).toBeFocused();
-  expect(await page.evaluate(() => window.scrollY)).toBeLessThan(5);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
 
   // capitals and accents do not matter: the book writes "samādhi" and "Samadhi"
   let sheet = await openContents(page);

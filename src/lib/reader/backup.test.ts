@@ -52,6 +52,9 @@ describe("bringing two devices together", () => {
     expect(all).toEqual([mine, { ...bare, note: "every morning" }, mark]);
     expect(mergeNotes(all, [mark, words])).toEqual(all);
   });
+  it("brings back what was deleted after the file was saved, as the panel says beside the button", () => {
+    expect(mergeNotes([words], [mark, words])).toEqual([words, mark]);
+  });
   it("goes on from the further place", () => {
     expect(furtherPlace(null, place)).toBe(place);
     expect(furtherPlace(place, null)).toBe(place);

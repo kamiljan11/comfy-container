@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { isFree, meets } from "./freeSpot";
+import { isFree, meets, wordsIn } from "./freeSpot";
 
 const box = (left: number, top: number, width: number, height: number) => ({
   left,
@@ -68,5 +68,16 @@ describe("isFree", () => {
     expect(isFree(SPOT, { contains: (el: unknown) => el === button } as unknown as Element)).toBe(
       true,
     );
+  });
+});
+
+describe("wordsIn", () => {
+  it("does not count a picture or the empty edge of a tile, but counts its label", () => {
+    page({ tag: "img", at: box(0, 0, 400, 800) });
+    expect(wordsIn(SPOT, nobody)).toHaveLength(0);
+    page({ tag: "a", at: box(0, 90, 400, 80), words: box(10, 110, 60, 20) });
+    expect(wordsIn(SPOT, nobody)).toHaveLength(0);
+    page({ tag: "a", at: box(0, 90, 400, 80), words: box(10, 110, 300, 20) });
+    expect(wordsIn(SPOT, nobody)).toHaveLength(1);
   });
 });
