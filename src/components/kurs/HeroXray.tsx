@@ -228,23 +228,20 @@ export function HeroXray({
       last = t;
       hold = window.setTimeout(() => {
         holding = true;
-        // only now: a touchmove that may stop the scroll makes the browser wait for it before every scroll
-        el.addEventListener("touchmove", touchMove, { passive: false });
         el.setAttribute("data-xray-hold", "");
         if (last) follow(last);
       }, HOLD_MS);
     };
-    // the finger has the lens: no scroll
     const touchMove = (e: TouchEvent) => {
       const t = e.touches[0];
       if (!t) return;
-      if (e.cancelable) e.preventDefault();
-      follow(t);
-    };
-    const touchCreep = (e: TouchEvent) => {
-      const t = e.touches[0];
-      if (!t || holding) return;
       last = t;
+      if (holding) {
+        // the finger has the lens: no scroll
+        if (e.cancelable) e.preventDefault();
+        follow(t);
+        return;
+      }
       if (start && Math.hypot(t.clientX - start.x, t.clientY - start.y) > HOLD_SLOP_PX) {
         window.clearTimeout(hold);
         start = null;
@@ -255,7 +252,6 @@ export function HeroXray({
       start = null;
       if (!holding) return;
       holding = false;
-      el.removeEventListener("touchmove", touchMove);
       el.removeAttribute("data-xray-hold");
     };
     // a held finger brings up the phone's own menu (copy, look up): not while it moves the lens
@@ -265,9 +261,12 @@ export function HeroXray({
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerleave", leave);
     el.addEventListener("click", click);
+    // only with the x-ray switched on by touch: a non-passive touchmove makes the browser wait for it before every
+    // scroll of the hero. Not later, at the hold itself: a browser may settle at the first touch whether the page can
+    // still stop that finger, and Safari is not tested here.
     if (touch) {
       el.addEventListener("touchstart", touchStart, { passive: true });
-      el.addEventListener("touchmove", touchCreep, { passive: true });
+      el.addEventListener("touchmove", touchMove, { passive: false });
       el.addEventListener("touchend", touchEnd);
       el.addEventListener("touchcancel", touchEnd);
       el.addEventListener("contextmenu", menu);
@@ -276,7 +275,6 @@ export function HeroXray({
       window.clearTimeout(hold);
       el.removeEventListener("touchstart", touchStart);
       el.removeEventListener("touchmove", touchMove);
-      el.removeEventListener("touchmove", touchCreep);
       el.removeEventListener("touchend", touchEnd);
       el.removeEventListener("touchcancel", touchEnd);
       el.removeEventListener("contextmenu", menu);

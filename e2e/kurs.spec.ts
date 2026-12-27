@@ -1089,6 +1089,8 @@ test.describe("phone", () => {
     // inside the hero, below the sticky header (the tap above scrolled the page to the switch)
     const y0 = Math.max(box.y, 0) + 250;
     await touch("touchStart", x0, y0);
+    // a real finger creeps a little before it rests
+    await touch("touchMove", x0 + 3, y0 + 2);
     await expect(hero).toHaveAttribute("data-xray-hold", "");
     // the ring shows the hold has taken the lens
     await expect(page.locator(".kurs-xray-ring")).toHaveCSS("border-top-width", "5px");

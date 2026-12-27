@@ -18,7 +18,7 @@ touched it, the top of the home page 97 %. Each effect was fine alone; together,
 2. **A CSS animation without an end stops off the screen by itself** (`src/lib/unseenMotion.ts`, mounted once in `__root.tsx`). It moves
    `transform` and `opacity` only. One that is hidden in another way (under the lens of `/kurs`) is paused in its own CSS.
 3. **Listeners for touch and wheel are passive.** One that has to stop a scroll is added only while it is needed: with the second finger on the
-   map, with the finger held on the x-ray.
+   map, while the x-ray is switched on.
 4. **What follows the scroll measures first and writes after, and moves layers instead of drawing.** A value written on every frame is not
    inherited (`@property --p`).
 5. **No `:has()` with an attribute or `:not()` in it.** Next to rules like `html:has(.page)` one of

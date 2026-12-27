@@ -70,7 +70,8 @@ export function ContentsBar({ c, lang, mode }: { c: Content; lang: Lang; mode: F
   const bar = useRef<HTMLDivElement>(null);
   const sheet = useRef<HTMLDialogElement>(null);
   const { part, fold } = usePlace(bar, mode === "phone");
-  useEffect(() => () => holdPage(false), []);
+  // a wider window (a turned tablet, an unfolded phone) takes the sheet away without a "close" event
+  useEffect(() => () => holdPage(false), [mode]);
   if (mode === "wide") return null;
 
   const partTitle = part >= 0 ? c.parts[part]?.title : undefined;
