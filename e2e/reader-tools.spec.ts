@@ -504,11 +504,14 @@ test.describe("reading aloud", () => {
     await expect(page.getByRole("button", { name: "Więcej narzędzi" })).toBeFocused();
   });
 
-  test("goes on into the next chapter, with its title", async ({ page }) => {
+  test("goes on into the next chapter, with its title, also in the middle of the whole book", async ({
+    page,
+  }) => {
     test.slow();
     await known(page);
     await voices(page, [{ lang: "en-US", localService: true }]);
     await start(page);
+    await expect(page.locator(".rd-chapter")).toHaveCount(22, { timeout: 30_000 });
     await page
       .locator("[data-here] .rd-b")
       .last()
@@ -522,6 +525,14 @@ test.describe("reading aloud", () => {
       .poll(async () => (await said(page)).map((s) => s.text), { timeout: 20_000 })
       .toContain("What Is Consciousness?");
     await expect(page).toHaveURL(/what-is-consciousness/);
+    // what is being read stands in the window
+    const seen = () =>
+      page.evaluate(() => {
+        const range = [...(CSS.highlights.get("rd-spoken") ?? [])][0] as Range | undefined;
+        const r = range?.getBoundingClientRect();
+        return !!r && r.top > 0 && r.top < innerHeight;
+      });
+    await expect.poll(seen).toBe(true);
   });
 
   test("is not offered without an English voice of the device itself", async ({ page }) => {

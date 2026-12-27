@@ -310,6 +310,52 @@ test.describe("the whole book on the page", () => {
     expect(await most).toBeLessThanOrEqual(2);
   });
 
+  /** Every chapter of the short book stands on the page. */
+  const whole = (page: Page) => expect.poll(() => chapters(page), { timeout: 30_000 }).toBe(22);
+
+  test("a word looked for opens at its place, and stays there when the book comes around it", async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    await open(page, LOWEST);
+    await whole(page);
+    await page.locator(".rd-tool-contents").click();
+    const sheet = page.getByRole("dialog", { name: "Spis treści" });
+    await sheet.getByRole("searchbox").fill("breathing");
+    await page.keyboard.press("Enter");
+    await sheet.locator(".rd-hits li a").last().click();
+    await expect(sheet).toBeHidden();
+    await expect.poll(() => at(page)).not.toBe(LOWEST);
+    const found = page.locator(":focus");
+    await expect(found).toContainText(/breathing/i);
+    const chapter = at(page);
+    const top = () => found.evaluate((el) => Math.round(el.getBoundingClientRect().top));
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    const before = await top();
+    await whole(page);
+    expect(Math.abs((await top()) - before)).toBeLessThanOrEqual(2);
+    await expect(found).toBeInViewport();
+    expect(at(page)).toBe(chapter);
+  });
+
+  test("without the net it goes up and down through the whole book", async ({ page, context }) => {
+    test.setTimeout(240_000);
+    await open(page, LOWEST);
+    // the book is on the device, and most of it not on the page yet
+    await expect
+      .poll(() => page.evaluate(() => caches.match("/ksiazki/-/short.json").then((r) => !!r)), {
+        timeout: 15_000,
+      })
+      .toBe(true);
+    await context.setOffline(true);
+    steady(await go(page, FLINGS, -1, HIGHEST));
+    await whole(page);
+    const next = (await page.locator(".rd-way-next").getAttribute("href"))!;
+    await page.keyboard.press("ArrowRight");
+    await expect.poll(() => new URL(page.url()).pathname).toBe(new URL(next, page.url()).pathname);
+    await whole(page);
+  });
+
   test("no rule of the reader restyles the page with every chapter", async ({ page }) => {
     await open(page, LOWEST);
     const costly = await page.evaluate(() => {
