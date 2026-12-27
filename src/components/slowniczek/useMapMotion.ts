@@ -191,8 +191,9 @@ function whenInView(el: Element, start: () => void): () => void {
  * Wires the motion of the word map (`lib/slowniczek/motion`, `motionLoop`, `mapPaint`) to the page:
  * the first breath when the reader reaches the map, the pull of a picked entry, dragging a point
  * with the mouse, and which point the mouse rests on. With "reduce motion" switched on nothing
- * moves, and nothing on a touch screen: there nobody can take a point by the mouse, and the first breath,
- * hundreds of points and their links drawn anew sixty times a second, came just as the finger scrolled to the map. On a slow device the web of links goes first, then the map's own motion (`createLoop`).
+ * moves, and nothing on a touch screen: the first breath, hundreds of points and their links drawn anew
+ * sixty times a second, came just as the finger scrolled to the map (ADR 0028). On a slow device the web
+ * of links goes first, then the map's own motion (`createLoop`).
  * The point under the mouse is reported either way. See ADR 0015 and 0017.
  */
 export function useMapMotion({ stage, svg, scroll, canvas }: Refs, options: Options) {

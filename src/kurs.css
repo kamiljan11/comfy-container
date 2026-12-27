@@ -2005,6 +2005,13 @@ html.lens-is-out .cursor-ptr {
 .kurs-hero:is([data-xray], [data-portal]) .kurs-xray-bug:not([data-caught]) {
   animation-play-state: running;
 }
+/* with a mouse they also crawl beside the lens while it is out, where they count as unseen (lib/unseenMotion.ts):
+   the hunt is for bugs on the move */
+@media (pointer: fine) {
+  .kurs-hero:is([data-xray], [data-portal]) .kurs-xray-bug:not([data-caught]) {
+    animation-play-state: running !important;
+  }
+}
 .kurs-xray-bug:nth-of-type(2n) {
   animation-duration: 9s, 0.45s;
   animation-direction: reverse, alternate;

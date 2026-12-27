@@ -5934,6 +5934,15 @@ header[id] {
   background: linear-gradient(90deg, var(--teal), var(--teal-2));
   will-change: transform;
 }
+/* elsewhere ReadingLine.tsx moves it */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .sl-prog-bar {
+      animation: read-grow linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
 
 /* ── Shared type ── */
 .sl-eyebrow {
