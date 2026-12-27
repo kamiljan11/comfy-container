@@ -560,7 +560,9 @@ test("under the lens five crawling bugs hide: catch them all, and Claudes dance"
   await expect(score).toHaveText("");
   const bugs = page.locator(".kurs-xray-bug");
   await expect(bugs).toHaveCount(5);
-  // they move: a bug is not where it was a second ago
+  // they move while the lens is out: a bug is not where it was a second ago
+  await page.mouse.move(hb!.x + 40, 260);
+  await expect(page.locator(".kurs-hero")).toHaveAttribute("data-xray", "");
   const first = await bugs.first().boundingBox();
   await page.waitForTimeout(1200);
   const later = await bugs.first().boundingBox();

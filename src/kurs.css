@@ -1454,6 +1454,15 @@ html:has(.kurs-page) .sf {
 .kurs-intro-gt {
   color: var(--ki-dim);
 }
+/* the same blinking under a second name: another name starts it anew, without a new element */
+@keyframes kurs-blink-again {
+  50% {
+    opacity: 0;
+  }
+}
+.kurs-bot-say[data-beat="1"] .kurs-intro-caret {
+  animation-name: kurs-blink-again;
+}
 .kurs-intro-caret {
   display: inline-block;
   width: 0.6em;
@@ -1963,7 +1972,7 @@ html[data-kurs-intro="skip"] .kurs-page[data-stage]:not([data-live]) .kurs-typed
 }
 /* one pointer under the lens: the crosshair; the page's drawn arrow (Cursor.tsx) trails a frame
    behind and showed as a second pointer. Over a link or button the lens shuts and the arrow is back. */
-body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
+html.lens-is-out .cursor-ptr {
   visibility: hidden;
 }
 .kurs-hero[data-xray]:not([data-lens-shut]) .kurs-xray-ring {
@@ -2212,9 +2221,10 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
   }
 }
 
-/* No :has() here for what changes while the page scrolls (data-lit, data-rewind, data-mood, :target): each such change
-   made the browser work out the style of the whole page anew. PageThread and ThreadBot mark the page and the robot
-   instead: data-end-lit (the thread is at the signup button), data-eater, data-riding. */
+/* No :has() with an attribute, :not() or a state in it: with one of those anywhere, the browser works out the style of
+   the whole page anew whenever an element comes or goes, or such an attribute changes (docs/adr/0028). The scripts mark
+   the page and the robot instead: data-end-lit (the thread is at the signup button), data-eater, data-riding,
+   data-filling (somebody writes in the form), html.lens-is-out. */
 /* ── the thread: one line down the page under the hero (PageThread, lib/threadRoute) ──
    It goes through the page's elements (data-thread in the markup): behind each card of a row, down
    through the program's level circles, into the author photo and back, and ends in the signup
@@ -3096,7 +3106,7 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
     transform: translateX(34px);
   }
   /* somebody is filling in the form: the field at the bottom belongs to them */
-  .kurs-page:has(.kurs-form :is(input[type="text"], input[type="email"]):focus) .kurs-bot {
+  .kurs-page[data-filling] .kurs-bot {
     visibility: hidden;
   }
   /* the dance around the button has its own room under it, not the sentence about the mail */

@@ -25,19 +25,19 @@ function RotatingWord({ lang }: { lang: Lang }) {
   const words = HERO_ROT[lang];
   const [i, setI] = useState(0);
   const place = useRef<HTMLElement>(null);
-  const count = words.length;
   useEffect(() => {
     setI(0);
     if (!place.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     return whileSeen(place.current, () => {
-      const id = setInterval(() => setI((p) => (p + 1) % count), 2400);
+      const id = setInterval(() => setI((p) => p + 1), 2400);
       return () => clearInterval(id);
     });
-  }, [lang, count]);
+  }, [lang]);
   return (
     <em className="hero-rot" ref={place}>
-      <span key={i} className="hero-rot-in">
-        {words[i]}
+      {/* not a new element for each word: when one comes or goes the browser may work out the whole page anew */}
+      <span data-beat={i % 2} className="hero-rot-in">
+        {words[i % words.length]}
       </span>
     </em>
   );

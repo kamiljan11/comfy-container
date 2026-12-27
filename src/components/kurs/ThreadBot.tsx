@@ -82,6 +82,8 @@ export function ThreadBot({
 }) {
   const [terminalGone, setTerminalGone] = useState(false);
   const [typed, setTyped] = useState(0);
+  /** 0, 1, 0, … a new line: its caret blinks anew (kurs.css) */
+  const [beat, setBeat] = useState(0);
   const [quiet, setQuiet] = useState(false);
 
   // Out of the terminal and back (lib/threadBot botOut): checked on scroll and now and then (the
@@ -223,6 +225,7 @@ export function ThreadBot({
       : LINGER_MS;
     setQuiet(false);
     setTyped(0);
+    setBeat((b) => 1 - b);
     // under a finger that moves the page it stops in the middle of the line and goes on after
     const end = whileSeen(el, () => {
       el.removeAttribute("data-hush");
@@ -264,9 +267,9 @@ export function ThreadBot({
       data-mood={mood ?? undefined}
       aria-hidden="true"
     >
-      {/* keyed: a bubble is as wide as its line from the first letter (data-rest holds the place of what is
-          not typed yet) and a new line is a new bubble, so nothing on the screen shifts while it types */}
-      <p className="kurs-bot-say" key={text}>
+      {/* a bubble is as wide as its line from the first letter (data-rest holds the place of what is not typed yet),
+          so nothing on the screen shifts while it types */}
+      <p className="kurs-bot-say" data-beat={beat}>
         <span className="kurs-intro-gt">&gt;</span> {text.slice(0, typed)}
         <span className="kurs-intro-caret" />
         <span className="kurs-bot-rest" data-rest={text.slice(typed)} />

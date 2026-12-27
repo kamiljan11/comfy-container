@@ -1,5 +1,8 @@
 @import "tailwindcss" source(none);
 @source "../src";
+/* The kit of ready parts that no page uses. Its classes brought rules with :has([attribute]) into every page, and one
+   such rule makes the browser work out the style of the whole page anew each time an element comes or goes. */
+@source not "../src/components/ui";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));

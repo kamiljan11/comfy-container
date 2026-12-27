@@ -21,7 +21,11 @@ touched it, the top of the home page 97 %. Each effect was fine alone; together,
    map, with the finger held on the x-ray.
 4. **What follows the scroll measures first and writes after, and moves layers instead of drawing.** A value written on every frame is not
    inherited (`@property --p`).
-5. **On a touch screen (`pointer: coarse`) what costs more than it gives is a still picture**: the net and the glow behind the title of the
+5. **No `:has()` with an attribute, `:not()` or a state in it, in the CSS that every page loads.** Next to rules like `html:has(.page)` one of
+   those makes the browser work out the style of the whole page anew whenever an element comes or goes (measured: 885 elements at each new
+   word in the title of the home page, 1065 at each line of the robot on `/kurs`, up to 150 ms on a slow phone). A script marks the page
+   instead. What runs in a loop changes a text or an attribute, not elements.
+6. **On a touch screen (`pointer: coarse`) what costs more than it gives is a still picture**: the net and the glow behind the title of the
    home page, the glass of the header, the grain, the lines in the drawings, the breath of the word map. On a computer nothing changes.
 
 `e2e/finger.mobile.spec.ts` holds this on every page of the sitemap: no listener that may stop a scroll, no endless animation off the

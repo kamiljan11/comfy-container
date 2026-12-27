@@ -290,6 +290,25 @@ export function HeroXray({
     };
   }, [area, enabled, touch]);
 
+  // the page's drawn arrow hides while the lens is out (kurs.css)
+  useEffect(() => {
+    const el = area.current;
+    if (!el) return;
+    const root = document.documentElement.classList;
+    const look = () => {
+      root.toggle(
+        "lens-is-out",
+        el.hasAttribute("data-xray") && !el.hasAttribute("data-lens-shut"),
+      );
+    };
+    const marks = new MutationObserver(look);
+    marks.observe(el, { attributes: true, attributeFilter: ["data-xray", "data-lens-shut"] });
+    return () => {
+      marks.disconnect();
+      root.remove("lens-is-out");
+    };
+  }, [area]);
+
   // The blueprint: a copy of the hero's own markup, laid over it exactly, each element tagged
   // (xrLabel); the terminal swapped for its bytes (xxd). Built when the lens comes out, measured then.
   const blueprint = useRef<HTMLDivElement>(null);

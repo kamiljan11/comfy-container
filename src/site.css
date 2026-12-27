@@ -456,7 +456,23 @@ section {
   animation: rot-in 0.55s var(--ease-expo) both;
   will-change: transform, opacity, filter;
 }
+/* the same way in under a second name: another name starts it anew for the next word */
+.hero-rot-in[data-beat="1"] {
+  animation-name: rot-in-again;
+}
 @keyframes rot-in {
+  from {
+    transform: translateY(0.4em);
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+@keyframes rot-in-again {
   from {
     transform: translateY(0.4em);
     opacity: 0;
@@ -9703,7 +9719,8 @@ header[id] {
   .toc-sheet::backdrop {
     background: rgba(4, 12, 20, 0.62);
   }
-  html:has(.toc-sheet[open]) {
+  /* set by ContentsBar.tsx, not html:has([open]): see the note on :has() in docs/adr/0028 */
+  html.toc-is-open {
     overflow: hidden;
   }
   .toc-head {
@@ -11807,6 +11824,9 @@ svg[data-unseen] * {
     animation-name: rot-in-plain;
     will-change: auto;
   }
+  .hero-rot-in[data-beat="1"] {
+    animation-name: rot-in-plain-again;
+  }
   /* a drawing whose lines run is painted anew sixty times a second: here the lines stand */
   .ill-flow {
     animation: none;
@@ -11829,6 +11849,12 @@ svg[data-unseen] * {
   }
 }
 @keyframes rot-in-plain {
+  from {
+    transform: translateY(0.4em);
+    opacity: 0;
+  }
+}
+@keyframes rot-in-plain-again {
   from {
     transform: translateY(0.4em);
     opacity: 0;
