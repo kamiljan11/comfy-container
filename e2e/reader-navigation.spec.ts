@@ -184,6 +184,16 @@ test.describe("on a laptop", () => {
         ),
       )
       .toBeLessThan(3);
+    // in the contents at the side the two keys are for that list
+    const list = page.locator(".rd-side-list");
+    await list.locator("a").first().focus();
+    const far = await readDown(page);
+    await page.keyboard.press("End");
+    await expect
+      .poll(() => list.evaluate((l) => l.scrollHeight - l.clientHeight - l.scrollTop))
+      .toBeLessThan(3);
+    expect(Math.abs((await readDown(page)) - far)).toBeLessThan(3);
+    await list.evaluate(() => (document.activeElement as HTMLElement).blur());
     await page.keyboard.press("Home");
     await expectAtItsStart(page);
     await expect(title(page)).toHaveText("What Is Spirituality?");
