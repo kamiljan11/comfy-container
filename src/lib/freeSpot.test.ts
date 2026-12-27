@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { holdsWords, isFree, meets } from "./freeSpot";
+import { isFree, meets, wordsIn } from "./freeSpot";
 
 const box = (left: number, top: number, width: number, height: number) => ({
   left,
@@ -24,7 +24,6 @@ function page(...items: Fake[]) {
   const els = items.map((f) => ({
     f,
     matches: (list: string) => list.split(", ").includes(f.tag),
-    closest: () => ({}),
     childNodes: f.words ? [{ nodeType: 3, textContent: "words", words: f.words }] : [],
   }));
   vi.stubGlobal("Node", { TEXT_NODE: 3 });
@@ -72,13 +71,13 @@ describe("isFree", () => {
   });
 });
 
-describe("holdsWords", () => {
+describe("wordsIn", () => {
   it("does not count a picture or the empty edge of a tile, but counts its label", () => {
     page({ tag: "img", at: box(0, 0, 400, 800) });
-    expect(holdsWords(SPOT, nobody)).toBe(false);
+    expect(wordsIn(SPOT, nobody)).toHaveLength(0);
     page({ tag: "a", at: box(0, 90, 400, 80), words: box(10, 110, 60, 20) });
-    expect(holdsWords(SPOT, nobody)).toBe(false);
+    expect(wordsIn(SPOT, nobody)).toHaveLength(0);
     page({ tag: "a", at: box(0, 90, 400, 80), words: box(10, 110, 300, 20) });
-    expect(holdsWords(SPOT, nobody)).toBe(true);
+    expect(wordsIn(SPOT, nobody)).toHaveLength(1);
   });
 });

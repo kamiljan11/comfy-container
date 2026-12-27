@@ -653,29 +653,39 @@ const scrollBy = async (page: Page, by: number, times: number) => {
     await page.waitForTimeout(60);
   }
 };
-/** Words that lie under the button, labels of buttons and links among them. */
-const underneath = (page: Page) =>
-  page.evaluate(() => {
-    const button = document.querySelector(".guru-corner")?.getBoundingClientRect();
-    if (!button || button.top >= window.innerHeight) return [];
-    const meets = (r: DOMRect) =>
-      r.right > button.left &&
-      r.left < button.right &&
-      r.bottom > button.top &&
-      r.top < button.bottom;
-    return [...document.querySelectorAll("main *, .sf *")]
-      .filter((el) => {
-        if (!el.checkVisibility()) return false; // a list of the footer that is folded
-        if (el.getBoundingClientRect().width <= 1) return false; // words for a screen reader only
-        const words = document.createRange();
-        return [...el.childNodes].some((n) => {
-          if (n.nodeType !== Node.TEXT_NODE || !n.textContent?.trim()) return false;
-          words.selectNodeContents(n);
-          return [...words.getClientRects()].some(meets);
-        });
-      })
-      .map((el) => el.textContent?.trim().slice(0, 60));
-  });
+/** Words at the place of the button on a phone, whether it is there or stands aside; labels of buttons and links
+ *  among them. `around`: so many pixels more on every side. */
+const wordsAtItsPlace = (page: Page, around = 0, within = "main *, .sf *") =>
+  page.evaluate(
+    ([more, where]) => {
+      const right = document.documentElement.clientWidth - 20 + more;
+      const bottom = window.innerHeight - 20 + more;
+      const size = 56 + 2 * more;
+      const meets = (r: DOMRect) =>
+        r.right > right - size && r.left < right && r.bottom > bottom - size && r.top < bottom;
+      return [...document.querySelectorAll(where)]
+        .filter((el) => {
+          if (!el.checkVisibility()) return false; // a list of the footer that is folded
+          if (el.getBoundingClientRect().width <= 1) return false; // words for a screen reader only
+          const words = document.createRange();
+          return [...el.childNodes].some((n) => {
+            if (n.nodeType !== Node.TEXT_NODE || !n.textContent?.trim()) return false;
+            words.selectNodeContents(n);
+            return [...words.getClientRects()].some(meets);
+          });
+        })
+        .map((el) => el.textContent?.trim().slice(0, 60));
+    },
+    [around, within] as const,
+  );
+/** At a rest the button is there and covers no word, or a word is what keeps it away. */
+async function standsRight(page: Page, when: string, within?: string): Promise<boolean> {
+  const there = await inWindow(page);
+  if (there) expect(await wordsAtItsPlace(page, 0, within), when).toEqual([]);
+  // the page asks every 12 pixels, so a word this near may or may not count
+  else expect((await wordsAtItsPlace(page, 12, within)).length, when).toBeGreaterThan(0);
+  return there;
+}
 
 for (const path of ["/ksiazki", "/ksiazki/short", "/ksiazki/full"])
   test.describe(`the button in the corner of ${path}`, () => {
@@ -711,20 +721,36 @@ for (const path of ["/ksiazki", "/ksiazki/short", "/ksiazki/full"])
           await page.evaluate(() => document.fonts.ready);
           await page.waitForTimeout(600);
           await expect(corner(page)).toBeInViewport({ ratio: 1 });
-          expect(await underneath(page)).toEqual([]);
+          expect(await wordsAtItsPlace(page)).toEqual([]);
         });
 
     test("covers no word at a rest while reading down, or at the end", async ({ page }) => {
       await page.goto(path);
       await expect(corner(page)).toBeVisible();
-      for (let stop = 0; stop < 5; stop++) {
-        await scrollBy(page, 170, 3);
+      let there = 0;
+      for (let stop = 0; stop < 8; stop++) {
+        await scrollBy(page, 130, 3);
         await page.waitForTimeout(900);
-        expect(await underneath(page), `rest ${stop}`).toEqual([]);
+        if (await standsRight(page, `rest ${stop}`)) there++;
       }
+      expect(there).toBeGreaterThan(0);
       await toEnd(page);
       expect(await inWindow(page)).toBe(true);
-      expect(await underneath(page)).toEqual([]);
+      expect(await wordsAtItsPlace(page)).toEqual([]);
+    });
+
+    test("is back when the window closes, though the screen was turned meanwhile", async ({
+      page,
+    }) => {
+      await page.goto(path);
+      await corner(page).tap();
+      const dialog = page.getByRole("dialog", { name: "Guru" });
+      await expect(dialog).toBeVisible();
+      await page.setViewportSize({ width: 430, height: 932 });
+      await page.waitForTimeout(500);
+      await dialog.getByRole("button", { name: "Zamknij" }).first().tap();
+      await expect(dialog).toBeHidden();
+      await expect(corner(page)).toBeInViewport({ ratio: 1, timeout: 1_000 });
     });
 
     test("comes back for whoever scrolls up", async ({ page }) => {
@@ -739,7 +765,8 @@ for (const path of ["/ksiazki", "/ksiazki/short", "/ksiazki/full"])
       await page.goto(path);
       await expect(corner(page)).toBeVisible();
       const card = page.locator(".book-app");
-      for (const part of [0.2, 0.5, 0.8]) {
+      let kept = 0;
+      for (const part of [0.2, 0.35, 0.5, 0.65, 0.8]) {
         await card.evaluate((el, at) => {
           const { top, height } = el.getBoundingClientRect();
           // this part of the card at the height of the button, reached on the way up
@@ -747,8 +774,9 @@ for (const path of ["/ksiazki", "/ksiazki/short", "/ksiazki/full"])
         }, part);
         await scrollBy(page, -30, 2);
         await page.waitForTimeout(700);
-        expect(await underneath(page), `at ${part}`).toEqual([]);
+        if (!(await standsRight(page, `at ${part}`, ".book-app *"))) kept++;
       }
+      expect(kept).toBeGreaterThan(0);
     });
   });
 

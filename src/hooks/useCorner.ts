@@ -1,5 +1,5 @@
 import { useEffect, useState, type RefObject } from "react";
-import { holdsWords } from "../lib/freeSpot";
+import { wordsIn } from "../lib/freeSpot";
 import { useStepAside } from "./useStepAside";
 
 /** So long after the last move the page stands still. */
@@ -16,6 +16,10 @@ function placeOf(el: HTMLElement): DOMRect {
   return new DOMRect(right - width, bottom - height, width, height);
 }
 
+type Spot = Record<"first" | "still" | "words" | "kept", boolean>;
+const same = (a: Spot, b: Spot): boolean =>
+  a.first === b.first && a.still === b.still && a.words === b.words && a.kept === b.kept;
+
 /**
  * Whether a round button in the corner stands aside. It is there from the first moment on (Kamil, 26.12.2026:
  * it belongs in the corner), and the pages of the books keep that corner of the first screen free of words. Aside
@@ -23,22 +27,28 @@ function placeOf(el: HTMLElement): DOMRect {
  *   - on the first screen and at a rest while reading down, when it would cover a word;
  *   - from the words in `keepFree` wherever the page stops, also on the way up.
  */
-export function useCorner(button: RefObject<HTMLElement | null>, keepFree: string): boolean {
+export function useCorner(
+  button: RefObject<HTMLElement | null>,
+  { keepFree, open }: { keepFree: string; open: boolean },
+): boolean {
   const down = useStepAside();
   const [spot, setSpot] = useState({ first: true, still: true, words: false, kept: false });
   useEffect(() => {
+    // an open window has words of its own over the corner; once it is closed the page is looked at anew
+    if (open) return;
     let frame = 0;
     let timer = 0;
     const look = (still: boolean) => {
       const el = button.current;
       if (!el) return;
-      const place = placeOf(el);
-      setSpot({
+      const words = wordsIn(placeOf(el), el);
+      const seen = {
         first: window.scrollY < FIRST,
         still,
-        words: holdsWords(place, el),
-        kept: holdsWords(place, el, keepFree),
-      });
+        words: words.length > 0,
+        kept: words.some((word) => word.closest(keepFree)),
+      };
+      setSpot((old) => (same(old, seen) ? old : seen));
     };
     const soon = () => {
       frame ||= requestAnimationFrame(() => {
@@ -49,6 +59,7 @@ export function useCorner(button: RefObject<HTMLElement | null>, keepFree: strin
       timer = window.setTimeout(() => look(true), STILL_MS);
     };
     look(true);
+    timer = window.setTimeout(() => look(true), STILL_MS); // a window that is closing may still be there
     // pictures, letters and the install card come after the first look
     const grown = new ResizeObserver(() => look(true));
     grown.observe(document.body);
@@ -61,7 +72,7 @@ export function useCorner(button: RefObject<HTMLElement | null>, keepFree: strin
       window.removeEventListener("scroll", soon);
       window.removeEventListener("resize", soon);
     };
-  }, [button, keepFree]);
+  }, [button, keepFree, open]);
   if (spot.kept) return true;
   if (down) return !spot.still || spot.words;
   return spot.first && spot.words;

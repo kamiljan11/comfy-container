@@ -31,7 +31,6 @@ function lyingIn(area: Box, except: Element): Element[] {
 export const isFree = (area: Box, except: Element): boolean =>
   lyingIn(area, except).every((el) => !el.matches(SOLID) && !hasWordsIn(el, area));
 
-/** Whether it holds words, the label of a control among them; only words of `within` when that is given. A
- *  picture or the empty edge of a tile are none. */
-export const holdsWords = (area: Box, except: Element, within = "*"): boolean =>
-  lyingIn(area, except).some((el) => el.closest(within) && hasWordsIn(el, area));
+/** What has words in it, the label of a control among them. A picture or the empty edge of a tile have none. */
+export const wordsIn = (area: Box, except: Element): Element[] =>
+  lyingIn(area, except).filter((el) => hasWordsIn(el, area));

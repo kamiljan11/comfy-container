@@ -22,7 +22,7 @@ function Corner({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const words = useRef<HTMLButtonElement>(null);
-  const aside = useCorner(button, FREE);
+  const aside = useCorner(button, { keepFree: FREE, open });
   const hint = useChatHint(words, { open, aside, of: "guru" });
   const t = GURU_COPY[lang];
   const show = () => setOpen(true);
