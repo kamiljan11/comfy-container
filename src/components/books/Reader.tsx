@@ -7,7 +7,7 @@ import type { ReaderPage } from "../../lib/reader/pages";
 import type { BookInfo } from "../../lib/reader/reader.functions";
 import { allowVoice } from "../../lib/reader/speech";
 import { TOOLS_COPY } from "../../lib/reader/toolsCopy";
-import { EARLY_SCRIPT, LOOK_SCRIPT, SIZE_STEPS } from "../../lib/reader/storage";
+import { EARLY_SCRIPT, FIRST_LOOK, LOOK_SCRIPT, SIZE_STEPS } from "../../lib/reader/storage";
 import { useAppLinks } from "./app/useAppLinks";
 import { usePack } from "./app/usePack";
 import { Chapter } from "./Chapter";
@@ -46,7 +46,9 @@ import { Way } from "./tools/Way";
 
 /** The book to read: chapters that follow each other while one scrolls, tools at the thumb, nothing that
  *  turns by accident. Without JavaScript the text, the contents link and next/previous still work. */
-export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
+export function Reader({ book: latest, page }: { book: BookInfo; page: ReaderPage }) {
+  // every chapter brings the same book as another object: kept, or all of them would be drawn anew with each
+  const [book] = useState(latest);
   const [lang, toggleLang] = usePageLang();
   const t = READER_COPY[lang];
   const w = TOOLS_COPY[lang];
@@ -76,7 +78,15 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
   const { away: isAway, goBack, stay } = useReturn(root);
   const [turn, setTurn] = useTurn();
   const lost = useRef((_id: string) => {});
-  const { open, entered, lookNow, before } = useFlow(root, book, page, turn === "pages", lost);
+  const layout = `${prefs.size} ${prefs.spacing} ${prefs.face} ${prefs.side} ${lang}`;
+  const { open, entered, lookNow, before } = useFlow({
+    root,
+    book,
+    page,
+    paged: turn === "pages",
+    layout,
+    lost,
+  });
   const { notice, say, hold } = useNotice();
   const notLoaded = () => {
     setSheet(null);
@@ -135,7 +145,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
   } = usePages({
     root,
     wanted: turn === "pages",
-    layout: `${prefs.size} ${prefs.spacing} ${prefs.face} ${prefs.side} ${lang}`,
+    layout,
     chapters: open.map((p) => p.id).join(),
     order,
     onMissing: (id) => askAgain.current(id),
@@ -235,7 +245,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
 
   return (
     <div
-      className="rd rd-reading"
+      className={`rd rd-reading rd-alone ${FIRST_LOOK}`}
       data-bars={bars ? "on" : "off"}
       ref={root}
       onClickCapture={onLink}
@@ -249,8 +259,16 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
       {side}
       <main onClick={onTap}>
         {paged && <Covers />}
-        {open.map((p) => (
-          <Chapter key={p.id} book={book} page={p} t={t} here={p.id === page.id} body={body} />
+        {open.map((p, i) => (
+          <Chapter
+            key={p.id}
+            book={book}
+            page={p}
+            t={t}
+            here={p.id === page.id}
+            last={i === open.length - 1}
+            body={body}
+          />
         ))}
       </main>
       {paged && <SideArrow to="prev" onStep={step} />}

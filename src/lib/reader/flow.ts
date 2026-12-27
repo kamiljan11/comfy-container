@@ -30,12 +30,6 @@ export const pagedSpan = (at: number, last: number): Span => ({
   to: Math.min(last, at + 1),
 });
 
-/** Chapters that may stay, once the text rests: one before the one being read (never above the page the
- *  reader opened, `origin`), and at most two after it. */
-export function restingSpan(span: Span, at: number, origin: number): Span {
-  return { from: Math.min(at, Math.max(origin, at - 1)), to: Math.min(span.to, at + 2) };
-}
-
 /** Words that may still be missing when a page counts as read: the last line may touch the bar. */
 const LAST_WORDS = 20;
 

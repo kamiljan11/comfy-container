@@ -221,6 +221,7 @@ function ListView({
             <li
               key={i}
               id={block.entries && id ? `${id}-${i + 1}` : undefined}
+              data-entry={block.entries ? i + 1 : undefined}
               className={itemClass(item, sign !== null, i === block.items.length - 1)}
             >
               {sign && <Mark name={sign} silent={sign === "think"} />}

@@ -110,19 +110,18 @@ export async function newBoundedContext(
 
 export const test = base.extend<{
   boundedFonts: void;
-  /** How the books are read (ADR 0026). Pages is what a visitor gets; the tests written for the text that
-   *  scrolls ask for that. */
+  /** How the books are read (ADR 0026). A visitor gets the text that scrolls; "pages" = he has chosen them. */
   turn: "pages" | "scroll";
   chosenTurn: void;
 }>({
   turn: ["scroll", { option: true }],
   chosenTurn: [
     async ({ context, turn }, use) => {
-      if (turn === "scroll")
+      if (turn === "pages")
         await context.addInitScript(() => {
           try {
             if (!localStorage.getItem("kj-reader-turn"))
-              localStorage.setItem("kj-reader-turn", "scroll");
+              localStorage.setItem("kj-reader-turn", "pages");
           } catch {
             // a page without storage of its own (about:blank)
           }

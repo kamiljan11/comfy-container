@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { textTop } from "../line";
 
 const KEY = "kj-reader-hint";
 /** Whoever has read on this far (in windows) has seen the hint or does not need it. */
@@ -32,9 +33,9 @@ export function useHint(
   useEffect(() => setHint(!wasShown()), []);
   useEffect(() => {
     if (!hint || leaf !== null) return;
-    const from = window.scrollY;
+    const from = textTop();
     const onScroll = () => {
-      if (Math.abs(window.scrollY - from) > window.innerHeight * SEEN_AFTER) away();
+      if (Math.abs(textTop() - from) > window.innerHeight * SEEN_AFTER) away();
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);

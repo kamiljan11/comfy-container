@@ -2,6 +2,7 @@
 // lost net, a contents panel under its own list, large letters, a silent change of page, colour alone.
 import type { Page } from "@playwright/test";
 import { expect, newBoundedContext, test } from "./fixtures";
+import { expectAtItsStart, readDown } from "./readerPlace";
 
 const SECOND = "/ksiazki/short/what-is-spirituality";
 const LATER = "/ksiazki/short/develop-formal-spiritual-practice";
@@ -42,7 +43,7 @@ test.describe("without the net", () => {
       .toBe(true);
     await context.setOffline(true);
 
-    await page.locator(".rd-next").click();
+    await page.locator(".rd-way-next").click();
     await expect(title(page)).toHaveText("What Is Consciousness?");
     let sheet = await openContents(page);
     await sheet.getByRole("link", { name: /Activation Sessions/ }).click();
@@ -56,8 +57,8 @@ test.describe("without the net", () => {
 
     await page.goto(SECOND);
     await expect(title(page)).toHaveText("What Is Spirituality?");
-    await expect(page.locator(".rd-body")).toBeVisible();
-    await page.locator(".rd-next").click();
+    await expect(page.locator("[data-here] .rd-body")).toBeVisible();
+    await page.locator(".rd-way-next").click();
     await expect(title(page)).toHaveText("What Is Consciousness?");
   });
 
@@ -73,7 +74,7 @@ test.describe("without the net", () => {
     await page.locator(".rd-next").click();
     await expect(page.getByText(/^No connection\./)).toBeVisible();
     await expect(title(page)).toHaveText("What Is Spirituality?");
-    await expect(page.locator(".rd-body")).toBeVisible();
+    await expect(page.locator("[data-here] .rd-body")).toBeVisible();
 
     await page.unroute(/_serverFn/);
     await context.setOffline(false);
@@ -140,10 +141,10 @@ test("a change of page puts the focus where the reading goes on, and marks the f
   page,
 }) => {
   await page.goto(SECOND);
-  await page.locator(".rd-next").click();
-  await expect(page.locator("h1")).toHaveText("What Is Consciousness?");
-  await expect(page.locator("h1")).toBeFocused();
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
+  await page.locator(".rd-way-next").click();
+  await expect(title(page)).toHaveText("What Is Consciousness?");
+  await expect(title(page)).toBeFocused();
+  await expectAtItsStart(page);
 
   // capitals and accents do not matter: the book writes "samādhi" and "Samadhi"
   let sheet = await openContents(page);
@@ -169,11 +170,11 @@ test("a change of page puts the focus where the reading goes on, and marks the f
   await expect.poll(marked).toContain("breathing");
 
   // the place before it stands with the drawing, in the same chapter: no new page, still an answer
-  const second = await page.evaluate(() => window.scrollY);
+  const second = await readDown(page);
   sheet = await openContents(page);
   await count("breathing");
   await sheet.locator("li a", { hasText: "breathing" }).nth(1).click();
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(second);
+  await expect.poll(() => readDown(page)).toBeLessThan(second);
   await expect.poll(focus).toMatch(/breathing/i);
   expect(await top()).toBeGreaterThanOrEqual(0);
   expect(await top()).toBeLessThan(500);
@@ -252,7 +253,7 @@ test("a long word breaks with a hyphen, never leaving a letter or two alone", as
   await page.evaluate(() => document.fonts.ready);
   const rags = await page.evaluate(() => {
     const out: string[] = [];
-    const walk = document.createTreeWalker(document.querySelector(".rd-body")!, 4);
+    const walk = document.createTreeWalker(document.querySelector("[data-here] .rd-body")!, 4);
     for (let n = walk.nextNode(); n; n = walk.nextNode()) {
       for (const m of n.nodeValue!.matchAll(/\p{L}{4,}/gu)) {
         const range = document.createRange();
@@ -341,7 +342,9 @@ test("the author's signs are seen everywhere and read out only where they say so
   await expect(page.locator(".rd-mark-think").first()).toBeVisible();
   await expect(page.getByRole("img", { name: "Think" })).toHaveCount(0);
   await page.goto("/ksiazki/full/what-is-the-essence-of-suffering");
-  await expect(page.getByRole("heading", { name: "Reflection", exact: true })).toHaveCount(2);
+  await expect(
+    page.locator("[data-here]").getByRole("heading", { name: "Reflection", exact: true }),
+  ).toHaveCount(2);
   // here the author explains them
   await page.goto("/ksiazki/full/opening");
   await expect(page.getByRole("img", { name: "Think" }).first()).toBeAttached();
@@ -349,9 +352,11 @@ test("the author's signs are seen everywhere and read out only where they say so
 
 test("a mail address in the text can be tapped, and a long list has headings", async ({ page }) => {
   await page.goto("/ksiazki/short/the-practical-spiritual-path");
-  await expect(page.locator('.rd-body a[href="mailto:hello@kamiljan.com"]')).toHaveCount(2);
+  await expect(
+    page.locator('[data-here] .rd-body a[href="mailto:hello@kamiljan.com"]'),
+  ).toHaveCount(2);
   await page.goto("/ksiazki/full/cultivate-spiritual-sensitivity");
-  await expect(page.locator(".rd-body :is(h2, h3).rd-head")).toHaveCount(64);
+  await expect(page.locator("[data-here] .rd-body :is(h2, h3).rd-head")).toHaveCount(64);
 });
 
 test("steps count on after a paragraph, and a permission stands under its caption", async ({

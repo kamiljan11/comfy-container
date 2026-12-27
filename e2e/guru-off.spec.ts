@@ -7,6 +7,6 @@ for (const path of ["/ksiazki", "/ksiazki/short", "/ksiazki/short/what-is-consci
     const opened = page.waitForResponse((r) => r.url().includes("_serverFn"));
     await page.goto(path);
     await opened;
-    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator("h1").first()).toBeVisible();
     await expect(page.getByText(/Guru/)).toHaveCount(0);
   });

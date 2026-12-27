@@ -2,6 +2,7 @@
 // other things an e-book needs"; the size was there, but behind a small "Aa" he did not find.
 import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
+import { readDown } from "./readerPlace";
 
 const CHAPTER = "/ksiazki/short/what-is-spirituality";
 const PHONE = { width: 390, height: 844 };
@@ -87,6 +88,9 @@ test("the first visit is told about the bar once, and never again", async ({ pag
   const hint = page.locator(".rd-hint");
   await start(page);
   await expect(hint).toContainText("Na dole są narzędzia");
+  await expect(hint).toContainText("Książkę przewijasz w dół i w górę jak jedną długą stronę.");
+  await expect(page.locator(".rd-switch button").first()).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".rd-switch button")).toHaveText(["Przewijanie", "Kartki"]);
   await hint.getByRole("button", { name: "Rozumiem" }).click();
   await expect(hint).toHaveCount(0);
   await page.reload();
@@ -240,7 +244,7 @@ test.describe("auto-scroll", () => {
   const begin = (page: Page) =>
     page.getByRole("button", { name: "Przewijaj tekst automatycznie" }).click();
   const strip = (page: Page) => page.getByRole("group", { name: "Przewijanie samo" });
-  const y = (page: Page) => page.evaluate(() => window.scrollY);
+  const y = readDown;
   /** Pixels in the next `ms` milliseconds. */
   const passed = async (page: Page, ms: number) => {
     const from = await y(page);

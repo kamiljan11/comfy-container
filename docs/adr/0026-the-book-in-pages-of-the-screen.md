@@ -1,13 +1,16 @@
 # 0026 — The book in pages of the size of the screen
 
 - Status: proposed
-- Date: 2026-12-25
+- Date: 2026-12-25; since 2026-12-27 pages are the second way, chosen in the switch
 - Extends: 0022 (one text), 0023 (tools)
 
 ## Context
 
 Kamil, 25.12.2026: "there should be the navigation, so that the pages go in turn, or back". Pages become the normal way to
 read, scrolling the second one. He also asked for calm: no curl, no slide.
+
+On 27.12.2026, with the book live, he took this back: the book should scroll without an end, "not such jumping". Scrolling is the
+normal way since then (0022), and pages stay for whoever chooses them.
 
 ## Decision
 
@@ -22,7 +25,8 @@ read, scrolling the second one. He also asked for calm: no curl, no slide.
 - The first thing on a page is remembered (`Anchor`); after a change of the letters, the window or the faces the page around it is
   shown. It changes only when the reader turns a page, so making letters larger and smaller again leads back.
 - The size of a page does not depend on whether the bars are shown.
-- Pages are the default; the choice is `kj-reader-turn` in `localStorage`, and the switch stands in the line at the top. The server
+- Scrolling is the default and stands first in the switch in the line at the top; the choice is `kj-reader-turn` in `localStorage`, and
+  whoever has chosen the pages keeps them. The server
   sends the text that scrolls, so nothing changes without JavaScript. In a window too low for a page (zoom of 400 %) it scrolls too.
 - **"Back" and "Next" are always there** (`useSteps.ts`), in the bar, in both ways of reading, also when a tap has hidden the tools. In the
   text that scrolls they move it by a screen. The first page of a book leads back to its title page, the last one to the panel of the end
@@ -43,8 +47,8 @@ read, scrolling the second one. He also asked for calm: no curl, no slide.
 
 - Whoever asks what is in sight asks `edgeOf()`, not the height of the window.
 - Text under a cover is still text for a screen reader, which reads on without pages; the focus of a keyboard brings its page.
-- Tests: `leaf.test.ts` (the rule), `e2e/reader-pages.spec.ts` (every page of the short book, both ways, sizes, speed). The other reader
-  specs ask for scrolling (`turn` in `e2e/fixtures.ts`).
+- Tests: `leaf.test.ts` (the rule), `e2e/reader-pages.spec.ts` (every page of the short book, both ways, sizes, speed). They ask for
+  pages (`turn` in `e2e/fixtures.ts`); the other reader specs read as a visitor does, by scrolling.
 - "Next" on the last page of a chapter that is followed by one still on its way says so at once, and says that there is no net when it does
   not come (`useMissing.ts`); the page turns by itself as soon as the chapter is there.
 - Enlarged with two fingers, one finger moves the page about and turns nothing.
@@ -52,4 +56,4 @@ read, scrolling the second one. He also asked for calm: no curl, no slide.
   lines) should give its five sheets and the strips over the bar to components of their own; `usePages()` (340) should leave
   taps, keys, wheel and swipes to a hook beside it and keep the cutting and the turning; `useFlow()` (200) should part the fetching of
   chapters from the rule which of them stand on the page. Behaviour stays, the browser tests of the reader are the net.
-- Rollback: make "scroll" the default in `src/lib/reader/turn.ts`.
+- Pages as the normal way again: the default in `src/lib/reader/turn.ts`.

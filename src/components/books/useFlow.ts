@@ -1,41 +1,66 @@
 import { useRouter } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { flushSync } from "react-dom";
-import { chapterAt, pagedSpan, restingSpan } from "../../lib/reader/flow";
-import type { ReaderPage } from "../../lib/reader/pages";
+import { chapterAt, pagedSpan } from "../../lib/reader/flow";
+import { holdBook } from "../../lib/reader/held";
+import type { PageInfo, ReaderPage } from "../../lib/reader/pages";
 import type { BookInfo } from "../../lib/reader/reader.functions";
 import { useBrowserLayoutEffect } from "./arrival";
+import { backToLine, lineOf, type Line } from "./line";
 import { keepSpot } from "./spot";
 import { endSteps, isStep, newStep } from "./step";
+import { measureTall, unmeasured } from "./tall";
+import { savesData } from "./useKeptBook";
 
-/** The text rests when nothing has moved for this long; only then chapters above it are taken out. */
-const RESTS_MS = 400;
+/** The text rests when nothing has moved for this long and no finger lies on it. Only then a chapter is set
+ *  above it: that moves the scroll by the same number of pixels, which would end the momentum of a fling. */
+const RESTS_MS = 250;
+/** The least between two chapters set at rest; a slow phone gets twice the time the last one took it, so that a
+ *  finger never waits for all of them. */
+const NEXT_MS = 50;
+/** A chapter that did not come is not asked for again with every move of the text. */
+const AGAIN_MS = 4000;
 /** The router says when it has opened a page; if it does not, the reader goes on after this. */
 const SETTLES_MS = 1500;
-/** The next chapter is fetched this many windows before the end of the text, and set below it one window
- *  before. */
-const FETCH_AHEAD = 4;
-const SHOW_AHEAD = 1;
+/** Text that is to stand ready below, in windows. At rest the whole book comes, after this the chapters above
+ *  first: a hand that goes up without a pause gives no moment to set anything there. What is on the page stays. */
+const ROOM = 20;
+/** With less than this left the next chapter comes at once, also under the finger. */
+const HURRY = 4;
+/** Chapters that are fetched at the same time. */
+const AT_ONCE = 3;
+
+const TOUCH = ["touchstart", "touchend", "touchcancel"] as const;
+
+const OTHER = ["wheel", "keydown"] as const;
 
 const chaptersIn = (root: HTMLElement) => [
   ...root.querySelectorAll<HTMLElement>("main > .rd-chapter"),
 ];
 
-/** Reading on without a click: the next chapter comes below the one being read, through to the end of the
- *  book, and the address follows. Returns the chapters that stand on the page now. */
-export function useFlow(
-  root: RefObject<HTMLElement | null>,
-  book: BookInfo,
-  page: ReaderPage,
-  /** Page by page: then the chapter before stands ready too. */
-  paged: boolean,
+/** The book as one endless text (ADR 0022): the chapters around the one being read stand above and below it
+ *  before anybody comes there, from the first page to the last, and the address follows. Returns the chapters
+ *  that stand on the page now. */
+export function useFlow({
+  root,
+  book,
+  page,
+  paged,
+  layout,
+  lost,
+}: {
+  root: RefObject<HTMLElement | null>;
+  book: BookInfo;
+  page: ReaderPage;
+  /** Page by page: then only the chapters on both sides are wanted. */
+  paged: boolean;
+  /** Changes with everything that gives the text another height. */
+  layout: string;
   /** Told which chapter was asked for and did not come. */
-  lost: RefObject<(id: string) => void>,
-) {
+  lost: RefObject<(id: string) => void>;
+}) {
   const router = useRouter();
   const at = book.pages.findIndex((p) => p.id === page.id);
-  /** The first page of this reading: nothing is set above it by itself. */
-  const origin = useRef(at);
   const [open, setOpen] = useState([page]);
   /** Every chapter this reader has seen here, for the way back up. Only text; the pictures stay out. */
   const seen = useRef(new Map([[page.id, page]]));
@@ -47,10 +72,29 @@ export function useFlow(
   }, [at, open]);
 
   const looking = useRef(() => {});
+  /** The look of the text its chapters are measured in, and what to do when it changes (tall.ts). */
+  const edition = useRef(0);
+  const restyled = useRef(() => {});
+  /** A finger is on the glass; and what moves the text now was a finger, also while it runs on by itself. */
+  const touched = useRef(false);
+  const byFinger = useRef(false);
   /** Sets the chapter before above the text, without moving it; false when there is none. */
   const openBefore = useRef(async () => false);
   const before = useCallback(() => openBefore.current(), []);
   const lookNow = useCallback(() => looking.current(), []);
+  /** The router puts a page it has opened at its top or at its old height once. Until then nothing may stand
+   *  around it: the reader would find himself in another chapter. */
+  const settled = useRef(false);
+  const settling = useRef(() => {});
+  // as early as this: the router may say it before the effects run
+  useBrowserLayoutEffect(
+    () =>
+      router.subscribe("onRendered", () => {
+        settled.current = true;
+        settling.current();
+      }),
+    [router],
+  );
 
   /** Changes the chapters on the page and leaves the text where it is on the screen. */
   const change = useCallback(
@@ -74,9 +118,28 @@ export function useFlow(
     let gone = false;
     /** The chapters being fetched. */
     const fetching = new Set<string>();
+    /** The ones that did not come, and when. */
+    const missed = new Map<string, number>();
+    /** The scroll a chapter set above has brought: no hand has moved the text. */
+    let placed = -1;
+    /** Where the text stood when it came to rest. The scroll goes by whole pixels: without this each of twenty
+     *  chapters could leave the text half a pixel off, and all of them together three. */
+    let stood: number | null = null;
+    let movedAt = 0;
+    const moving = () => touched.current || performance.now() - movedAt < RESTS_MS;
+    /** The address, and all that hangs on it, goes over to the next chapter when a finger rests: it takes a slow
+     *  phone a tenth of a second or more, and that would hold the finger. */
+    let waits = false;
+    const mayEnter = (el: HTMLElement) => {
+      waits = byFinger.current && el.dataset.auto === undefined && moving();
+      return !waits;
+    };
+    /** The line being read, to come back to it when the text above gets another height. */
+    let line: Line | null = null;
 
     const fetchPage = async (id: string) => {
       if (fetching.has(id) || seen.current.has(id)) return;
+      if (Date.now() - (missed.get(id) ?? -Infinity) < AGAIN_MS) return;
       fetching.add(id);
       try {
         const matches = await router.preloadRoute({
@@ -92,8 +155,17 @@ export function useFlow(
       }
       fetching.delete(id);
       if (gone) return;
-      if (seen.current.has(id)) look();
-      else lost.current(id);
+      if (!seen.current.has(id)) {
+        missed.set(id, Date.now());
+        return lost.current(id);
+      }
+      look();
+      later();
+    };
+    /** For the rest of the book: it comes as one piece in any case (useKeptBook.ts). */
+    const fetchAll = async (wanted: PageInfo[]) => {
+      if (!savesData()) await holdBook(book.key);
+      for (const p of wanted) void fetchPage(p.id);
     };
     const enter = (next: ReaderPage) => {
       // the address is there already, the page follows in a moment
@@ -110,12 +182,10 @@ export function useFlow(
         viewTransition: false,
       });
     };
-    /** The router puts a page it has opened at its top or at its old height once. Until then nothing may be
-     *  set above it: the chapter before would stand there instead. */
-    let settled = false;
     const settledNow = () => {
-      settled = true;
+      settled.current = true;
       frame ||= requestAnimationFrame(look);
+      later();
     };
     const patience = window.setTimeout(settledNow, SETTLES_MS);
     /** Page by page (usePages.ts): the chapters on both sides stand ready, in their order. */
@@ -140,9 +210,11 @@ export function useFlow(
       frame = 0;
       const el = root.current;
       if (!el || gone) return;
-      if (el.dataset.paged !== undefined) return settled ? lookAround(el) : undefined;
-      // scrolled by itself the text never rests (AutoScroll.tsx): chapters behind it go all the same
-      if (el.dataset.auto !== undefined) settle();
+      if (el.dataset.paged !== undefined) {
+        line = null;
+        return settled.current ? lookAround(el) : undefined;
+      }
+      line = lineOf(el);
       const { at: here, open: shown } = now.current;
       const boxes = chaptersIn(el).map((c) => c.getBoundingClientRect());
       if (boxes.length !== shown.length) return;
@@ -153,49 +225,128 @@ export function useFlow(
         height,
         was,
       );
-      if (is !== was) enter(shown[is]);
-      const last = shown[shown.length - 1];
-      const next = book.pages[book.pages.findIndex((p) => p.id === last.id) + 1];
-      const left = boxes[boxes.length - 1].bottom - height;
-      if (!next || left > height * FETCH_AHEAD) return;
+      if (is === was) waits = false;
+      else if (mayEnter(el)) enter(shown[is]);
+      const next = beside(shown[shown.length - 1], 1);
+      const left = boxes[boxes.length - 1].bottom / height - 1;
+      if (!next || !settled.current || left > (moving() ? HURRY : ROOM)) return;
       const loaded = seen.current.get(next.id);
-      if (!loaded) void fetchPage(next.id);
-      else if (left < height * SHOW_AHEAD) change([...shown, loaded]);
+      if (!loaded) return void (left < HURRY ? fetchPage(next.id) : fetchAll([next]));
+      // below the text nothing moves, so this may happen while it scrolls
+      change([...shown, loaded]);
+      frame ||= requestAnimationFrame(look);
     };
-    function settle() {
-      if (root.current?.dataset.paged !== undefined) return;
-      const { at: here, open: shown } = now.current;
-      const from = book.pages.findIndex((p) => p.id === shown[0].id);
-      const span = restingSpan({ from, to: from + shown.length - 1 }, here, origin.current);
-      if (span.from === from && span.to === from + shown.length - 1) return;
-      // words that are marked just now must not vanish
-      if (window.getSelection()?.toString()) return;
-      const wanted = book.pages.slice(span.from, span.to + 1).map((p) => seen.current.get(p.id));
-      if (wanted.every((p) => p !== undefined)) change(wanted);
+    const beside = (page: ReaderPage, by: 1 | -1) =>
+      book.pages[book.pages.findIndex((p) => p.id === page.id) + by];
+    /** The text rests: the address goes over, one chapter is measured, or set below while there is too little,
+     *  or above, or, when the first one is there, below again. */
+    const fill = () => {
+      const el = root.current;
+      if (!el || gone || !settled.current || touched.current || el.dataset.paged !== undefined)
+        return;
+      if (waits) {
+        look();
+        return later(NEXT_MS);
+      }
+      const { open: shown } = now.current;
+      const first = book.pages.findIndex((p) => p.id === shown[0].id);
+      const last = first + shown.length;
+      const boxes = chaptersIn(el).map((c) => c.getBoundingClientRect());
+      const room = window.innerHeight * ROOM;
+      const below = boxes[boxes.length - 1].bottom < room && last < book.pages.length;
+      const upward = first > 0 && !below;
+      const enough = savesData() && !below && (first < 1 || -boxes[0].top > room);
+      const wanted = enough
+        ? []
+        : upward
+          ? book.pages.slice(Math.max(0, first - AT_ONCE), first).reverse()
+          : book.pages.slice(last, last + AT_ONCE);
+      const loaded = wanted.length && seen.current.get(wanted[0].id);
+      if (wanted.length && !loaded) void fetchAll(wanted);
+      const began = performance.now();
+      const top = () => el.querySelector("[data-here]")?.getBoundingClientRect().top ?? 0;
+      stood ??= top();
+      const stale = unmeasured(chaptersIn(el), edition.current);
+      if (!stale) {
+        if (!loaded) return;
+        change(upward ? [loaded, ...shown] : [...shown, loaded]);
+      }
+      const chapter = stale ?? unmeasured(chaptersIn(el), edition.current);
+      if (chapter) {
+        line = lineOf(el);
+        measureTall(chapter, edition.current);
+        hold();
+      }
+      const off = top() - stood;
+      if (Math.abs(off) > 0.5) window.scrollBy({ top: off, behavior: "instant" });
+      placed = window.scrollY;
+      later(Math.max(NEXT_MS, 2 * (performance.now() - began)));
+    };
+    function later(ms = RESTS_MS) {
+      clearTimeout(rest);
+      rest = window.setTimeout(fill, ms);
     }
     const onScroll = () => {
       frame ||= requestAnimationFrame(look);
-      clearTimeout(rest);
-      rest = window.setTimeout(settle, RESTS_MS);
+      if (window.scrollY === placed) return;
+      movedAt = performance.now();
+      stood = null;
+      later();
+    };
+    const onTouch = (e: TouchEvent) => {
+      touched.current = e.touches.length > 0;
+      byFinger.current = true;
+      if (!touched.current) later();
+    };
+    const onOther = () => {
+      byFinger.current = false;
+    };
+    // Faces that come late, a phone that is turned: what stands above has another height. Most browsers keep
+    // the text in its place themselves, Safari only from version 27 on.
+    const hold = () => {
+      if (line && root.current?.dataset.paged === undefined) backToLine(line);
+    };
+    const size = new ResizeObserver(hold);
+    const main = root.current?.querySelector("main");
+    if (main) size.observe(main);
+    let width = window.innerWidth;
+    const onResize = () => {
+      hold();
+      if (window.innerWidth !== width) edition.current++;
+      width = window.innerWidth;
+      onScroll();
+    };
+    restyled.current = () => {
+      edition.current++;
+      later();
+    };
+    const onFaces = () => restyled.current();
+    const askAgain = () => {
+      missed.clear();
+      if (root.current?.dataset.paged !== undefined) return look();
+      frame ||= requestAnimationFrame(look);
     };
     const onLeave = () => {
       if (root.current) keepSpot(router.latestLocation, root.current);
     };
-    looking.current = look;
+    looking.current = askAgain;
     openBefore.current = async () => {
-      const { at: here, open: shown } = now.current;
-      const first = book.pages.findIndex((p) => p.id === shown[0].id);
-      const before = book.pages[first - 1];
+      const { open: shown } = now.current;
+      const before = beside(shown[0], -1);
       if (!before) return false;
       await fetchPage(before.id);
       const loaded = seen.current.get(before.id);
       if (!loaded || gone || now.current.open !== shown) return false;
-      origin.current = Math.min(origin.current, first - 1, here);
       change([loaded, ...shown]);
       return true;
     };
+    settling.current = settledNow;
+    // of the first page of a visit it has said so before this component was awake
+    const { status, location, resolvedLocation } = router.state;
+    const said =
+      status === "idle" && resolvedLocation?.state.__TSR_key === location.state.__TSR_key;
+    if (settled.current || said) settledNow();
     const offs = [
-      router.subscribe("onRendered", settledNow),
       router.subscribe("onBeforeNavigate", ({ fromLocation, toLocation }) => {
         // a link or "back" ends the flow: the same address reached again is a page of its own
         if (isStep(toLocation.state)) return;
@@ -204,26 +355,32 @@ export function useFlow(
       }),
     ];
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    window.addEventListener("online", onScroll);
+    document.fonts.addEventListener("loadingdone", onFaces);
+    window.addEventListener("resize", onResize);
+    window.addEventListener("online", askAgain);
     window.addEventListener("pagehide", onLeave);
+    TOUCH.forEach((e) => window.addEventListener(e, onTouch, { passive: true }));
+    OTHER.forEach((e) => window.addEventListener(e, onOther, { passive: true }));
     return () => {
       gone = true;
       cancelAnimationFrame(frame);
       clearTimeout(rest);
       clearTimeout(patience);
       offs.forEach((off) => off());
+      size.disconnect();
+      TOUCH.forEach((e) => window.removeEventListener(e, onTouch));
+      OTHER.forEach((e) => window.removeEventListener(e, onOther));
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      window.removeEventListener("online", onScroll);
+      document.fonts.removeEventListener("loadingdone", onFaces);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("online", askAgain);
       window.removeEventListener("pagehide", onLeave);
     };
   }, [root, router, book, change, lost]);
 
-  // among pages the chapters on both sides are wanted at once; the text that scrolls waits for a scroll
-  useEffect(() => {
-    if (paged) lookNow();
-  }, [lookNow, at, paged]);
+  useEffect(() => restyled.current(), [layout]);
+  // read in the other way, or another chapter: what is wanted around it is wanted now
+  useEffect(() => lookNow(), [lookNow, at, paged]);
 
   return { open, entered, lookNow, before };
 }

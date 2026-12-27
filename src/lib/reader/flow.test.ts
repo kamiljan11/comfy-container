@@ -9,7 +9,6 @@ import {
   nameInBar,
   placeName,
   readToEnd,
-  restingSpan,
   resumeAt,
   resumeLabel,
 } from "./flow";
@@ -106,22 +105,5 @@ describe("the chapter being read", () => {
   it("finds the right one after a long jump", () => {
     expect(chapterAt([-9000, -5000, -10], 800, 0)).toBe(2);
     expect(chapterAt([0, 5000, 9000], 800, 2)).toBe(0);
-  });
-});
-
-describe("the chapters that stay on the page", () => {
-  it("keeps one before and the next ones", () => {
-    expect(restingSpan({ from: 0, to: 6 }, 5, 0)).toEqual({ from: 4, to: 6 });
-    expect(restingSpan({ from: 3, to: 8 }, 4, 0)).toEqual({ from: 3, to: 6 });
-  });
-  it("brings the one before back when the reader scrolls up, but none above the opened page", () => {
-    expect(restingSpan({ from: 4, to: 6 }, 4, 0)).toEqual({ from: 3, to: 6 });
-    expect(restingSpan({ from: 4, to: 6 }, 4, 4)).toEqual({ from: 4, to: 6 });
-  });
-  it("never holds more than four", () => {
-    for (let at = 0; at < 20; at++) {
-      const s = restingSpan({ from: 0, to: 21 }, at, 0);
-      expect(s.to - s.from).toBeLessThan(4);
-    }
   });
 });
