@@ -133,6 +133,38 @@ test("from a chapter in the middle the book goes up to its first page, and nobod
   await expect(page.locator(".rd-chapter:not(:last-child) .rd-after")).toHaveCount(0);
 });
 
+test("a keyboard at the end of the text keeps its place when the next chapter comes", async ({
+  page,
+}) => {
+  let release = () => {};
+  const gate = new Promise<void>((go) => (release = go));
+  await page.route(/_serverFn/, async (r) => {
+    await gate;
+    await r.continue();
+  });
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto("/ksiazki/full/preface?lang=pl");
+  await expect(page.locator(".rd[data-ready]")).toBeVisible();
+  const links = page.locator('[data-chapter="preface"] .rd-after a');
+  await links.first().focus();
+  const count = await links.count();
+  expect(count).toBeGreaterThan(1);
+  release();
+  await expect.poll(async () => (await chapters(page)).at(-1)).not.toBe("preface");
+  for (let i = 0; i < count; i++) {
+    await expect(links.nth(i)).toBeFocused();
+    await page.keyboard.press("Tab");
+  }
+  // past the last one the focus is on something after it, and the end has gone
+  await expect(links).toHaveCount(0);
+  const after = await page.evaluate(() => {
+    const at = document.activeElement!;
+    const end = document.querySelector('[data-chapter="preface"]')!;
+    return at !== document.body && !!(end.compareDocumentPosition(at) & 4);
+  });
+  expect(after).toBe(true);
+});
+
 test("while the next chapter is on its way a large button stands there, and goes when it is here", async ({
   page,
 }) => {

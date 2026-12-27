@@ -8,13 +8,13 @@ export function measureTall(chapter: HTMLElement, edition: number): void {
   chapter.dataset.tall = String(edition);
 }
 
-/** The chapter whose height is not known in this look, the nearest to the one being read first. The last one
- *  has an end below it that goes when another chapter comes: it is measured then. */
+/** The chapter whose height is not known in this look, the nearest to the one being read first. One that has the
+ *  way on below it (Chapter.tsx) is measured when that has gone: the last one, and one whose links have the
+ *  focus. */
 export function unmeasured(chapters: HTMLElement[], edition: number): HTMLElement | undefined {
   const here = chapters.findIndex((c) => c.dataset.here !== undefined);
   const far = (c: HTMLElement) => Math.abs(chapters.indexOf(c) - here + 0.1);
   return chapters
-    .slice(0, -1)
-    .filter((c) => c.dataset.tall !== String(edition))
+    .filter((c) => c.dataset.tall !== String(edition) && !c.querySelector(".rd-after"))
     .sort((a, b) => far(a) - far(b))[0];
 }
