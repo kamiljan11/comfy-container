@@ -117,9 +117,16 @@ export function forgetLoadedPlace(book: BookKey): void {
   }
 }
 
+/** The colours as a class too: the page around the reader follows them (`html:has()` in reader.css, where an
+ *  attribute would cost a new style of everything with every chapter). The root starts as "auto". */
+const lookClass = (theme: Prefs["theme"]) => `rd-look-${theme}`;
+export const FIRST_LOOK = lookClass("auto");
+
 /** Puts the look on the reader's root element, where reader.css reads it. */
 export function applyPrefs(p: Prefs, root: HTMLElement): void {
   root.dataset.theme = p.theme;
+  root.classList.remove(...THEMES.map(lookClass));
+  root.classList.add(lookClass(p.theme));
   root.dataset.spacing = p.spacing;
   root.dataset.face = p.face;
   root.dataset.side = p.side;
@@ -128,7 +135,7 @@ export function applyPrefs(p: Prefs, root: HTMLElement): void {
 
 /** The same before the first paint, so a night reader never gets a white flash. Runs inline as the
  *  first child of that element, before any module; it copies only values parsePrefs would accept. */
-export const LOOK_SCRIPT = `try{var p=JSON.parse(localStorage.getItem(${JSON.stringify(PREFS_KEY)})||"{}"),r=document.currentScript.parentElement,s=${JSON.stringify(SIZE_STEPS)}[p.size];if(${JSON.stringify(THEMES)}.includes(p.theme))r.dataset.theme=p.theme;if(${JSON.stringify(SPACINGS)}.includes(p.spacing))r.dataset.spacing=p.spacing;if(${JSON.stringify(FACES)}.includes(p.face))r.dataset.face=p.face;if(${JSON.stringify(SIDES)}.includes(p.side))r.dataset.side=p.side;if(s)r.style.setProperty("--rd-scale",s)}catch(e){}`;
+export const LOOK_SCRIPT = `try{var p=JSON.parse(localStorage.getItem(${JSON.stringify(PREFS_KEY)})||"{}"),r=document.currentScript.parentElement,s=${JSON.stringify(SIZE_STEPS)}[p.size];if(${JSON.stringify(THEMES)}.includes(p.theme)){r.dataset.theme=p.theme;r.classList.replace(${JSON.stringify(FIRST_LOOK)},"rd-look-"+p.theme)}if(${JSON.stringify(SPACINGS)}.includes(p.spacing))r.dataset.spacing=p.spacing;if(${JSON.stringify(FACES)}.includes(p.face))r.dataset.face=p.face;if(${JSON.stringify(SIDES)}.includes(p.side))r.dataset.side=p.side;if(s)r.style.setProperty("--rd-scale",s)}catch(e){}`;
 
 /** Answers a tap on "Aa" that comes before the page's own script (up to 20 s on a slow phone): a line says
  *  that it is still loading, and the panel opens as soon as it can (Reader.tsx). Runs right after

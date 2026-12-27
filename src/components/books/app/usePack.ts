@@ -12,7 +12,7 @@ import {
   type Kept,
   type Trouble,
 } from "../../../lib/reader/pack";
-import { registerWorker } from "../useKeptBook";
+import { registerWorker, savesData } from "../useKeptBook";
 
 export type PackState =
   /** Not looked yet. */
@@ -41,8 +41,6 @@ const subscribe = (fn: () => void) => {
 
 /** Locks: Safari from 15.4 on. Without them two tabs could sweep each other's files away. */
 const can = () => "serviceWorker" in navigator && "caches" in window && !!navigator.locks;
-const savesData = () =>
-  !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
 
 const ANSWERS_MS = 1000;
 const TAKES_OVER_MS = 10_000;

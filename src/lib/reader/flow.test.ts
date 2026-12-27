@@ -7,9 +7,9 @@ import {
   chapterAt,
   chapterCount,
   nameInBar,
+  nextAtRest,
   placeName,
   readToEnd,
-  restingSpan,
   resumeAt,
   resumeLabel,
 } from "./flow";
@@ -109,19 +109,29 @@ describe("the chapter being read", () => {
   });
 });
 
-describe("the chapters that stay on the page", () => {
-  it("keeps one before and the next ones", () => {
-    expect(restingSpan({ from: 0, to: 6 }, 5, 0)).toEqual({ from: 4, to: 6 });
-    expect(restingSpan({ from: 3, to: 8 }, 4, 0)).toEqual({ from: 3, to: 6 });
+describe("what comes while the text rests", () => {
+  const plain = { short: false, far: false, saves: false };
+  it("first below while there is too little, then above, then the rest below", () => {
+    const at = { from: 7, to: 8 };
+    expect(nextAtRest(at, 21, { ...plain, short: true })).toEqual({
+      up: false,
+      places: [9, 10, 11],
+    });
+    expect(nextAtRest(at, 21, plain)).toEqual({ up: true, places: [6, 5, 4] });
+    expect(nextAtRest({ from: 0, to: 19 }, 21, plain)).toEqual({ up: false, places: [20, 21] });
   });
-  it("brings the one before back when the reader scrolls up, but none above the opened page", () => {
-    expect(restingSpan({ from: 4, to: 6 }, 4, 0)).toEqual({ from: 3, to: 6 });
-    expect(restingSpan({ from: 4, to: 6 }, 4, 4)).toEqual({ from: 4, to: 6 });
+  it("goes up from the last chapter, and ends with the whole book", () => {
+    expect(nextAtRest({ from: 1, to: 21 }, 21, { ...plain, short: true })).toEqual({
+      up: true,
+      places: [0],
+    });
+    expect(nextAtRest({ from: 0, to: 21 }, 21, plain).places).toEqual([]);
   });
-  it("never holds more than four", () => {
-    for (let at = 0; at < 20; at++) {
-      const s = restingSpan({ from: 0, to: 21 }, at, 0);
-      expect(s.to - s.from).toBeLessThan(4);
-    }
+  it("gives whoever counts megabytes only what is near", () => {
+    const saves = { ...plain, saves: true };
+    expect(nextAtRest({ from: 7, to: 9 }, 21, saves).places).toEqual([6, 5, 4]);
+    expect(nextAtRest({ from: 4, to: 9 }, 21, { ...saves, far: true }).places).toEqual([]);
+    expect(nextAtRest({ from: 0, to: 9 }, 21, saves).places).toEqual([]);
+    expect(nextAtRest({ from: 0, to: 9 }, 21, { ...saves, short: true }).up).toBe(false);
   });
 });

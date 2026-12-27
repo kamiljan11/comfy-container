@@ -132,7 +132,7 @@ test("the reader has an imprint, and leads to every exercise", async ({ page }) 
   await expect(list).toBeInViewport();
   // the topic stands first, and not the word "Reflection"
   await list.getByRole("link", { name: /^Not Recognising Interconnectedness/ }).click();
-  await expect(page.locator("h1")).toHaveText("What is the Essence of Suffering?");
+  await expect(page.locator("[data-here] h1")).toHaveText("What is the Essence of Suffering?");
   const seen = page.locator(":focus");
   await expect(seen).toContainText(/Reflection/);
   await expect(seen).toBeInViewport();

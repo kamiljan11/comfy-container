@@ -1,5 +1,6 @@
 import { useEffect, useState, type RefObject } from "react";
 import { wordsIn } from "../lib/freeSpot";
+import { pageRest } from "../lib/atRest";
 import { useStepAside } from "./useStepAside";
 
 /** So long after the last move the page stands still. */
@@ -41,6 +42,12 @@ export function useCorner(
     const look = (still: boolean) => {
       const el = button.current;
       if (!el) return;
+      // to find the words under the button takes a while: not under a finger that moves the page
+      if (!still && pageRest().moving()) {
+        const first = window.scrollY < FIRST;
+        setSpot((old) => (!old.still && old.first === first ? old : { ...old, first, still }));
+        return;
+      }
       const words = wordsIn(placeOf(el), el);
       const seen = {
         first: window.scrollY < FIRST,

@@ -56,6 +56,11 @@ function usePlace(root: React.RefObject<HTMLElement | null>, on: boolean): Place
   return place;
 }
 
+/** The page under the open sheet does not scroll (site.css). */
+const holdPage = (held: boolean) => {
+  document.documentElement.classList.toggle("toc-is-open", held);
+};
+
 /**
  * The contents of /claude on a phone: a bar at the bottom edge that names the part being read, and a sheet
  * with every section behind it. Before the script the bar is a plain link to the page map.
@@ -65,6 +70,8 @@ export function ContentsBar({ c, lang, mode }: { c: Content; lang: Lang; mode: F
   const bar = useRef<HTMLDivElement>(null);
   const sheet = useRef<HTMLDialogElement>(null);
   const { part, fold } = usePlace(bar, mode === "phone");
+  // a wider window (a turned tablet, an unfolded phone) takes the sheet away without a "close" event
+  useEffect(() => () => holdPage(false), [mode]);
   if (mode === "wide") return null;
 
   const partTitle = part >= 0 ? c.parts[part]?.title : undefined;
@@ -96,6 +103,7 @@ export function ContentsBar({ c, lang, mode }: { c: Content; lang: Lang; mode: F
           onClick={() => {
             const d = sheet.current;
             d?.showModal();
+            holdPage(true);
             // a long list opens at the part being read; the list alone moves, not the page
             const here = d?.querySelector<HTMLElement>('[aria-current="true"]');
             const list = d?.querySelector(".toc-list");
@@ -126,6 +134,7 @@ export function ContentsBar({ c, lang, mode }: { c: Content; lang: Lang; mode: F
           ref={sheet}
           className="toc-sheet"
           aria-labelledby="toc-title"
+          onClose={() => holdPage(false)}
           onClick={(e) => {
             // a tap beside the sheet, or on one of its links, closes it; the link then does its work
             const at = e.target as Element;

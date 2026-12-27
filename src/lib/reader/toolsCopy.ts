@@ -7,7 +7,7 @@ export interface ToolsCopy {
   contents: string;
   home: string;
   menu: string;
-  /** Pages or scrolling. */
+  /** Scrolling or pages. */
   turn: string;
   turns: { pages: string; scroll: string };
   /** The two buttons that are always there. */
@@ -37,6 +37,7 @@ export interface ToolsCopy {
   /** Shown once, above the bar. */
   hint: string;
   hintPages: string;
+  hintScroll: string;
   /** Only where the bar hides while one reads. */
   hintBack: string;
   hintOk: string;
@@ -69,7 +70,7 @@ export const TOOLS_COPY: Record<Lang, ToolsCopy> = {
     home: "Kamil Jan, strona główna",
     menu: "Menu",
     turn: "Jak czytać",
-    turns: { pages: "Kartki", scroll: "Przewijanie" },
+    turns: { scroll: "Przewijanie", pages: "Kartki" },
     stepBack: "Wstecz",
     stepNext: "Dalej",
     pageOf: (n, count) => `Strona ${n} z ${count} w rozdziale`,
@@ -96,6 +97,7 @@ export const TOOLS_COPY: Record<Lang, ToolsCopy> = {
         ["←", "poprzedni rozdział"],
         ["Spacja, Page Down", "ekran w dół"],
         ["Shift + spacja, Page Up", "ekran w górę"],
+        ["Home, End", "początek i koniec rozdziału"],
         ["Esc", "zamyka okno"],
         ["?", "pokazuje te klawisze"],
       ],
@@ -109,6 +111,7 @@ export const TOOLS_COPY: Record<Lang, ToolsCopy> = {
     hint: "Na dole są narzędzia: spis treści, zakładka, szukanie, wielkość liter, przewijanie, a pod trzema kropkami reszta.",
     hintPages:
       "Strony przewracasz strzałkami, przesunięciem palca albo dotknięciem prawej lub lewej strony tekstu. Dotknięcie środka chowa i pokazuje paski.",
+    hintScroll: "Książkę przewijasz w dół i w górę jak jedną długą stronę. Kartki włączysz u góry.",
     hintBack: "Pasek chowa się przy czytaniu i wraca, gdy dotkniesz tekstu.",
     hintOk: "Rozumiem",
     notLoaded: "Ta część się nie wczytała. Sprawdź internet i spróbuj jeszcze raz.",
@@ -138,7 +141,7 @@ export const TOOLS_COPY: Record<Lang, ToolsCopy> = {
     home: "Kamil Jan, home page",
     menu: "Menu",
     turn: "How to read",
-    turns: { pages: "Pages", scroll: "Scrolling" },
+    turns: { scroll: "Scrolling", pages: "Pages" },
     stepBack: "Back",
     stepNext: "Next",
     pageOf: (n, count) => `Page ${n} of ${count} in this chapter`,
@@ -165,6 +168,7 @@ export const TOOLS_COPY: Record<Lang, ToolsCopy> = {
         ["←", "previous chapter"],
         ["Space, Page Down", "one screen down"],
         ["Shift + Space, Page Up", "one screen up"],
+        ["Home, End", "beginning and end of the chapter"],
         ["Esc", "closes a window"],
         ["?", "shows these keys"],
       ],
@@ -178,6 +182,8 @@ export const TOOLS_COPY: Record<Lang, ToolsCopy> = {
     hint: "The tools are down here: contents, bookmark, search, size of the letters, auto-scroll, and the rest behind the three dots.",
     hintPages:
       "Turn the pages with the arrows, a swipe or a tap on the right or left side of the text. A tap in the middle hides and shows the bars.",
+    hintScroll:
+      "The book scrolls down and up like one long page. The switch at the top turns it into pages.",
     hintBack: "The bar hides while you read and comes back when you tap the text.",
     hintOk: "Got it",
     notLoaded: "This part did not load. Check the connection and try again.",

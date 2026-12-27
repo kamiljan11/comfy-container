@@ -2,6 +2,7 @@
 // pages?" The book was there; the end of every page looked like the end of a sample.
 import type { Page } from "@playwright/test";
 import { expect, newBoundedContext, test } from "./fixtures";
+import { expectAtItsStart } from "./readerPlace";
 
 const OPENING = "/ksiazki/short/opening";
 const FIRST = "/ksiazki/short/what-is-the-essence-of-suffering";
@@ -97,39 +98,82 @@ test("a reload, and the way back from another chapter, return to the same paragr
     .click();
   await expect(page.locator("[data-here] h1")).toHaveText("Activation Sessions");
   // the router goes to the top after the chapter is drawn: on a slow machine a moment later
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
+  await expectAtItsStart(page);
   await page.goBack();
   await expect(page).toHaveURL(new RegExp(SECOND));
   await same();
 });
 
-test("few chapters stay on the page, and nothing jumps when one is taken out or brought back", async ({
-  page,
-}) => {
+test("what was read stays on the page, and every address in it is there once", async ({ page }) => {
   test.slow();
   await page.goto(OPENING);
   await expect(page.locator(".rd[data-ready]")).toBeVisible();
-  const third = "/ksiazki/short/what-is-consciousness";
-  await readTo(page, third);
+  await readTo(page, "/ksiazki/short/what-is-consciousness");
   await page.mouse.wheel(0, 900);
-  const before = await reading(page);
-  await expect.poll(async () => (await chapters(page))[0]).toBe("what-is-spirituality");
-  expect((await chapters(page)).length).toBeLessThanOrEqual(4);
-  const after = await reading(page);
-  expect(after.id).toBe(before.id);
-  // up again: the chapters that were taken out are there once more
-  for (let i = 0; i < 120 && new URL(page.url()).pathname !== FIRST; i++) {
-    await page.mouse.wheel(0, -700);
-    await page.waitForTimeout(i % 4 ? 40 : 480);
-  }
-  await expect(page).toHaveURL(new RegExp(FIRST));
-  expect((await chapters(page)).length).toBeLessThanOrEqual(4);
-  // every address on the page is there once
+  await page.waitForTimeout(700);
+  expect((await chapters(page)).slice(0, 4)).toEqual([
+    "opening",
+    "what-is-the-essence-of-suffering",
+    "what-is-spirituality",
+    "what-is-consciousness",
+  ]);
   const ids = await page.locator("[id]").evaluateAll((all) => all.map((e) => e.id));
   expect(ids.length).toBe(new Set(ids).size);
 });
 
-test("the way on is a large button, for whoever reads page by page", async ({ page }) => {
+test("from a chapter in the middle the book goes up to its first page, and nobody has to tap", async ({
+  page,
+}) => {
+  await page.goto("/ksiazki/short/activation-sessions");
+  // one by one, with longer pauses on a slow machine
+  await expect.poll(async () => (await chapters(page))[0], { timeout: 30_000 }).toBe("opening");
+  await expectAtItsStart(page);
+  await expect(page.locator("[data-here] h1")).toHaveText("Activation Sessions");
+  // no end is seen between two chapters
+  await expect(page.locator(".rd-chapter:not(:last-child) .rd-after")).toHaveCount(0);
+});
+
+test("a keyboard at the end of the text keeps its place when the next chapter comes", async ({
+  page,
+}) => {
+  let release = () => {};
+  const gate = new Promise<void>((go) => (release = go));
+  await page.route(/_serverFn/, async (r) => {
+    await gate;
+    await r.continue();
+  });
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto("/ksiazki/full/preface?lang=pl");
+  await expect(page.locator(".rd[data-ready]")).toBeVisible();
+  const links = page.locator('[data-chapter="preface"] .rd-after a');
+  await links.first().focus();
+  const count = await links.count();
+  expect(count).toBeGreaterThan(1);
+  release();
+  await expect.poll(async () => (await chapters(page)).at(-1)).not.toBe("preface");
+  for (let i = 0; i < count; i++) {
+    await expect(links.nth(i)).toBeFocused();
+    await page.keyboard.press("Tab");
+  }
+  // past the last one the focus is on something after it, and the end has gone
+  await expect(links).toHaveCount(0);
+  const after = await page.evaluate(() => {
+    const at = document.activeElement!;
+    const end = document.querySelector('[data-chapter="preface"]')!;
+    return at !== document.body && !!(end.compareDocumentPosition(at) & 4);
+  });
+  expect(after).toBe(true);
+});
+
+test("while the next chapter is on its way a large button stands there, and goes when it is here", async ({
+  page,
+}) => {
+  let release = () => {};
+  const gate = new Promise<void>((go) => (release = go));
+  await page.route(/_serverFn/, async (r) => {
+    await gate;
+    await r.continue();
+  });
   await page.goto(`${OPENING}?lang=pl`);
   const next = page.locator(".rd-next");
   await expect(next).toContainText("Czytaj dalej: rozdział 1 z 18");
@@ -139,19 +183,22 @@ test("the way on is a large button, for whoever reads page by page", async ({ pa
   expect(box.width).toBeGreaterThan(330);
   await next.evaluate((el) => el.scrollIntoView({ block: "end", behavior: "instant" }));
   await expect(page.locator(".rd-where")).toContainText("Dalej: rozdział 1");
-  await next.first().click();
+  await next.click();
+  release();
   await expect(page).toHaveURL(new RegExp(FIRST));
   await expect(page.locator("[data-here] h1")).toHaveText("What Is The Essence of Suffering?");
   await expect(page.locator("[data-here] h1")).toBeFocused();
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
+  await expectAtItsStart(page);
+  await expect(page.locator(".rd-chapter").first().locator(".rd-after")).toHaveCount(0);
 });
 
 test('after a finished page "continue" opens the start of the next one', async ({ page }) => {
   await page.goto(`${OPENING}?lang=pl`);
   await expect(page.locator(".rd[data-ready]")).toBeVisible();
-  await page.locator(".rd-next").evaluate((el) => {
-    el.scrollIntoView({ block: "end", behavior: "instant" });
-  });
+  await page
+    .locator("[data-here] .rd-b")
+    .last()
+    .evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
   // at once, before the place was saved in passing
   await page
     .locator(".rd-top")

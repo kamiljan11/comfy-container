@@ -1,4 +1,4 @@
-import type { Turn } from "../../../lib/reader/turn";
+import { TURNS, type Turn } from "../../../lib/reader/turn";
 import type { ToolsCopy } from "../../../lib/reader/toolsCopy";
 
 /** What does not fit whole on the page lies under these two (reader.css); a tap on them turns the page like
@@ -65,7 +65,7 @@ const SIGN: Record<Turn, string> = {
   scroll: "M7 4h10v16H7zM10 9h4M10 12h4M10 15h4",
 };
 
-/** Pages or scrolling: both words in sight on a computer, two signs on a phone. */
+/** Scrolling or pages: both words in sight on a computer, two signs on a phone. */
 export function TurnSwitch({
   turn,
   w,
@@ -77,7 +77,7 @@ export function TurnSwitch({
 }) {
   return (
     <div className="rd-switch" role="group" aria-label={w.turn}>
-      {(["pages", "scroll"] as const).map((t) => (
+      {TURNS.map((t) => (
         <button key={t} type="button" aria-pressed={turn === t} onClick={() => onChange(t)}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d={SIGN[t]} />

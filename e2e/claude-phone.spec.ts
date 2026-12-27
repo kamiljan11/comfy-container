@@ -295,6 +295,26 @@ test.describe("phone held sideways", () => {
   });
 });
 
+test("the page scrolls again when a wider window takes the open contents away", async ({
+  page,
+}) => {
+  const [narrow, wide] = [
+    { width: 700, height: 900 },
+    { width: 900, height: 700 },
+  ];
+  await page.setViewportSize(narrow);
+  await load(page);
+  await page.locator("button.toc-open").click();
+  await expect(page.locator(".toc-sheet")).toBeVisible();
+  await page.setViewportSize(wide);
+  await expect(page.locator(".toc-sheet")).toHaveCount(0);
+  await page.setViewportSize(narrow);
+  await expect(page.locator("button.toc-open")).toBeVisible();
+  await page.mouse.move(350, 400);
+  await page.mouse.wheel(0, 600);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
+});
+
 test("a wide screen has plain sections: no folds, no bar, the drawings as they were", async ({
   page,
 }) => {

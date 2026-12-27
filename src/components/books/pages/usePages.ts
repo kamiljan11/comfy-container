@@ -240,10 +240,12 @@ export function usePages({
     const here = all.find((c) => c.getBoundingClientRect().top <= line) ?? all.at(-1);
     if (here) drop(here);
     el.dataset.paged = "";
+    el.classList.add("rd-paged"); // for the page around (reader.css)
     settle(el);
     return () => {
       hold(() => {
         delete el.dataset.paged;
+        el.classList.remove("rd-paged");
         delete el.dataset.edge;
         delete el.dataset.leaf;
       });

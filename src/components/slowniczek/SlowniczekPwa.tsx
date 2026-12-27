@@ -3,7 +3,7 @@ import { ENTRIES } from "../../content/slowniczek";
 import { useDict } from "./useDict";
 import type { InstallMode } from "../../lib/pwa/install";
 import { currentInstallMode, onInstallChange, promptInstall } from "../../lib/pwa/installEvent";
-import { precacheUrls, SW_SCOPE, SW_URL } from "../../lib/slowniczek/pwa";
+import { keepInParts, precacheUrls, SW_SCOPE, SW_URL } from "../../lib/slowniczek/pwa";
 
 /**
  * The /slowniczek PWA (ADR 0013): manifest + a service worker whose scope is /slowniczek only, so the
@@ -20,6 +20,8 @@ export function SlowniczekPwa() {
     update();
     window.addEventListener("online", update);
     window.addEventListener("offline", update);
+    let gone = false;
+    let stopKeeping = () => {};
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker
         .register(SW_URL, { scope: SW_SCOPE })
@@ -28,15 +30,18 @@ export function SlowniczekPwa() {
           // "save data" on: keep only the pages the person opens, do not fetch the rest up front
           const conn = (navigator as Navigator & { connection?: { saveData?: boolean } })
             .connection;
-          if (conn?.saveData) return;
-          reg.active?.postMessage({
-            type: "precache",
-            urls: precacheUrls(ENTRIES.map((e) => e.slug)),
+          if (conn?.saveData || gone) return;
+          // a few at a time and only between two scrolls: hundreds of pages at once kept a phone busy just as
+          // the reader began to scroll
+          stopKeeping = keepInParts(precacheUrls(ENTRIES.map((e) => e.slug)), (urls) => {
+            reg.active?.postMessage({ type: "precache", urls });
           });
         })
         .catch((err: unknown) => console.warn("[slowniczek] service worker not registered", err));
     }
     return () => {
+      gone = true;
+      stopKeeping();
       window.removeEventListener("online", update);
       window.removeEventListener("offline", update);
     };

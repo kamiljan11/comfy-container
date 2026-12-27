@@ -14,6 +14,7 @@ import {
   type Lane,
 } from "../lib/workday";
 import { langHref } from "../lib/langHref";
+import { whileSeen } from "../lib/atRest";
 import { SectionHead } from "./SectionHead";
 
 /**
@@ -94,10 +95,11 @@ export function WorkDay({ lang }: { lang: Lang }) {
   const [step, setStep] = useState(START);
   const [playing, setPlaying] = useState(false);
   const chartRef = useRef<HTMLDivElement>(null);
-  const frame = useRef(0);
+  /** What is playing: from this step to that one. */
+  const clip = useRef({ from: 0, to: START });
   /** Where the reader paused, or null when the next play starts from midnight. */
   const resumeAt = useRef<number | null>(null);
-  /** The reader took over the clock, so it no longer starts by itself. */
+  /** The clock has started by itself, or the reader took it over: it no longer starts by itself. */
   const taken = useRef(false);
   const now = readingAt(DAY, step);
   const time = clock(step * DAY.step);
@@ -107,53 +109,60 @@ export function WorkDay({ lang }: { lang: Lang }) {
     chartRef.current?.style.setProperty("--at", String(at));
   }, []);
 
-  const stop = useCallback(() => {
-    cancelAnimationFrame(frame.current);
-    setPlaying(false);
+  const play = useCallback((from: number, to: number) => {
+    clip.current = { from, to };
+    setPlaying(true);
   }, []);
 
-  const play = useCallback(
-    (from: number, to: number) => {
-      cancelAnimationFrame(frame.current);
-      setPlaying(true);
+  // The clock runs while the section is on the screen (the figures beside the button run with the chart below it) and
+  // the page stands still, and goes on from where it was.
+  useEffect(() => {
+    const el = chartRef.current?.closest("section");
+    if (!playing || !el) return;
+    return whileSeen(el, () => {
+      const { from, to } = clip.current;
+      let frame = 0;
       let begin: number | null = null;
       const tick = (ms: number) => {
         begin ??= ms;
-        const clip = { from, to, steps: DAY.steps, dayMs: PLAY_MS };
-        const { at, step: s, done } = playAt(clip, ms - begin);
+        const {
+          at,
+          step: s,
+          done,
+        } = playAt({ from, to, steps: DAY.steps, dayMs: PLAY_MS }, ms - begin);
         place(at);
         setStep(s);
         resumeAt.current = done ? null : s;
+        clip.current.from = s;
         if (done) setPlaying(false);
-        else frame.current = requestAnimationFrame(tick);
+        else frame = requestAnimationFrame(tick);
       };
-      frame.current = requestAnimationFrame(tick);
-    },
-    [place],
-  );
+      frame = requestAnimationFrame(tick);
+      return () => {
+        cancelAnimationFrame(frame);
+      };
+    });
+  }, [playing, place]);
 
   // Plays once by itself when the chart comes into view, up to the busiest moment of the day.
   useEffect(() => {
     const el = chartRef.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const seen = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        seen.disconnect();
+    const end = whileSeen(
+      el,
+      () => {
         if (!taken.current) play(0, START);
+        taken.current = true;
+        return () => undefined;
       },
       { threshold: 0.35 },
     );
-    seen.observe(el);
-    return () => {
-      seen.disconnect();
-      cancelAnimationFrame(frame.current);
-    };
+    return end;
   }, [play]);
 
   const moveTo = (s: number) => {
     taken.current = true;
-    stop();
+    setPlaying(false);
     resumeAt.current = s;
     setStep(s);
     place(middle(s, DAY.steps));
@@ -161,7 +170,7 @@ export function WorkDay({ lang }: { lang: Lang }) {
 
   const onPlay = () => {
     taken.current = true;
-    if (playing) return stop();
+    if (playing) return setPlaying(false);
     const from = resumeAt.current;
     play(from === null || from >= LAST ? 0 : from, LAST);
   };

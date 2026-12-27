@@ -5,6 +5,7 @@ import {
   loadedPlace,
   loadPlace,
   loadPrefs,
+  FIRST_LOOK,
   LOOK_SCRIPT,
   parsePlace,
   parsePrefs,
@@ -103,7 +104,11 @@ describe("saving on the device", () => {
 describe("LOOK_SCRIPT", () => {
   function run(saved: string | null) {
     const set: Record<string, string> = {};
+    const classes = new Set([FIRST_LOOK]);
     const parentElement = {
+      classList: {
+        replace: (from: string, to: string) => classes.delete(from) && classes.add(to),
+      },
       dataset: {} as Record<string, string>,
       style: { setProperty: (k: string, v: number) => (set[k] = String(v)) },
     };
@@ -111,7 +116,7 @@ describe("LOOK_SCRIPT", () => {
     new Function("localStorage", "document", LOOK_SCRIPT)(store, {
       currentScript: { parentElement },
     });
-    return { ...parentElement.dataset, ...set };
+    return { ...parentElement.dataset, ...set, class: [...classes].join(" ") };
   }
   it("sets before the paint what applyPrefs sets later", () => {
     expect(run('{"size":4,"theme":"night","spacing":"loose","face":"plain","side":"off"}')).toEqual(
@@ -121,12 +126,13 @@ describe("LOOK_SCRIPT", () => {
         face: "plain",
         side: "off",
         "--rd-scale": "1.25",
+        class: "rd-look-night",
       },
     );
   });
   it("does nothing on a first visit or with a broken value", () => {
-    expect(run(null)).toEqual({});
-    expect(run("{half")).toEqual({});
-    expect(run('{"theme":"<b>","size":"4x"}')).toEqual({});
+    expect(run(null)).toEqual({ class: FIRST_LOOK });
+    expect(run("{half")).toEqual({ class: FIRST_LOOK });
+    expect(run('{"theme":"<b>","size":"4x"}')).toEqual({ class: FIRST_LOOK });
   });
 });

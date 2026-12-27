@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 // The submit button leaves the DOM on success: move keyboard focus to the message instead.
 const focusOnMount = (el: HTMLDivElement | null) => el?.focus();
@@ -12,12 +12,22 @@ import { GOALS, LEVELS } from "../../lib/waitlistOptions";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
+/** What brings up the keyboard of a phone. */
+const WRITTEN = 'input[type="text"], input[type="email"]';
+/** Tells the page that somebody writes here: on a phone the robot steps out of the way (kurs.css). */
+const markFilling = (at: Element | null, on: boolean) =>
+  at?.closest(".kurs-page")?.toggleAttribute("data-filling", on);
+
 export function WaitlistForm({ id, filmOut }: { id: string; filmOut: boolean }) {
   const ready = useScriptReady();
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const [errorCode, setErrorCode] = useState("");
   const errId = `${id}-error`;
+  // the field that was written in leaves with the form, and says no goodbye
+  useEffect(() => {
+    if (status === "sent") markFilling(document.querySelector(".kurs-page"), false);
+  }, [status]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -71,7 +81,14 @@ export function WaitlistForm({ id, filmOut }: { id: string; filmOut: boolean }) 
   }
 
   return (
-    <form className="kurs-form" method="post" onSubmit={onSubmit} aria-describedby={`${id}-note`}>
+    <form
+      className="kurs-form"
+      method="post"
+      onSubmit={onSubmit}
+      onFocus={(e) => markFilling(e.currentTarget, e.target.matches(WRITTEN))}
+      onBlur={(e) => markFilling(e.currentTarget, false)}
+      aria-describedby={`${id}-note`}
+    >
       <div className="kurs-form-row">
         <label className="kurs-field">
           <span>{signup.nameLabel}</span>

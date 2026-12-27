@@ -1,6 +1,7 @@
 import { useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { READER_COPY } from "../../lib/reader/copy";
+import { FIRST_LOOK } from "../../lib/reader/storage";
 import { usePageLang } from "../../hooks/usePageLang";
 import { useBrowserColour } from "./useBrowserColour";
 import { useLook } from "./useReading";
@@ -30,7 +31,7 @@ export function Trouble({ error, reset }: ErrorComponentProps) {
   }, [router, reset]);
 
   return (
-    <div className="rd" ref={root}>
+    <div className={`rd rd-alone ${FIRST_LOOK}`} ref={root}>
       <main className="rd-trouble" role="alert">
         <h1 className="rd-h rd-h2">{t.trouble}</h1>
         <p>{offline ? t.troubleNet : t.troubleOther}</p>

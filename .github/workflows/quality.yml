@@ -83,33 +83,64 @@ jobs:
       - name: Semgrep scan
         run: semgrep scan --config auto --error --exclude node_modules --exclude dist
 
-  e2e:
-    name: E2E smoke (Playwright)
+  # The suite in parts, side by side: in one job 696 tests took 27 minutes and the limit cut off the guru suite.
+  e2e-part:
+    name: E2E part ${{ matrix.part }}
     runs-on: ubuntu-latest
-    # install, build and two suites; a hung install must not hold the required check for hours
-    timeout-minutes: 30
+    # install, build and one part; a hung install must not hold the required check for hours
+    timeout-minutes: 25
+    strategy:
+      # every part reports, so one push shows all the failures
+      fail-fast: false
+      matrix:
+        include:
+          - part: 1 of 3
+            slug: 1
+            args: --shard=1/3
+          - part: 2 of 3
+            slug: 2
+            args: --shard=2/3
+          - part: 3 of 3
+            slug: 3
+            args: --shard=3/3
+          # the guru switched on, against stand-ins (no key, no paid call)
+          - part: guru
+            slug: guru
+            args: -c playwright.guru.config.ts
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        if: hashFiles('playwright.config.ts', 'playwright.config.js') != ''
         with:
           node-version: 24
 
-      - name: Install + smoke test
-        if: hashFiles('playwright.config.ts', 'playwright.config.js') != ''
+      - name: Install + test
         run: |
           npm ci || npm install
           npx playwright install --with-deps chromium
-          npx playwright test --reporter=line
-          # the guru switched on, against stand-ins (no key, no paid call); uses the build of the line above
-          GURU_BUILT=1 npx playwright test -c playwright.guru.config.ts --reporter=line
+          npx playwright test ${{ matrix.args }} --reporter=line
 
       # the runner is gone after the job: keep the traces and page snapshots of a failure (docs/RUNBOOK.md)
       - name: Playwright results (on failure)
-        if: failure() && hashFiles('playwright.config.ts', 'playwright.config.js') != ''
+        if: failure()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: playwright-test-results
+          name: playwright-test-results-${{ matrix.slug }}
           path: test-results/
           retention-days: 7
+
+  # The check the branch protection asks for, by this very name: green only when every part is green.
+  e2e:
+    name: E2E smoke (Playwright)
+    needs: e2e-part
+    # without always() a failed part would skip this job, and a skipped required check counts as passed
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every part passed
+        env:
+          RESULT: ${{ needs.e2e-part.result }}
+        run: |
+          echo "parts: $RESULT"
+          test "$RESULT" = success

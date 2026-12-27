@@ -17,6 +17,7 @@ import {
   INTRO_GATE_SCRIPT,
   INTRO_SKIP_ATTR,
   shouldSkipIntro,
+  READER_MOVED_ATTR,
   startsAtTop,
 } from "../lib/kursIntroGate";
 import {
@@ -58,6 +59,7 @@ import { KursIntro } from "../components/kurs/KursIntro";
 import { WaitlistForm } from "../components/kurs/WaitlistForm";
 import { faqJsonLd } from "../lib/faqJsonLd";
 import { isFreeFilmOut } from "../lib/freeFilm";
+import { hashToId } from "../lib/caseStudyHash";
 import { pageMeta } from "../lib/seo";
 import { useFreeFilmOut } from "../hooks/useFreeFilmOut";
 import { useLang } from "../hooks/useLang";
@@ -313,6 +315,18 @@ function KursPage() {
     phone && stage === "built" && printed < heroLines.length ? heroLines[printed].cmd : null;
   // out of the terminal once it has printed its last line (or the build was skipped)
   const threadReady = stage === "still" || (stage === "built" && printed >= heroLines.length);
+  // a #link leads into a section: that one waits for nothing
+  useEffect(() => {
+    const show = () => {
+      const target = document.getElementById(hashToId(window.location.hash));
+      target?.closest(".kurs-section")?.setAttribute("data-said", "");
+    };
+    show();
+    window.addEventListener("hashchange", show);
+    return () => {
+      window.removeEventListener("hashchange", show);
+    };
+  }, []);
   // A fast scroll outruns the thread (it flows at a steady pace): what the reader has reached shows at
   // once instead of waiting blank for the thread and the robot (Kamil 2026-12-18, aheadOfThread).
   useEffect(() => {
@@ -382,7 +396,8 @@ function KursPage() {
   useEffect(() => {
     const firstMount = !mountedBefore;
     mountedBefore = true;
-    if (!startsAtTop({ hash: window.location.hash, firstMount })) return;
+    const moved = document.documentElement.hasAttribute(READER_MOVED_ATTR);
+    if (!startsAtTop({ hash: window.location.hash, firstMount, moved })) return;
     const top = () => {
       if (window.scrollY !== 0) window.scrollTo(0, 0);
     };

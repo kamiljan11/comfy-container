@@ -261,8 +261,9 @@ export function HeroXray({
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerleave", leave);
     el.addEventListener("click", click);
-    // only with the x-ray switched on by touch: a non-passive touchmove makes the browser wait for it
-    // before every scroll of the hero
+    // only with the x-ray switched on by touch: a non-passive touchmove makes the browser wait for it before every
+    // scroll of the hero. Not later, at the hold itself: a browser may settle at the first touch whether the page can
+    // still stop that finger, and Safari is not tested here.
     if (touch) {
       el.addEventListener("touchstart", touchStart, { passive: true });
       el.addEventListener("touchmove", touchMove, { passive: false });
@@ -286,6 +287,25 @@ export function HeroXray({
       leave();
     };
   }, [area, enabled, touch]);
+
+  // the page's drawn arrow hides while the lens is out (kurs.css)
+  useEffect(() => {
+    const el = area.current;
+    if (!el) return;
+    const root = document.documentElement.classList;
+    const look = () => {
+      root.toggle(
+        "lens-is-out",
+        el.hasAttribute("data-xray") && !el.hasAttribute("data-lens-shut"),
+      );
+    };
+    const marks = new MutationObserver(look);
+    marks.observe(el, { attributes: true, attributeFilter: ["data-xray", "data-lens-shut"] });
+    return () => {
+      marks.disconnect();
+      root.remove("lens-is-out");
+    };
+  }, [area]);
 
   // The blueprint: a copy of the hero's own markup, laid over it exactly, each element tagged
   // (xrLabel); the terminal swapped for its bytes (xxd). Built when the lens comes out, measured then.

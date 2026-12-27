@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, memo } from "react";
 import type { BookKey } from "../../lib/reader/pages";
 import { FIGURE_SIZES, figureSrc } from "../../lib/reader/figures";
 import { minutes, plateSrc, type ReaderPage } from "../../lib/reader/pages";
@@ -8,12 +8,24 @@ import { BlockView } from "./BlockView";
 import { Breakable, Inline } from "./Inline";
 
 /** First screen of a chapter: drawing, number, title and the words of the old slide, on night. */
-export function Opener({ page, book, t }: { page: ReaderPage; book: BookKey; t: ReaderCopy }) {
+export const Opener = memo(function Opener({
+  page,
+  book,
+  t,
+  first,
+}: {
+  page: ReaderPage;
+  book: BookKey;
+  t: ReaderCopy;
+  /** The page opens with it: its pictures come at once. Their room is known before in any case. */
+  first: boolean;
+}) {
   const { plate, opensPart } = page;
+  const listed = plate?.blocks.some((b) => b.kind === "list");
   const picture = opensPart?.picture;
   const size = picture && FIGURE_SIZES[picture.id];
   return (
-    <header className={`rd-open${plate ? " rd-open-plate" : ""}`}>
+    <header className={`rd-open${plate ? " rd-open-plate" : ""}${listed ? " rd-open-listed" : ""}`}>
       {opensPart && (
         <div className="rd-part">
           <p className="rd-part-n">{t.part(opensPart.number)}</p>
@@ -28,6 +40,7 @@ export function Opener({ page, book, t }: { page: ReaderPage; book: BookKey; t: 
               lang="en"
               width={size[0]}
               height={size[1]}
+              loading={first ? undefined : "lazy"}
             />
           )}
           {/* under a picture the intro is its caption, and the permission follows it */}
@@ -51,7 +64,7 @@ export function Opener({ page, book, t }: { page: ReaderPage; book: BookKey; t: 
           lang="en"
           width={1200}
           height={1500}
-          fetchPriority="high"
+          {...(first ? { fetchPriority: "high" } : { loading: "lazy" })}
         />
       )}
       {page.number !== null && <p className="rd-num">{t.chapter(page.number)}</p>}
@@ -76,4 +89,4 @@ export function Opener({ page, book, t }: { page: ReaderPage; book: BookKey; t: 
       <p className="rd-time">{t.minutes(minutes(page.words))}</p>
     </header>
   );
-}
+});

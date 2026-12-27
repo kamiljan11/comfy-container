@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { framesWhileSeen, isTouchScreen, TOUCH_FRAME_MS } from "../lib/atRest";
 import {
   NET_COLOURS,
   linksBetween,
@@ -21,7 +22,7 @@ import {
  * brighter trail of connections. Pointer events are read from the whole section
  * because the contact text overlaps the portrait. Nothing blocks scrolling on a
  * phone (no touch-action: none, no preventDefault). The loop only runs while the
- * portrait is on screen; with reduced motion one still frame is drawn.
+ * portrait is on screen and the page stands still (lib/atRest.ts); with reduced motion one still frame is drawn.
  * ADR: docs/adr/0006-contact-sketch-portrait-canvas.md (revised 2026-09-25).
  */
 
@@ -54,8 +55,7 @@ export function NetworkPortrait({ sectionRef }: Props) {
     let nodes: NetNode[] = [];
     let pointer: Point | null = null;
     let lastSpawn: Point | null = null;
-    let raf = 0;
-    let running = false;
+    const frameMs = isTouchScreen() ? TOUCH_FRAME_MS : FRAME_MS;
     let prevT = 0;
 
     const px = (v: number) => v * scale;
@@ -89,9 +89,7 @@ export function NetworkPortrait({ sectionRef }: Props) {
     };
 
     const frame = (t: number) => {
-      raf = requestAnimationFrame(frame);
-      if (prevT && t - prevT < FRAME_MS) return;
-      const dt = Math.min(0.08, prevT ? (t - prevT) / 1000 : FRAME_MS / 1000);
+      const dt = Math.min(0.08, prevT ? (t - prevT) / 1000 : frameMs / 1000);
       prevT = t;
       // the pointer only records where it is; nodes are added here, once a frame
       if (pointer && !reduced) {
@@ -110,17 +108,6 @@ export function NetworkPortrait({ sectionRef }: Props) {
       });
       draw(t);
       wrap.dataset.nodes = String(nodes.length); // read by e2e/network-portrait.spec.ts
-    };
-
-    const start = () => {
-      if (running || reduced) return;
-      running = true;
-      prevT = 0;
-      raf = requestAnimationFrame(frame);
-    };
-    const stop = () => {
-      running = false;
-      cancelAnimationFrame(raf);
     };
 
     const fit = () => {
@@ -174,20 +161,13 @@ export function NetworkPortrait({ sectionRef }: Props) {
     section.addEventListener("pointerdown", onDown);
     section.addEventListener("pointerleave", onLeave);
 
-    // run the loop only while the portrait is on screen
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((en) => en.isIntersecting)) start();
-        else stop();
-      },
-      { threshold: 0.15 },
-    );
-    io.observe(wrap);
+    const stop = reduced
+      ? undefined
+      : framesWhileSeen(wrap, frame, { threshold: 0.15, every: frameMs });
 
     return () => {
-      stop();
+      stop?.();
       ro.disconnect();
-      io.disconnect();
       section.removeEventListener("pointermove", onMove);
       section.removeEventListener("pointerdown", onDown);
       section.removeEventListener("pointerleave", onLeave);

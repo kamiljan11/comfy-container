@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { intro } from "../../content/kurs/pl";
+import { frames, isTouchScreen, TOUCH_FRAME_MS } from "../../lib/atRest";
 import { TIMING, introFrame, introPlan } from "../../lib/kursIntro";
 
 /**
@@ -27,15 +28,13 @@ export function KursIntro({
 
   // clock
   useEffect(() => {
-    let raf = 0;
     const t0 = performance.now();
-    const tick = (now: number) => {
+    const draw = (now: number) => {
       const elapsed = now - t0;
       setElapsedMs(elapsed);
-      if (elapsed < plan.endMs) raf = requestAnimationFrame(tick);
+      return elapsed < plan.endMs;
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    return frames(draw, isTouchScreen() ? TOUCH_FRAME_MS : 0);
   }, [plan.endMs]);
 
   // dock: fly the window onto the hero terminal, then hand over to the page

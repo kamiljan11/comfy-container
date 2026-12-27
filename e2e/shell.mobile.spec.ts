@@ -264,6 +264,37 @@ test.describe("home", () => {
     await expect(page.locator(".sol-words h3")).toBeInViewport();
   });
 
+  for (const [width, height] of [
+    [320, 568],
+    [390, 664],
+  ]) {
+    test(`a tapped service opens under its name and is seen whole at ${width} px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      await load(page, "/?lang=pl");
+      const text = page.locator(".sol-panel");
+      // the last one, then one above it: the text leaves a row below the finger and a row above it
+      for (const n of [9, 1, 6]) {
+        const name = page.locator(".sol-tab").nth(n);
+        await name.evaluate((el) =>
+          window.scrollBy({
+            top: el.getBoundingClientRect().top - window.innerHeight * 0.6,
+            behavior: "instant",
+          }),
+        );
+        await name.tap();
+        await expect(name).toHaveAttribute("aria-selected", "true");
+        await expect(text).toBeInViewport({ ratio: 0.99 });
+        await expect(name).toBeInViewport({ ratio: 0.99 });
+        const box = (await text.boundingBox())!;
+        const over = (await name.boundingBox())!;
+        expect(box.y).toBeGreaterThan(over.y);
+        expect(box.y - over.y - over.height).toBeLessThan(20);
+      }
+    });
+  }
+
   test("the hint to swipe goes away once the row has moved", async ({ page }) => {
     await load(page, "/?lang=pl");
     const row = page.locator(".pains-grid");

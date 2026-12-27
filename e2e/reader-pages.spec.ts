@@ -3,6 +3,7 @@
 import type { Page } from "@playwright/test";
 import { SIZE_STEPS } from "../src/lib/reader/storage";
 import { expect, newBoundedContext, test } from "./fixtures";
+import { readDown } from "./readerPlace";
 
 const OPENING = "/ksiazki/short/opening";
 const SECOND = "/ksiazki/short/what-is-spirituality";
@@ -496,7 +497,7 @@ for (const turn of ["pages", "scroll"] as const)
         await page.waitForTimeout(700);
       };
       const height = () => viewport.height;
-      const y = (page: Page) => page.evaluate(() => window.scrollY);
+      const y = readDown;
       const id = (page: Page) => new URL(page.url()).pathname.split("/").at(-1);
 
       test("are there on the first, a middle and the last page, and do what they say", async ({
@@ -601,7 +602,7 @@ for (const turn of ["pages", "scroll"] as const)
         });
     });
 
-test("the first visit is told how pages turn, and a chapter opened by a link opens at its first page", async ({
+test("the first visit among pages is told how they turn, and a chapter opened by a link opens at its first page", async ({
   page,
 }) => {
   await page.setViewportSize(LAPTOP);

@@ -1,4 +1,5 @@
 import { useEffect, useState, type Ref } from "react";
+import { frames, isTouchScreen, TOUCH_FRAME_MS } from "../../lib/atRest";
 import { heroTerminalEndMs, heroTerminalFrame, type HeroLine } from "../../lib/kursIntro";
 
 /**
@@ -28,15 +29,13 @@ export function HeroTerminal({
   useEffect(() => {
     if (!running) return;
     const end = heroTerminalEndMs(lines);
-    let raf = 0;
     const t0 = performance.now();
-    const tick = (now: number) => {
+    const draw = (now: number) => {
       const elapsed = now - t0;
       setT(elapsed);
-      if (elapsed < end) raf = requestAnimationFrame(tick);
+      return elapsed < end;
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    return frames(draw, isTouchScreen() ? TOUCH_FRAME_MS : 0);
   }, [running, lines]);
 
   const live = running && t !== null ? heroTerminalFrame(lines, t) : null;

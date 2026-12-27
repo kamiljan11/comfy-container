@@ -21,6 +21,10 @@ function fetchPictures(page: ReaderPage) {
   }
 }
 
+/** Somebody who counts megabytes gets what is near, not the book. */
+export const savesData = (): boolean =>
+  !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+
 export const registerWorker = () => navigator.serviceWorker.register(WORKER, { scope: SCOPE });
 
 /** The service worker keeps opened pages for a start without the net (public/ksiazki-sw.js). */
@@ -39,19 +43,17 @@ export function useKeptBook(book: BookKey, page: ReaderPage, next: string | unde
     let gone = false;
     const run = async () => {
       if (gone) return;
-      const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
       const query = window.location.search;
       const here = `/ksiazki/${book}/${page.id}`;
       const nextPath = next && `/ksiazki/${book}/${next}`;
-      if (conn?.saveData) {
-        // a reader who counts megabytes gets one chapter ahead, not the book
+      if (savesData()) {
         if (nextPath) await router.preloadRoute({ to: nextPath });
         return;
       }
       const whole = await holdBook(book);
       if (gone) return;
       document
-        .querySelectorAll<HTMLImageElement>('.rd-body img[loading="lazy"]')
+        .querySelectorAll<HTMLImageElement>('[data-here] .rd-body img[loading="lazy"]')
         .forEach((img) => (img.loading = "eager"));
       const after = whole?.pages.find((p) => p.id === next);
       if (after) fetchPictures(after);

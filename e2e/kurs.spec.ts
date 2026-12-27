@@ -560,7 +560,9 @@ test("under the lens five crawling bugs hide: catch them all, and Claudes dance"
   await expect(score).toHaveText("");
   const bugs = page.locator(".kurs-xray-bug");
   await expect(bugs).toHaveCount(5);
-  // they move: a bug is not where it was a second ago
+  // they move while the lens is out: a bug is not where it was a second ago
+  await page.mouse.move(hb!.x + 40, 260);
+  await expect(page.locator(".kurs-hero")).toHaveAttribute("data-xray", "");
   const first = await bugs.first().boundingBox();
   await page.waitForTimeout(1200);
   const later = await bugs.first().boundingBox();
@@ -1087,6 +1089,8 @@ test.describe("phone", () => {
     // inside the hero, below the sticky header (the tap above scrolled the page to the switch)
     const y0 = Math.max(box.y, 0) + 250;
     await touch("touchStart", x0, y0);
+    // a real finger creeps a little before it rests
+    await touch("touchMove", x0 + 3, y0 + 2);
     await expect(hero).toHaveAttribute("data-xray-hold", "");
     // the ring shows the hold has taken the lens
     await expect(page.locator(".kurs-xray-ring")).toHaveCSS("border-top-width", "5px");
@@ -1168,6 +1172,45 @@ test.describe("phone", () => {
     await expect(page.locator(".kurs-bot")).toHaveAttribute("data-mood", "eater", {
       timeout: 8000,
     });
+    await robotOnTheTip(page);
+  });
+
+  test("the line run back and the finger lifted, the robot asks for nothing by itself", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      const asked = { ticks: 0, frames: 0 };
+      Object.assign(window, { asked });
+      const every = window.setInterval.bind(window);
+      const run = (on: TimerHandler, ms?: number) =>
+        every(() => {
+          asked.ticks++;
+          if (typeof on === "function") on();
+        }, ms);
+      window.setInterval = run as typeof window.setInterval;
+      const ask = window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = (draw) => {
+        asked.frames++;
+        return ask(draw);
+      };
+    });
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await page.keyboard.press("Escape");
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect(page.locator('[data-thread="end"]')).toHaveAttribute("data-lit", "");
+    await page.evaluate(() => window.scrollBy(0, -2700));
+    await expect(page.locator(".kurs-bot-say")).toContainText("zjadam", { timeout: 8000 });
+    await robotOnTheTip(page);
+    const inOneSecond = () =>
+      page.evaluate(async () => {
+        const { asked } = window as unknown as { asked: { ticks: number; frames: number } };
+        const before = { ...asked };
+        await new Promise((done) => setTimeout(done, 1000));
+        return [asked.ticks - before.ticks, asked.frames - before.frames];
+      });
+    await expect.poll(inOneSecond, { timeout: 12_000 }).toEqual([0, 0]);
+    await expect(page.locator(".kurs-thread")).toHaveAttribute("data-rewind", "");
     await robotOnTheTip(page);
   });
 

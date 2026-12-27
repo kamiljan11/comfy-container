@@ -1,6 +1,7 @@
 import { useRouter } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { heldPage } from "../../lib/reader/held";
+import { textTop } from "./line";
 
 export type Net = "ok" | "opening" | "none";
 
@@ -28,7 +29,7 @@ export function useSteadyLinks() {
       cancel.current();
       let over = false;
       let timer = 0;
-      const from = window.scrollY;
+      const from = textTop();
       const say = window.setTimeout(() => setNet("opening"), SAY_AFTER_MS);
       const end = () => {
         over = true;
@@ -44,7 +45,7 @@ export function useSteadyLinks() {
         setNet("none");
       };
       const onScroll = () => {
-        if (Math.abs(window.scrollY - from) > READS_ON_PX) end();
+        if (Math.abs(textTop() - from) > READS_ON_PX) end();
       };
       function ask() {
         clearTimeout(timer);

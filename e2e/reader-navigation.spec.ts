@@ -2,6 +2,7 @@
 // yourself": in a chapter there were two bare icons, next and previous only 6000 px down, and no way home.
 import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
+import { expectAtItsStart, readDown } from "./readerPlace";
 
 const SECOND = "/ksiazki/short/what-is-spirituality";
 const LONG = "/ksiazki/full/what-is-spirituality";
@@ -50,14 +51,16 @@ for (const [name, viewport] of [
       await start(page, SECOND);
       const top = page.locator(".rd-top");
       await expect(top).toContainText("Rozdział 2 z 18");
-      const height = await page.evaluate(() => document.documentElement.scrollHeight);
+      const tall = () =>
+        page.locator("[data-here]").evaluate((c) => c.getBoundingClientRect().height);
+      const height = await tall();
       await page.mouse.move(200, 400);
       await page.mouse.wheel(0, 1500);
       if (name === "phone") await expect(top).not.toBeInViewport();
       await page.mouse.wheel(0, -200);
       await expect(top).toBeInViewport({ ratio: 0.95 });
       // it comes over the page and does not move it
-      expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(height);
+      expect(await tall()).toBe(height);
 
       await top.getByRole("button", { name: "Menu" }).click();
       const menu = page.getByRole("dialog", { name: "kamiljan.com" });
@@ -88,7 +91,7 @@ for (const [name, viewport] of [
       await start(page, SECOND);
       await page.locator("#b9").evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
       await page.waitForTimeout(800);
-      const before = await page.evaluate(() => window.scrollY);
+      const before = await readDown(page);
       await page.locator(".rd-tool-contents").click();
       const sheet = page.getByRole("dialog", { name: "Spis treści" });
       await sheet.getByRole("searchbox").fill("breathing");
@@ -100,9 +103,7 @@ for (const [name, viewport] of [
       await back.click();
       await expect(page).toHaveURL(new RegExp(SECOND));
       await expect(back).toHaveCount(0);
-      await expect
-        .poll(() => page.evaluate((y) => Math.abs(window.scrollY - y), before))
-        .toBeLessThan(12);
+      await expect.poll(async () => Math.abs((await readDown(page)) - before)).toBeLessThan(12);
 
       // the next chapter is the way of reading, not a look somewhere else
       await page.locator(".rd-way-next").click();
@@ -115,9 +116,9 @@ for (const [name, viewport] of [
     }) => {
       await start(page, "/ksiazki/short/fair-exchange-model");
       await page
-        .locator(".rd-next")
-        .first()
-        .evaluate((el) => el.scrollIntoView({ block: "end", behavior: "instant" }));
+        .locator("[data-here] .rd-b")
+        .last()
+        .evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
       await page.waitForTimeout(400);
       // only opened from the end of another chapter, not read
       await page.locator(".rd-way-next").click();
@@ -171,7 +172,31 @@ test.describe("on a laptop", () => {
     await page.keyboard.press("ArrowLeft");
     await expect(title(page)).toHaveText("What Is Spirituality?");
     await page.keyboard.press("PageDown");
-    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
+    await expect.poll(() => readDown(page)).toBeGreaterThan(300);
+    await page.keyboard.press("End");
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          Math.round(
+            document.querySelector("[data-here]")!.getBoundingClientRect().bottom -
+              document.querySelector(".rd-bar")!.getBoundingClientRect().top,
+          ),
+        ),
+      )
+      .toBeLessThan(3);
+    // in the contents at the side the two keys are for that list
+    const list = page.locator(".rd-side-list");
+    await list.locator("a").first().focus();
+    const far = await readDown(page);
+    await page.keyboard.press("End");
+    await expect
+      .poll(() => list.evaluate((l) => l.scrollHeight - l.clientHeight - l.scrollTop))
+      .toBeLessThan(3);
+    expect(Math.abs((await readDown(page)) - far)).toBeLessThan(3);
+    await list.evaluate(() => (document.activeElement as HTMLElement).blur());
+    await page.keyboard.press("Home");
+    await expectAtItsStart(page);
+    await expect(title(page)).toHaveText("What Is Spirituality?");
     await page.keyboard.press("?");
     const more = page.getByRole("dialog", { name: "Więcej narzędzi" });
     await expect(more.getByText("następny rozdział")).toBeVisible();

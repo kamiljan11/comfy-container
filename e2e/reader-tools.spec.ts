@@ -2,6 +2,7 @@
 // other things an e-book needs"; the size was there, but behind a small "Aa" he did not find.
 import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
+import { readDown } from "./readerPlace";
 
 const CHAPTER = "/ksiazki/short/what-is-spirituality";
 const PHONE = { width: 390, height: 844 };
@@ -87,6 +88,9 @@ test("the first visit is told about the bar once, and never again", async ({ pag
   const hint = page.locator(".rd-hint");
   await start(page);
   await expect(hint).toContainText("Na dole są narzędzia");
+  await expect(hint).toContainText("Książkę przewijasz w dół i w górę jak jedną długą stronę.");
+  await expect(page.locator(".rd-switch button").first()).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".rd-switch button")).toHaveText(["Przewijanie", "Kartki"]);
   await hint.getByRole("button", { name: "Rozumiem" }).click();
   await expect(hint).toHaveCount(0);
   await page.reload();
@@ -240,7 +244,7 @@ test.describe("auto-scroll", () => {
   const begin = (page: Page) =>
     page.getByRole("button", { name: "Przewijaj tekst automatycznie" }).click();
   const strip = (page: Page) => page.getByRole("group", { name: "Przewijanie samo" });
-  const y = (page: Page) => page.evaluate(() => window.scrollY);
+  const y = readDown;
   /** Pixels in the next `ms` milliseconds. */
   const passed = async (page: Page, ms: number) => {
     const from = await y(page);
@@ -500,11 +504,14 @@ test.describe("reading aloud", () => {
     await expect(page.getByRole("button", { name: "Więcej narzędzi" })).toBeFocused();
   });
 
-  test("goes on into the next chapter, with its title", async ({ page }) => {
+  test("goes on into the next chapter, with its title, also in the middle of the whole book", async ({
+    page,
+  }) => {
     test.slow();
     await known(page);
     await voices(page, [{ lang: "en-US", localService: true }]);
     await start(page);
+    await expect(page.locator(".rd-chapter")).toHaveCount(22, { timeout: 30_000 });
     await page
       .locator("[data-here] .rd-b")
       .last()
@@ -518,6 +525,14 @@ test.describe("reading aloud", () => {
       .poll(async () => (await said(page)).map((s) => s.text), { timeout: 20_000 })
       .toContain("What Is Consciousness?");
     await expect(page).toHaveURL(/what-is-consciousness/);
+    // what is being read stands in the window
+    const seen = () =>
+      page.evaluate(() => {
+        const range = [...(CSS.highlights.get("rd-spoken") ?? [])][0] as Range | undefined;
+        const r = range?.getBoundingClientRect();
+        return !!r && r.top > 0 && r.top < innerHeight;
+      });
+    await expect.poll(seen).toBe(true);
   });
 
   test("is not offered without an English voice of the device itself", async ({ page }) => {

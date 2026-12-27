@@ -39,15 +39,15 @@ for (const width of [1366, 1536, 1920])
       ["/ksiazki", [".shelf-head", ".shelf", ".shelf-author"]],
       ["/ksiazki/short", [".rd-cover", ".rd-contents"]],
       ["/ksiazki/full", [".rd-cover", ".rd-contents"]],
-      ["/ksiazki/short/opening", [".rd-body"]],
-      ["/ksiazki/short/what-is-spirituality", [".rd-open", ".rd-body"]],
-      ["/ksiazki/short/what-is-the-essence-of-suffering", [".rd-open"]],
-      ["/ksiazki/short/what-is-consciousness", [".rd-open"]],
-      ["/ksiazki/short/what-are-the-levels-depth-of-the-consciousness", [".rd-open"]],
-      ["/ksiazki/full/practice-micro-awareness", [".rd-open", ".rd-body"]],
+      ["/ksiazki/short/opening", ["[data-here] .rd-body"]],
+      ["/ksiazki/short/what-is-spirituality", ["[data-here] .rd-open", "[data-here] .rd-body"]],
+      ["/ksiazki/short/what-is-the-essence-of-suffering", ["[data-here] .rd-open"]],
+      ["/ksiazki/short/what-is-consciousness", ["[data-here] .rd-open"]],
+      ["/ksiazki/short/what-are-the-levels-depth-of-the-consciousness", ["[data-here] .rd-open"]],
+      ["/ksiazki/full/practice-micro-awareness", ["[data-here] .rd-open", "[data-here] .rd-body"]],
       // titles too long for one line beside the drawing
-      ["/ksiazki/full/what-is-the-evolution-of-the-consciousness", [".rd-open"]],
-      ["/ksiazki/full/develop-conscious-healthy-lifestyle", [".rd-open"]],
+      ["/ksiazki/full/what-is-the-evolution-of-the-consciousness", ["[data-here] .rd-open"]],
+      ["/ksiazki/full/develop-conscious-healthy-lifestyle", ["[data-here] .rd-open"]],
     ] as const) {
       await page.goto(`${path}?lang=pl`);
       await page.waitForLoadState("networkidle");

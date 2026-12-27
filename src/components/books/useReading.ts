@@ -44,6 +44,8 @@ export function shownSize(body: HTMLElement, step: number): number {
   return whole > 0 && real > 0 ? (step * real) / whole : step;
 }
 
+const passed = (body: HTMLElement | null): number => -(body?.getBoundingClientRect().top ?? 0);
+
 /** Look of the text, kept on the device. A change keeps the paragraph being read in its place. */
 export function useLook(root: RefObject<HTMLElement | null>, body?: RefObject<HTMLElement | null>) {
   const [prefs, setPrefs] = useState<Prefs>(DEFAULT_PREFS);
@@ -87,14 +89,15 @@ export function useReading(
   const [state, setState] = useState({ percent: 0, left: minutes(page.words), leftBook: 0 });
   const [bars, setBars] = useState(true);
   const line = useRef<HTMLDivElement>(null);
-  /** Where the scroll last changed its direction. */
+  /** Where the text last changed its direction. Its own height above the window is measured, not the scroll:
+   *  a chapter set above it changes the scroll and moves nothing (useFlow.ts). */
   const turn = useRef(0);
   const router = useRouter();
   /** The text also moves without a person: on arriving at a paragraph, when the faces load. That must
    *  not take the bar away, least of all right after a tap that asked for it. */
   const byHand = useRef(false);
   const toggleBars = () => {
-    turn.current = window.scrollY;
+    turn.current = passed(body.current);
     byHand.current = false;
     setBars((b) => !b);
   };
@@ -104,7 +107,7 @@ export function useReading(
     if (!el) return;
     let frame = 0;
     let timer = 0;
-    let last = window.scrollY;
+    let last = NaN;
     let begun = false;
     const hand = (e: Event) => {
       // a hand on the bar itself (the line of progress) must not send the bar away
@@ -142,7 +145,8 @@ export function useReading(
           : { percent, left, leftBook },
       );
 
-      const y = window.scrollY;
+      const y = passed(el);
+      if (Number.isNaN(last)) turn.current = last = y;
       if (Math.sign(y - last) !== Math.sign(last - turn.current)) turn.current = last;
       last = y;
       const how = el.closest<HTMLElement>(".rd")?.dataset;
@@ -151,7 +155,7 @@ export function useReading(
       // The way the text went by itself does not count as his: else the touch that stops the auto-scroll
       // hid the bar when a last scroll came after it, and with it the button that starts it again.
       if (!byHand.current || how?.auto !== undefined) turn.current = y;
-      if (y < 40) setBars(true);
+      if (window.scrollY < 40) setBars(true);
       else if (byHand.current && Math.abs(y - turn.current) > BAR_MOVE_PX)
         setBars(y < turn.current);
     };
@@ -166,9 +170,9 @@ export function useReading(
       const share = bookShare(pages, page.id, 0);
       savePlace(book, { id: page.id, title: page.title, block: 0, share });
     }
-    turn.current = window.scrollY;
     byHand.current = false;
-    update();
+    // in the frame to come: to ask for heights now, in the middle of a change of chapter, would hold the finger
+    frame = requestAnimationFrame(update);
     HAND.forEach((e) => window.addEventListener(e, hand, { passive: true }));
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);

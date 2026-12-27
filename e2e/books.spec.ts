@@ -42,11 +42,18 @@ for (const [name, viewport] of [
     await page.setViewportSize(viewport);
     await page.goto("/ksiazki?lang=pl");
     await page.waitForTimeout(10_000);
-    /** Every line has moved, two of them one way and one the other. */
+    /** Every line on the screen has moved (one that nobody sees waits), and not all of them the same way. */
     const flows = async () => {
+      const seen = await page.locator(".flow-wave").evaluateAll((all) =>
+        all.map((w) => {
+          const { top, bottom } = w.getBoundingClientRect();
+          return bottom > 0 && top < window.innerHeight;
+        }),
+      );
       const before = await places(page);
       await page.waitForTimeout(1500);
-      const by = (await places(page)).map((x, i) => x - before[i]);
+      const by = (await places(page)).map((x, i) => x - before[i]).filter((_, i) => seen[i]);
+      expect(by.length).toBeGreaterThan(1);
       for (const d of by) expect(Math.abs(d)).toBeGreaterThan(2);
       expect(new Set(by.map(Math.sign)).size).toBe(2);
     };

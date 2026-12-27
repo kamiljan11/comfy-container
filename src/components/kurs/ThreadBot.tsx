@@ -9,19 +9,46 @@ import {
   typedLength,
 } from "../../lib/threadBot";
 import { PHONE_MAX_WIDTH } from "../../lib/kursIntro";
+import { frames, isTouchScreen, TOUCH_FRAME_MS, whileSeen } from "../../lib/atRest";
 
-/** An element's box on screen from layout (pageOffset), so a CSS transform on it does not count. */
-function layoutBox(el: HTMLElement) {
-  const { left, top } = pageOffset(el);
-  const y = top - window.scrollY;
-  return {
-    top: y,
-    left: left - window.scrollX,
-    width: el.offsetWidth,
-    height: el.offsetHeight,
-    bottom: y + el.offsetHeight,
+/** So many frames with nothing to follow, and the robot stops asking for more. */
+const IDLE_FRAMES = 20;
+
+/**
+ * Calls `look` when the page's thread turns, and each time the tip of the line moves while it runs back up: after a
+ * scroll it still moves for a while by itself. PageThread writes the tip on the robot (--tip-x/-y), so a line that
+ * stands still asks for nothing.
+ */
+function whileRewinding(look: () => void): () => void {
+  const thread = document.querySelector(".kurs-thread");
+  const tips = new MutationObserver(look);
+  const turn = () => {
+    tips.disconnect();
+    const robot = document.querySelector(".kurs-bot");
+    if (robot && thread?.hasAttribute("data-rewind"))
+      tips.observe(robot, { attributes: true, attributeFilter: ["style"] });
+    look();
+  };
+  const turns = new MutationObserver(turn);
+  if (thread) turns.observe(thread, { attributes: true, attributeFilter: ["data-rewind"] });
+  turn();
+  return () => {
+    turns.disconnect();
+    tips.disconnect();
   };
 }
+
+/** Writes a CSS variable only when it changes: each write works out the style of the robot anew. */
+function setVar(el: HTMLElement, name: string, value: string) {
+  if (el.style.getPropertyValue(name) !== value) el.style.setProperty(name, value);
+}
+
+/** An element's box on the page from layout (pageOffset), so a CSS transform on it does not count. */
+const pageBox = (el: HTMLElement) => ({
+  ...pageOffset(el),
+  width: el.offsetWidth,
+  height: el.offsetHeight,
+});
 
 /**
  * How long a typed line stays up before the bubble folds away (the robot stays). On a phone the bubble
@@ -53,6 +80,8 @@ export function ThreadBot({
 }) {
   const [terminalGone, setTerminalGone] = useState(false);
   const [typed, setTyped] = useState(0);
+  /** 0, 1, 0, … a new line: its caret blinks anew (kurs.css) */
+  const [beat, setBeat] = useState(0);
   const [quiet, setQuiet] = useState(false);
 
   // Out of the terminal and back (lib/threadBot botOut): checked on scroll and now and then (the
@@ -64,17 +93,20 @@ export function ThreadBot({
     if (!term) return;
     let frame = 0;
     let out = false;
+    // measured when something grows, not at every step of a scroll
+    let box = pageBox(term);
     const phone = window.matchMedia(`(max-width: ${PHONE_MAX_WIDTH}px)`);
     const check = () => {
       frame = 0;
       // the terminal's layout box, not getBoundingClientRect: folding away moves and shrinks it with
       // a transform, and measuring that made it unfold again at the edge, in a loop
-      const r = layoutBox(term);
+      const { left, width, height } = box;
+      const top = box.top - window.scrollY;
       const thread = document.querySelector<HTMLElement>(".kurs-thread");
       // PageThread sets the line's tip on this robot (it rides it running back up)
       const tip = parseFloat(bot.current?.style.getPropertyValue("--tip-y") ?? "");
       out = botOut({
-        termBottom: r.bottom,
+        termBottom: top + height,
         phone: phone.matches,
         viewHeight: window.innerHeight,
         rewinding: thread?.hasAttribute("data-rewind") ?? false,
@@ -86,10 +118,10 @@ export function ThreadBot({
       setTerminalGone(out);
       const el = bot.current;
       if (el) {
-        const cx = r.left + r.width / 2;
-        const cy = Math.min(Math.max(r.top + r.height / 2, -40), window.innerHeight);
-        el.style.setProperty("--jump-x", `${Math.round(cx - (window.innerWidth - 52))}px`);
-        el.style.setProperty("--jump-y", `${Math.round(cy - (window.innerHeight - 52))}px`);
+        const cx = left + width / 2;
+        const cy = Math.min(Math.max(top + height / 2, -40), window.innerHeight);
+        setVar(el, "--jump-x", `${Math.round(cx - (window.innerWidth - 52))}px`);
+        setVar(el, "--jump-y", `${Math.round(cy - (window.innerHeight - 52))}px`);
       }
     };
     const soon = () => {
@@ -97,13 +129,21 @@ export function ThreadBot({
       if (!frame) frame = requestAnimationFrame(check);
     };
     check();
-    const tick = window.setInterval(soon, 300);
+    const forget = whileRewinding(soon);
+    // the terminal grows line by line, and what stands above it grows too
+    const measure = () => {
+      box = pageBox(term);
+      soon();
+    };
+    const grown = new ResizeObserver(measure);
+    for (const part of [term, term.closest("section")]) if (part) grown.observe(part);
     window.addEventListener("scroll", soon, { passive: true });
-    window.addEventListener("resize", soon);
+    window.addEventListener("resize", measure);
     return () => {
-      window.clearInterval(tick);
+      forget();
+      grown.disconnect();
       window.removeEventListener("scroll", soon);
-      window.removeEventListener("resize", soon);
+      window.removeEventListener("resize", measure);
       cancelAnimationFrame(frame);
     };
   }, [terminalId]);
@@ -120,6 +160,7 @@ export function ThreadBot({
     let last = 0;
     let cur = { x: 0, y: 0 };
     let sayLeft = false;
+    let idle = 0;
     const step = (now: number) => {
       frame = 0;
       const dt = last ? now - last : 16;
@@ -145,27 +186,35 @@ export function ThreadBot({
           target = { x: x - cx, y: y - cy };
         }
       }
+      const was = cur;
       cur = followStep(cur, target, dt);
-      el.style.translate = `${cur.x.toFixed(1)}px ${cur.y.toFixed(1)}px`;
+      const translate = `${cur.x.toFixed(1)}px ${cur.y.toFixed(1)}px`;
+      if (el.style.translate !== translate) el.style.translate = translate;
       const at = cx + cur.x;
       sayLeft = eating && bubbleOnLeft(sayLeft, at, viewW);
       if (el.hasAttribute("data-say-left") !== sayLeft)
         el.toggleAttribute("data-say-left", sayLeft);
       // the room for its bubble on that side: 12 px from the screen's edge
       const room = sayLeft ? at - half - 22 : viewW - at - half - 22;
-      el.style.setProperty("--say-room", `${Math.max(Math.round(room), 120)}px`);
+      setVar(el, "--say-room", `${Math.max(Math.round(room), 120)}px`);
       const settled = Math.hypot(target.x - cur.x, target.y - cur.y) < 0.5;
-      if (eating || !settled) frame = requestAnimationFrame(step);
+      idle = settled && Math.hypot(cur.x - was.x, cur.y - was.y) < 0.5 ? idle + 1 : 0;
+      if (!settled || (eating && idle < IDLE_FRAMES)) frame = requestAnimationFrame(step);
       else last = 0;
     };
     const kick = () => {
+      // in its corner and nothing to follow
+      if (cur.x === 0 && cur.y === 0 && !el.hasAttribute("data-riding")) return;
+      idle = 0;
       if (!frame) frame = requestAnimationFrame(step);
     };
-    kick();
-    const tick = window.setInterval(kick, 300);
+    // a robot that has settled asks for no frames of its own until the line moves again
+    const forget = whileRewinding(() => {
+      if (!frame) frame = requestAnimationFrame(step);
+    });
     window.addEventListener("scroll", kick, { passive: true });
     return () => {
-      window.clearInterval(tick);
+      forget();
       window.removeEventListener("scroll", kick);
       cancelAnimationFrame(frame);
     };
@@ -173,31 +222,48 @@ export function ThreadBot({
 
   // type each new line from its start
   useEffect(() => {
-    if (!line) return;
+    const el = bot.current;
+    if (!line || !el) return;
     const step = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : MS_PER_CHAR;
-    const start = performance.now();
-    let frame = 0;
+    let n = 0;
     let linger = 0;
     const stay = window.matchMedia(`(max-width: ${PHONE_MAX_WIDTH}px)`).matches
       ? LINGER_PHONE_MS
       : LINGER_MS;
     setQuiet(false);
-    const tick = () => {
-      const n = typedLength(line, performance.now() - start, step);
-      setTyped(n);
-      if (n < line.length) frame = requestAnimationFrame(tick);
-      // the bubble folds away a while after the line is typed: it should not sit over the page
-      else linger = window.setTimeout(() => setQuiet(true), stay);
-    };
-    tick();
+    setTyped(0);
+    setBeat((b) => 1 - b);
+    // under a finger that moves the page it stops in the middle of the line and goes on after
+    const end = whileSeen(el, () => {
+      el.removeAttribute("data-hush");
+      const start = performance.now() - n * step;
+      const draw = () => {
+        n = typedLength(line, performance.now() - start, step);
+        setTyped(n);
+        // the bubble folds away a while after the line is typed: it should not sit over the page
+        if (n >= line.length) linger ||= window.setTimeout(() => setQuiet(true), stay);
+        return n < line.length;
+      };
+      const stop = n < line.length ? frames(draw, isTouchScreen() ? TOUCH_FRAME_MS : 0) : undefined;
+      return () => {
+        stop?.();
+        // its face stands still as well (kurs.css)
+        el.setAttribute("data-hush", "");
+      };
+    });
     return () => {
-      cancelAnimationFrame(frame);
+      end();
       window.clearTimeout(linger);
     };
   }, [line]);
 
   const shown = terminalGone && line !== null;
   const text = line ?? "";
+  // one robot: while this one is out and eats, the one that dances at the button is gone (kurs.css)
+  const eats = shown && mood === "eater";
+  useEffect(() => {
+    bot.current?.closest(".kurs-page")?.toggleAttribute("data-eater", eats);
+  }, [eats]);
   return (
     <div
       ref={bot}
@@ -208,9 +274,9 @@ export function ThreadBot({
       data-mood={mood ?? undefined}
       aria-hidden="true"
     >
-      {/* keyed: a bubble is as wide as its line from the first letter (data-rest holds the place of what is
-          not typed yet) and a new line is a new bubble, so nothing on the screen shifts while it types */}
-      <p className="kurs-bot-say" key={text}>
+      {/* a bubble is as wide as its line from the first letter (data-rest holds the place of what is not typed yet),
+          so nothing on the screen shifts while it types */}
+      <p className="kurs-bot-say" data-beat={beat}>
         <span className="kurs-intro-gt">&gt;</span> {text.slice(0, typed)}
         <span className="kurs-intro-caret" />
         <span className="kurs-bot-rest" data-rest={text.slice(typed)} />

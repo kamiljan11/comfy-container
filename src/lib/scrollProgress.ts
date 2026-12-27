@@ -23,6 +23,7 @@ export interface ProgressEnv {
 export interface ProgressBlock extends Element {
   readonly offsetHeight: number;
   readonly style: { setProperty(name: string, value: string): void };
+  toggleAttribute(name: string, force: boolean): boolean;
 }
 
 /** One step inside the block (a level, a section). */
@@ -32,8 +33,10 @@ export interface ProgressStep {
 }
 
 /**
- * Writes the reader's progress through `block` as the CSS variable --p (0..1) and marks each step
- * with data-reached once the progress line has passed its top. Follows scroll, resize and the
+ * Writes the reader's progress through `block` as the CSS variable --p (0..1), marks the block with
+ * data-followed (CSS hides what is not reached only then) and each step with data-reached once the
+ * progress line has passed its top. First everything is measured, then written: this runs on every
+ * frame of a scroll, and a measure after a write makes the browser lay the page out once more. Follows scroll, resize and the
  * block's own size changes (an opened lesson); with reduced motion everything is shown at once.
  * Returns the cleanup.
  */
@@ -45,11 +48,16 @@ export function trackProgress(
   /** also told every progress, for drawing that CSS alone cannot do */
   onProgress?: (progress: number) => void,
 ): () => void {
+  let written = "";
   const set = (progress: number) => {
-    block.style.setProperty("--p", progress.toFixed(4));
-    onProgress?.(progress);
     const line = progress * block.offsetHeight;
-    for (const step of steps) step.toggleAttribute("data-reached", step.offsetTop <= line + 1);
+    const reached = steps.map((step) => step.offsetTop <= line + 1);
+    onProgress?.(progress);
+    const p = progress.toFixed(4);
+    if (p !== written) block.style.setProperty("--p", p);
+    written = p;
+    block.toggleAttribute("data-followed", true);
+    steps.forEach((step, i) => step.toggleAttribute("data-reached", reached[i]));
   };
   if (env.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     set(1);
