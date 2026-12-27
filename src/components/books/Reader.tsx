@@ -7,7 +7,7 @@ import type { ReaderPage } from "../../lib/reader/pages";
 import type { BookInfo } from "../../lib/reader/reader.functions";
 import { allowVoice } from "../../lib/reader/speech";
 import { TOOLS_COPY } from "../../lib/reader/toolsCopy";
-import { EARLY_SCRIPT, LOOK_SCRIPT, SIZE_STEPS } from "../../lib/reader/storage";
+import { EARLY_SCRIPT, FIRST_LOOK, LOOK_SCRIPT, SIZE_STEPS } from "../../lib/reader/storage";
 import { useAppLinks } from "./app/useAppLinks";
 import { usePack } from "./app/usePack";
 import { Chapter } from "./Chapter";
@@ -243,7 +243,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
 
   return (
     <div
-      className="rd rd-reading"
+      className={`rd rd-reading rd-alone ${FIRST_LOOK}`}
       data-bars={bars ? "on" : "off"}
       ref={root}
       onClickCapture={onLink}

@@ -4,7 +4,7 @@ import { FILES, READER_COPY } from "../../lib/reader/copy";
 import { chapterCount, resumeAt, resumeLabel } from "../../lib/reader/flow";
 import { BACK_ID, DISCLAIMER, minutes } from "../../lib/reader/pages";
 import type { BookInfo } from "../../lib/reader/reader.functions";
-import { loadPlace, LOOK_SCRIPT, type Place } from "../../lib/reader/storage";
+import { FIRST_LOOK, loadPlace, LOOK_SCRIPT, type Place } from "../../lib/reader/storage";
 import { Contents } from "./Contents";
 import { CoverImage } from "./CoverImage";
 import { BookApp } from "./app/BookApp";
@@ -32,7 +32,7 @@ export function BookPage({ book }: { book: BookInfo }) {
   const words = book.pages.reduce((sum, p) => sum + p.words, 0);
 
   return (
-    <div className="rd rd-front" ref={root} suppressHydrationWarning>
+    <div className={`rd rd-front ${FIRST_LOOK}`} ref={root} suppressHydrationWarning>
       <script dangerouslySetInnerHTML={{ __html: LOOK_SCRIPT }} />
       <main>
         <header className="rd-open rd-cover">

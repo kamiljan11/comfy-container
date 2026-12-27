@@ -21,10 +21,11 @@ export function Opener({
   first: boolean;
 }) {
   const { plate, opensPart } = page;
+  const listed = plate?.blocks.some((b) => b.kind === "list");
   const picture = opensPart?.picture;
   const size = picture && FIGURE_SIZES[picture.id];
   return (
-    <header className={`rd-open${plate ? " rd-open-plate" : ""}`}>
+    <header className={`rd-open${plate ? " rd-open-plate" : ""}${listed ? " rd-open-listed" : ""}`}>
       {opensPart && (
         <div className="rd-part">
           <p className="rd-part-n">{t.part(opensPart.number)}</p>

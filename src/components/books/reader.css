@@ -3,6 +3,9 @@
    Written for a phone first; the wide screen gets a few lines at the end of each part. */
 @import "../../../scripts/books/tokens.css";
 
+/* What stands in :has() is a class and never an attribute or :not(): one of those makes the browser style the
+   whole page anew whenever an element comes or goes, so also with every chapter (ADR 0022). A class for each of
+   them is on the root of the reader (LOOK_SCRIPT, usePages.ts). */
 /* ── colours of the page: day (also without JavaScript), sepia, night ── */
 html:has(.rd) {
   color-scheme: light;
@@ -16,7 +19,7 @@ html:has(.rd) {
   scroll-behavior: auto;
   scrollbar-color: auto;
 }
-html:has(.rd[data-theme="sepia"]) {
+html:has(.rd-look-sepia) {
   --rd-bg: color-mix(in srgb, var(--gold-line) 20%, var(--paper));
   --rd-fg: color-mix(in srgb, var(--gold-ink) 18%, var(--ink));
   --rd-soft: color-mix(in srgb, var(--gold-ink) 30%, var(--ink));
@@ -24,7 +27,7 @@ html:has(.rd[data-theme="sepia"]) {
   --rd-link: color-mix(in srgb, var(--teal-ink) 80%, var(--ink));
   --rd-tint: color-mix(in srgb, var(--gold-line) 14%, var(--rd-bg));
 }
-html:has(.rd[data-theme="night"]) {
+html:has(.rd-look-night) {
   color-scheme: dark;
   --rd-bg: var(--night);
   --rd-fg: color-mix(in srgb, var(--paper) 84%, var(--night));
@@ -35,7 +38,7 @@ html:has(.rd[data-theme="night"]) {
   --rd-tint: color-mix(in srgb, var(--deep) 62%, var(--night));
 }
 @media (prefers-color-scheme: dark) {
-  html:has(.rd:not([data-theme="day"], [data-theme="sepia"])) {
+  html:has(.rd-look-auto) {
     color-scheme: dark;
     --rd-bg: var(--night);
     --rd-fg: color-mix(in srgb, var(--paper) 84%, var(--night));
@@ -54,14 +57,14 @@ html:has(.rd) body {
 }
 /* html clips what is too wide already. With a clip of its own on the body, Chrome counts every chapter set above
    the text as a jump of the whole page (layout shift 1), though nothing on the screen moves. */
-html:has(.rd:not(.rd-front)) body {
+html:has(.rd-alone) body {
   overflow: visible;
 }
 html:has(.rd) body::before,
 html:has(.rd) .cursor-ptr,
-html:has(.rd:not(.rd-front)) body > .nav,
-html:has(.rd:not(.rd-front)) body > .mobile-menu,
-html:has(.rd:not(.rd-front)) body > .sf {
+html:has(.rd-alone) body > .nav,
+html:has(.rd-alone) body > .mobile-menu,
+html:has(.rd-alone) body > .sf {
   display: none;
 }
 /* No "*" after html:has(): with it the browser styles everything on the page anew whenever something is added,
@@ -1435,7 +1438,7 @@ html:has(.rd)::view-transition-new(*) {
   display: none;
 }
 /* ── page by page (usePages.ts) ── */
-html:has(.rd[data-paged]) {
+html:has(.rd-paged) {
   /* the text is moved by whole pages, never by hand */
   overflow: hidden;
 }
@@ -2712,10 +2715,10 @@ html:has(.rd-front) .nav:not(.nav-sheet-open) {
     margin-left: 0;
   }
   /* a list with the drawing would push the text off the first screen: it goes below, in two columns */
-  .rd-open-plate:has(.rd-plate-words .rd-list) {
+  .rd-open-listed {
     --rd-plate-w: min(10rem, 16vw);
   }
-  .rd-open-plate .rd-plate-words:has(.rd-list) {
+  .rd-open-listed .rd-plate-words {
     grid-column: 1 / -1;
     grid-row: 8;
     max-width: 46rem;
@@ -2723,7 +2726,7 @@ html:has(.rd-front) .nav:not(.nav-sheet-open) {
     columns: 2;
     column-gap: 3rem;
   }
-  .rd-plate-words:has(.rd-list) li {
+  .rd-open-listed .rd-plate-words li {
     break-inside: avoid;
   }
   .rd-plate-words .rd-list li {

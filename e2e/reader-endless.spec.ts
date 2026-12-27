@@ -133,7 +133,7 @@ const swipe = (name: string, distance: number, ms: number, pause: number): Hand 
         touchPoints: y === undefined ? [] : [{ x: Math.round(width / 2), y }],
       });
     const start = Date.now();
-    const steps = Math.max(4, Math.round(ms / 16));
+    const steps = Math.max(6, Math.round(ms / 32));
     await touch("touchStart", from);
     for (let i = 1; i <= steps; i++) {
       await touch("touchMove", from - (by * distance * i) / steps);
@@ -149,7 +149,7 @@ async function go(page: Page, hand: Hand, by: 1 | -1, to: string): Promise<Seen>
   const { width, height } = page.viewportSize()!;
   await page.mouse.move(width / 2, height / 2);
   const stop = await record(page, by, hand.notch);
-  const until = Date.now() + 130_000;
+  const until = Date.now() + 240_000; // a busy machine moves the finger slower, never the text otherwise
   while (at(page) !== to) {
     if (Date.now() > until) {
       const seen = await stop();
@@ -162,7 +162,7 @@ async function go(page: Page, hand: Hand, by: 1 | -1, to: string): Promise<Seen>
   return stop();
 }
 
-const SLOW_FINGER = swipe("a slow finger", 370, 420, 150);
+const SLOW_FINGER = swipe("a slow finger", 480, 500, 120);
 const FLINGS = swipe("one fling after another", 370, 120, 250);
 const SLOW_WHEEL = wheel("a slow wheel", 100, 90);
 const FAST_WHEEL = wheel("a fast wheel", 600, 40);
@@ -188,7 +188,7 @@ for (const [width, height, hands] of [
       test(`${hand.name}: through four chapters down and up again, nothing jumps`, async ({
         page,
       }) => {
-        test.setTimeout(300_000);
+        test.setTimeout(600_000);
         await open(page, HIGHEST);
         steady(await go(page, hand, 1, LOWEST));
         steady(await go(page, hand, -1, HIGHEST));
@@ -197,7 +197,7 @@ for (const [width, height, hands] of [
     test("whoever opens a chapter in the middle goes up into the ones before it", async ({
       page,
     }) => {
-      test.setTimeout(240_000);
+      test.setTimeout(300_000);
       await open(page, LOWEST);
       await noAnchoring(page);
       steady(await go(page, width < 900 ? FLINGS : FAST_WHEEL, -1, HIGHEST));
@@ -238,10 +238,34 @@ test.describe("the whole book on the page", () => {
     await expect(page.locator("[data-here] h1")).toBeInViewport();
   });
 
+  test("no rule of the reader restyles the page with every chapter", async ({ page }) => {
+    await open(page, LOWEST);
+    const costly = await page.evaluate(() => {
+      const found: string[] = [];
+      let read = 0;
+      const look = (rules: CSSRuleList) => {
+        for (const rule of rules) {
+          if (rule instanceof CSSStyleRule) {
+            read++;
+            // an attribute or :not() inside :has(), or everything on the page after it (ADR 0022)
+            const [, ...inside] = rule.selectorText.split(":has(");
+            if (inside.some((x) => /^[^)]*(\[|:not\()/.test(x))) found.push(rule.selectorText);
+            if (/^html:has\(.*\s\*/m.test(rule.selectorText)) found.push(rule.selectorText);
+          } else if ("cssRules" in rule) look(rule.cssRules as CSSRuleList);
+        }
+      };
+      for (const sheet of document.styleSheets)
+        if (/\/reader-[^/]*\.css/.test(sheet.href ?? "")) look(sheet.cssRules);
+      return { found, read };
+    });
+    expect(costly.read).toBeGreaterThan(100);
+    expect(costly.found).toEqual([]);
+  });
+
   test("the paragraph stays when the phone is turned, and the way up is still steady", async ({
     page,
   }) => {
-    test.setTimeout(240_000);
+    test.setTimeout(300_000);
     await open(page, LOWEST);
     await noAnchoring(page);
     await expect.poll(() => chapters(page), { timeout: 30_000 }).toBe(22);

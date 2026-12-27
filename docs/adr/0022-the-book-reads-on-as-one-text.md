@@ -53,6 +53,8 @@ the chapter", and "Continue" led back to the last lines of what he had read.
 - The ids move to another chapter while one reads; nothing may keep an element by its id for longer than a moment.
 - The height of the scroll says nothing about how far somebody has read: whoever needs that asks where the chapter stands (`textTop()`,
   in the tests `e2e/readerPlace.ts`). Home and End go to the beginning and the end of the chapter, not of the page.
-- No rule of the reader may end in `*` after `html:has(...)`: with it every chapter that is added styles the whole page anew.
+- In the CSS of the reader no attribute and no `:not()` stands inside `:has()`, and no `*` after `html:has(...)`: each of them makes the
+  browser style the whole page anew with every chapter that is added. The root of the reader carries a class for them instead
+  (`rd-look-night`, `rd-alone`, `rd-paged`). A test reads the rules.
 - Tests: `e2e/reader-endless.spec.ts` follows a paragraph on every frame through four chapters, down and up, by finger and by wheel.
 - Rollback: revert the commit. Kept places stay valid.
