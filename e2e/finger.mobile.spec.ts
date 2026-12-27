@@ -109,6 +109,40 @@ const unseenMotion = (page: Page) =>
     }),
   );
 
+/**
+ * Rules with an attribute or :not() inside :has(). One of them anywhere makes the browser work out the style of the whole
+ * page anew whenever an element comes or goes.
+ */
+const costlyRules = (page: Page) =>
+  page.evaluate(() => {
+    const inHas = (selector: string) =>
+      selector
+        .split(":has(")
+        .slice(1)
+        .map((rest) => {
+          let depth = 1;
+          const end = [...rest].findIndex((ch) => {
+            depth += ch === "(" ? 1 : ch === ")" ? -1 : 0;
+            return depth === 0;
+          });
+          return rest.slice(0, end);
+        });
+    const found: string[] = [];
+    const read = (rules: CSSRuleList) => {
+      for (const rule of rules) {
+        if (
+          rule instanceof CSSStyleRule &&
+          inHas(rule.selectorText).some((x) => /\[|:not\(/.test(x))
+        )
+          found.push(rule.selectorText);
+        else if ("cssRules" in rule) read(rule.cssRules as CSSRuleList);
+      }
+    };
+    for (const sheet of document.styleSheets)
+      if (sheet.href?.startsWith(location.origin)) read(sheet.cssRules);
+    return found;
+  });
+
 /** Frames asked for from inside a frame, over half a second. */
 const loops = (page: Page) =>
   page.evaluate(async () => {
@@ -128,6 +162,8 @@ for (const route of ROUTES) {
     test.slow();
     await open(page, route);
     const allowed = ALLOWED[route] ?? [];
+    // the reader of the books has such rules of its own (reader.css)
+    if (route !== CHAPTER) expect(await costlyRules(page)).toEqual([]);
     const blocking = () =>
       page
         .evaluate(() => window.__finger.blocking())

@@ -39,18 +39,12 @@ function setVar(el: HTMLElement, name: string, value: string) {
   if (el.style.getPropertyValue(name) !== value) el.style.setProperty(name, value);
 }
 
-/** An element's box on screen from layout (pageOffset), so a CSS transform on it does not count. */
-function layoutBox(el: HTMLElement) {
-  const { left, top } = pageOffset(el);
-  const y = top - window.scrollY;
-  return {
-    top: y,
-    left: left - window.scrollX,
-    width: el.offsetWidth,
-    height: el.offsetHeight,
-    bottom: y + el.offsetHeight,
-  };
-}
+/** An element's box on the page from layout (pageOffset), so a CSS transform on it does not count. */
+const pageBox = (el: HTMLElement) => ({
+  ...pageOffset(el),
+  width: el.offsetWidth,
+  height: el.offsetHeight,
+});
 
 /**
  * How long a typed line stays up before the bubble folds away (the robot stays). On a phone the bubble
@@ -95,17 +89,20 @@ export function ThreadBot({
     if (!term) return;
     let frame = 0;
     let out = false;
+    // measured when something grows, not at every step of a scroll
+    let box = pageBox(term);
     const phone = window.matchMedia(`(max-width: ${PHONE_MAX_WIDTH}px)`);
     const check = () => {
       frame = 0;
       // the terminal's layout box, not getBoundingClientRect: folding away moves and shrinks it with
       // a transform, and measuring that made it unfold again at the edge, in a loop
-      const r = layoutBox(term);
+      const { left, width, height } = box;
+      const top = box.top - window.scrollY;
       const thread = document.querySelector<HTMLElement>(".kurs-thread");
       // PageThread sets the line's tip on this robot (it rides it running back up)
       const tip = parseFloat(bot.current?.style.getPropertyValue("--tip-y") ?? "");
       out = botOut({
-        termBottom: r.bottom,
+        termBottom: top + height,
         phone: phone.matches,
         viewHeight: window.innerHeight,
         rewinding: thread?.hasAttribute("data-rewind") ?? false,
@@ -117,8 +114,8 @@ export function ThreadBot({
       setTerminalGone(out);
       const el = bot.current;
       if (el) {
-        const cx = r.left + r.width / 2;
-        const cy = Math.min(Math.max(r.top + r.height / 2, -40), window.innerHeight);
+        const cx = left + width / 2;
+        const cy = Math.min(Math.max(top + height / 2, -40), window.innerHeight);
         setVar(el, "--jump-x", `${Math.round(cx - (window.innerWidth - 52))}px`);
         setVar(el, "--jump-y", `${Math.round(cy - (window.innerHeight - 52))}px`);
       }
@@ -130,15 +127,19 @@ export function ThreadBot({
     check();
     const forget = whileRewinding(soon);
     // the terminal grows line by line, and what stands above it grows too
-    const grown = new ResizeObserver(soon);
+    const measure = () => {
+      box = pageBox(term);
+      soon();
+    };
+    const grown = new ResizeObserver(measure);
     for (const part of [term, term.closest("section")]) if (part) grown.observe(part);
     window.addEventListener("scroll", soon, { passive: true });
-    window.addEventListener("resize", soon);
+    window.addEventListener("resize", measure);
     return () => {
       forget();
       grown.disconnect();
       window.removeEventListener("scroll", soon);
-      window.removeEventListener("resize", soon);
+      window.removeEventListener("resize", measure);
       cancelAnimationFrame(frame);
     };
   }, [terminalId]);
@@ -198,6 +199,8 @@ export function ThreadBot({
       else last = 0;
     };
     const kick = () => {
+      // in its corner and nothing to follow
+      if (cur.x === 0 && cur.y === 0 && !el.hasAttribute("data-riding")) return;
       idle = 0;
       if (!frame) frame = requestAnimationFrame(step);
     };

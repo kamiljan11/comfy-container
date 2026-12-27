@@ -2221,7 +2221,7 @@ html.lens-is-out .cursor-ptr {
   }
 }
 
-/* No :has() with an attribute, :not() or a state in it: with one of those anywhere, the browser works out the style of
+/* No :has() with an attribute or :not() in it: with one of those anywhere, the browser works out the style of
    the whole page anew whenever an element comes or goes, or such an attribute changes (docs/adr/0028). The scripts mark
    the page and the robot instead: data-end-lit (the thread is at the signup button), data-eater, data-riding,
    data-filling (somebody writes in the form), html.lens-is-out. */
