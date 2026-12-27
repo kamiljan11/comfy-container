@@ -66,7 +66,7 @@ export const Chapter = memo(function Chapter({
   return (
     <div className="rd-chapter" data-chapter={page.id} data-here={here ? "" : undefined}>
       <article>
-        <Opener page={page} book={book.key} t={t} />
+        <Opener page={page} book={book.key} t={t} first={here} />
         {back ? (
           <AfterBook book={book} page={page} t={t}>
             {text}
@@ -80,8 +80,8 @@ export const Chapter = memo(function Chapter({
   );
 });
 
-/** The end of a page. The large button is for whoever reads page by page, or without JavaScript; for
- *  everybody else the next chapter stands right below it. */
+/** The end of what is on the page: for whoever reads without JavaScript, or while the next chapter is still
+ *  on its way. As soon as it stands below, this goes (reader.css) and the text simply goes on. */
 function Onward({
   book,
   previous,

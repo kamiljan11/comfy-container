@@ -52,6 +52,11 @@ html:has(.rd) body {
   background: var(--rd-bg);
   color: var(--rd-fg);
 }
+/* html clips what is too wide already. With a clip of its own on the body, Chrome counts every chapter set above
+   the text as a jump of the whole page (layout shift 1), though nothing on the screen moves. */
+html:has(.rd:not(.rd-front)) body {
+  overflow: visible;
+}
 html:has(.rd) body::before,
 html:has(.rd) .cursor-ptr,
 html:has(.rd:not(.rd-front)) body > .nav,
@@ -59,12 +64,13 @@ html:has(.rd:not(.rd-front)) body > .mobile-menu,
 html:has(.rd:not(.rd-front)) body > .sf {
   display: none;
 }
+/* No "*" after html:has(): with it the browser styles everything on the page anew whenever something is added,
+   half a second on a slow phone for every chapter (useFlow.ts). What is not named here inherits. */
 html:has(.rd) body,
-html:has(.rd) body * {
+html:has(.rd) :is(input, select, textarea) {
   cursor: auto !important;
 }
-html:has(.rd) :is(a, button, label, input[type="radio"]),
-html:has(.rd) :is(a, button, label) * {
+html:has(.rd) :is(a, button, label, input[type="radio"]) {
   cursor: pointer !important;
 }
 
@@ -249,7 +255,7 @@ html:has(.rd)::view-transition-new(*) {
     clip-path: inset(50%);
   }
 }
-/* pages or scrolling: the switch stands in the line at the top */
+/* scrolling or pages: the switch stands in the line at the top */
 .rd-switch {
   display: flex;
   flex: none;
@@ -1010,6 +1016,19 @@ html:has(.rd)::view-transition-new(*) {
   max-width: calc(34 * var(--rd-text) + 2 * var(--rd-side));
   margin: 0 auto;
   padding: 0 var(--rd-side) 2.5rem;
+}
+/* a word too long for its line is cut here, no longer by the body (above) */
+.rd-chapter {
+  overflow-x: clip;
+}
+/* out of sight a chapter is only as tall as it was measured (tall.ts); near the window the browser draws it */
+.rd:not([data-paged]) .rd-chapter[data-tall] {
+  content-visibility: auto;
+  contain-intrinsic-block-size: var(--rd-tall);
+}
+/* the next chapter stands right below: the text goes on without an end */
+.rd-chapter:not(:last-child) .rd-after:not(:focus-within) {
+  display: none;
 }
 /* the last one leaves room for the bar */
 .rd-chapter:last-child .rd-after {
@@ -2795,6 +2814,9 @@ html:has(.rd-front) .nav:not(.nav-sheet-open) {
 }
 
 @media print {
+  .rd .rd-chapter[data-tall] {
+    content-visibility: visible;
+  }
   .rd-net,
   .rd-bar,
   .rd-top,

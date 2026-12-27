@@ -451,7 +451,9 @@ for (const model of ["refuse", "cut"])
     await page.getByRole("button", { name: "Spróbuj jeszcze raz" }).click();
     await expect(page.locator(".guru-label")).toBeVisible();
     await page.keyboard.press("Escape");
-    await expect(page.locator(".rd-body")).toContainText("Spiritual traditions suggest");
+    await expect(page.locator("[data-here] .rd-body")).toContainText(
+      "Spiritual traditions suggest",
+    );
   });
 
 test("a slow answer can be stopped, and the question comes back into the field", async ({

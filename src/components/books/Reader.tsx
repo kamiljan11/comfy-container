@@ -76,7 +76,15 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
   const { away: isAway, goBack, stay } = useReturn(root);
   const [turn, setTurn] = useTurn();
   const lost = useRef((_id: string) => {});
-  const { open, entered, lookNow, before } = useFlow(root, book, page, turn === "pages", lost);
+  const layout = `${prefs.size} ${prefs.spacing} ${prefs.face} ${prefs.side} ${lang}`;
+  const { open, entered, lookNow, before } = useFlow({
+    root,
+    book,
+    page,
+    paged: turn === "pages",
+    layout,
+    lost,
+  });
   const { notice, say, hold } = useNotice();
   const notLoaded = () => {
     setSheet(null);
@@ -135,7 +143,7 @@ export function Reader({ book, page }: { book: BookInfo; page: ReaderPage }) {
   } = usePages({
     root,
     wanted: turn === "pages",
-    layout: `${prefs.size} ${prefs.spacing} ${prefs.face} ${prefs.side} ${lang}`,
+    layout,
     chapters: open.map((p) => p.id).join(),
     order,
     onMissing: (id) => askAgain.current(id),

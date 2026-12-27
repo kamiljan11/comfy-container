@@ -1,5 +1,6 @@
 // What a reader meets on a slow net: a word being looked for, and a link clicked after an early scroll.
 import { expect, test } from "./fixtures";
+import { expectAtItsStart } from "./readerPlace";
 
 const CHAPTER = "/ksiazki/short/what-is-the-essence-of-suffering";
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, locale: "pl-PL" });
@@ -49,5 +50,5 @@ test("after an early scroll the next page still opens at its top", async ({ page
   await page.waitForLoadState("networkidle");
   await link.click();
   await expect(page).not.toHaveURL(/\/ksiazki\/short(\?|$)/);
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
+  await expectAtItsStart(page);
 });

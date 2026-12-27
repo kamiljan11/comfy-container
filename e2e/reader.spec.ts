@@ -5,6 +5,7 @@ import type { Response } from "@playwright/test";
 import { blockStrings, plainText, type Block, type Book } from "../src/lib/books/model";
 import { withoutBareHeadings } from "../src/lib/reader/screen";
 import { expect, newBoundedContext, test } from "./fixtures";
+import { expectAtItsStart } from "./readerPlace";
 
 const CHAPTER = "/ksiazki/short/what-is-the-essence-of-suffering";
 const LONGEST = "/ksiazki/full/develop-conscious-healthy-lifestyle";
@@ -56,7 +57,7 @@ test("size, colours and spacing change at once, keep the paragraph, and are reme
   page,
 }) => {
   await page.goto(`${CHAPTER}#b8`);
-  const body = page.locator(".rd-body");
+  const body = page.locator("[data-here] .rd-body");
   const px = () => body.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
   const top = () => page.locator("#b8").evaluate((el) => el.getBoundingClientRect().top);
   await expect.poll(top).toBeLessThan(120);
@@ -165,14 +166,14 @@ test("contents, search and next chapter are one tap away", async ({ page }) => {
 
   await page.goto(CHAPTER);
   await expect(page.locator(".rd[data-ready]")).toBeVisible(); // a busy machine draws the page first
-  await page.locator(".rd-next").scrollIntoViewIfNeeded();
+  await page.locator("[data-here] .rd-b").last().scrollIntoViewIfNeeded();
   const saved = () => page.evaluate(() => localStorage.getItem("kj-reader-place-short") ?? "");
   await expect.poll(saved).toContain("essence-of-suffering");
-  await page.locator(".rd-next").first().click(); // the next chapter stands below already
+  await page.locator(".rd-way-next").click();
   await expect(page.locator("[data-here] h1")).toHaveText("What Is Spirituality?");
   // reading on moves the place along, although nothing was scrolled here yet
   await expect.poll(saved).toContain("what-is-spirituality");
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
+  await expectAtItsStart(page);
 });
 
 test("a tap on the text or a swipe never turns a page", async ({ page }) => {
@@ -182,7 +183,7 @@ test("a tap on the text or a swipe never turns a page", async ({ page }) => {
   await page.mouse.wheel(0, 900);
   await expect(page.locator(".rd")).toHaveAttribute("data-bars", "off");
   await page
-    .locator(".rd-body p")
+    .locator("[data-here] .rd-body p")
     .nth(3)
     .click({ position: { x: 5, y: 5 } });
   await expect(page.locator(".rd")).toHaveAttribute("data-bars", "on");
@@ -391,7 +392,7 @@ test("no error in the console, and a chapter is light", async ({ page }) => {
     .getByRole("link", { name: /^Czytaj/ })
     .first()
     .click();
-  await expect(page.locator(".rd-body")).toBeVisible();
+  await expect(page.locator("[data-here] .rd-body")).toBeVisible();
   // the text itself came with one small answer, not with the whole book
   expect(answers[0]).toBeLessThan(60_000);
   await page.waitForLoadState("networkidle");

@@ -1,7 +1,11 @@
 import { useEffect, type RefObject } from "react";
 
-/** Keys of the reader: the arrows go to the chapter before and after, "?" shows them all. Space and the
- *  page keys stay the browser's own. */
+/** Height of the line at the top (reader.css). */
+const TOP = 48;
+
+/** Keys of the reader: the arrows go to the chapter before and after, Home and End to the beginning and the end
+ *  of this one (the browser would go to the first page of the book), "?" shows them all. Space and the page
+ *  keys stay the browser's own. */
 export function useKeys(
   root: RefObject<HTMLElement | null>,
   /** Among pages the arrows turn them (usePages.ts). */
@@ -21,7 +25,17 @@ export function useKeys(
         return;
       }
       // shift with an arrow makes a selection longer
-      if (paged || e.shiftKey || !/^Arrow(Left|Right)$/.test(e.key)) return;
+      if (paged || e.shiftKey) return;
+      if (e.key === "Home" || e.key === "End") {
+        const r = el.querySelector("[data-here]")?.getBoundingClientRect();
+        if (!r) return;
+        e.preventDefault();
+        const end = el.querySelector(".rd-bar")?.getBoundingClientRect().top ?? window.innerHeight;
+        const top = e.key === "Home" ? r.top - TOP : r.bottom - end;
+        window.scrollBy({ top, behavior: "instant" });
+        return;
+      }
+      if (!/^Arrow(Left|Right)$/.test(e.key)) return;
       const rel = e.key === "ArrowRight" ? "next" : "prev";
       // the link itself: it waits for its page like any other (useSteadyLinks.ts)
       el.querySelector<HTMLAnchorElement>(`.rd-bar a[rel="${rel}"]`)?.click();

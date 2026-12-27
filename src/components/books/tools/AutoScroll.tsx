@@ -53,7 +53,12 @@ function measure(root: HTMLElement, words: WeakMap<Element, number>) {
   const height = window.innerHeight;
   const pieces: Piece[] = [];
   let [allWords, allHeight] = [0, 0];
-  for (const el of root.querySelectorAll(".rd-body > .rd-b")) {
+  // the chapters in the window: the whole book may stand on the page (useFlow.ts)
+  const near = [...root.querySelectorAll("main > .rd-chapter")].filter((c) => {
+    const r = c.getBoundingClientRect();
+    return r.bottom > 0 && r.top < height;
+  });
+  for (const el of near.flatMap((c) => [...c.querySelectorAll(".rd-body > .rd-b")])) {
     const r = el.getBoundingClientRect();
     let n = words.get(el);
     if (n === undefined) words.set(el, (n = countWords(el)));
@@ -159,7 +164,7 @@ export default function AutoScroll({
     const onHide = () => {
       if (document.hidden) onStop();
     };
-    // chapters above may go while the text moves (useFlow.ts)
+    // the bars do not take this for a hand (useReading.ts)
     el.dataset.auto = "";
     frame = requestAnimationFrame(move);
     HAND.forEach((e) => window.addEventListener(e, onHand, { passive: true }));

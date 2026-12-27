@@ -44,12 +44,12 @@ for (const [lang, name, mark, title, steps] of [
 ] as const) {
   test(`the last page closes the book and offers quiet next steps (${lang})`, async ({ page }) => {
     await page.goto(`/ksiazki/short/the-guidebook-s-faq?lang=${lang}`);
-    const next = page.locator(".rd-next");
-    await expect(next).toContainText(name);
+    const next = page.locator(".rd-way-next");
+    await expect(next).toHaveAccessibleName(/koniec książki|end of the book/);
     await next.click();
     await expect(page).toHaveURL(/\/ksiazki\/short\/after/);
-    await expect(page.locator("h1")).toHaveText(name);
-    await expect(page.locator(".rd-open .rd-num")).toHaveText(mark);
+    await expect(page.locator("[data-here] h1")).toHaveText(name);
+    await expect(page.locator("[data-here] .rd-num")).toHaveText(mark);
 
     // on the first screen: the panel of the frame, in the reader's language
     const panel = page.getByRole("region", { name: title });
@@ -150,18 +150,19 @@ test("heads look like heads and a sentence like a sentence", async ({ page }) =>
       const s = getComputedStyle(e);
       return { size: parseFloat(s.fontSize), colour: s.color, face: s.fontFamily, tag: e.tagName };
     });
+  const here = page.locator("[data-here]");
   const body = await look(page.locator("#b2 p"));
   const sentence = await look(
-    page.getByText("A well-rounded spiritual practice may combine any of the elements:"),
+    here.getByText("A well-rounded spiritual practice may combine any of the elements:"),
   );
   expect(sentence).toEqual({ ...body, tag: "P" });
   // the heads of one level: the author's small heading and the name of a list
-  const small = await look(page.getByRole("heading", { name: "Key Elements of Formal Practice:" }));
-  const named = await look(page.getByRole("heading", { name: "Morning and Evening:" }));
+  const small = await look(here.getByRole("heading", { name: "Key Elements of Formal Practice:" }));
+  const named = await look(here.getByRole("heading", { name: "Morning and Evening:" }));
   expect({ ...named, tag: "" }).toEqual({ ...small, tag: "" });
   expect(small.size).toBeGreaterThan(body.size);
   // gold stays for what stands apart
-  const apart = await look(page.getByRole("heading", { name: "Reflection:" }));
+  const apart = await look(here.getByRole("heading", { name: "Reflection:" }));
   expect(apart.colour).not.toBe(small.colour);
 });
 
@@ -189,8 +190,8 @@ test.describe("on a laptop", () => {
       page,
     }) => {
       await page.goto(path);
-      const plate = await box(page.locator(".rd-plate"));
-      const title = await box(page.locator("h1"));
+      const plate = await box(page.locator("[data-here] .rd-plate"));
+      const title = await box(page.locator("[data-here] h1"));
       const bar = await box(page.locator(".rd-bar"));
       expect(plate.y).toBeGreaterThanOrEqual(0);
       expect(plate.y + plate.height).toBeLessThanOrEqual(bar.y);

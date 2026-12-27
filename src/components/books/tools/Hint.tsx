@@ -5,7 +5,7 @@ export function Hint({ w, paged, onAway }: { w: ToolsCopy; paged: boolean; onAwa
   return (
     <aside className="rd-notice rd-hint">
       <p>
-        {w.hint} {paged ? w.hintPages : <span>{w.hintBack}</span>}
+        {w.hint} {paged ? w.hintPages : w.hintScroll} {!paged && <span>{w.hintBack}</span>}
       </p>
       <button type="button" onClick={onAway}>
         {w.hintOk}

@@ -8,7 +8,18 @@ import { BlockView } from "./BlockView";
 import { Breakable, Inline } from "./Inline";
 
 /** First screen of a chapter: drawing, number, title and the words of the old slide, on night. */
-export function Opener({ page, book, t }: { page: ReaderPage; book: BookKey; t: ReaderCopy }) {
+export function Opener({
+  page,
+  book,
+  t,
+  first,
+}: {
+  page: ReaderPage;
+  book: BookKey;
+  t: ReaderCopy;
+  /** The page opens with it: its pictures come at once. Their room is known before in any case. */
+  first: boolean;
+}) {
   const { plate, opensPart } = page;
   const picture = opensPart?.picture;
   const size = picture && FIGURE_SIZES[picture.id];
@@ -28,6 +39,7 @@ export function Opener({ page, book, t }: { page: ReaderPage; book: BookKey; t: 
               lang="en"
               width={size[0]}
               height={size[1]}
+              loading={first ? undefined : "lazy"}
             />
           )}
           {/* under a picture the intro is its caption, and the permission follows it */}
@@ -51,7 +63,7 @@ export function Opener({ page, book, t }: { page: ReaderPage; book: BookKey; t: 
           lang="en"
           width={1200}
           height={1500}
-          fetchPriority="high"
+          {...(first ? { fetchPriority: "high" } : { loading: "lazy" })}
         />
       )}
       {page.number !== null && <p className="rd-num">{t.chapter(page.number)}</p>}
