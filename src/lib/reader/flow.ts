@@ -30,6 +30,23 @@ export const pagedSpan = (at: number, last: number): Span => ({
   to: Math.min(last, at + 1),
 });
 
+/** So many are fetched at the same time. */
+const AT_ONCE = [1, 2, 3];
+
+/** Which chapters come next while the text rests, the nearest first. Below while there is too little (`short`),
+ *  then everything above, then the rest below. Whoever counts megabytes (`saves`) gets what is near: above no
+ *  more when the first one is `far` already. */
+export function nextAtRest(
+  { from, to }: Span,
+  last: number,
+  { short, far, saves }: { short: boolean; far: boolean; saves: boolean },
+): { up: boolean; places: number[] } {
+  if (to < last && (short || (from === 0 && !saves)))
+    return { up: false, places: AT_ONCE.map((n) => to + n).filter((i) => i <= last) };
+  if (from === 0 || (saves && far)) return { up: true, places: [] };
+  return { up: true, places: AT_ONCE.map((n) => from - n).filter((i) => i >= 0) };
+}
+
 /** Words that may still be missing when a page counts as read: the last line may touch the bar. */
 const LAST_WORDS = 20;
 

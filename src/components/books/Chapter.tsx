@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { memo, useRef, useState, type RefObject } from "react";
+import { memo, useRef, useState, type FocusEvent, type RefObject } from "react";
 import { pageName, type ReaderCopy } from "../../lib/reader/copy";
 import { chapterCount, placeName } from "../../lib/reader/flow";
 import {
@@ -30,6 +30,11 @@ function name(el: Element, id: string | false) {
   if (id) el.id = id;
   else el.removeAttribute("id");
 }
+
+/** Whether the focus is really gone from the block, and not only gone on to its next link or away with the whole
+ *  window (then the element still has it). */
+const left = (e: FocusEvent<HTMLElement>) =>
+  !e.currentTarget.contains(e.relatedTarget) && !e.currentTarget.contains(document.activeElement);
 
 /** The paragraphs. They are drawn once: to draw them anew when the reading goes over to another chapter held a
  *  slow phone for half a second. */
@@ -123,7 +128,7 @@ export const Chapter = memo(function Chapter({
         )}
       </article>
       {(last || held) && (
-        <div onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
+        <div onFocus={() => setHeld(true)} onBlur={(e) => left(e) && setHeld(false)}>
           <Onward book={book} previous={book.pages[at - 1]} next={book.pages[at + 1]} t={t} />
         </div>
       )}

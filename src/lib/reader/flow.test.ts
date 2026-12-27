@@ -7,6 +7,7 @@ import {
   chapterAt,
   chapterCount,
   nameInBar,
+  nextAtRest,
   placeName,
   readToEnd,
   resumeAt,
@@ -105,5 +106,32 @@ describe("the chapter being read", () => {
   it("finds the right one after a long jump", () => {
     expect(chapterAt([-9000, -5000, -10], 800, 0)).toBe(2);
     expect(chapterAt([0, 5000, 9000], 800, 2)).toBe(0);
+  });
+});
+
+describe("what comes while the text rests", () => {
+  const plain = { short: false, far: false, saves: false };
+  it("first below while there is too little, then above, then the rest below", () => {
+    const at = { from: 7, to: 8 };
+    expect(nextAtRest(at, 21, { ...plain, short: true })).toEqual({
+      up: false,
+      places: [9, 10, 11],
+    });
+    expect(nextAtRest(at, 21, plain)).toEqual({ up: true, places: [6, 5, 4] });
+    expect(nextAtRest({ from: 0, to: 19 }, 21, plain)).toEqual({ up: false, places: [20, 21] });
+  });
+  it("goes up from the last chapter, and ends with the whole book", () => {
+    expect(nextAtRest({ from: 1, to: 21 }, 21, { ...plain, short: true })).toEqual({
+      up: true,
+      places: [0],
+    });
+    expect(nextAtRest({ from: 0, to: 21 }, 21, plain).places).toEqual([]);
+  });
+  it("gives whoever counts megabytes only what is near", () => {
+    const saves = { ...plain, saves: true };
+    expect(nextAtRest({ from: 7, to: 9 }, 21, saves).places).toEqual([6, 5, 4]);
+    expect(nextAtRest({ from: 4, to: 9 }, 21, { ...saves, far: true }).places).toEqual([]);
+    expect(nextAtRest({ from: 0, to: 9 }, 21, saves).places).toEqual([]);
+    expect(nextAtRest({ from: 0, to: 9 }, 21, { ...saves, short: true }).up).toBe(false);
   });
 });

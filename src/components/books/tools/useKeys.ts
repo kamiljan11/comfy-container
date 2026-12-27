@@ -27,6 +27,8 @@ export function useKeys(
       // shift with an arrow makes a selection longer
       if (paged || e.shiftKey) return;
       if (e.key === "Home" || e.key === "End") {
+        // in the contents at the side they go to the ends of that list
+        if (on?.closest(".rd-side-list, .rd-strip")) return;
         const r = el.querySelector("[data-here]")?.getBoundingClientRect();
         if (!r) return;
         e.preventDefault();
