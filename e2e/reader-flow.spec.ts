@@ -143,7 +143,7 @@ test("the way on is a large button, for whoever reads page by page", async ({ pa
   await expect(page).toHaveURL(new RegExp(FIRST));
   await expect(page.locator("[data-here] h1")).toHaveText("What Is The Essence of Suffering?");
   await expect(page.locator("[data-here] h1")).toBeFocused();
-  expect(await page.evaluate(() => window.scrollY)).toBeLessThan(5);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
 });
 
 test('after a finished page "continue" opens the start of the next one', async ({ page }) => {
