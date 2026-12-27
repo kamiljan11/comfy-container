@@ -155,6 +155,17 @@ const open = async (page: Page, route: string) => {
   await page.addInitScript(watch);
   await page.goto(`${route}?lang=pl`);
   await page.waitForLoadState("networkidle");
+  // /kurs puts itself at its top once its script has come; on a loaded machine that is after the net is quiet.
+  // Asked by evaluate, not waitForFunction, for the reason given at middleOf().
+  const taken = () =>
+    page.evaluate(() => {
+      const kurs = document.querySelector(".kurs-page");
+      return !kurs || kurs.hasAttribute("data-live");
+    });
+  await expect.poll(taken).toBe(true);
+  await page.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+  );
 };
 
 for (const route of ROUTES) {
