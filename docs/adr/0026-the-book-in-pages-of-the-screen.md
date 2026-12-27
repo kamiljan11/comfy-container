@@ -52,8 +52,8 @@ normal way since then (0022), and pages stay for whoever chooses them.
 - "Next" on the last page of a chapter that is followed by one still on its way says so at once, and says that there is no net when it does
   not come (`useMissing.ts`); the page turns by itself as soon as the chapter is there.
 - Enlarged with two fingers, one finger moves the page about and turns nothing.
-- **Next step, not done yet** (review of 25.12.2026): three functions have grown too long to be taken over in a day. `Reader()` (about 400
+- **Next step, not done yet** (review of 25.12.2026): two functions have grown too long to be taken over in a day. `Reader()` (about 400
   lines) should give its five sheets and the strips over the bar to components of their own; `usePages()` (340) should leave
-  taps, keys, wheel and swipes to a hook beside it and keep the cutting and the turning; `useFlow()` (200) should part the fetching of
-  chapters from the rule which of them stand on the page. Behaviour stays, the browser tests of the reader are the net.
+  taps, keys, wheel and swipes to a hook beside it and keep the cutting and the turning. (`useFlow()` was the third: since 27.12.2026 whose
+  hand moves the text, the place that stays and the fetching are parts of their own in `src/components/books/flow/`.) Behaviour stays, the browser tests of the reader are the net.
 - Pages as the normal way again: the default in `src/lib/reader/turn.ts`.
