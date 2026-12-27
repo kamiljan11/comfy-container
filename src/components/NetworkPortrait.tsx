@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { framesWhileSeen, isTouchScreen } from "../lib/atRest";
+import { framesWhileSeen, isTouchScreen, TOUCH_FRAME_MS } from "../lib/atRest";
 import {
   NET_COLOURS,
   linksBetween,
@@ -36,8 +36,6 @@ const MAX_NODES = 160;
 const MAX_SEED = 120;
 /** The network is a background element: 30 fps is enough and halves the CPU. */
 const FRAME_MS = 1000 / 30;
-/** A phone draws it half as often: the nodes drift a few pixels a second. */
-const TOUCH_FRAME_MS = 1000 / 15;
 const TAP_NODES = 3;
 
 export function NetworkPortrait({ sectionRef }: Props) {

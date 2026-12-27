@@ -13,6 +13,8 @@ export const HELD_MS = 1500;
 export const TOUCH_SCREEN = "(pointer: coarse)";
 
 const HALF_FRAME_MS = 8;
+/** How often a phone draws what types itself or drifts: enough for the eye, a quarter of the work. */
+export const TOUCH_FRAME_MS = 1000 / 15;
 
 export const isTouchScreen = (): boolean => window.matchMedia(TOUCH_SCREEN).matches;
 
@@ -117,33 +119,32 @@ export function whileSeen(
 }
 
 /**
- * `draw` on every frame while `el` is seen and the page stands still. `every`: not more often than once in so many
- * milliseconds; between two drawings the page then really rests, instead of being asked at every frame.
+ * `draw` on every frame, or not more often than once in `every` milliseconds: between two drawings the page then really
+ * rests, instead of being asked at every frame. Ends by itself when `draw` returns false. Returns the end of it.
  */
+export function frames(draw: (now: number) => unknown, every = 0): () => void {
+  let frame = 0;
+  let timer = 0;
+  const ask = () => {
+    frame = requestAnimationFrame((now) => {
+      if (draw(now) === false) return;
+      // half a frame early: the next frame of the screen is then the right one
+      if (every) timer = window.setTimeout(ask, every - HALF_FRAME_MS);
+      else ask();
+    });
+  };
+  ask();
+  return () => {
+    cancelAnimationFrame(frame);
+    clearTimeout(timer);
+  };
+}
+
+/** `frames` while `el` is seen and the page stands still. */
 export function framesWhileSeen(
   el: Element,
   draw: (now: number) => void,
-  { every = 0, ...options }: IntersectionObserverInit & { every?: number } = {},
+  { every, ...options }: IntersectionObserverInit & { every?: number } = {},
 ): () => void {
-  return whileSeen(
-    el,
-    () => {
-      let frame = 0;
-      let timer = 0;
-      const ask = () => {
-        frame = requestAnimationFrame((now) => {
-          draw(now);
-          // half a frame early: the next frame of the screen is then the right one
-          if (every) timer = window.setTimeout(ask, every - HALF_FRAME_MS);
-          else ask();
-        });
-      };
-      ask();
-      return () => {
-        cancelAnimationFrame(frame);
-        clearTimeout(timer);
-      };
-    },
-    options,
-  );
+  return whileSeen(el, () => frames(draw, every), options);
 }

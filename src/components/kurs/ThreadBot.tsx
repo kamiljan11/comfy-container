@@ -9,7 +9,7 @@ import {
   typedLength,
 } from "../../lib/threadBot";
 import { PHONE_MAX_WIDTH } from "../../lib/kursIntro";
-import { whileSeen } from "../../lib/atRest";
+import { frames, isTouchScreen, TOUCH_FRAME_MS, whileSeen } from "../../lib/atRest";
 
 /** While the line runs back up it moves without a scroll, so the robot looks after it this often. */
 const REWIND_LOOK_MS = 300;
@@ -225,18 +225,20 @@ export function ThreadBot({
     setTyped(0);
     // under a finger that moves the page it stops in the middle of the line and goes on after
     const end = whileSeen(el, () => {
+      el.removeAttribute("data-hush");
       const start = performance.now() - n * step;
-      let frame = 0;
-      const tick = () => {
+      const draw = () => {
         n = typedLength(line, performance.now() - start, step);
         setTyped(n);
-        if (n < line.length) frame = requestAnimationFrame(tick);
         // the bubble folds away a while after the line is typed: it should not sit over the page
-        else linger ||= window.setTimeout(() => setQuiet(true), stay);
+        if (n >= line.length) linger ||= window.setTimeout(() => setQuiet(true), stay);
+        return n < line.length;
       };
-      if (n < line.length || step === 0) tick();
+      const stop = n < line.length ? frames(draw, isTouchScreen() ? TOUCH_FRAME_MS : 0) : undefined;
       return () => {
-        cancelAnimationFrame(frame);
+        stop?.();
+        // its face stands still as well (kurs.css)
+        el.setAttribute("data-hush", "");
       };
     });
     return () => {

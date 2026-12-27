@@ -12,7 +12,7 @@ import { HomeWork } from "./HomeWork";
 import { SectionHead } from "./SectionHead";
 import { WorkDay, WorkDayTeaser } from "./WorkDay";
 import { ReadingLine } from "./ReadingLine";
-import { whileSeen } from "../lib/atRest";
+import { isTouchScreen, whileSeen } from "../lib/atRest";
 
 /* ── Rotating colored hero word ── */
 const HERO_ROT: Record<Lang, string[]> = {
@@ -49,11 +49,9 @@ function StatCounter({ value, suffix, label }: { value: number; suffix: string; 
   // the client resets to 0 on mount and animates up
   const [count, setCount] = useState(value);
   useEffect(() => {
-    // start straight from page load — hero stats are above the fold, no scroll gating
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    // start straight from page load — hero stats are above the fold, no scroll gating. On a touch screen the figure
+    // is simply there: the count ran just as the finger first came down
+    if (isTouchScreen() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setCount(value);
       return;
     }

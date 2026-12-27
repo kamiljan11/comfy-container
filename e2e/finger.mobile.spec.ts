@@ -103,7 +103,9 @@ const unseenMotion = (page: Page) =>
       if (!box) return [];
       // well outside: an element at the very edge may be seen by one measure and not by the other
       const out = box.bottom < -40 || box.top > window.innerHeight + 40;
-      return out ? [`${(a as CSSAnimation).animationName} on ${effect.target?.className}`] : [];
+      return out
+        ? [`${(a as CSSAnimation).animationName} on ${effect.target?.getAttribute("class")}`]
+        : [];
     }),
   );
 

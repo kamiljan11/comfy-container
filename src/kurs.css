@@ -2556,6 +2556,13 @@ body:has(.kurs-hero[data-xray]:not([data-lens-shut])) .cursor-ptr {
   .kurs-bot:not([data-typing]) .kurs-bot-eyes {
     animation: none;
   }
+  .kurs-bot[data-hush] :is(.kurs-bot-body, .kurs-bot-say) * {
+    animation-play-state: paused;
+  }
+  /* what the thread reaches lights up at once: a border and a shadow that grow are painted anew at every step */
+  .kurs-thread [data-thread]:not(.kurs-btn):not(.kurs-level-step) {
+    transition: transform 0.35s var(--ease-expo, ease-out);
+  }
 }
 .kurs-bot[data-typing] .kurs-bot-light {
   animation: kurs-bot-pulse 0.5s ease-in-out infinite alternate;
