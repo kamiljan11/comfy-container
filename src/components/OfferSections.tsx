@@ -1,9 +1,20 @@
-import { Fragment, lazy, Suspense, useRef, useState, type KeyboardEvent } from "react";
+import {
+  Fragment,
+  lazy,
+  Suspense,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+} from "react";
 import { HOME_WORK } from "../content/homeWork";
 import { T, type Lang } from "../i18n";
 import { SERVICE_GROUPS, SERVICES, pickHomePains } from "../data/services";
 import { useMedia } from "../hooks/useMedia";
 import { langHref } from "../lib/langHref";
+import { HEADER } from "../lib/pageFold";
+import { scrollToShow, solutionOrder } from "../lib/solutionOrder";
 import { PainIcon } from "./PainIcon";
 import { SectionHead } from "./SectionHead";
 import { SwipeRow } from "./SwipeRow";
@@ -81,6 +92,32 @@ export function SolutionTabs({ lang }: { lang: Lang }) {
     tabs.current[i]?.focus();
   };
 
+  // on a phone the text opens under the row that was tapped (`order` in site.css). It leaves another row in
+  // the same moment, so the tapped name is kept where the finger is, and then the whole text is brought
+  // into sight.
+  const order = solutionOrder(SERVICE_GROUPS[lang].map((g) => g.list.length));
+  const panel = useRef<HTMLDivElement>(null);
+  const tapped = useRef<{ el: HTMLElement; top: number } | null>(null);
+  const tap = (i: number, el: HTMLElement) => {
+    if (window.matchMedia(NARROW).matches && i !== active)
+      tapped.current = { el, top: el.getBoundingClientRect().top };
+    setActive(i);
+  };
+  useLayoutEffect(() => {
+    const from = tapped.current;
+    tapped.current = null;
+    if (!from || !panel.current) return;
+    window.scrollBy({ top: from.el.getBoundingClientRect().top - from.top, behavior: "instant" });
+    const by = scrollToShow({
+      top: from.el.getBoundingClientRect().top,
+      bottom: panel.current.getBoundingClientRect().bottom,
+      from: HEADER,
+      to: window.innerHeight,
+    });
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (by > 0) window.scrollBy({ top: by, behavior: still ? "instant" : "smooth" });
+  }, [active]);
+
   // roving tabindex: arrows move between tabs (both axes, so the chip row on
   // a phone works too), Home/End jump to the ends, Tab leaves the list
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -106,7 +143,11 @@ export function SolutionTabs({ lang }: { lang: Lang }) {
               <Fragment key={s.slug}>
                 {/* a tab list may hold only tabs, so the name of the part is for the eye */}
                 {groupStart.has(s.slug) && (
-                  <span className="sol-group" aria-hidden="true">
+                  <span
+                    className="sol-group"
+                    aria-hidden="true"
+                    style={{ "--at": order.tabs[i] - 1 } as CSSProperties}
+                  >
                     {groupStart.get(s.slug)}
                   </span>
                 )}
@@ -121,7 +162,8 @@ export function SolutionTabs({ lang }: { lang: Lang }) {
                   aria-controls="sol-panel"
                   tabIndex={i === active ? 0 : -1}
                   className={`sol-tab${i === active ? " active" : ""}`}
-                  onClick={() => setActive(i)}
+                  style={{ "--at": order.tabs[i] } as CSSProperties}
+                  onClick={(e) => tap(i, e.currentTarget)}
                 >
                   <span className="sol-num">{String(i + 1).padStart(2, "0")}</span>
                   {s.navLabel}
@@ -130,7 +172,9 @@ export function SolutionTabs({ lang }: { lang: Lang }) {
             ))}
           </div>
           <div
+            ref={panel}
             className="sol-panel"
+            style={{ "--at": order.panel[active] } as CSSProperties}
             role="tabpanel"
             id="sol-panel"
             aria-labelledby={`sol-tab-${current.slug}`}

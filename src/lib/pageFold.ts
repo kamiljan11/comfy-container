@@ -83,7 +83,7 @@ export function revealId(
 }
 
 /** Height of the site's fixed header on a phone, with a little air (--header-h in site.css). */
-const HEADER = 72;
+export const HEADER = 72;
 
 /** Closes a fold from inside it: its title comes back first, so the reader does not land further down. */
 export function closeFold(fold: HTMLDetailsElement): void {

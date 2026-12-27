@@ -10709,15 +10709,31 @@ body:has(.slw-page) .cursor-ptr.hovering .cursor-nib path:first-child {
 }
 @media (max-width: 900px) {
   /* ten chips no longer fit a row that is swiped: the last four would never be found. Two even columns:
-     chips of their own width wrapped into ragged rows, some with a single one */
-  .sol-tabs {
-    display: grid;
+     chips of their own width wrapped into ragged rows, some with a single one. The text opens under the row
+     of the chosen name (--at, lib/solutionOrder.ts): below all ten it was cut by the end of the screen. */
+  .sol-wrap {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-    overflow: visible;
-    padding-right: 0;
-    -webkit-mask-image: none;
-    mask-image: none;
+  }
+  .sol-tabs {
+    display: contents;
+  }
+  .sol-group,
+  .sol-tab,
+  .sol-panel {
+    order: var(--at);
+  }
+  .sol-panel {
+    grid-column: 1 / -1;
+    margin-bottom: 6px;
+    padding: 18px;
+    border-color: var(--border-teal);
+  }
+  .sol-h {
+    margin-top: 0;
+  }
+  .sol-lead {
+    margin-bottom: 18px;
   }
   .sol-group {
     grid-column: 1 / -1;
