@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { GURU_COPY } from "../lib/guru/copy";
 import { GURU } from "../lib/guru/settings";
+import { NUDGE_KEYS } from "../lib/chatStore";
 import { VISITOR_KEY } from "../lib/guru/visitor";
 import { BOT_VISITOR_WINDOW_MS } from "../server/bot.server";
 import { GURU_VISITOR_WINDOW_MS } from "../server/guru.server";
@@ -96,6 +97,7 @@ describe("privacy policy", () => {
     expect(text("en")).toContain(`one person gets ${GURU.visitor.day} answers a day`);
     for (const lang of ["pl", "en"] as const) {
       expect(text(lang)).toContain(VISITOR_KEY);
+      for (const key of Object.values(NUDGE_KEYS)) expect(text(lang)).toContain(key);
       // {token, until, quota: {left, again, by}} is all that visitor.ts keeps
       expect(text(lang)).toMatch(
         lang === "pl"

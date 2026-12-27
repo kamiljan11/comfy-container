@@ -132,7 +132,7 @@
       "near": ["F16"],
       "says": "Plato's account of the defence of Socrates in court. The sentence about the unexamined life, with which the book closes its chapter on deep reflection, stands here.",
       "quotes": ["the unexamined life is not worth living"],
-      "called": ["plato ", "plato's", "platon"]
+      "called": ["plato ", "plato's", "platon ", "platona", "platonie", "platonem", "platonowi"]
     },
     {
       "id": "plotinus",
@@ -240,7 +240,7 @@
       "near": ["F1", "F4", "F18"],
       "says": "In Jung's analytical psychology, individuation is the process in which the individual self develops out of the undifferentiated unconscious. The book refers to Jung on the persona, the Self and dreams.",
       "quotes": [],
-      "called": ["jung"]
+      "called": ["jung ", "jung's", "junga", "jungowi ", "jungiem", "jungian"]
     },
     {
       "id": "huxley",
@@ -371,7 +371,13 @@
       "near": ["F1", "F8"],
       "says": "Christian mysticism, which the book names for separation from the Divine and divine union. Eckhart tells the God we can picture from the Godhead beyond all names, and finds a spark in the soul where God and the human being meet. Letting go of oneself makes room for it.",
       "quotes": ["The eye with which I see God is the same eye with which He sees me."],
-      "called": ["eckhart"]
+      "called": [
+        "meister eckhart",
+        "mistrz eckhart",
+        "mistrza eckhart",
+        "mistrzowi eckhart",
+        "mistrzem eckhart"
+      ]
     },
     {
       "id": "lawrence",
@@ -388,7 +394,7 @@
       "quotes": [
         "in the greatest hurry of business in the kitchen, he still preserved his recollection and heavenly-mindedness."
       ],
-      "called": ["brother lawrence", "brat lawrence", "wawrzyn"]
+      "called": ["brother lawrence", "brat lawrence", "wawrzyniec ", "wawrzync"]
     },
     {
       "id": "aristotle",
@@ -418,7 +424,7 @@
       "near": ["F1", "F16"],
       "says": "A psychiatrist who survived the concentration camps. His logotherapy holds that the search for meaning is the deepest human drive, and that people keep the freedom to choose their attitude even where they cannot change what happens. He never said that suffering is needed for meaning. Not named in the book.",
       "quotes": [],
-      "called": ["frankl"]
+      "called": ["frankl ", "frankl's", "frankla", "franklowi", "franklem", "franklu"]
     }
   ]
 }

@@ -6,7 +6,7 @@ import { type Msg } from "./chat";
  */
 const STORE_KEY = "kb_chat_v3";
 /** The words beside a round button: that of the chat, and that of the guru on the pages of the books. */
-const NUDGE_KEYS = { chat: "kb_nudge_seen_v1", guru: "kj-guru-hint" } as const;
+export const NUDGE_KEYS = { chat: "kb_nudge_seen_v1", guru: "kj-guru-hint" } as const;
 export type Nudge = keyof typeof NUDGE_KEYS;
 
 /** The saved conversation, or null when there is none worth showing (a greeting alone is not). */

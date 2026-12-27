@@ -233,12 +233,12 @@ powodem `why`: `visitor-answers` (piec odpowiedzi wykorzystane), `network-answer
 `[guru] the reader left` = czytelnik przerwal, to nie awaria. Tresci pytan ani adresow nie ma nigdzie.
 
 **Sprawdzenie:** `npx playwright test -c playwright.guru.config.ts` (przegladarka, bez platnego modelu; chodzi tez w CI, `quality.yml`); `scripts/guru/attack.mjs`
-(naduzycia, tylko lokalnie); `scripts/guru/eval.ts` (76 pytan do PLATNEGO modelu, ok. 0,11 USD; z `--set hard` 76 trudnych, ok. 0,19 USD); `scripts/guru/check-sources.mjs`
+(naduzycia, tylko lokalnie); `scripts/guru/eval.ts` (76 pytan do PLATNEGO modelu, ok. 0,11 USD; z `--set hard` 86 trudnych, ok. 0,22 USD); `scripts/guru/check-sources.mjs`
 (cytaty zrodel). Po zmianie ksiazki albo zasad: `scripts/guru/make-ready.ts` i przeczytaj gotowe odpowiedzi.
 
-**Domysly Guru** (pytania, ktorych ksiazka nie rozstrzyga): z czego mysli, stoi w `src/data/guru/mind.json`. Kamil poprawia liste
-pokrewienstw w `ksiazki/guru/korzenie-ksiazki-26-12.md`; skreslony wiersz usun tez z `roots` w tym pliku i, jesli trzeba, z
-`sources.json`, potem `npx vitest run src/server/guru`. Domysl ma nad soba napis "Domysł Guru, nie z książki"; gdyby zaczal zmyslac,
+**Domysly Guru** (pytania, ktorych ksiazka nie rozstrzyga): z czego mysli, stoi w `src/data/guru/mind.json`. Lista
+pokrewienstw to `roots` w tym samym pliku ("sure" = ksiazka sama to nazywa, "likely" = ta sama mysl bez nazwy). Gdy Kamil skresli
+pokrewienstwo, usun je z `roots` i, jesli trzeba, z `sources.json`, potem `npx vitest run src/server/guru`. Domysl ma nad soba napis "Domysł Guru, nie z książki"; gdyby zaczal zmyslac,
 wylacz Guru albo usun rodzaj `thought` z `guru.prompt.ts`.
 
 **Dwa razy w roku:** przeczytaj strony z `src/data/guru/help.ts` (telefony pomocy sie zmieniaja: Pieta ma nowy numer 1799) i popraw

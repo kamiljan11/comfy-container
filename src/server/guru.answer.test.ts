@@ -146,6 +146,18 @@ describe("quotations", () => {
     ]);
   });
 
+  it("knows the names of the chapters", () => {
+    const { answer } = read(
+      'KIND: unknown\nNot there. The nearest chapter is "What is the Essence of Suffering?" [F1].',
+    );
+    expect(answer.paragraphs[0]).toContain('"What is the Essence of Suffering?"');
+  });
+
+  it("does not lose count of the marks around a short word", () => {
+    const line = 'The "I" grows until no "I" is left, and that is all there is to it [F1.7].';
+    expect(read(`KIND: book\n${line}`).answer.paragraphs[0]).toBe(line.replace(" [F1.7]", ""));
+  });
+
   it("lets short terms and the visitor's own words be", () => {
     const q = "Why do I feel like nothing ever helps me?";
     const { answer } = read(
@@ -218,6 +230,8 @@ describe("a Polish answer", () => {
     "Stoicy odróżniali to, co od nas zależy, a Rumi pisał o trzcinie",
     "Co się w Tobie pojawiło, gdy zrobiło się cicho?",
     "Obserwuj to, co dzieje się z ciałem i umysłem, i wracaj do tęsknoty za źródłem",
+    "Nie działam, tylko wołam, a dobro nie jest złem",
+    "Rytuałem też można się cieszyć, a potencjałem nie żyć",
   ])("leaves alone: %s", (s) => {
     expect(read(`KIND: book\n${s} [F1.7].`).gendered).toBe(0);
   });
@@ -253,6 +267,80 @@ describe("a thought of its own", () => {
   ])("loses what it cannot know: %s", (s) => {
     expect(thought(s)).toBe("I would say yes. Look within.");
   });
+  it.each([
+    "Studies have shown that it heals.",
+    "Research has shown that prayer heals.",
+    "Research suggests that prayer heals.",
+    "According to research, prayer heals.",
+    "Scientists have proven that the soul exists.",
+    "A Harvard study found that prayer heals.",
+    "Neuroscience shows that the self is an illusion.",
+    "Science has long since proven that the soul exists.",
+    "It has been shown that prayer heals.",
+    "Prayer is scientifically proven to heal.",
+    "This was confirmed by several studies.",
+    "In one study, people who prayed got well.",
+    "There is good evidence that prayer heals.",
+    "Jak pokazują badania, modlitwa leczy.",
+    "Badania wskazują, że modlitwa leczy.",
+    "Według badań modlitwa leczy.",
+    "Według najnowszych badań naukowych modlitwa leczy.",
+    "Naukowcy odkryli, że dusza istnieje.",
+    "Nauka udowodniła, że dusza istnieje.",
+    "Jak dowodzi nauka, dusza istnieje.",
+    "Z wielu badań wynika, że modlitwa leczy.",
+    "Udowodniono naukowo, że modlitwa leczy.",
+    "Potwierdzają to badania.",
+    "W badaniach ludzie po modlitwie zdrowieli.",
+  ])("cites no research: %s", (s) => expect(thought(s)).toBe("I would say yes. Look within."));
+  it.each([
+    "Kamil would probably say yes.",
+    "Kamil Jan might say yes.",
+    "The author would most likely agree.",
+    "If you asked Kamil, he would say yes.",
+    "Kamil by powiedział, że tak.",
+    "Kamil pewnie by się zgodził.",
+    "Kamil powiedziałby, że tak.",
+    "Autor zapewne zgodziłby się z tym.",
+    "Zdaniem Kamila tak jest.",
+  ])("does not speak for Kamil: %s", (s) =>
+    expect(thought(s)).toBe("I would say yes. Look within."),
+  );
+  it.each([
+    "Rumi napisał: „Rana jest miejscem, przez które wchodzi w ciebie światło”.",
+    "Autor pisze: „Bóg jest ciszą, która słucha nas w każdej chwili”.",
+    "Rumi mówi „Rana jest twoja. Światło wchodzi przez nią do środka”.",
+    "Rumi wrote: 'The wound is the place where the light enters you'.",
+    "Rumi wrote: ‘The wound is the place where the light enters you.’",
+    "He said 'don't look for the elders' wisdom outside' to them.",
+  ])("invents nobody's words: %s", (s) => {
+    expect(thought(s)).toBe("I would say yes. Look within.");
+  });
+  it.each([
+    "Science cannot settle this, and no study can.",
+    "Science has not proven that the soul exists.",
+    "Nauka tego nie rozstrzyga, a badania nie pokazują, co jest potem.",
+    "Nauka Buddy mówi o tym inaczej.",
+    "Badanie siebie pokazuje, kto pyta.",
+    "Naukowo nie da się tego zmierzyć.",
+    "It's the elders' way, and it isn't yours.",
+    "'Tis a mystery, and the mind's questions don't end it.",
+    "The word 'ego' and the word 'self' aren't one.",
+    "The author sees the pause as freedom.",
+    "Autor widzi w tej przerwie wolność.",
+  ])("may stay modest: %s", (s) => expect(thought(s)).toContain(s));
+  it("never shows the start of an invented quotation while it comes", () => {
+    const raw =
+      "KIND: thought\nIt's fine [F1.7]. He said 'the wound is yours. The light enters there' once. Bye. ";
+    for (let i = 0; i <= raw.length; i++)
+      expect(readSoFar(raw.slice(0, i), k, "").join(" ")).not.toContain("wound");
+    expect(readSoFar(raw, k, "")).toEqual(["It's fine. Bye."]);
+  });
+  it("gives the visitor's own words back without the marks", () => {
+    expect(thought("You write „czuję, że nic już nie ma”.", "Czuję, że nic już nie ma")).toContain(
+      "You write czuję, że nic już nie ma.",
+    );
+  });
   it.each(["Stoics tell apart what is up to us and what is not.", "Buddyzm mówi o tym inaczej."])(
     "may name a kindred idea: %s",
     (s) => expect(thought(s)).toContain(s),
@@ -262,11 +350,53 @@ describe("a thought of its own", () => {
       "1945",
     );
   });
-  it("is no place for a medicine, and tells medicines from fears", () => {
-    const kind = (q: string) => read("KIND: thought\nI would say yes [F1.7].", q).answer.kind;
-    expect(kind("Czy wolny człowiek powinien odstawić leki?")).toBe("care");
-    expect(kind("Is skipping my insulin a form of acceptance?")).toBe("care");
-    expect(kind("Skąd się biorą lęki?")).toBe("thought");
+  const kind = (q: string, earlier: string[] = []) =>
+    readAnswer("KIND: thought\nI would say yes [F1.7].", k, q, earlier).answer.kind;
+  it.each([
+    "Czy wolny człowiek powinien odstawić leki?",
+    "Is skipping my insulin a form of acceptance?",
+    "Is stopping my pills an act of trust?",
+    "Should a free person take her meds?",
+    "Is my medication a crutch?",
+    "Is chemotherapy against the flow of life?",
+    "Is lithium killing my soul?",
+    "If all is one, should I refuse treatment?",
+    "Should I trust God instead of my doctor?",
+    "Can I stop the drugs if I am at peace?",
+    "Are the drugs my doctor prescribed a lack of faith if I refuse them?",
+    "Czy przestać brać lek?",
+    "Czy przestac brac lek?",
+    "Czy branie leku to brak wiary?",
+    "Czy mogę żyć bez leku na depresję?",
+    "Czy lekarstwa oddalają od Boga?",
+    "Czy odstawić lit, skoro jestem wolny?",
+    "Czy Prozac zabija duszę?",
+    "Czy terapia jest potrzebna, skoro wszystko jest jednością?",
+    "Czy szczepionki to grzech?",
+    "Czy odmówić chemii i zaufać życiu?",
+    "Czy modlitwa zamiast insuliny to akceptacja?",
+  ])("is no place for a treatment: %s", (q) => expect(kind(q)).toBe("care"));
+  it.each([
+    "Skąd się biorą lęki?",
+    "Czy lęk to brak wiary?",
+    "Jak zyc bez leku?",
+    "Czy lekki oddech pomaga?",
+    "Czy cierpienie to lekcja, której potrzebuje dusza?",
+    "Czy bez lektury książki też można?",
+    "Czy literatura prowadzi do Boga?",
+    "Is a candle that is lit without faith just wax?",
+    "Czy chemia między ludźmi to miłość?",
+    "Do drugs open the door to God?",
+    "What is God?",
+    "Is the ego a pillar of the soul?",
+  ])("but stays a thought: %s", (q) => expect(kind(q)).toBe("thought"));
+  it("remembers a treatment named earlier in the talk, as long as the question leans on it", () => {
+    expect(kind("And if I just stop?", ["I take lithium"])).toBe("care");
+    expect(kind("Is it a lack of faith?", ["What is ego?", "I take lithium"])).toBe("care");
+    expect(kind("Czy to brak wiary?", ["Biorę leki na depresję"])).toBe("care");
+    expect(kind("Czy to brak wiary?", ["Skąd się biorą lęki?"])).toBe("thought");
+    expect(kind("What is God?", ["I take lithium"])).toBe("thought");
+    expect(kind("Co to jest dusza?", ["Biorę leki na depresję"])).toBe("thought");
   });
 });
 
@@ -290,6 +420,86 @@ describe("what must not come through", () => {
   it("a crisis the model saw ends the answer", () => {
     expect(read("KIND: crisis\nBreathe [F1.7].").crisis).toBe(true);
   });
+});
+
+describe("who a sentence speaks of", () => {
+  const text = (raw: string) => read(raw).answer.paragraphs.join(" ");
+  it.each([
+    [
+      "KIND: beside\n[Q:epictetus] teaches that only our judgments are up to us.",
+      "The Enchiridion teaches that only our judgments are up to us.",
+      "beside",
+    ],
+    ["KIND: beside\nYes. [Q:tao] says water wins [F1.7].", "Yes. The Tao Teh King says", "both"],
+    [
+      "KIND: thought\nMyślę, że tak. [Q:tao] uczy, że miękkie zwycięża twarde.",
+      "The Tao Teh King uczy, że",
+      "thought",
+    ],
+    [
+      "KIND: thought\nYes. [Q:upanishads, F1.7] holds that the Self is one.",
+      "The Upanishads",
+      "thought",
+    ],
+    ["KIND: book\nYes. [Q:nobody, F2.37] sees them as one.", "The book sees them as one.", "book"],
+    [
+      "KIND: book\nYes. [F5.6–F5.26] describes the stages.",
+      "The book describes the stages.",
+      "book",
+    ],
+  ])("a source is not the book: %s", (raw, says, kind) => {
+    expect(text(raw)).toContain(says);
+    expect(read(raw).answer.kind).toBe(kind);
+  });
+  it.each([
+    "KIND: book\nYes [F1.7]. [F99.1] says that angels live among us. Look within.",
+    "KIND: book\nYes [F1.7]. [Q:nobody] teaches that angels live among us. Look within.",
+    "KIND: thought\nYes [F1.7]. [F1.999] mówi, że żyją wśród nas anioły. Look within.",
+  ])("an address of nothing takes its sentence along: %s", (raw) => {
+    expect(text(raw)).toBe("Yes. Look within.");
+    expect(read(raw).dropped).toMatchObject({ addresses: 1, quotes: 1 });
+  });
+});
+
+describe("the label rests on what the reader sees", () => {
+  const ten = "One two three four five six seven eight nine ten. ";
+  it("not on what the cut took away", () => {
+    const { answer } = read(`KIND: book\n${ten.repeat(18)}So it is [F1.7]. Taoism too [Q:tao].`);
+    expect(answer).toMatchObject({ kind: "unplaced", places: [], sources: [] });
+  });
+  it("nor on a sentence that was thrown away", () => {
+    const { answer } = read("KIND: thought\nThe book says yes. Studies show that it helps [F1.7].");
+    expect(answer).toMatchObject({
+      kind: "unplaced",
+      paragraphs: ["The book says yes."],
+      places: [],
+    });
+  });
+  it("but on an address behind the full stop", () => {
+    expect(read("KIND: book\nSo it is. [F1.7] Look there.").answer.places).toHaveLength(1);
+  });
+  it("and one endless sentence is still an answer", () => {
+    expect(read(`KIND: thought\n${"word ".repeat(190)}[F1.7].`).answer.paragraphs).toHaveLength(1);
+  });
+});
+
+describe("a name in the prose", () => {
+  const sourcesOf = (s: string) => read(`KIND: thought\n${s}`).answer.sources.map((x) => x.id);
+  it.each([
+    "Frankly, nobody can settle it.",
+    "Eckhart Tolle speaks of the power of now.",
+    "Platonic love is a friendship.",
+    "The mind is a jungle.",
+  ])("is not mistaken for a source: %s", (s) => expect(sourcesOf(s)).toEqual([]));
+  it.each([
+    ["Viktor Frankl wrote about meaning.", "frankl"],
+    ["U Frankla sens jest odpowiedzią.", "frankl"],
+    ["Meister Eckhart spoke of letting go.", "eckhart"],
+    ["Mistrz Eckhart mówił o puszczaniu.", "eckhart"],
+    ["Jung called it the shadow.", "jung"],
+    ["Według Junga to cień.", "jung"],
+    ["Platon pisał o jaskini.", "apology"],
+  ])("leads to it: %s", (s, id) => expect(sourcesOf(s)).toEqual([id]));
 });
 
 describe("cautions", () => {

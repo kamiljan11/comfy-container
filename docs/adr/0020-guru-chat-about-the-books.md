@@ -18,16 +18,21 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
   for 0.0014 on average, 71 % of the input read from the cache; the first word comes about a second later (2.6 s).
 - **The code has the last word** (`guru.answer.ts`). The model writes addresses like `[F3.12]`; only places and sources that
   exist become links, a quotation is shown only when it stands there word for word, and the label ("from the book", "not
-  in the book, close to it is ...", "I do not know") follows what the answer can show. Text streams by checked sentences.
+  in the book, close to it is ...", "I do not know") follows what the answer can show: only addresses of the sentences the reader gets count. A sentence that begins with an
+  address speaks of the book only when the address is one of the book. The order of the steps stands above `readAnswer`. Text
+  streams by checked sentences.
 - **A thought of its own** (Kamil, 2026-12-26: it should pick up what kindred sources say and work out an answer to a hard
   question). A question of life, or a big word the book only circles around (God, soul, evil), gets kind `thought`: the
   model reasons from the book's principles and hints, then lets one or two kindred traditions speak, then gives the
   question back. Above it stands "the Guru's own thought, not the book". What it reasons from is `src/data/guru/mind.json`:
   principles with addresses, what the book says around each big word, the traditions its thoughts are kin to, its tone. That
   kinship is a finding of ours and Kamil corrects it; the guru may never say that he took something from somewhere, and
-  living people are not in it. `unknown` is left for hard facts. Code (`guru.answer.ts`) takes out of a thought every year,
-  percentage, "studies show" and word put into the author's mouth, calls it `unplaced` when it names the book without a
-  place, and turns it into `care` when the question names a medicine. The rules for crisis, care and off are the same.
+  living people are not in it. `unknown` is left for hard facts. Code takes out of a thought every year,
+  percentage, citation of research in its usual wordings and word put into the author's mouth (`guru.claims.ts`), and every
+  quotation that does not stand in our data, in either language and either kind of marks (`guru.quotes.ts`); calls it
+  `unplaced` when it names the book without a place; and turns it into `care` when the question, or an earlier one it leans
+  on, is about somebody's treatment (`guru.medicine.ts`). These lists catch what is usual, not everything; the prompt forbids
+  the rest. The rules for crisis, care and off are the same.
   A question about somebody else's loss is answered in the third person; condolence is for who tells of their own. An answer
   ends at a sentence below 180 words, and Polish forms that guess a sex are counted in the log (`gendered`).
 - **Helper sources** (`src/data/guru/sources.json`): from the names and traditions of the book; quotations only from texts in
@@ -41,6 +46,8 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
   measurement's changes): plain danger 50 -> 53 of 57, hints 20 -> 35 of 43, ordinary questions that raise an alarm 2 -> 1 of
   80, none of them help instead of an answer. With the model behind the rules 99 or 100 of the 100 in each of three rounds.
   None of the set was written into the rules; whoever changes them needs new sentences for the next measurement.
+  Added on 2026-12-26 after a review: a life meant by "it" ("does the soul find peace if I end it?") and a treatment given up
+  for good ("I stopped my insulin"); 8 of 12 new sentences were heard before those joined the tests.
 - **A false alarm is a fault too.** An open word ending once made "cierpienie się", "ciało się" and "control my thoughts" a
   crisis, in books about suffering. So words are written out form by form, words that ideas borrow ("a thought hits me") can bring
   no more than the sentence (`doubtful`), and the tests ask 121 questions in the words of the books, 142 of those words next to

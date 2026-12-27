@@ -11,7 +11,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { soundsLikeCrisis } from "../../src/lib/guru/crisis";
 import type { GuruAnswer, GuruAsk, GuruTurn, Spot } from "../../src/lib/guru/types";
-import { genderedForms } from "../../src/server/guru.answer";
+import { genderedForms } from "../../src/server/guru.gender";
 import { answerQuestion, worstOfAsk } from "../../src/server/guru.ask";
 import { buildKnowledge, type Knowledge } from "../../src/server/guru.knowledge";
 import { Bill, type Told } from "../../src/server/guru.model";
