@@ -127,6 +127,10 @@ export function useFlow({
      *  chapters could leave the text half a pixel off, and all of them together three. With its chapter: another
      *  one may be entered in between, without a scroll. */
     let stood: { el: Element; top: number } | null = null;
+    // Not pageRest() (src/lib/atRest.ts), which is for what plays on a page: it takes a finger that has lain still
+    // for a while for rest, says nothing of a mouse wheel, and counts a scroll set by a script as a move. Here a
+    // chapter is set above the text, which is a scroll of our own: under a finger, a fling or a wheel it would end
+    // the movement, and after its own scroll the next one must not wait.
     let movedAt = 0;
     const moving = () => touched.current || performance.now() - movedAt < RESTS_MS;
     /** The address, and all that hangs on it, goes over to the next chapter when a finger rests: it takes a slow
