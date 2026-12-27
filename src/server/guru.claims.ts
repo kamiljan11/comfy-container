@@ -8,7 +8,7 @@ import { plainWords } from "../lib/guru/words";
 /** Between the one who found and what they found: up to four words, none of which takes it back. */
 const GAP = String.raw`(?:(?!(?:not|cannot|can|can't|could|may|might|will|would|never|hardly|nor|doesn't|don't|hasn't|haven't|didn't|isn't|won't|nie|nigdy|moze|moga)\b)[\w'-]+,? ){0,4}`;
 
-const WHO = String.raw`(?:stud(?:y|ies)|research(?:ers?)?|scientists?|science|neuroscien\w+|experiments?|clinical trials?|evidence|statistics|surveys?|data|experts?|psychologists?)`;
+const WHO = String.raw`(?:stud(?:y|ies)|research(?:ers?)?|scientists?|science|neuroscien\w+|experiments|clinical trials?|evidence|statistics|surveys?|data|experts?|psychologists?)`;
 const FOUND = String.raw`(?:shows?|showed|shown|proves?|proved|proven|suggests?|suggested|finds?|found|indicates?|indicated|confirms?|confirmed|demonstrates?|demonstrated|reveals?|revealed|reports?|reported|discovers?|discovered|establish(?:es|ed)|says?|said|tells?|told|agrees?|links?|linked|supports?|supported|believes?)`;
 const RESEARCH = new RegExp(
   [

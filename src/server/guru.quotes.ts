@@ -2,7 +2,7 @@
  * Quotations: only words that stand in our data may wear quotation marks. Compared before anything is taken
  * off, or an invented sentence loses its marks and passes for prose. Pure.
  */
-import { plainWords, POLISH } from "../lib/guru/words";
+import { plainWords } from "../lib/guru/words";
 import { blockText, type Knowledge } from "./guru.knowledge";
 
 /** Shorter than this, words in quotation marks are a term ("Holy 5"), not a quotation. */
@@ -63,30 +63,57 @@ const QUOTED = /[„“”"«]([^„“”"«»\n]{1,900})[”“"»]/g;
 const SINGLE =
   /(?<![\p{L}\p{N}'’])['‘‚](?!(?:tis|twas|em|n|cause|til|till|round|\d\ds?)(?!\p{L}))(?=[\p{L}\p{N}„"…])((?:[^'‘’‚\n]|(?<=\p{L})['’](?=\p{L})|(?<=s)['’](?= \p{Ll}(?:[^'‘’‚\n]|(?<=\p{L})['’](?=\p{L})){0,300}['’](?!\p{L}))){1,900})['’](?![\p{L}\p{N}])/giu;
 
+const SAYS = String.raw`(?:pyta[lm]?|pytal\w*|zapytal\w*|pisz[ea]|(?:na)?pisal\w*|mowi\w*|mawia\w*|powiedzial\w*|powtarza\w*|uczy\w*|rzekl\w*|twierdzi\w*|notowal\w*|spiewal\w*|asks|asked|says|said|writes|wrote|teaches|taught|puts?|noted|sings|sang)`;
+const SAID_BEFORE = new RegExp(
+  String.raw`\b${SAYS}\b[^.!?]*$|\b(?:slowa(?:mi|ch)?|words of|according to|wedlug)\b[^.!?]*$`,
+);
+const SAID_AFTER = new RegExp(
+  String.raw`^[\s,–—-]*(?:(?!ktor|gdzie|which|that|where)\w+ ){0,2}${SAYS}\b`,
+);
+/** "Rumi: ...", "Marek Aureliusz: ..."; "Pytanie:" and "Ask yourself:" are nobody. */
+const NAMED_BEFORE =
+  /(?:^|[.!?]\s+)(?!(?:Pytani|Zapytaj|Zadaj|Question|Ask)\p{L}*)\p{Lu}\p{L}+(?: \p{Lu}\p{L}+){0,2}\s*[:–—-]\s*$/u;
+
+/** A question in marks that nobody is said to have asked: given to the reader to take along, or the name of a
+ *  chapter in Polish. It is no quotation, so it goes without the marks. */
+const asksTheReader = (words: string, before: string, after: string): boolean =>
+  words.endsWith("?") &&
+  !SAID_BEFORE.test(plainWords(before)) &&
+  !SAID_AFTER.test(plainWords(after)) &&
+  !NAMED_BEFORE.test(before);
+
+/** "the thought „jestem tylko tym ciałem”": said in the first person by nobody in particular, one or several. */
+const A_THOUGHT =
+  /(?<!\p{L})(?:myśl(?:i|ą|ach|ami)?|przekonani(?:e|a|u|em)|thoughts?|beliefs?)(?: (?:w rodzaju|typu|jak|że|like|that|such as))?:?(?: [„“"][^„“”"]{1,80}[”“"],? (?:albo|lub|i|czy|or|and))* $/iu;
+const anybodyThinks = (words: string, before: string): boolean =>
+  /^(?:nie )?(?:ja|jestem|mam|musze|chce|i|i'm)\b/.test(plainWords(words)) &&
+  A_THOUGHT.test(before) &&
+  !SAID_BEFORE.test(plainWords(before));
+
 interface Words {
   k: Knowledge;
   /** What the visitor wrote. */
   question: string;
-  /** In a thought nothing may pass for somebody's words; elsewhere a Polish answer translates the book. */
-  thought: boolean;
 }
 
-/** A paragraph whose quotations were compared with the book, the sources and the question. */
+/** A paragraph whose quotations were compared with the book, the sources and the question. A translation
+ *  cannot be compared, so it goes too: without its marks it would still be words in somebody's mouth. */
 export function compareQuotes(
   paragraph: string,
-  { k, question, thought }: Words,
+  { k, question }: Words,
   bare: (s: string) => string,
 ): string {
   const asked = plainWords(question);
-  const verdict = (all: string, inside: string): string => {
+  const verdict = (all: string, inside: string, at: number, paragraphNow: string): string => {
     const words = bare(inside).trim();
     if (count(words) < QUOTE_WORDS) return all;
     const core = words.replace(/[.,;!?…]+$/, "");
     // the visitor's own words come back without the marks
     if (asked.includes(plainWords(core))) return inside;
     if (standsInEven(quotableOf(k), core)) return all;
-    // so does a translation, which cannot stand word for word in an English book
-    if (!thought && words.search(POLISH) >= 0) return inside;
+    const before = bare(paragraphNow.slice(0, at));
+    const after = bare(paragraphNow.slice(at + all.length));
+    if (asksTheReader(words, before, after) || anybodyThinks(words, before)) return inside;
     return INVENTED + (/[.!?…]$/.exec(words)?.[0] ?? "");
   };
   return paragraph.replace(QUOTED, verdict).replace(SINGLE, verdict);

@@ -216,7 +216,14 @@
       "near": ["F5"],
       "says": "Named in the book among the systems behind the levels of consciousness. Teresa wrote The Interior Castle in 1577: the soul is a castle with seven mansions, a journey of faith through seven stages that ends in union with God.",
       "quotes": [],
-      "called": ["teresa of", "teresy z", "teresa z"]
+      "called": [
+        "teresa of avila",
+        "teresa z avil",
+        "teresy z avil",
+        "terese z avil",
+        "tereza z avil",
+        "teresie z avil"
+      ]
     },
     {
       "id": "maslow",
@@ -394,7 +401,7 @@
       "quotes": [
         "in the greatest hurry of business in the kitchen, he still preserved his recollection and heavenly-mindedness."
       ],
-      "called": ["brother lawrence", "brat lawrence", "wawrzyniec ", "wawrzync"]
+      "called": ["brother lawrence", "brat lawrence", "brat wawrzyniec", "brata wawrzync"]
     },
     {
       "id": "aristotle",

@@ -31,8 +31,9 @@ works, costs little, and cannot be milked for tokens. Questions about faith and 
   percentage, citation of research in its usual wordings and word put into the author's mouth (`guru.claims.ts`), and every
   quotation that does not stand in our data, in either language and either kind of marks (`guru.quotes.ts`); calls it
   `unplaced` when it names the book without a place; and turns it into `care` when the question, or an earlier one it leans
-  on, is about somebody's treatment (`guru.medicine.ts`). These lists catch what is usual, not everything; the prompt forbids
-  the rest. The rules for crisis, care and off are the same.
+  on, is about somebody's treatment (`guru.medicine.ts`). These lists catch what is usual, not everything:
+  a new wording of an invented study can pass them, and what holds it back is the prompt (none in 128 recorded thoughts).
+  Whoever finds one need not lengthen the list for its sake. The rules for crisis, care and off are the same.
   A question about somebody else's loss is answered in the third person; condolence is for who tells of their own. An answer
   ends at a sentence below 180 words, and Polish forms that guess a sex are counted in the log (`gendered`).
 - **Helper sources** (`src/data/guru/sources.json`): from the names and traditions of the book; quotations only from texts in

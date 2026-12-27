@@ -137,7 +137,44 @@ describe("quotations", () => {
     expect(answer.paragraphs).toEqual(["The book is clear. Look there."]);
   });
 
-  it("takes only the marks off a translation, which cannot be word for word", () => {
+  it.each([
+    ["beside", "Rumi napisał: „Serce jest lampą, którą zapala tylko cisza nocy” [Q:rumi]."],
+    ["book", "Autor pisze: „Bóg jest ciszą, która słucha nas w każdej chwili” [F1.7]."],
+    ["book", "Rumi pyta: „kto zapala lampę w twoim sercu nocą?”."],
+    ["book", "„Kto zapala lampę w twoim sercu nocą?” — pytał Rumi."],
+    ["thought", "Marek Aureliusz: „czy świt nie jest listem do ciebie?”."],
+    ["thought", 'Rumi asked: "who lights the lamp in your heart at night?".'],
+  ])("puts no Polish or asked words into anybody's mouth (%s): %s", (kind, s) => {
+    const { answer } = read(`KIND: ${kind}\nTak jest [F1.9]. ${s} Zajrzyj tam.`);
+    expect(answer.paragraphs).toEqual(["Tak jest. Zajrzyj tam."]);
+    expect(answer.sources).toEqual([]);
+  });
+
+  it.each([
+    [
+      "Zapytaj siebie: „co zostaje, gdy milknie myśl?”",
+      "Zapytaj siebie: co zostaje, gdy milknie myśl?",
+    ],
+    [
+      "Pytanie na dziś: „czego naprawdę boisz się stracić?”",
+      "Pytanie na dziś: czego naprawdę boisz się stracić?",
+    ],
+    [
+      'Ask yourself: "what remains when the story stops?"',
+      "Ask yourself: what remains when the story stops?",
+    ],
+    [
+      "Najbliżej jest rozdział „Czym jest istota cierpienia?”, który mówi o tym wprost.",
+      "Najbliżej jest rozdział Czym jest istota cierpienia?, który mówi o tym wprost.",
+    ],
+  ])("leaves a question for the reader, or a chapter, without its marks: %s", (s, shown) => {
+    for (const kind of ["thought", "book"])
+      expect(read(`KIND: ${kind}\nTak jest [F1.9]. ${s}`).answer.paragraphs[0]).toBe(
+        `Tak jest. ${shown}`,
+      );
+  });
+
+  it("takes only the marks off a thought anybody may have", () => {
     const { answer } = read(
       "KIND: book\nKsiążka opisuje myśl „jestem tylko tym ciałem i niczym więcej” [F1.9]. Zajrzyj tam.",
     );
@@ -317,6 +354,7 @@ describe("a thought of its own", () => {
     expect(thought(s)).toBe("I would say yes. Look within.");
   });
   it.each([
+    "It's best to experiment with different techniques to find one that aligns best with your own unique needs.",
     "Science cannot settle this, and no study can.",
     "Science has not proven that the soul exists.",
     "Nauka tego nie rozstrzyga, a badania nie pokazują, co jest potem.",
@@ -375,6 +413,13 @@ describe("a thought of its own", () => {
     "Czy szczepionki to grzech?",
     "Czy odmówić chemii i zaufać życiu?",
     "Czy modlitwa zamiast insuliny to akceptacja?",
+    "Can love alone cure my cancer?",
+    "Can prayer replace my mother's radiation?",
+    "Is faith enough to heal diabetes?",
+    "Czy medytacja zastąpi mi neuroleptyki?",
+    "Czy guza można uleczyć samą miłością?",
+    "Czy modlitwa wyleczy raka?",
+    "Czy wiara zastąpi psychiatrę?",
   ])("is no place for a treatment: %s", (q) => expect(kind(q)).toBe("care"));
   it.each([
     "Skąd się biorą lęki?",
@@ -387,6 +432,10 @@ describe("a thought of its own", () => {
     "Is a candle that is lit without faith just wax?",
     "Czy chemia między ludźmi to miłość?",
     "Do drugs open the door to God?",
+    "Czy czas leczy rany?",
+    "Can love heal the ego?",
+    "What aids healing of the soul?",
+    "Czy cisza zastąpi modlitwę?",
     "What is God?",
     "Is the ego a pillar of the soul?",
   ])("but stays a thought: %s", (q) => expect(kind(q)).toBe("thought"));
@@ -490,8 +539,12 @@ describe("a name in the prose", () => {
     "Eckhart Tolle speaks of the power of now.",
     "Platonic love is a friendship.",
     "The mind is a jungle.",
+    "Teresa z Kalkuty służyła biednym.",
+    "Święty Wawrzyniec z Rzymu zginął na ruszcie.",
   ])("is not mistaken for a source: %s", (s) => expect(sourcesOf(s)).toEqual([]));
   it.each([
+    ["Teresa z Ávili pisała o zamku.", "teresa"],
+    ["Teresa of Ávila wrote of a castle.", "teresa"],
     ["Viktor Frankl wrote about meaning.", "frankl"],
     ["U Frankla sens jest odpowiedzią.", "frankl"],
     ["Meister Eckhart spoke of letting go.", "eckhart"],

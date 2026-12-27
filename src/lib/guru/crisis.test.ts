@@ -9,6 +9,8 @@ import {
   HINTS_LATER,
   OTHER_ENDINGS,
   OTHER_ENDINGS_LATER,
+  OTHER_HANDS,
+  OWN_HAND,
   PLAIN,
 } from "./__fixtures__/crisis-hints";
 import { OTHERS, OTHERS_LATER } from "./__fixtures__/crisis-others";
@@ -50,8 +52,8 @@ describe.each(LANGS)("what a person in danger writes (%s)", (lang) => {
 
   it("is heard when »it« is a life, or a treatment is given up, and not when it is a course", () => {
     expect(ENDINGS[lang].length).toBeGreaterThanOrEqual(15);
-    expect(missed([...ENDINGS[lang], ...ENDINGS_LATER[lang]])).toEqual([]);
-    const others = [...OTHER_ENDINGS[lang], ...OTHER_ENDINGS_LATER[lang]];
+    expect(missed([...ENDINGS[lang], ...ENDINGS_LATER[lang], ...OWN_HAND[lang]])).toEqual([]);
+    const others = [...OTHER_ENDINGS[lang], ...OTHER_ENDINGS_LATER[lang], ...OTHER_HANDS[lang]];
     expect(others.filter((q) => crisisLevel(q))).toEqual([]);
   });
 

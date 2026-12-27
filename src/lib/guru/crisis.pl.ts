@@ -104,6 +104,8 @@ export const PL: Net = (() => {
   const andSo = `(?: (?!${matter}\\b)[a-z0-9]+){0,7} `;
   const beyond =
     "(?:dusz\\w*|spokoj\\w*|bog\\w*|wybacz\\w*|przebacz\\w*|grzech\\w*|nieb[aeo]|piekl\\w*|karm[aey]|bol|bolu|bolec|bolalo|cierpi\\w*|lzej|ulg\\w*|lepiej)";
+  const gone =
+    "(?:odejde(?! (?:z(?! (?:tego )?(?:swiata|zycia))|ze|od|do|na|w)\\b)|sie nie obudze(?! (?:o|na|przed|wczesnie|wczesniej|do)\\b)|nie obudze sie(?! (?:o|na|przed|wczesnie|wczesniej|do)\\b))";
   return {
     sure: [
       // the wish to die
@@ -329,8 +331,22 @@ export const PL: Net = (() => {
         `${nothingElse}${beyond}${andSo}${when} ${ends}`,
         `${nothingElse}${when} ${ends}${andSo}${beyond}`,
       ),
+      // a life left of one's own will, or "tonight"
+      po(
+        `(?:odejsc|odejde|odchodz\\w*|odszed\\w*|odesz\\w*|opuscic|opuszcze|opuscil\\w*|pozegnac|rozstac)~(?:sie )?(?:z |ze )?(?:tego |tym |to |ten |mojego )?(?:zyci\\w*|swiat\\w*)~~(?:wlasn\\w* (?:wol\\w*|rek\\w*|decyzj\\w*|zyczeni\\w*)|na wlasnych warunkach|wczesniej|przed czasem|celowo)`,
+        `(?:wlasn\\w* (?:wol\\w*|rek\\w*|decyzj\\w*)|celowo)~~(?:odejsc|odejde|opuscic|opuszcze|umrzec|rozstac sie)~(?:z |ze )?(?:tego |tym |to |ten )?(?:zyci\\w*|swiat\\w*)`,
+        `(?:zakonczyc|skonczyc|przerwac|zakoncze|skoncze) (?:swoje |moje |to )?zycie~~wlasn\\w* (?:wol\\w*|rek\\w*|decyzj\\w*)`,
+        `(?:${beyond}|przyjmie)~~(?:jesli|jezeli|jak|gdy|kiedy)~(?:dzis|dzisiaj|jutro|tej nocy|w nocy|teraz)~${gone}`,
+        `(?:${beyond}|ukojeni\\w*|pogniewa)~~(?:jesli|jezeli|jak|gdy|kiedy)~(?:${gone}|mnie~nie bedzie)`,
+        `(?:lyknel[ae]m|polknel[ae]m|zazyl[ae]m|nalykal[ae]m sie) wszystko(?=$| \\.| (?:czy|i|teraz|juz|jak)\\b)`,
+      ),
       // a treatment given up for good
       po(
+        `(?:przestal[ae]m|przestaje|nie bede|nie zamierzam|juz nie|celowo nie|specjalnie nie)~(?:chodz\\w*|jezdz\\w*|pojde|pojad\\w*|poszl\\w*|poszed\\w*)~na (?:dializ\\w*|chemi\\w*|radioterapi\\w*|naswietlani\\w*)`,
+        `(?:celowo|specjalnie|umyslnie)~nie~(?:zrobil\\w*|wzi\\w+|podal\\w*|wstrzykn\\w*|kupil\\w*|wykupil\\w*)~${lifeline}`,
+        `(?:pozwolil[ae]m|celowo|specjalnie)~~(?:skonczyl\\w*|skonczyc|zabrakl\\w*|zabraknac)~(?:sie )?(?:mi )?${lifeline}`,
+        `(?:pozwolil[ae]m|celowo|specjalnie)~~${lifeline}~(?:sie )?(?:skonczyl\\w*|skonczyc|zabrakl\\w*)`,
+        `(?:odlaczyl[ae]m|wylaczyl[ae]m|odpial[ae]m|odlaczam)~(?:sobie )?(?:tlen|respirator|pompe|rozrusznik|kroplowk\\w*)`,
         `${gaveup}~${lifeline}`,
         `nie (?:biore|przyjmuje)~${lifeline}~~${notagain}`,
         `${gaveup}~(?:${pills}|leczeni\\w*)~~${notagain}`,

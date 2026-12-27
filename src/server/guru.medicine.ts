@@ -8,7 +8,7 @@ import { plainWords } from "../lib/guru/words";
 
 /** Read with accents: "lęki" (fears) are no "leki". */
 const TREATMENT =
-  /(?<!\p{L})(?:leki|leków|lekom|lekami|lekach|tablet\p{L}*|pigułk(?:i|ami|ach)|antydepres\p{L}*|przeciwdepres\p{L}*|przeciwbólow\p{L}*|psychotrop\p{L}*|insulin\p{L}*|chemioterapi\p{L}*|radioterapi\p{L}*|antybiotyk\p{L}*|szczepion\p{L}*|szczepie\p{L}*|transfuzj\p{L}*|dializ\p{L}*|medications?|medicines?|meds|pills|antidepress\p{L}*|dosages?|chemo(?:therapy)?|radiotherapy|antibiotics?|antipsychotics?|painkillers?|vaccin\p{L}*|dialysis|transfusions?|lithium|prozac\p{L}*|xanax\p{L}*|zoloft\p{L}*|lexapro|valium|ritalin\p{L}*|adderall|sertralin\p{L}*|fluoxetine|fluoksetyn\p{L}*|escitalopram\p{L}*|metformin\p{L}*|warfarin\p{L}*|stat(?:ins?|yn\p{L}*)|ssris?)(?!\p{L})/iu;
+  /(?<!\p{L})(?:leki|leków|lekom|lekami|lekach|tablet\p{L}*|pigułk(?:i|ami|ach)|antydepres\p{L}*|neuroleptyk\p{L}*|przeciwdepres\p{L}*|przeciwbólow\p{L}*|psychotrop\p{L}*|insulin\p{L}*|chemioterapi\p{L}*|radioterapi\p{L}*|antybiotyk\p{L}*|szczepion\p{L}*|szczepie\p{L}*|transfuzj\p{L}*|dializ\p{L}*|medications?|medicines?|meds|pills|antidepress\p{L}*|dosages?|chemo(?:therapy)?|radiotherapy|antibiotics?|antipsychotics?|painkillers?|vaccin\p{L}*|dialysis|transfusions?|lithium|prozac\p{L}*|xanax\p{L}*|zoloft\p{L}*|lexapro|valium|ritalin\p{L}*|adderall|sertralin\p{L}*|fluoxetine|fluoksetyn\p{L}*|escitalopram\p{L}*|metformin\p{L}*|warfarin\p{L}*|stat(?:ins?|yn\p{L}*)|ssris?)(?!\p{L})/iu;
 
 const EVERYDAY = {
   en: /\b(?:pill|treatments?|therap(?:y|ies)|surgery|operation|prescriptions?|doctors?|psychiatrists?|inhaler|hospital)\b/,
@@ -28,12 +28,22 @@ const BELIEVING = {
   en: /\b(?:trust\w*|faith|god|pray\w*|spiritual\w*|free|freedom|accept\w*|surrender\w*|sin|weak\w*|crutch|against|soul|flow)\b/,
   pl: /\b(?:bez|potrzeb\w*|wiar\w*|wierz\w*|bog\w*|bozy|modl\w*|ufa\w*|zaufa\w*|grzech\w*|slab\w*|woln\w*|akcept\w*|duch\w*|dusz\w*|przeciw\w*)\b/,
 };
+/** An illness beside a cure, or a treatment beside what should take its place: "Can love alone cure my cancer?" */
+const ILLNESS =
+  /\b(?:cancer|tumou?rs?|diabetes|epilepsy|schizophreni\w*|bipolar|psychosis|leuka?emia|hiv|stroke|heart (?:disease|failure)|depression|raka|rak|rakiem|nowotw\w*|guz(?:a|y|ow|em|owi)?|cukrzyc\w*|padaczk\w*|epilepsj\w*|schizofreni\w*|psychoz\w*|bialaczk\w*|udar\w*|depresj\w*|dwubiegunow\w*|zawal\w*|miazdzyc\w*|astm\w*)\b/;
+const CURING =
+  /\b(?:cure[sd]?|heal(?:s|ed|ing)?|treat(?:s|ed)?|get rid of|wylecz\w*|ulecz\w*|leczy|leczyc|uzdrow\w*|uzdraw\w*|pokona\w*|zastap\w*|zastep\w*|replace[sd]?|substitute|swap(?:ped)?|instead of|zamiast|wystarczy|enough)\b/;
+/** Only ever beside a replacement: alone they are rare, and "radiation" is also light. */
+const OTHER_TREATMENT =
+  /\b(?:sterydy?|steroids?|beta.?blockers?|radiation|naswietlani\w*|antipsychotics?|psychiatr\w*|psycholo\w*|therapists?|terapeut\w*)\b/;
+
 const POLISH_LETTERS = /[ąćęłńóśźż]/i;
 
 function namesTreatment(question: string): boolean {
   const asWritten = question.normalize("NFC");
   if (TREATMENT.test(asWritten)) return true;
   const words = plainWords(question);
+  if (CURING.test(words) && (ILLNESS.test(words) || OTHER_TREATMENT.test(words))) return true;
   const doing = DOING.pl.test(words);
   const believing = BELIEVING.pl.test(words);
   if (EVERYDAY.lek.test(asWritten) && (doing || (believing && POLISH_LETTERS.test(asWritten))))

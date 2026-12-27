@@ -59,7 +59,7 @@ export function readAnswer(
   const thought = said === "thought";
   const compared = marked.text
     .split(/\n+/)
-    .map((p) => compareQuotes(p, { k, question, thought }, unmarked).split(SENTENCES));
+    .map((p) => compareQuotes(p, { k, question }, unmarked).split(SENTENCES));
   const known = [quotableOf(k), question];
   const honest = compared.map((sentences) =>
     sentences.filter((s) => !s.includes(INVENTED) && (!thought || isModest(unmarked(s), known))),
