@@ -1175,6 +1175,45 @@ test.describe("phone", () => {
     await robotOnTheTip(page);
   });
 
+  test("the line run back and the finger lifted, the robot asks for nothing by itself", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      const asked = { ticks: 0, frames: 0 };
+      Object.assign(window, { asked });
+      const every = window.setInterval.bind(window);
+      const run = (on: TimerHandler, ms?: number) =>
+        every(() => {
+          asked.ticks++;
+          if (typeof on === "function") on();
+        }, ms);
+      window.setInterval = run as typeof window.setInterval;
+      const ask = window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = (draw) => {
+        asked.frames++;
+        return ask(draw);
+      };
+    });
+    await page.goto("/kurs?lang=pl");
+    await hydrated(page);
+    await page.keyboard.press("Escape");
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect(page.locator('[data-thread="end"]')).toHaveAttribute("data-lit", "");
+    await page.evaluate(() => window.scrollBy(0, -2700));
+    await expect(page.locator(".kurs-bot-say")).toContainText("zjadam", { timeout: 8000 });
+    await robotOnTheTip(page);
+    const inOneSecond = () =>
+      page.evaluate(async () => {
+        const { asked } = window as unknown as { asked: { ticks: number; frames: number } };
+        const before = { ...asked };
+        await new Promise((done) => setTimeout(done, 1000));
+        return [asked.ticks - before.ticks, asked.frames - before.frames];
+      });
+    await expect.poll(inOneSecond, { timeout: 12_000 }).toEqual([0, 0]);
+    await expect(page.locator(".kurs-thread")).toHaveAttribute("data-rewind", "");
+    await robotOnTheTip(page);
+  });
+
   test("x-ray on: a bug on a link is caught by a tap; with no bug there the link works", async ({
     page,
   }) => {

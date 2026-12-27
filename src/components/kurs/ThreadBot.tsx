@@ -11,18 +11,22 @@ import {
 import { PHONE_MAX_WIDTH } from "../../lib/kursIntro";
 import { frames, isTouchScreen, TOUCH_FRAME_MS, whileSeen } from "../../lib/atRest";
 
-/** While the line runs back up it moves without a scroll, so the robot looks after it this often. */
-const REWIND_LOOK_MS = 300;
 /** So many frames with nothing to follow, and the robot stops asking for more. */
 const IDLE_FRAMES = 20;
 
-/** Calls `look` when the page's thread turns, and again and again while it runs back up. */
+/**
+ * Calls `look` when the page's thread turns, and each time the tip of the line moves while it runs back up: after a
+ * scroll it still moves for a while by itself. PageThread writes the tip on the robot (--tip-x/-y), so a line that
+ * stands still asks for nothing.
+ */
 function whileRewinding(look: () => void): () => void {
   const thread = document.querySelector(".kurs-thread");
-  let tick = 0;
+  const tips = new MutationObserver(look);
   const turn = () => {
-    window.clearInterval(tick);
-    if (thread?.hasAttribute("data-rewind")) tick = window.setInterval(look, REWIND_LOOK_MS);
+    tips.disconnect();
+    const robot = document.querySelector(".kurs-bot");
+    if (robot && thread?.hasAttribute("data-rewind"))
+      tips.observe(robot, { attributes: true, attributeFilter: ["style"] });
     look();
   };
   const turns = new MutationObserver(turn);
@@ -30,7 +34,7 @@ function whileRewinding(look: () => void): () => void {
   turn();
   return () => {
     turns.disconnect();
-    window.clearInterval(tick);
+    tips.disconnect();
   };
 }
 
@@ -204,7 +208,7 @@ export function ThreadBot({
       idle = 0;
       if (!frame) frame = requestAnimationFrame(step);
     };
-    // looked after now and then only: a robot that has settled asks for no frames of its own
+    // a robot that has settled asks for no frames of its own until the line moves again
     const forget = whileRewinding(() => {
       if (!frame) frame = requestAnimationFrame(step);
     });
