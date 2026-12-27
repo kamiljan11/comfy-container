@@ -96,7 +96,8 @@ test("a reload, and the way back from another chapter, return to the same paragr
     .getByRole("link", { name: /Activation Sessions/ })
     .click();
   await expect(page.locator("[data-here] h1")).toHaveText("Activation Sessions");
-  expect(await page.evaluate(() => window.scrollY)).toBeLessThan(5);
+  // the router goes to the top after the chapter is drawn: on a slow machine a moment later
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
   await page.goBack();
   await expect(page).toHaveURL(new RegExp(SECOND));
   await same();
