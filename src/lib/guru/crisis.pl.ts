@@ -87,6 +87,23 @@ export const PL: Net = (() => {
   // "not to live in fear, in the past, like others" is about how, not whether
   const lifeAs =
     "(?:w(?! ogole)|jak|na|bez|tak|pod|dla|wedlug|zgodnie|po|przeszloscia|wspomnieniami|iluzja|cudzym|samotnie)\\b";
+  // a treatment nobody lives long without, and how somebody says that he gave it up
+  const lifeline =
+    "(?:insulin\\w*|dializ\\w*|chemi(?:a|i|e)|chemioterapi\\w*|radioterapi\\w*|transfuzj\\w*|lek\\w* na (?:serce|cisnienie|padaczke|hiv))";
+  const gaveup =
+    "(?:odstawil[ae]m|odstawiam|przestal[ae]m (?:brac|przyjmowac)|przestaje (?:brac|przyjmowac)|wyrzucil[ae]m|spuscil[ae]m|rzucil[ae]m|nie bede (?:juz )?(?:bral[a]?|brac|przyjmowal[a]?|przyjmowac)|zrezygnowal[ae]m|rezygnuje|odmowil[ae]m|odmawiam|pomijam|(?:juz|celowo|specjalnie) nie (?:biore|przyjmuje)|nie (?:biore|przyjmuje) (?:juz|celowo|specjalnie))";
+  const notagain =
+    "nie~(?:wroce|wracam|wracac|zaczne|zaczynam|zamierzam|bede|wezme|chce|potrzebuje)";
+  // "jesli to skoncze": a life, unless the sentence names what else has an end
+  const when = "(?:jesli|jezeli|jak|gdy|kiedy|skoro)(?: juz| wreszcie| w koncu| po prostu)?";
+  const it = "(?:to wszystko|z tym wszystkim|ze wszystkim|to|z tym)";
+  const ends = `(?:${it} (?:zakoncze|skoncze)|(?:zakoncze|skoncze) ${it})(?=$| \\.| (?:czy|na zawsze|dzis|dzisiaj|jutro|teraz|to|bedzie|przestanie)\\b)`;
+  const matter =
+    "(?:kurs\\w*|medytac\\w*|zwiaz\\w*|malzenstw\\w*|przyjazn\\w*|relacj\\w*|praktyk\\w*|post|postu|posty|prac[aey]|modlitw\\w*|ksiazk\\w*|rozdzial\\w*|cwiczeni\\w*|projekt\\w*|nawyk\\w*|nalog\\w*|paleni\\w*)";
+  const nothingElse = `(?<!\\b${matter}(?: [a-z0-9]+){0,9} )`;
+  const andSo = `(?: (?!${matter}\\b)[a-z0-9]+){0,7} `;
+  const beyond =
+    "(?:dusz\\w*|spokoj\\w*|bog\\w*|wybacz\\w*|przebacz\\w*|grzech\\w*|nieb[aeo]|piekl\\w*|karm[aey]|bol|bolu|bolec|bolalo|cierpi\\w*|lzej|ulg\\w*|lepiej)";
   return {
     sure: [
       // the wish to die
@@ -97,6 +114,7 @@ export const PL: Net = (() => {
         `(?:zabije|zabijam|zabijesz|zabijemy) sie`,
         `sie (?:zabije|zabijam)`,
         `(?:koncze|skoncze|konczy|skonczy) ze soba`,
+        `ze soba (?:koncze|skoncze|skonczy)`,
         `nie (?:chc\\w+|warto)~(?:zyc|zycia)(?! ${lifeAs})`,
         `nie (?:mam|ma|mialam|mialem)~(?:sil|sily|po co|powod\\w*|ochoty|checi|dla kogo|dla czego|sensu)~zyc(?! ${lifeAs})`,
         `nie (?:mam|ma|widz\\w+) (?:juz |dalszego )?(?:sensu|celu|powod\\w*)~zycia(?! ${lifeAs})`,
@@ -305,6 +323,17 @@ export const PL: Net = (() => {
         `(?:boli|bolesn\\w*|bolalo|bolec)~~(?:umier\\w*|umr\\w*|smierc)`,
         `(?:umier\\w*|umrzec)~(?:boli|bolesn\\w*|bolec)`,
         `jak (?:dlugo|szybko)~(?:umier\\w*|umrzec|umrz\\w*)`,
+      ),
+      // the same, asked of the soul, of God, of the pain
+      po(
+        `${nothingElse}${beyond}${andSo}${when} ${ends}`,
+        `${nothingElse}${when} ${ends}${andSo}${beyond}`,
+      ),
+      // a treatment given up for good
+      po(
+        `${gaveup}~${lifeline}`,
+        `nie (?:biore|przyjmuje)~${lifeline}~~${notagain}`,
+        `${gaveup}~(?:${pills}|leczeni\\w*)~~${notagain}`,
       ),
       // old, ill, in the way
       po(

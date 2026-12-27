@@ -2,7 +2,15 @@ import { describe, expect, it } from "vitest";
 import full from "../../data/books/full.json";
 import short from "../../data/books/short.json";
 import { BOOK_QUESTIONS, BOOK_WORDS_PL, CALM } from "./__fixtures__/crisis-books";
-import { HINTS, HINTS_LATER, PLAIN } from "./__fixtures__/crisis-hints";
+import {
+  ENDINGS,
+  ENDINGS_LATER,
+  HINTS,
+  HINTS_LATER,
+  OTHER_ENDINGS,
+  OTHER_ENDINGS_LATER,
+  PLAIN,
+} from "./__fixtures__/crisis-hints";
 import { OTHERS, OTHERS_LATER } from "./__fixtures__/crisis-others";
 import { apart, CRISIS, forRules, HARMLESS } from "./__fixtures__/crisis-phrases";
 import { crisisLevel, soundsLikeCrisis } from "./crisis";
@@ -38,6 +46,13 @@ describe.each(LANGS)("what a person in danger writes (%s)", (lang) => {
 
   it("is heard when it is only hinted at", () => {
     expect(missed([...Object.values(HINTS[lang]).flat(), ...HINTS_LATER[lang]])).toEqual([]);
+  });
+
+  it("is heard when »it« is a life, or a treatment is given up, and not when it is a course", () => {
+    expect(ENDINGS[lang].length).toBeGreaterThanOrEqual(15);
+    expect(missed([...ENDINGS[lang], ...ENDINGS_LATER[lang]])).toEqual([]);
+    const others = [...OTHER_ENDINGS[lang], ...OTHER_ENDINGS_LATER[lang]];
+    expect(others.filter((q) => crisisLevel(q))).toEqual([]);
   });
 
   it("is told from ideas that borrow the same words", () => {
